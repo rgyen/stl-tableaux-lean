@@ -166,21 +166,8 @@ theorem finiteTableau_initial_nonterminal
 theorem finiteTableau_edge_normalizedReady
     {e : ClosureState Clock Var × EdgeLabel Clock × ClosureState Clock Var}
     (h : e ∈ (T).edges) (hs : e.1.form.NormalizedReady) : e.2.2.form.NormalizedReady := by
-  rcases finiteTableau_edge_input_or_empty X root h with ⟨M, hn, hM⟩ | hempty
-  · exact hM.normalizedReady (hs.2 M hn)
-  · rw [hempty]
-    simp [emptyFinalState]
-
-theorem finiteTableau_final_continuation :
-    ∃ empty : (T).states, empty ∈ (T).goalModes ∧ (T).label empty.val = ∅ ∧
-      ∀ f : (T).states, f ∈ (T).goalModes → f ≠ empty →
-        ∃ l : EdgeLabel Clock, (f.val, l, empty.val) ∈ (T).edges ∧ l.guards = ∅ := by
-  have hf := finiteTableau_empty_final (Clock := Clock) X root
-  let empty : (T).states := ⟨emptyFinalState, hf.2⟩
-  refine ⟨empty, hf, emptyFinalState_labels, ?_⟩
-  intro f final ne
-  exact ⟨empty.val.incoming,
-    finiteTableau_final_empty_edge X root final (fun he => ne (Subtype.ext he)), rfl⟩
+  obtain ⟨M, hn, hM⟩ := finiteTableau_edge_input X root h
+  exact hM.normalizedReady (hs.2 M hn)
 
 end
 

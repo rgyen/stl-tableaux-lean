@@ -1,8 +1,7 @@
-import STLTableaux.Automata.Translation.CanonicalTableauCut
+import STLTableaux.Automata.Translation.CanonicalTableauExecution
 import STLTableaux.Automata.Composition.SharedParallelConstruction
 import STLTableaux.Automata.Composition.SharedParallelExecution
 import STLTableaux.Automata.Recognition.PrelimPartitionConnection
-import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
 
 /-! Shared-variable product for the translated automaton with only tableau
 clocks and the global clock. A synchronized prefix explicitly gives the
@@ -50,14 +49,14 @@ def canonicalMonitorState (H : HybridAutomaton Mode Label Var) (h : T.Translatio
 
 def canonicalProductGoal (H : HybridAutomaton Mode Label Var) (h : T.TranslationReady)
     (τ : ℝ) : Set (B H h τ).State :=
-  {s | T.canonicalMonitorState H h τ s ∈ T.canonicalGoal h τ}
+  {s | s.val.1.2 ∈ T.goalModes}
 
-/-- A genuine product jump with the system label explicitly idle. -/
+/-- The jump relation of the product at the terminal step uses the
+endpoint valuations and a system-idle edge. -/
 def canonicalProductPropertyStep (H : HybridAutomaton Mode Label Var) (h : T.TranslationReady)
-    (τ : ℝ) (a b : (B H h τ).State) : Prop :=
+    (τ : ℝ) (a b : (Mode × T.states) × (T.CanonicalCompositionVar → ℝ)) : Prop :=
   ∃ m : {m // m ∈ (B H h τ).edge},
-    m.val.1 = a.val.1 ∧ m.val.2.2 = b.val.1 ∧ m.val.2.1.1 = none ∧
-      (B H h τ).jump m a.val b.val
+    m.val.1 = a.1 ∧ m.val.2.2 = b.1 ∧ m.val.2.1.1 = none ∧ (B H h τ).jump m a b
 
 def canonicalJoinValue (v : Var → ℝ) (w : T.HAVar → ℝ) :
     T.CanonicalCompositionVar → ℝ :=
@@ -76,38 +75,6 @@ theorem canonicalJoinValue_monitor (v : Var → ℝ) (w : T.HAVar → ℝ)
   · rfl
 
 variable {T} (H : HybridAutomaton Mode Label Var) (h : T.TranslationReady) (τ : ℝ)
-
-theorem canonicalProductPropertyStep.discreteStep
-    {H : HybridAutomaton Mode Label Var} {h : T.TranslationReady} {τ : ℝ}
-    {a b : (B H h τ).State} (step : T.canonicalProductPropertyStep H h τ a b) :
-    (B H h τ).DiscreteStep a b := by
-  obtain ⟨m,src,dst,_,jump⟩ := step
-  exact ⟨m,src,dst,jump⟩
-
-theorem canonicalProductPropertyStep.system_idle
-    {H : HybridAutomaton Mode Label Var} {h : T.TranslationReady} {τ : ℝ}
-    {a b : (B H h τ).State} (step : T.canonicalProductPropertyStep H h τ a b) :
-    T.canonicalSystemState H h τ a = T.canonicalSystemState H h τ b := by
-  obtain ⟨m,_,_,idle,jump⟩ := step
-  have left : H.IdleJump m.val.2.1.1 (T.canonicalSystemState H h τ a).val
-      (T.canonicalSystemState H h τ b).val := jump.1
-  rw [idle] at left
-  exact Subtype.ext left
-
-theorem canonicalProductPropertyStep.monitorStep
-    {H : HybridAutomaton Mode Label Var} {h : T.TranslationReady} {τ : ℝ}
-    {a b : (B H h τ).State} (step : T.canonicalProductPropertyStep H h τ a b) :
-    (A h τ).DiscreteStep (T.canonicalMonitorState H h τ a)
-      (T.canonicalMonitorState H h τ b) := by
-  obtain ⟨m,_,_,idle,jump⟩ := step
-  have right : (A h τ).IdleJump m.val.2.1.2 (T.canonicalMonitorState H h τ a).val
-      (T.canonicalMonitorState H h τ b).val := jump.2
-  cases active : m.val.2.1.2 with
-  | none => exact (m.property.1 (Prod.ext idle active)).elim
-  | some l =>
-    rw [active] at right
-    obtain ⟨f,edge,jump⟩ := right
-    exact ⟨f,congrArg Prod.fst edge,congrArg (fun p => p.2.2) edge,jump⟩
 
 def canonicalJoinState (s : H.State) (a : (A h τ).State)
     (agree : ∀ x : T.realVariables, s.val.2 x.val = a.val.2 (.inl x)) : (B H h τ).State := by
@@ -175,7 +142,7 @@ theorem sysStart_shared (i : Fin e.n) (x : T.realVariables) :
   rw [hu,add_zero]
 
 theorem sysFinish_shared (i : Fin e.n) (x : T.realVariables) :
-    (d.sysFinish i).val.2 x.val = (e.finish i).val.2 (.inl x) := by
+    (d.sysFinish i).val.2 x.val = (e.finish i).2 (.inl x) := by
   obtain ⟨u,hu,hx⟩ := d.shared i ⟨e.duration i,by simp⟩ x
   rw [(e.flow i).2.2.1] at hx
   refine Eq.trans ?_ hx.symm
@@ -191,8 +158,15 @@ theorem sysFinish_shared (i : Fin e.n) (x : T.realVariables) :
 noncomputable def jointStart (i : Fin e.n) : (B H h τ).State :=
   canonicalJoinState H h τ (d.sysStart i) (e.start i) (d.sysStart_shared i)
 
-noncomputable def jointFinish (i : Fin e.n) : (B H h τ).State :=
-  canonicalJoinState H h τ (d.sysFinish i) (e.finish i) (d.sysFinish_shared i)
+noncomputable def jointFinish (i : Fin e.n) (before : e.time i.succ < τ) : (B H h τ).State :=
+  canonicalJoinState H h τ (d.sysFinish i) (e.toTableauExecution.strictFinish i before)
+    (d.sysFinish_shared i)
+
+/-- The joined end valuation is available even at the terminal endpoint. -/
+noncomputable def jointFinishValue (i : Fin e.n) :
+    (Mode × T.states) × (T.CanonicalCompositionVar → ℝ) :=
+  (((d.sysFinish i).val.1, (e.finish i).1),
+    T.canonicalJoinValue (d.sysFinish i).val.2 (e.finish i).2)
 
 theorem jointInitial : (d.jointStart ⟨0,e.nonempty⟩).val ∈ (B H h τ).initial := by
   apply (H.parallelOn_initial_iff (A h τ) T.canonicalSystemName T.canonicalMonitorName _).2
@@ -280,22 +254,24 @@ theorem singletonExit_system_idle (i : Fin (e.n-1))
   exact d.system.stateAtTime_congr _ _ he join
 
 theorem jointJump (i : Fin (e.n-1)) :
-    (B H h τ).DiscreteStep (d.jointFinish ⟨i.val,by have := i.isLt; omega⟩)
+    (B H h τ).DiscreteStep (d.jointFinish ⟨i.val, by have := i.isLt; omega⟩
+      (e.toTableauExecution.internal_finish_before i))
       (d.jointStart ⟨i.val+1,by have := i.isLt; omega⟩) := by
   apply (H.parallelOn_discrete_iff (A h τ) T.canonicalSystemName T.canonicalMonitorName _ _).2
   let j : Fin e.n := ⟨i.val,by have := i.isLt; omega⟩
   let k : Fin e.n := ⟨i.val+1,by have := i.isLt; omega⟩
-  obtain ⟨m,src,dst,step⟩ := e.discreteStep i
-  have edge : m.val = ((e.finish j).val.1,m.val.2.1,(e.start k).val.1) :=
+  have before : e.time j.succ < τ := e.toTableauExecution.internal_finish_before i
+  obtain ⟨m,src,dst,step⟩ := e.toTableauExecution.discreteStep i
+  have edge : m.val = ((e.finish j).1,m.val.2.1,(e.start k).val.1) :=
     Prod.ext src (Prod.ext rfl dst)
   change ∃ l₁ l₂, (l₁,l₂) ≠ (none,none) ∧
-    H.IdleEdge (T.canonicalSystemState H h τ (d.jointFinish j)).val.1 l₁
+    H.IdleEdge (T.canonicalSystemState H h τ (d.jointFinish j before)).val.1 l₁
       (T.canonicalSystemState H h τ (d.jointStart k)).val.1 ∧
-    (A h τ).IdleEdge (T.canonicalMonitorState H h τ (d.jointFinish j)).val.1 l₂
+    (A h τ).IdleEdge (T.canonicalMonitorState H h τ (d.jointFinish j before)).val.1 l₂
       (T.canonicalMonitorState H h τ (d.jointStart k)).val.1 ∧
-    H.IdleJump l₁ (T.canonicalSystemState H h τ (d.jointFinish j)).val
+    H.IdleJump l₁ (T.canonicalSystemState H h τ (d.jointFinish j before)).val
       (T.canonicalSystemState H h τ (d.jointStart k)).val ∧
-    (A h τ).IdleJump l₂ (T.canonicalMonitorState H h τ (d.jointFinish j)).val
+    (A h τ).IdleJump l₂ (T.canonicalMonitorState H h τ (d.jointFinish j before)).val
       (T.canonicalMonitorState H h τ (d.jointStart k)).val
   simp only [jointFinish,jointStart,canonicalJoinState_system,canonicalJoinState_monitor]
   have link : d.sysFinish j = d.sysStart k ∨ H.DiscreteStep (d.sysFinish j) (d.sysStart k) := d.sysLink i
@@ -307,9 +283,12 @@ theorem jointJump (i : Fin (e.n-1)) :
     exact ⟨some s.val.2.1,some m.val.2.1,by simp,se ▸ s.property,edge ▸ m.property,
       ⟨s,se,sjump⟩,⟨m,edge,step⟩⟩
 
-theorem jointFlow (i : Fin e.n) (pos : 0 < (e.duration i : ℝ)) :
+/-- Both components use the same curve. The system flow includes its
+endpoint, also when the translated invariant uses the horizon convention. -/
+theorem jointCurve (i : Fin e.n) (pos : 0 < (e.duration i : ℝ)) :
     ∃ (γ : HybridFlow.Curve T.CanonicalCompositionVar (e.duration i)),
-      (B H h τ).ContinuousStep (d.jointStart i) (d.jointFinish i) (e.duration i) γ ∧
+      H.ContinuousStep (d.sysStart i) (d.sysFinish i) (e.duration i)
+        (fun u => γ u ∘ T.canonicalSystemCoordinate) ∧
       (∀ u x, γ u (T.canonicalMonitorCoordinate x) = e.curve i u x) ∧
       ∀ (t : σ.Time) (u : Set.Icc (0 : ℝ) (e.duration i)),
         e.time i.castSucc + u.val = t.val → u.val < e.duration i →
@@ -364,165 +343,116 @@ theorem jointFlow (i : Fin e.n) (pos : 0 < (e.duration i : ℝ)) :
     change e.time i.castSucc - d.system.boundary (d.owner i).castSucc + u.val =
       t.val - d.system.boundary (d.owner i).castSucc
     linarith
+  change H.ContinuousStep (d.sysStart i) (d.sysFinish i) (e.duration i)
+    (fun u => f.curve (cast u))
+  rw [← fs, ← fe]
+  have step (r : NNReal) (hr : f.duration = r) :
+      H.ContinuousStep f.start f.finish r
+        (fun (u : Set.Icc (0 : ℝ) r) => f.curve ⟨u.val, u.property.1, hr.symm ▸ u.property.2⟩) := by
+    cases hr
+    exact f.step
+  exact step _ dur
+
+theorem jointFlow (i : Fin e.n) (pos : 0 < (e.duration i : ℝ))
+    (before : e.time i.succ < τ) :
+    ∃ (γ : HybridFlow.Curve T.CanonicalCompositionVar (e.duration i)),
+      (B H h τ).ContinuousStep (d.jointStart i) (d.jointFinish i before) (e.duration i) γ ∧
+      ∀ (t : σ.Time) (u : Set.Icc (0 : ℝ) (e.duration i)),
+        e.time i.castSucc + u.val = t.val → u.val < e.duration i →
+        ∀ x, γ u (T.canonicalSystemCoordinate x) = σ.value t x := by
+  obtain ⟨γ, sys, mon, obs⟩ := d.jointCurve i pos
+  refine ⟨γ, ?_, obs⟩
   apply (H.parallelOn_continuous_iff (A h τ) T.canonicalSystemName T.canonicalMonitorName).2
   change H.ContinuousStep (T.canonicalSystemState H h τ (d.jointStart i))
-      (T.canonicalSystemState H h τ (d.jointFinish i)) _ _ ∧
+      (T.canonicalSystemState H h τ (d.jointFinish i before)) _ _ ∧
     (A h τ).ContinuousStep (T.canonicalMonitorState H h τ (d.jointStart i))
-      (T.canonicalMonitorState H h τ (d.jointFinish i)) _ _
-  simp only [jointStart,jointFinish,canonicalJoinState_system,canonicalJoinState_monitor]
-  constructor
-  · have step : H.ContinuousStep (d.sysStart i) (d.sysFinish i) (e.duration i)
-        (fun u => f.curve (cast u)) := by
-      rw [← fs,← fe]
-      have generic (r : NNReal) (hr : f.duration = r) :
-          H.ContinuousStep f.start f.finish r
-            (fun (u : Set.Icc (0 : ℝ) r) => f.curve ⟨u.val,u.property.1,hr.symm ▸ u.property.2⟩) := by
-        cases hr
-        exact f.step
-      exact generic _ dur
-    exact step
-  · have eq : (fun t x => γ t (rightVar T.canonicalSystemName T.canonicalMonitorName x)) =
-        e.curve i := funext (fun t => funext (right t))
-    rw [eq]
-    exact e.flow i
+      (T.canonicalMonitorState H h τ (d.jointFinish i before)) _ _
+  simp only [jointStart, jointFinish, canonicalJoinState_system, canonicalJoinState_monitor]
+  refine ⟨sys, ?_⟩
+  have eq : (fun u x => γ u (rightVar T.canonicalSystemName T.canonicalMonitorName x)) =
+      e.curve i := funext (fun u => funext (mon u))
+  rw [eq]
+  exact e.toTableauExecution.strictFlow i before
 
-/-- A final product mode is either the last flow's mode or is entered by
-one actual property-only product jump at the horizon. -/
+/-- The last flow can end at the horizon even when there is no terminal jump. -/
+theorem jointHorizonFlow (endTime : e.cut = τ) :
+    ∃ γ : HybridFlow.Curve T.CanonicalCompositionVar (e.duration e.last),
+      H.ContinuousStep (d.sysStart e.last) (d.sysFinish e.last) (e.duration e.last)
+        (fun u => γ u ∘ T.canonicalSystemCoordinate) ∧
+      T.CanonicalFlow h τ (e.start e.last).val (e.finish e.last) (e.duration e.last)
+        (fun u => γ u ∘ T.canonicalMonitorCoordinate) := by
+  have positive : 0 < (e.duration e.last : ℝ) := by
+    rw [e.duration_eq,e.toTableauExecution.last_succ]
+    change 0 < e.cut - e.time e.last.castSucc
+    rw [endTime]
+    exact sub_pos.mpr (e.starts_before_horizon e.last)
+  obtain ⟨γ,system,monitor,_⟩ := d.jointCurve e.last positive
+  refine ⟨γ,system,?_⟩
+  have eq : (fun u => γ u ∘ T.canonicalMonitorCoordinate) = e.curve e.last :=
+    funext fun u => funext (monitor u)
+  rw [eq]
+  exact e.flow e.last
+
+/-- At the horizon the system stays at its closed-flow endpoint while
+the translated component takes a property-only jump. -/
+structure TerminalStep (target : (Mode × T.states) × (T.CanonicalCompositionVar → ℝ)) : Prop where
+  system_kept : (target.1.1, target.2 ∘ T.canonicalSystemCoordinate) = (d.sysFinish e.last).val
+  monitor : T.HorizonJump h τ (e.finish e.last)
+    (target.1.2, target.2 ∘ T.canonicalMonitorCoordinate)
+  jump : T.canonicalProductPropertyStep H h τ (d.jointFinishValue e.last) target
+
 def goalAtEnd : Prop :=
-  d.jointFinish e.last ∈ T.canonicalProductGoal H h τ ∨ e.cut = τ ∧
-    ∃ b ∈ T.canonicalProductGoal H h τ,
-      T.canonicalProductPropertyStep H h τ (d.jointFinish e.last) b
+  (e.finish e.last).1 ∈ T.goalModes ∨ ∃ target, d.TerminalStep target
 
-private theorem step_of_monitor_step {a b : (B H h τ).State}
-    (idle : T.canonicalSystemState H h τ a = T.canonicalSystemState H h τ b)
-    (step : (A h τ).DiscreteStep (T.canonicalMonitorState H h τ a)
-      (T.canonicalMonitorState H h τ b)) :
-    T.canonicalProductPropertyStep H h τ a b := by
-  obtain ⟨m,src,dst,jump⟩ := step
-  have edge : m.val = ((T.canonicalMonitorState H h τ a).val.1,
-      m.val.2.1,(T.canonicalMonitorState H h τ b).val.1) := Prod.ext src (Prod.ext rfl dst)
-  let joint : {m // m ∈ (B H h τ).edge} :=
-    ⟨(a.val.1,(none,some m.val.2.1),b.val.1),
-      by exact ⟨by simp,congrArg (fun s : H.State => s.val.1) idle,edge ▸ m.property⟩⟩
-  exact ⟨joint,rfl,rfl,rfl,congrArg Subtype.val idle,⟨m,edge,jump⟩⟩
-
-/-- The terminal jump is a property-only product edge, with every system
-coordinate fixed at the last flow's endpoint. There is no new flow piece. -/
-theorem joint_horizon_jump (horizon : e.cut = τ) {b : (A h τ).State}
-    (step : (A h τ).DiscreteStep (e.finish e.last) b) :
-    ∃ c ∈ T.canonicalProductGoal H h τ,
-      T.canonicalProductPropertyStep H h τ (d.jointFinish e.last) c := by
-  have time : (e.finish e.last).val.2 T.globalClock = τ :=
-    (e.finish_time e.last).trans ((congrArg e.time e.last_succ).trans horizon)
-  obtain ⟨target,l,edge,guard⟩ := T.horizon_step_data h τ _ _ step time
-  obtain ⟨b',jump,mode,values⟩ := T.horizon_entry h τ _ time l _ edge guard target
-  let c := canonicalJoinState H h τ (d.sysFinish e.last) b'
-    (fun x => (d.sysFinish_shared e.last x).trans (values x).symm)
-  have fixed : T.canonicalSystemState H h τ c = d.sysFinish e.last := rfl
-  have monitor : T.canonicalMonitorState H h τ c = b' := by
-    simp only [c,canonicalJoinState_monitor]
-  refine ⟨c,?_,?_⟩
-  · change (T.canonicalMonitorState H h τ c).val.1 ∈ T.goalModes
-    rw [monitor,mode]
-    exact target.1
-  · apply step_of_monitor_step
-    · simpa only [jointFinish,canonicalJoinState_system] using fixed.symm
-    · simpa only [jointFinish,canonicalJoinState_monitor,monitor] using jump
+theorem joint_horizon_jump (terminal : e.toTableauExecution.terminalGoal) :
+    ∃ target, d.TerminalStep target := by
+  obtain ⟨lastTarget, step⟩ := terminal
+  obtain ⟨l, edge, guard⟩ := HorizonJump.edge_data T h τ step
+  let q := lastTarget.1
+  let source := d.jointFinishValue e.last
+  let system := d.sysFinish e.last
+  let w := T.reset l.resets (e.finish e.last).2
+  let target := ((system.val.1, q), T.canonicalJoinValue system.val.2 w)
+  have next := T.horizon_entry h τ (e.finish e.last) step.at_horizon l q edge guard step.target
+  have src : (source.1.2, source.2 ∘ T.canonicalMonitorCoordinate) = e.finish e.last :=
+    Prod.ext rfl (funext (T.canonicalJoinValue_monitor _ _ (d.sysFinish_shared e.last)))
+  have dst : (target.1.2, target.2 ∘ T.canonicalMonitorCoordinate) = (q, w) :=
+    Prod.ext rfl (funext (T.canonicalJoinValue_monitor _ _ (d.sysFinish_shared e.last)))
+  refine ⟨target, rfl, dst.symm ▸ next, ?_⟩
+  let m : {m // m ∈ (B H h τ).edge} :=
+    ⟨(source.1, (none, some l), target.1), ⟨by simp, rfl, edge⟩⟩
+  refine ⟨m, rfl, rfl, rfl, rfl, ?_⟩
+  let translatedEdge : {edge // edge ∈ (A h τ).edge} :=
+    ⟨((e.finish e.last).1, l, q), edge⟩
+  refine ⟨translatedEdge, rfl, ?_⟩
+  change (A h τ).jump translatedEdge
+    (source.1.2, source.2 ∘ T.canonicalMonitorCoordinate)
+    (target.1.2, target.2 ∘ T.canonicalMonitorCoordinate)
+  rw [src, dst]
+  exact ⟨rfl, rfl, guard, fun _ => rfl, rfl, fun _ => next.at_horizon.ge⟩
 
 theorem jointGoal (goal : e.goal) : d.goalAtEnd := by
-  rcases goal with ordinary | ⟨horizon,b,_,step⟩
-  · left
-    change T.canonicalMonitorState H h τ (d.jointFinish e.last) ∈ T.canonicalGoal h τ
-    simpa only [jointFinish,canonicalJoinState_monitor] using ordinary
-  · obtain ⟨c,final,jump⟩ := d.joint_horizon_jump horizon step
-    exact Or.inr ⟨horizon,c,final,jump⟩
+  rcases goal with ordinary | terminal
+  · exact Or.inl ordinary
+  · exact Or.inr (d.joint_horizon_jump terminal)
 
 theorem monitor_goal_of_jointGoal (goal : d.goalAtEnd) : e.goal := by
-  rcases goal with ordinary | ⟨horizon,b,final,step⟩
-  · left
-    change T.canonicalMonitorState H h τ (d.jointFinish e.last) ∈ T.canonicalGoal h τ at ordinary
-    simpa only [jointFinish,canonicalJoinState_monitor] using ordinary
-  · have reached : T.canonicalMonitorState H h τ b ∈ T.canonicalGoal h τ := final
-    refine Or.inr ⟨horizon,_,reached,?_⟩
-    simpa only [jointFinish,canonicalJoinState_monitor] using step.monitorStep
+  rcases goal with ordinary | ⟨target, terminal⟩
+  · exact Or.inl ordinary
+  · exact Or.inr ⟨(target.1.2, target.2 ∘ T.canonicalMonitorCoordinate), terminal.monitor⟩
 
-private theorem jointZero (i : Fin e.n) (zero : e.duration i = 0) :
-    d.jointStart i = d.jointFinish i := by
+/-- A zero-time visit is a single product state, including at an early goal. -/
+theorem jointZero (i : Fin e.n) (zero : e.duration i = 0) (before : e.time i.succ < τ) :
+    d.jointStart i = d.jointFinish i before := by
   have times := (e.duration_zero_iff i).1 zero
   have sys : d.sysStart i = d.sysFinish i := d.system.stateAtTime_congr _ _ rfl times
-  have mon : e.start i = e.finish i := by
-    apply Subtype.ext
-    refine Prod.ext (e.flow i).1 ?_
-    have eq : (⟨(e.duration i : ℝ),by simp⟩ : Set.Icc (0 : ℝ) (e.duration i)) =
-        ⟨0,by simp⟩ := Subtype.ext (by simp [zero])
-    exact (e.flow i).2.1.symm.trans (eq ▸ (e.flow i).2.2.1)
+  have mon := e.toTableauExecution.start_eq_finish_of_zero i zero
   apply Subtype.ext
   change (((d.sysStart i).val.1,(e.start i).val.1),
       T.canonicalJoinValue (d.sysStart i).val.2 (e.start i).val.2) =
-    (((d.sysFinish i).val.1,(e.finish i).val.1),
-      T.canonicalJoinValue (d.sysFinish i).val.2 (e.finish i).val.2)
-  rw [sys,mon]
-
-private theorem flowPiece (i : Fin e.n) (pos : 0 < e.duration i) :
-    ∃ p : ProjectedFlowPiece (B H h τ) σ T.canonicalSystemCoordinate,
-      p.start = d.jointStart i ∧ p.finish = d.jointFinish i ∧
-      p.left = e.time i.castSucc ∧ p.left + (p.duration : ℝ) = e.time i.succ := by
-  obtain ⟨γ,step,_,observe⟩ := d.jointFlow i pos
-  let p : ProjectedFlowPiece (B H h τ) σ T.canonicalSystemCoordinate := {
-    left := e.time i.castSucc
-    duration := e.duration i
-    positive := pos
-    start := d.jointStart i
-    finish := d.jointFinish i
-    curve := γ
-    step := step
-    observe := observe }
-  refine ⟨p,rfl,rfl,rfl,?_⟩
-  change e.time i.castSucc + (e.duration i : ℝ) = e.time i.succ
-  rw [e.duration_eq]
-  ring
-
-/-- Construct a product execution that observes the signal through the cut.
-Zero-time visits contribute discrete transitions. A goal jump at the horizon
-starts from the last flow endpoint. -/
-theorem existsProductPrefix (d : CanonicalSynchronization H h τ e) (goal : d.goalAtEnd) :
-    ∃ aug : FiniteSignal T.CanonicalCompositionVar,
-      (aug.reindex T.canonicalSystemCoordinate) = σ ∧
-      (B H h τ).PrelimReachesStateOrFinalJump aug (T.canonicalProductGoal H h τ) := by
-  let i : Fin e.n := ⟨0,e.nonempty⟩
-  have assembled : ∃ a, Relation.ReflTransGen (B H h τ).DiscreteStep (d.jointStart i) a ∧
-      Nonempty (ProjectedFlowWord (B H h τ) σ T.canonicalSystemCoordinate a
-        (e.time 0) (d.jointFinish e.last) e.cut) := by
-    refine ProjectedFlowWord.ofVisits e.nonempty d.jointStart d.jointFinish e.time
-      ?_ ?_ ?_ e.last_positive
-    · intro j live
-      exact d.jointJump ⟨j.val,by omega⟩
-    · intro j same
-      exact d.jointZero j ((e.duration_zero_iff j).2 same)
-    · intro j different
-      exact d.flowPiece j
-        (pos_iff_ne_zero.2 (fun zero => different ((e.duration_zero_iff j).1 zero)))
-  obtain ⟨a,lead,⟨word⟩⟩ := assembled
-  have time : e.time i.castSucc = 0 := e.first_zero
-  obtain ⟨aug,out,horizon,projects,_,_,final,endTime,_,_⟩ := word.toExecution
-    (fun v => T.canonicalJoinValue v (fun _ => 0)) (fun _ _ => rfl)
-    (d.jointStart i) d.jointInitial time lead (e.horizon.symm ▸ e.stop_le)
-  have same : aug.reindex T.canonicalSystemCoordinate = σ := by
-    rcases aug with ⟨r,pr,val⟩
-    rcases σ with ⟨s,ps,signal⟩
-    dsimp only at horizon
-    subst r
-    dsimp only [FiniteSignal.reindex]
-    congr 1
-    funext t x
-    exact projects t t rfl x
-  refine ⟨aug,same,out.reaches_of_goalAtEnd ?_⟩
-  rw [final]
-  rcases goal with ordinary | ⟨time,b,reached,step⟩
-  · exact Or.inl ordinary
-  · have atHorizon : out.ReachesHorizon :=
-      endTime.trans (time.trans (e.horizon.symm.trans horizon.symm))
-    exact Or.inr ⟨atHorizon,b,reached,step.discreteStep⟩
+    (((d.sysFinish i).val.1,(e.finish i).1),
+      T.canonicalJoinValue (d.sysFinish i).val.2 (e.finish i).2)
+  rw [sys, ← mon]
 
 end CanonicalSynchronization
 
@@ -535,19 +465,11 @@ def CanonicalReaches (H : HybridAutomaton Mode Label Var) (h : T.TranslationRead
     (d : CanonicalSynchronization H h σ.horizon e),
     d.goalAtEnd
 
-theorem CanonicalReaches.existsProductPrefix {H : HybridAutomaton Mode Label Var}
-    {h : T.TranslationReady} {σ : FiniteSignal Var} (goal : T.CanonicalReaches H h σ) :
-    ∃ aug : FiniteSignal T.CanonicalCompositionVar,
-      aug.reindex T.canonicalSystemCoordinate = σ ∧
-      (T.canonicalProduct H h σ.horizon).PrelimReachesStateOrFinalJump aug
-        (T.canonicalProductGoal H h σ.horizon) := by
-  obtain ⟨e,d,g⟩ := goal
-  exact d.existsProductPrefix g
-
 run_elab do
   for decl in #[``CanonicalSynchronization.singletonExit_system_idle,
       ``CanonicalSynchronization.joint_horizon_jump,
-      ``CanonicalReaches.existsProductPrefix] do
+      ``CanonicalSynchronization.jointFlow, ``CanonicalSynchronization.jointHorizonFlow,
+      ``CanonicalSynchronization.jointZero] do
     for ax in ← Lean.collectAxioms decl do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{decl} uses unexpected axiom {ax}"

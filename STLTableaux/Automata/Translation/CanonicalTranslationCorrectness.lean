@@ -26,7 +26,7 @@ private theorem canonical_visits_normalizedReady {τ : ℝ} {σ : FiniteSignal V
     let j : Fin (e.n - 1) := ⟨k, by omega⟩
     let i : Fin e.n := ⟨k, by omega⟩
     have edge := (e.jump j).property.1
-    change ((e.finish i).val.1.val, (e.jump j).val, (e.start ⟨k + 1, hk⟩).val.1.val) ∈
+    change ((e.finish i).1.val, (e.jump j).val, (e.start ⟨k + 1, hk⟩).val.1.val) ∈
       (U).edges at edge
     rw [← (e.flow i).1] at edge
     exact finiteTableau_edge_normalizedReady X root.val edge (ih i.isLt)
@@ -42,12 +42,9 @@ private theorem canonical_recognizes_at_cut {τ : ℝ} {σ : FiniteSignal Var}
   · intro i l hl
     exact (canonical_visits_normalizedReady X root h e i).1 l hl.1
 
-/-- Lemma 5.5. An accepting run yields a goal-reaching execution that follows
-the given partition boundaries, with a positive flow after a final singleton
-when needed. A goal at the horizon may be reached by one jump from the last
-flow endpoint. Conversely, an admissible execution that visits a goal
-induces a recognizing partition at every admissible goal cut. At least
-one such cut and partition exist. -/
+/-- Lemma 5.5. The accepting run supplies an execution observing the signal
+through its last visit, which may be a singleton. Conversely, each admissible
+goal witness yields recognition for every partition it induces. -/
 theorem canonical_translation_correctness (hX : X.Finite)
     (vars : ∀ x ∈ rootVariables root.val, x ∈ X)
     (nonStrict : ∀ a, Formula.IsSubformula (.atom a) root.val → a.relation = .ge)
@@ -55,36 +52,23 @@ theorem canonical_translation_correctness (hX : X.Finite)
     let h := finiteTableau_translationReady (Clock := Clock) X root.val hX vars
     (SignalAtomRightContinuous σ root.val → ∀ P : IntervalPartition σ.domain,
       (U).recognizes Generated.labels_finite σ P →
-      ∃ aug : FiniteSignal (U).HAVar,
-        aug.reindex (Sum.inl : (U).realVariables → (U).HAVar) = σ.reindex Subtype.val ∧
-        ((U).canonicalAutomaton h σ.horizon).PrelimReachesStateOrFinalJump aug
-          ((U).canonicalGoal h σ.horizon)) ∧
+        ∃ e : (U).TableauExecution h σ.horizon σ, e.goal) ∧
     (∀ (e : (U).CanonicalExecution h σ.horizon σ) (P : IntervalPartition σ.domain),
       e.GoalInduces P → (U).recognizes Generated.labels_finite σ P) ∧
-    (∀ (e : (U).CanonicalExecution h σ.horizon σ), e.VisitsGoal →
+    (∀ (e : (U).CanonicalExecution h σ.horizon σ), e.goal →
       ∃ P : IntervalPartition σ.domain, e.GoalInduces P ∧
         (U).recognizes Generated.labels_finite σ P) := by
   intro h
-  have successor (a b : (U).states) (l : EdgeLabel Clock)
-      (goal : a ∈ (U).goalModes) (edge : (a.val,l,b.val) ∈ (U).edges) :=
-    finiteTableau_final_successor X root.val (e := (a.val, l, b.val)) goal edge
   refine ⟨?_,?_,?_⟩
   · intro well P recognized
-    obtain ⟨empty, hg, hl, he⟩ :=
-      finiteTableau_final_continuation (Clock := Clock) X root.val
-    obtain ⟨e,goal⟩ :=
-      (U).forward_of_recognized h σ P root.val well Generated.labels_finite recognized
-        (fun q a ha => let sub := finiteTableau_atom_subformula X root.val q a ha
-          ⟨nonStrict a sub,sub⟩)
-        empty hg hl he
-    exact e.prelim_goal goal
-  · rintro e P ⟨i,r,pos,hr,goal,layout⟩
-    exact canonical_recognizes_at_cut X root h (e.truncate i r pos hr) goal P layout
+    exact (U).forward_of_recognized h σ P root.val well Generated.labels_finite recognized
+      (fun q a ha => let sub := finiteTableau_atom_subformula X root.val q a ha
+        ⟨nonStrict a sub,sub⟩)
+  · rintro e P ⟨goal,layout⟩
+    exact canonical_recognizes_at_cut X root h e goal P layout
   · intro e goal
-    obtain ⟨i,r,pos,hr,g⟩ := (e.visitsGoal_iff_cut successor).mp goal
-    obtain ⟨P,layout⟩ := (e.truncate i r pos hr).exists_induces
-    exact ⟨P,⟨i,r,pos,hr,g,layout⟩,
-      canonical_recognizes_at_cut X root h (e.truncate i r pos hr) g P layout⟩
+    obtain ⟨P,layout⟩ := e.exists_induces
+    exact ⟨P,⟨goal,layout⟩,canonical_recognizes_at_cut X root h e goal P layout⟩
 
 /-- For a system execution starting in its first flow, flow-wise
 well-behavedness and full-horizon observation supply the right continuity
@@ -98,10 +82,7 @@ theorem canonical_forward_of_initialFlow {Mode Label : Type*}
     (P : IntervalPartition σ.domain)
     (recognized : (U).recognizes Generated.labels_finite σ P) :
     let h := finiteTableau_translationReady (Clock := Clock) X root.val hX vars
-    ∃ aug : FiniteSignal (U).HAVar,
-      aug.reindex (Sum.inl : (U).realVariables → (U).HAVar) = σ.reindex Subtype.val ∧
-      ((U).canonicalAutomaton h σ.horizon).PrelimReachesStateOrFinalJump aug
-        ((U).canonicalGoal h σ.horizon) :=
+    ∃ observed : (U).TableauExecution h σ.horizon σ, observed.goal :=
   (canonical_translation_correctness X root hX vars nonStrict σ).1
     (well.signalAtomRightContinuous full) P recognized
 

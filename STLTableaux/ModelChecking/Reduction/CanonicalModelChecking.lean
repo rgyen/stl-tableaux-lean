@@ -35,7 +35,7 @@ theorem canonical_goal_formula (H : HybridAutomaton Mode Label Var)
       H.IsPrelimTrajectory σ ∧ σ.Satisfies root.val ⟨0,le_rfl,σ.horizon_pos⟩ := by
   rintro ⟨e,d,goal⟩
   refine ⟨⟨d.system,d.full⟩,?_⟩
-  have hgoal : e.VisitsGoal := e.visitsGoal_of_end (d.monitor_goal_of_jointGoal goal)
+  have hgoal : e.goal := d.monitor_goal_of_jointGoal goal
   obtain ⟨P,_,recognized⟩ :=
     (canonical_translation_correctness (Clock := Clock) X root hX vars nonStrict σ).2.2 e hgoal
   exact finiteTableau_sound X root.val σ P recognized
@@ -64,13 +64,11 @@ theorem canonical_goal_of_formula (H : HybridAutomaton Mode Label Var)
   have single (k : Fin sys'.count) (live : k.val+1 < sys'.count) :
       (H.boundedZeroTimeExtension n).DiscreteStep (sys'.finish k) (sys'.start ⟨k.val+1,live⟩) :=
     (H.extension_step_iff n).2 (Or.inr (bounded k live))
-  obtain ⟨empty, g, l, continuation⟩ :=
-    finiteTableau_final_continuation (Clock := Clock) X root.val
   obtain ⟨e,goal,⟨d⟩⟩ := (U).canonical_forward_with_system
     (canonicalReady X root hX vars) σ Q sys' full direct single flows
     (IntervalPartition.finerThan_trans finer fine) form Generated.labels_finite recognized
     (fun q a ha => let sub := finiteTableau_atom_subformula X root.val q a ha
-                   ⟨nonStrict a sub,functions a sub⟩) empty g l continuation
+                   ⟨nonStrict a sub,functions a sub⟩)
   exact ⟨e,d,d.jointGoal goal⟩
 
 /-- The reachability-to-formula implication also applies to the bounded

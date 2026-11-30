@@ -1,7 +1,6 @@
 import STLTableaux.Automata.Recognition.IndexedPath
 import STLTableaux.Automata.Recognition.TableauRealClockSchedule
 import STLTableaux.Automata.Translation.EndPositionTranslation
-import STLTableaux.Automata.Translation.FinalGoalStep
 import STLTableaux.Automata.Recognition.VisitCutSuffix
 import STLTableaux.Semantics.Partitions.PartitionFirstBoundary
 import STLTableaux.Semantics.Partitions.SingletonMarkerAssignment
@@ -17,19 +16,18 @@ open Section3
 variable {Clock Var State : Type*} (T : Tableau Clock Var State)
 variable (h : T.TranslationReady) (τ : ℝ)
 
-/-- The tableau graph, its original clocks, and the global clock. Only the
-clock part of a jump is specified by the property automaton. -/
+/-- Definition 5.3. The invariant is strict in ordinary modes. The
+endpoint convention at the horizon belongs to executions. -/
 def canonicalAutomaton : HybridAutomaton T.states (EdgeLabel Clock) T.HAVar :=
   let A := T.baseAutomaton h
   { A with
-    invariant := {s | s ∈ A.invariant ∧ (s.1 ∉ T.terminalModes → s.2 T.globalClock ≤ τ)}
+    invariant := {s | s ∈ A.invariant ∧ (s.1 ∉ T.terminalModes → s.2 T.globalClock < τ)}
     trajectory_closed := A.trajectory_closed.strengthen _
     jump := fun e s s' => s.1 = e.val.1 ∧ s'.1 = e.val.2.2 ∧
       T.guardsHold e.val.2.1 s.2 ∧
       (∀ c : T.clocks, s'.2 (.inr (.inl c)) = T.reset e.val.2.1.resets s.2 (.inr (.inl c))) ∧
       s'.2 T.globalClock = s.2 T.globalClock ∧
-      (s'.1 ∈ T.terminalModes → τ ≤ s'.2 T.globalClock) ∧
-      (¬ T.EndGoal s'.1 → s'.2 T.globalClock < τ) }
+      (s'.1 ∈ T.terminalModes → τ ≤ s'.2 T.globalClock) }
 
 local notation "A" => T.canonicalAutomaton h τ
 
@@ -37,48 +35,44 @@ local notation "A" => T.canonicalAutomaton h τ
 def canonicalGoal : Set (A).State :=
   {s | s.val.1 ∈ T.goalModes}
 
-/-- Execute the existing final edge at the end of the last flow.
-Its target has no atomic tests, so no value of the signal at τ is needed. -/
-theorem horizon_entry (a : (A).State) (atHorizon : a.val.2 T.globalClock = τ)
+/-- A flow of the translated automaton checks the flow condition through
+the endpoint. At the horizon, its invariant is checked on the half-open
+interval and the endpoint is retained as a valuation. -/
+def CanonicalFlow (a b : T.states × (T.HAVar → ℝ)) (r : NNReal)
+    (γ : Set.Icc (0 : ℝ) r → T.HAVar → ℝ) : Prop :=
+  a.1 = b.1 ∧ γ ⟨0,by simp⟩ = a.2 ∧ γ ⟨r,by simp⟩ = b.2 ∧
+    ∀ u : Set.Icc (0 : ℝ) r, (A).flow a ⟨u.val,u.property.1⟩ (γ u) ∧
+      ((u.val < r ∨ b.2 T.globalClock ≠ τ) → (a.1, γ u) ∈ (A).invariant)
+
+/-- An existing edge at the horizon, with the terminal-position tests and
+the relaxed target invariant from Appendix E.1. -/
+structure HorizonJump (b c : T.states × (T.HAVar → ℝ)) : Prop where
+  at_horizon : b.2 T.globalClock = τ
+  target : T.EndGoal c.1
+  target_invariant : c ∈ (T.baseAutomaton h).invariant ∧
+    (c.1 ∉ T.terminalModes → c.2 T.globalClock ≤ τ)
+  jump : ∃ edge : {e // e ∈ (A).edge}, (A).jump edge b c
+
+theorem horizon_entry (b : T.states × (T.HAVar → ℝ)) (atHorizon : b.2 T.globalClock = τ)
     (l : EdgeLabel Clock) (q : T.states)
-    (edge : (a.val.1.val,l,q.val) ∈ T.edges) (guards : T.guardsHold l a.val.2)
+    (edge : (b.1.val,l,q.val) ∈ T.edges) (guards : T.guardsHold l b.2)
     (target : T.EndGoal q) :
-    ∃ b : (A).State, (A).DiscreteStep a b ∧ b.val.1 = q ∧
-      ∀ x : T.realVariables, b.val.2 (.inl x) = a.val.2 (.inl x) := by
-  let w := T.reset l.resets a.val.2
-  have inv : (q,w) ∈ (A).invariant := by
-    refine ⟨?_,fun _ => atHorizon.le⟩
-    intro p hp
+    T.HorizonJump h τ b (q,T.reset l.resets b.2) := by
+  refine ⟨atHorizon,target,⟨?_,fun _ => atHorizon.le⟩,?_⟩
+  · intro p hp
     rcases target.2 _ hp with he | he <;> cases he
-  let b : (A).State := ⟨(q,w),inv⟩
-  refine ⟨b,?_,rfl,fun _ => rfl⟩
-  exact ⟨⟨(a.val.1,l,q),edge⟩,rfl,rfl,rfl,rfl,guards,fun _ => rfl,rfl,
-    fun _ => atHorizon.ge, fun no => (no target).elim⟩
+  · exact ⟨⟨(b.1,l,q),edge⟩,rfl,rfl,guards,fun _ => rfl,rfl,fun _ => atHorizon.ge⟩
 
-/-- Conversely, an actual jump at τ gives the last tableau edge and its
-terminal-position label test directly from the jump relation. -/
-theorem horizon_step_data (a b : (A).State) (step : (A).DiscreteStep a b)
-    (atHorizon : a.val.2 T.globalClock = τ) :
-    T.EndGoal b.val.1 ∧
-      ∃ l : EdgeLabel Clock, (a.val.1.val,l,b.val.1.val) ∈ T.edges ∧ T.guardsHold l a.val.2 := by
-  classical
-  obtain ⟨e,hs,ht,_,_,guard,_,clock,_,entry⟩ := step
-  have target : T.EndGoal b.val.1 := by
-    by_contra incompatible
-    have late := entry incompatible
-    rw [clock,atHorizon] at late
-    exact (lt_irrefl τ) late
+theorem HorizonJump.edge_data {b c : T.states × (T.HAVar → ℝ)}
+    (step : T.HorizonJump h τ b c) :
+    ∃ l : EdgeLabel Clock, (b.1.val,l,c.1.val) ∈ T.edges ∧ T.guardsHold l b.2 := by
+  obtain ⟨e,hs,ht,guard,_,_,_⟩ := step.jump
   have edge : (e.val.1.val,e.val.2.1,e.val.2.2.val) ∈ T.edges := e.property
-  exact ⟨target,e.val.2.1,by simpa only [hs,ht] using edge,guard⟩
+  exact ⟨e.val.2.1,by simpa only [hs,ht] using edge,guard⟩
 
-run_elab do
-  for decl in #[``horizon_entry, ``horizon_step_data] do
-    for ax in ← Lean.collectAxioms decl do
-      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
-        throwError "{decl} uses unexpected axiom {ax}"
-
-/-- This is an execution prefix ending in a positive flow. The modes in
-the list are the actual visits, including any intermediate singleton. -/
+/-- The visits of one execution of the translated automaton. A final
+zero-time visit observes the signal at the cut. The witness need only
+follow the signal through its final visit. -/
 structure TableauExecution (σ : FiniteSignal Var) where
   n : ℕ
   nonempty : 0 < n
@@ -86,36 +80,32 @@ structure TableauExecution (σ : FiniteSignal Var) where
   first_zero : time 0 = 0
   monotone : Monotone time
   isolated : IntervalPartition.IsolatedSingletons time
-  last_positive : ∀ i : Fin n, i.val + 1 = n → time i.castSucc ≠ time i.succ
+  starts_before_horizon : ∀ i : Fin n, time i.castSucc < τ
   stop_le : time (Fin.last n) ≤ τ
   horizon : σ.horizon = τ
   start : Fin n → (A).State
-  finish : Fin n → (A).State
+  finish : Fin n → T.states × (T.HAVar → ℝ)
   initial : (start ⟨0,nonempty⟩).val ∈ (A).initial
   initialLabel : EdgeLabel Clock
   initialValue : T.HAVar → ℝ
   initial_edge : (initialLabel,(start ⟨0,nonempty⟩).val.1.val) ∈ T.initial
   initial_guard : T.guardsHold initialLabel initialValue
   initial_reset : (start ⟨0,nonempty⟩).val.2 = T.initialReset initialLabel.resets initialValue
-  initial_observation : ∀ x : T.realVariables,
-    σ.value ⟨0,le_rfl,σ.horizon_pos⟩ x.val = (start ⟨0,nonempty⟩).val.2 (.inl x)
+  entry_observation : ∀ (i : Fin n) (t : σ.Time), t.val = time i.castSucc →
+    ∀ x : T.realVariables, σ.value t x.val = (start i).val.2 (.inl x)
   duration : Fin n → NNReal
   duration_eq : ∀ i, (duration i : ℝ) = time i.succ - time i.castSucc
   curve : ∀ i, Set.Icc (0 : ℝ) (duration i) → T.HAVar → ℝ
-  flow : ∀ i, (A).ContinuousStep (start i) (finish i) (duration i) (curve i)
+  flow : ∀ i, T.CanonicalFlow h τ (start i).val (finish i) (duration i) (curve i)
   jump : ∀ i : Fin (n-1), { l : EdgeLabel Clock //
     let s := finish ⟨i.val,by have := i.isLt; omega⟩
     let s' := start ⟨i.val+1,by have := i.isLt; omega⟩
-    (s.val.1.val,l,s'.val.1.val) ∈ T.edges ∧ T.guardsHold l s.val.2 ∧
-      (∀ c : T.clocks, s'.val.2 (.inr (.inl c)) = T.reset l.resets s.val.2 (.inr (.inl c))) ∧
-      s'.val.2 T.globalClock = s.val.2 T.globalClock ∧
+    (s.1.val,l,s'.val.1.val) ∈ T.edges ∧ T.guardsHold l s.2 ∧
+      (∀ c : T.clocks, s'.val.2 (.inr (.inl c)) = T.reset l.resets s.2 (.inr (.inl c))) ∧
+      s'.val.2 T.globalClock = s.2 T.globalClock ∧
       (s'.val.1 ∈ T.terminalModes → τ ≤ s'.val.2 T.globalClock) }
-  singleton_exit : ∀ (i : Fin (n-1)) (x : T.realVariables),
-    duration ⟨i.val,by have := i.isLt; omega⟩ = 0 →
-    (finish ⟨i.val,by have := i.isLt; omega⟩).val.2 (.inl x) =
-      (start ⟨i.val+1,by have := i.isLt; omega⟩).val.2 (.inl x)
   observes : ∀ (i : Fin n) (t : σ.Time)
-    (ht : time i.castSucc ≤ t.val ∧ t.val < time i.succ), 0 < t.val → ∀ x : T.realVariables,
+    (ht : time i.castSucc ≤ t.val ∧ t.val < time i.succ), ∀ x : T.realVariables,
     σ.value t x.val = curve i ⟨t.val - time i.castSucc, by
       constructor <;> linarith [ht.1, ht.2, duration_eq i]⟩ (.inl x)
 
@@ -139,7 +129,9 @@ def last : Fin e.n := ⟨e.n - 1, by have := e.nonempty; omega⟩
 
 def cut : ℝ := e.time (Fin.last e.n)
 
-def goal : Prop := (A).GoalAtEnd (T.canonicalGoal h τ) (e.finish e.last) (e.cut = τ)
+def terminalGoal : Prop := ∃ target, T.HorizonJump h τ (e.finish e.last) target
+
+def goal : Prop := (e.finish e.last).1 ∈ T.goalModes ∨ e.terminalGoal
 
 theorem last_succ : e.last.succ = Fin.last e.n := by
   apply Fin.ext
@@ -147,16 +139,12 @@ theorem last_succ : e.last.succ = Fin.last e.n := by
   have := e.nonempty
   omega
 
-theorem starts_before_horizon (i : Fin e.n) : e.time i.castSucc < τ := by
-  have hn : (e.last : ℕ) + 1 = e.n := congrArg Fin.val e.last_succ
-  have hl := lt_of_le_of_ne (e.monotone (show e.last.castSucc ≤ e.last.succ from
-    (Fin.castSucc_lt_succ (i := e.last)).le))
-    (e.last_positive e.last hn)
-  have hi : i.castSucc ≤ e.last.castSucc := by
-    change i.val ≤ e.n - 1
-    have := i.isLt
-    omega
-  exact (e.monotone hi).trans_lt (hl.trans_le (e.last_succ ▸ e.stop_le))
+theorem last_positive_at_horizon (endTime : e.cut = τ) :
+    e.time e.last.castSucc ≠ e.time e.last.succ := by
+  rw [e.last_succ]
+  change e.time e.last.castSucc ≠ e.cut
+  rw [endTime]
+  exact (e.starts_before_horizon e.last).ne
 
 theorem duration_zero_iff (i : Fin e.n) :
     e.duration i = 0 ↔ e.time i.castSucc = e.time i.succ := by
@@ -170,13 +158,13 @@ theorem duration_zero_iff (i : Fin e.n) :
     simp [e.duration_eq i, hz]
 
 theorem finish_clock (i : Fin e.n) (c : T.clocks) :
-    (e.finish i).val.2 (.inr (.inl c)) =
+    (e.finish i).2 (.inr (.inl c)) =
       (e.start i).val.2 (.inr (.inl c)) + e.duration i := by
   have hf := ((e.flow i).2.2.2 ⟨e.duration i,by simp⟩).1.1 c
   rwa [(e.flow i).2.2.1] at hf
 
 theorem finish_global (i : Fin e.n) :
-    (e.finish i).val.2 T.globalClock = (e.start i).val.2 T.globalClock + e.duration i := by
+    (e.finish i).2 T.globalClock = (e.start i).val.2 T.globalClock + e.duration i := by
   have hf := ((e.flow i).2.2.2 ⟨e.duration i,by simp⟩).1.2
   rwa [(e.flow i).2.2.1] at hf
 
@@ -190,7 +178,7 @@ theorem start_global (i : Fin e.n) : (e.start i).val.2 T.globalClock = e.time i.
     let j : Fin e.n := ⟨k, by omega⟩
     have hcg := (e.jump ⟨k, by have := e.nonempty; omega⟩).property.2.2.2.1
     calc
-      _ = (e.finish j).val.2 T.globalClock := hcg
+      _ = (e.finish j).2 T.globalClock := hcg
       _ = e.time j.castSucc + (e.time j.succ - e.time j.castSucc) := by
         rw [e.finish_global j, ih j.isLt, e.duration_eq j]
       _ = e.time j.succ := by ring
@@ -209,23 +197,36 @@ theorem not_terminal
     rw [e.start_global] at hb
     exact (e.starts_before_horizon ⟨k+1,hk⟩).not_ge hb
 
-/-- Every labelled jump in the witness is a jump of Definition 5.3. -/
+theorem finish_time (i : Fin e.n) : (e.finish i).2 T.globalClock = e.time i.succ := by
+  rw [e.finish_global,e.start_global,e.duration_eq]
+  ring
+
+def strictFinish (i : Fin e.n) (before : e.time i.succ < τ) : (A).State := by
+  refine ⟨e.finish i,?_⟩
+  have endpoint := (e.flow i).2.2.2 ⟨e.duration i,by simp⟩
+  have inv := endpoint.2 (Or.inr (by rw [e.finish_time]; exact before.ne))
+  rw [(e.flow i).2.2.1,(e.flow i).1] at inv
+  exact inv
+
+theorem strictFlow (i : Fin e.n) (before : e.time i.succ < τ) :
+    (A).ContinuousStep (e.start i) (e.strictFinish i before) (e.duration i) (e.curve i) :=
+  ⟨(e.flow i).1,(e.flow i).2.1,(e.flow i).2.2.1, fun u =>
+    ⟨((e.flow i).2.2.2 u).1,
+      ((e.flow i).2.2.2 u).2 (Or.inr (by rw [e.finish_time]; exact before.ne))⟩⟩
+
+theorem internal_finish_before (i : Fin (e.n - 1)) :
+    e.time (⟨i.val,by have := i.isLt; omega⟩ : Fin e.n).succ < τ :=
+  e.starts_before_horizon ⟨i.val+1,by have := i.isLt; omega⟩
+
+/-- Every jump between visits is an actual jump before the horizon. -/
 theorem discreteStep (i : Fin (e.n-1)) : (A).DiscreteStep
-    (e.finish ⟨i.val,by have := i.isLt; omega⟩)
+    (e.strictFinish ⟨i.val,by have := i.isLt; omega⟩ (e.internal_finish_before i))
     (e.start ⟨i.val+1,by have := i.isLt; omega⟩) := by
   obtain ⟨l,edge,guard,reset,global,terminal⟩ := e.jump i
-  let a := e.finish ⟨i.val,by have := i.isLt; omega⟩
-  let j : Fin e.n := ⟨i.val+1,by have := i.isLt; omega⟩
-  let b := e.start j
-  have before : b.val.2 T.globalClock < τ := by
-    change (e.start j).val.2 T.globalClock < τ
-    rw [e.start_global]
-    exact e.starts_before_horizon j
-  exact ⟨⟨(a.val.1,l,b.val.1),edge⟩,rfl,rfl,rfl,rfl,guard,reset,global,terminal,fun _ => before⟩
+  exact ⟨⟨(_,l,_),edge⟩,rfl,rfl,rfl,rfl,guard,reset,global,terminal⟩
 
 theorem start_eq_finish_of_zero (i : Fin e.n) (zero : e.duration i = 0) :
-    e.start i = e.finish i := by
-  apply Subtype.ext
+    (e.start i).val = e.finish i := by
   refine Prod.ext (e.flow i).1 ?_
   have eq : (⟨(e.duration i : ℝ),by simp⟩ : Set.Icc (0 : ℝ) (e.duration i)) =
       ⟨0,by simp⟩ := Subtype.ext (by simp [zero])
@@ -239,7 +240,7 @@ variable {σ : FiniteSignal Var} (e : T.CanonicalExecution h τ σ)
 
 abbrev last := e.toTableauExecution.last
 abbrev cut := e.toTableauExecution.cut
-def goal : Prop := (A).GoalAtEnd (T.canonicalGoal h τ) (e.finish e.last) (e.cut = τ)
+abbrev goal : Prop := e.toTableauExecution.goal
 
 def incoming (i : Fin e.n) : EdgeLabel Clock :=
   if hi : i.val = 0 then e.initialLabel else
@@ -247,7 +248,7 @@ def incoming (i : Fin e.n) : EdgeLabel Clock :=
 
 def incomingValue (i : Fin e.n) : T.HAVar → ℝ :=
   if hi : i.val = 0 then e.initialValue else
-    (e.finish ⟨i.val-1,by have := i.isLt; omega⟩).val.2
+    (e.finish ⟨i.val-1,by have := i.isLt; omega⟩).2
 
 private theorem incoming_first : e.incoming ⟨0,e.nonempty⟩ = e.initialLabel := by
   simp [incoming]
@@ -258,7 +259,7 @@ private theorem incoming_jump (i : Fin (e.n-1)) :
 
 private theorem incomingValue_jump (i : Fin (e.n-1)) :
     e.incomingValue ⟨i.val+1,by have := i.isLt; omega⟩ =
-      (e.finish ⟨i.val,by have := i.isLt; omega⟩).val.2 := by
+      (e.finish ⟨i.val,by have := i.isLt; omega⟩).2 := by
   simp [incomingValue]
 
 theorem incoming_guards (i : Fin e.n) : T.guardsHold (e.incoming i) (e.incomingValue i) := by
@@ -295,9 +296,8 @@ theorem incoming_reset (i : Fin e.n) (c : T.clocks) :
       show e.incomingValue ⟨k+1,hk⟩ = _ from e.incomingValue_jump j]
     exact (e.jump j).property.2.2.1 c
 
-theorem finish_time (i : Fin e.n) : (e.finish i).val.2 T.globalClock = e.time i.succ := by
-  rw [e.finish_global,e.start_global,e.duration_eq]
-  ring
+theorem finish_time (i : Fin e.n) : (e.finish i).2 T.globalClock = e.time i.succ :=
+  e.toTableauExecution.finish_time i
 
 /-- The induced partition is geometric. No trace satisfaction is a field. -/
 structure Induces (P : IntervalPartition σ.domain) : Prop where
@@ -306,14 +306,19 @@ structure Induces (P : IntervalPartition σ.domain) : Prop where
     IntervalPartition.markedBoundaryPiece e.time (IntervalPartition.singletonMarkers e.time) i
   full : e.cut = σ.horizon → P.size = e.n
   suffix : e.cut < σ.horizon → ∃ hi : e.n < P.size,
-    P.size = e.n+1 ∧ P.interval ⟨e.n,hi⟩ = ⟨e.cut,σ.horizon,●,○⟩
+    P.size = e.n+1 ∧ P.interval ⟨e.n,hi⟩ =
+      ⟨e.cut,σ.horizon,IntervalPartition.singletonMarkers e.time (Fin.last e.n),○⟩
 
 theorem exists_induces : ∃ P : IntervalPartition σ.domain, e.Induces P := by
   obtain ⟨P,hn,hp,hfull,hsuffix⟩ := IntervalPartition.completeVisitBounds
     e.time e.monotone (IntervalPartition.singletonMarkers e.time)
     (IntervalPartition.singletonMarkers_compatible _ e.isolated)
     (IntervalPartition.singletonMarkers_first _)
-    (IntervalPartition.singletonMarkers_last _ e.last_positive) e.stop_le
+    (fun time => IntervalPartition.singletonMarkers_last _ (by
+      intro i hi
+      have eq : i = e.last := Fin.ext (by change i.val = e.n - 1; omega)
+      subst i
+      exact e.toTableauExecution.last_positive_at_horizon time)) e.stop_le
   let Q : IntervalPartition σ.domain := { P with
     covers := by
       rw [P.covers, e.first_zero]
@@ -324,7 +329,8 @@ theorem exists_induces : ∃ P : IntervalPartition σ.domain, e.Induces P := by
     rw [e.horizon]
     exact hfull
   · change e.time (Fin.last e.n) < σ.horizon → ∃ hi : e.n < P.size,
-      P.size = e.n+1 ∧ P.interval ⟨e.n,hi⟩ = ⟨e.time (Fin.last e.n),σ.horizon,●,○⟩
+      P.size = e.n+1 ∧ P.interval ⟨e.n,hi⟩ =
+        ⟨e.time (Fin.last e.n),σ.horizon,IntervalPartition.singletonMarkers e.time (Fin.last e.n),○⟩
     rw [e.horizon]
     exact hsuffix
 
@@ -337,71 +343,36 @@ theorem Induces.duration {P : IntervalPartition σ.domain} (layout : e.Induces P
 
 private theorem flow_atom (i : Fin e.n) (a : AtomicProposition Var)
     (ha : Local.predicate (.plain (.atom a)) ∈ T.label (e.start i).val.1.val)
-    (t : σ.Time) (ht : e.time i.castSucc ≤ t.val ∧ t.val < e.time i.succ) (positive : 0 < t.val) :
+    (t : σ.Time) (ht : e.time i.castSucc ≤ t.val ∧ t.val < e.time i.succ) :
     a.Holds (σ.value t) := by
   let u : Set.Icc (0 : ℝ) (e.duration i) := ⟨t.val - e.time i.castSucc, by
     constructor <;> linarith [ht.1, ht.2, e.duration_eq i]⟩
-  have inv := ((e.flow i).2.2.2 u).2
+  have beforeEnd : u.val < e.duration i := by
+    change t.val - e.time i.castSucc < (e.duration i : ℝ)
+    rw [e.duration_eq]
+    exact sub_lt_sub_right ht.2 _
+  have inv := ((e.flow i).2.2.2 u).2 (Or.inl beforeEnd)
   apply (T.atomHolds_iff a (e.curve i u) (σ.value t)
-    (h.atom_variables _ (e.start i).val.1.property a ha) (fun x => (e.observes i t ht positive x).symm)).1
+    (h.atom_variables _ (e.start i).val.1.property a ha) (fun x => (e.observes i t ht x).symm)).1
   exact inv.1 a ha
 
 private theorem singleton_atom (i : Fin e.n) (zero : e.time i.castSucc = e.time i.succ)
     (a : AtomicProposition Var)
     (ha : Local.predicate (.plain (.atom a)) ∈ T.label (e.start i).val.1.val)
-    (t : σ.Time) (ht : t.val = e.time i.succ) (positive : 0 < t.val) : a.Holds (σ.value t) := by
-  have hi : i.val + 1 < e.n := by
-    have := i.isLt
-    by_contra! hlast
-    exact e.last_positive i (by omega) zero
-  let j : Fin e.n := ⟨i.val+1,hi⟩
-  have hnext : e.time j.castSucc ≠ e.time j.succ := e.isolated i hi zero
-  have hj : e.time j.castSucc ≤ t.val ∧ t.val < e.time j.succ := by
-    change e.time i.succ ≤ t.val ∧ t.val < e.time j.succ
-    rw [ht]
-    exact ⟨le_rfl,lt_of_le_of_ne (e.monotone (show j.castSucc ≤ j.succ from
-      Fin.castSucc_lt_succ.le)) hnext⟩
-  have hzero := (e.duration_zero_iff i).2 zero
-  have equal : (e.finish i).val.2 = (e.start i).val.2 := by
-    have ht0 : (⟨e.duration i,by simp⟩ : Set.Icc (0 : ℝ) (e.duration i)) =
-        ⟨0,by simp⟩ := Subtype.ext (by simp [hzero])
-    exact (e.flow i).2.2.1.symm.trans (ht0 ▸ (e.flow i).2.1)
-  apply (T.atomHolds_iff a (e.start i).val.2 (σ.value t)
-    (h.atom_variables _ (e.start i).val.1.property a ha) ?_).1 ((e.start i).property.1 a ha)
-  intro x
-  have hx := e.singleton_exit ⟨i.val,by omega⟩ x hzero
-  change (e.finish i).val.2 (.inl x) = (e.start j).val.2 (.inl x) at hx
-  rw [equal] at hx
-  have obs := e.observes j t hj positive x
-  have z : (⟨t.val-e.time j.castSucc,by
-    constructor <;> linarith [hj.1,hj.2,e.duration_eq j]⟩ : Set.Icc (0 : ℝ) (e.duration j)) =
-      ⟨0,by simp⟩ := Subtype.ext (by change t.val - e.time i.succ = 0; linarith)
-  rw [obs,z,(e.flow j).2.1]
-  exact hx
+    (t : σ.Time) (ht : t.val = e.time i.succ) : a.Holds (σ.value t) := by
+  have obs := e.entry_observation i t (ht.trans zero.symm)
+  exact (T.atomHolds_iff a _ _ (h.atom_variables _ (e.start i).val.1.property a ha)
+    (fun x => (obs x).symm)).1 ((e.start i).property.1 a ha)
 
 theorem Induces.atom {P : IntervalPartition σ.domain} (layout : e.Induces P) (i : Fin e.n)
     (a : AtomicProposition Var)
     (ha : Local.predicate (.plain (.atom a)) ∈ T.label (e.start i).val.1.val)
     (t : σ.Time) (ht : t.val ∈ P.interval ⟨i.val,i.isLt.trans_le layout.count⟩) :
     a.Holds (σ.value t) := by
-  by_cases zero : t.val = 0
-  · have hn : 0 < P.size := e.nonempty.trans_le layout.count
-    let j : Fin P.size := ⟨0,hn⟩
-    have hj : t.val ∈ P.interval j := by
-      rw [zero, ← P.first_left_eq_domain_left hn σ.horizon_pos]
-      exact (P.interval j).left_mem (P.nonempty j)
-        (P.first_leftBoundary_closed hn σ.horizon_pos ▸ (show (● : Marker).Includes from trivial))
-    have he : i = ⟨0,e.nonempty⟩ := Fin.ext
-      (congrArg (fun k : Fin P.size => k.val) (P.eq_of_shared_point ht hj))
-    subst i
-    have tz : t = ⟨0,le_rfl,σ.horizon_pos⟩ := Subtype.ext zero
-    exact (T.atomHolds_iff a _ _ (h.atom_variables _ (e.start _).val.1.property a ha)
-      (fun x => (tz ▸ e.initial_observation x).symm)).1 ((e.start _).property.1 a ha)
-  have positive := lt_of_le_of_ne t.property.1 (Ne.symm zero)
   rw [layout.pieces i] at ht
   have bounds := IntervalPartition.markedBoundaryPiece_subset_closed _ _ _ ht
   rcases lt_or_eq_of_le bounds.2 with lt | eq
-  · exact e.flow_atom i a ha t ⟨bounds.1,lt⟩ positive
+  · exact e.flow_atom i a ha t ⟨bounds.1,lt⟩
   · change t.val = e.time i.succ at eq
     have marker : IntervalPartition.singletonMarkers e.time i.succ = ○ := by
       have hr := ht.2
@@ -413,7 +384,7 @@ theorem Induces.atom {P : IntervalPartition σ.domain} (layout : e.Induces P) (i
     change IntervalPartition.singletonMarkers e.time ⟨i.val+1,by omega⟩ = ○ at marker
     rw [IntervalPartition.singletonMarkers_succ e.time i] at marker
     split_ifs at marker with hz
-    · exact e.singleton_atom i hz a ha t eq positive
+    · exact e.singleton_atom i hz a ha t eq
 
 theorem Induces.local_holds {P : IntervalPartition σ.domain} (layout : e.Induces P)
     (initial : ∀ l (q : T.states), (l,q.val) ∈ T.initial → q ∉ T.terminalModes)
@@ -506,7 +477,7 @@ theorem recognizes_at_ordinary_cut (hf : ∀ s, (T.label s).Finite)
   · intro i
     have hmode := (e.flow (idx i.castSucc)).1
     have hedge := (e.jump i).property.1
-    change ((e.finish (idx i.castSucc)).val.1.val,(e.jump i).val,
+    change ((e.finish (idx i.castSucc)).1.val,(e.jump i).val,
       (e.start (idx i.succ)).val.1.val) ∈ T.edges at hedge
     rw [← hmode] at hedge
     simpa only [su,e.incoming_jump i] using hedge
@@ -527,12 +498,12 @@ theorem recognizes_at_horizon_cut (hf : ∀ s, (T.label s).Finite)
     (ready : ∀ i : Fin e.n, ∀ l ∈ T.label (e.start i).val.1.val, l.NormalizedReady)
     {P : IntervalPartition σ.domain} (layout : e.Induces P)
     (atEnd : e.cut = τ) (l : EdgeLabel Clock) (q : T.states)
-    (edge : ((e.finish e.last).val.1.val,l,q.val) ∈ T.edges)
-    (guard : T.guardsHold l (e.finish e.last).val.2) (final : T.EndGoal q) : T.recognizes hf σ P := by
+    (edge : ((e.finish e.last).1.val,l,q.val) ∈ T.edges)
+    (guard : T.guardsHold l (e.finish e.last).2) (final : T.EndGoal q) : T.recognizes hf σ P := by
   let incoming (i : Fin (e.n+1)) := if hi : i.val < e.n then e.incoming ⟨i.val,hi⟩ else l
   let states (i : Fin (e.n+1)) := if hi : i.val < e.n then (e.start ⟨i.val,hi⟩).val.1 else q
   let values (i : Fin (e.n+1)) := if hi : i.val < e.n then e.incomingValue ⟨i.val,hi⟩
-    else (e.finish e.last).val.2
+    else (e.finish e.last).2
   have size := layout.full (atEnd.trans e.horizon.symm)
   have hlen : e.n+1 ≤ P.size+1 := Nat.succ_le_succ size.ge
   refine indexed_trace hf closed incoming states values ?_ ?_ ?_ hlen ?_ ?_ ?_
@@ -545,7 +516,8 @@ theorem recognizes_at_horizon_cut (hf : ∀ s, (T.label s).Finite)
       exact ((e.flow i).1.symm ▸ (e.jump j).property.1)
     · rw [dif_neg hi,dif_neg hi]
       have he : i = e.last := Fin.ext (by change i.val = e.n - 1; omega)
-      simpa only [he,(e.flow e.last).1] using edge
+      rw [← (e.flow e.last).1] at edge
+      simpa only [he] using edge
   · simpa [states,goalModes] using final.1
   · intro i
     by_cases hi : i.val < e.n
@@ -579,12 +551,14 @@ theorem recognizes (hf : ∀ s, (T.label s).Finite)
     (ready : ∀ i : Fin e.n, ∀ l ∈ T.label (e.start i).val.1.val, l.NormalizedReady)
     {P : IntervalPartition σ.domain} (layout : e.Induces P) (goal : e.goal) :
     T.recognizes hf σ P := by
-  rcases goal with goal | ⟨atEnd,b,_,step⟩
-  · exact e.recognizes_at_ordinary_cut hf closed initial ready layout ((e.flow e.last).1.symm ▸ goal)
-  · have time : (e.finish e.last).val.2 T.globalClock = τ :=
-      (e.finish_time e.last).trans ((congrArg e.time e.last_succ).trans atEnd)
-    obtain ⟨final,l,edge,guard⟩ := T.horizon_step_data h τ _ b step time
-    exact e.recognizes_at_horizon_cut hf closed initial ready layout atEnd l b.val.1 edge guard final
+  rcases goal with ordinary | ⟨b, step⟩
+  · exact e.recognizes_at_ordinary_cut hf closed initial ready layout ((e.flow e.last).1.symm ▸ ordinary)
+  · have endTime : e.cut = τ := by
+      change e.time (Fin.last e.n) = τ
+      rw [← e.toTableauExecution.last_succ,← e.finish_time e.last]
+      exact step.at_horizon
+    obtain ⟨l,edge,guard⟩ := HorizonJump.edge_data T h τ step
+    exact e.recognizes_at_horizon_cut hf closed initial ready layout endTime l b.1 edge guard step.target
 
 end CanonicalExecution
 

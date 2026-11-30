@@ -15,19 +15,21 @@
 - **Lemma 4.35 and Theorem 4.37.** For a `MixedReady` formula and a fully
   stable partition, the original and simplified tableaux agree on the
   existence of a satisfied accepting run at the same clock valuation.
-  The finite tableau is sound on any partition and includes empty final
-  continuations. Under the input and partition conditions above,
+  The finite tableau is sound on any partition. Under the input and
+  partition conditions above,
   satisfaction at time zero yields one accepting run whose trace holds for
   every initial clock valuation. The clock and state bounds use the size
   and resolution of the formula supplied to the construction.
   [Simplified tableau](../STLTableaux/Finiteness/Correctness/SimplifiedTableauCorrectness.lean#L133) · [Finite tableau](../STLTableaux/Finiteness/Correctness/FiniteTableau.lean)
 - **Lemma 5.5.** The translation assumes finite variable support
   covering the input and a `NormalizedReady` formula with non-strict atoms.
-  Forward correctness uses atomic right continuity. Reverse recognition
-  holds for every partition induced by an admissible execution and a
-  goal-reaching cut. A goal at the horizon may be reached by one jump from
-  the last flow endpoint.
-  [Translation correctness](../STLTableaux/Automata/Translation/CanonicalTranslationCorrectness.lean#L51)
+  Forward correctness uses atomic right continuity. An execution may stop
+  at a final singleton and observes the signal value at that point. The
+  remaining signal completes the induced partition. Reverse recognition
+  holds for every partition induced by an admissible goal witness. At
+  the horizon the translated invariant is checked on the half-open
+  interval, and the endpoint valuation can supply a terminal jump.
+  [Translation correctness](../STLTableaux/Automata/Translation/CanonicalTranslationCorrectness.lean#L48)
 - **Theorem 5.7 and Corollary 5.8.** Both require a finite set covering the
   variables of the tableau input and continuous system flows. In each system
   execution reaching the fixed horizon, the end of each flow and the start
@@ -38,6 +40,6 @@
   Corollary 5.8 applies the atom conditions to the original formula. The
   no-goal direction requires finite variability for the original formula
   in Theorem 5.7 and for `Formula.robustCounterInput φ ε` in Corollary 5.8.
-  [Model checking](../STLTableaux/ModelChecking/Reduction/CanonicalModelChecking.lean#L150) · [Robust model checking](../STLTableaux/ModelChecking/Reduction/CanonicalModelChecking.lean#L230)
+  [Model checking](../STLTableaux/ModelChecking/Reduction/CanonicalModelChecking.lean#L148) · [Robust model checking](../STLTableaux/ModelChecking/Reduction/CanonicalModelChecking.lean#L228)
 
 [Theorem and example index](correspondence.md)

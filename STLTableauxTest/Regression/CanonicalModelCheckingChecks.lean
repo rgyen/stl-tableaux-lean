@@ -154,10 +154,7 @@ theorem rightClosedPartition_recognizes :
   norm_num
 
 theorem forward_from_rightClosedPartition :
-    ∃ aug : FiniteSignal (T).HAVar,
-      aug.reindex (Sum.inl : (T).realVariables → (T).HAVar) = σ.reindex Subtype.val ∧
-      ((T).canonicalAutomaton h σ.horizon).PrelimReachesStateOrFinalJump aug
-        ((T).canonicalGoal h σ.horizon) := by
+    ∃ e : (T).TableauExecution h σ.horizon σ, e.goal := by
   have continuous : SignalAtomRightContinuous σ root.val := by
     intro a ha t
     rw [only_atom a ha]
@@ -187,13 +184,10 @@ private theorem singletonAtom_iff (t : singletonSignal.Time) :
   have nonneg := t.property.1
   constructor <;> intro hh <;> linarith
 
-/-- The atom is true only at the first singleton. The translated run can
-reach that goal and then flow in the empty continuation mode. -/
+/-- The atom is true only at the initial singleton. Recognition still
+supplies a goal witness for the whole signal. -/
 theorem goal_reached_from_singleton :
-    ∃ aug : FiniteSignal (T).HAVar,
-      aug.reindex (Sum.inl : (T).realVariables → (T).HAVar) = singletonSignal.reindex Subtype.val ∧
-      ((T).canonicalAutomaton h singletonSignal.horizon).PrelimReachesStateOrFinalJump aug
-        ((T).canonicalGoal h singletonSignal.horizon) := by
+    ∃ e : (T).TableauExecution h singletonSignal.horizon singletonSignal, e.goal := by
   have stable : singletonSignal.StablePartition root.val singletonPartition := by
     intro i ψ sub
     change Formula.IsSubformula ψ (.atom atom) at sub
@@ -231,11 +225,30 @@ theorem goal_reached : (T).CanonicalReaches (H.boundedZeroTimeExtension 1) h σ 
   norm_num
 
 theorem actual_product_prefix :
-    ∃ aug : FiniteSignal (T).CanonicalCompositionVar,
-      aug.reindex (T).canonicalSystemCoordinate = σ ∧
-      ((T).canonicalProduct (H.boundedZeroTimeExtension 1) h σ.horizon).PrelimReachesStateOrFinalJump aug
-        ((T).canonicalProductGoal (H.boundedZeroTimeExtension 1) h σ.horizon) :=
-  Tableau.CanonicalReaches.existsProductPrefix goal_reached
+    ∃ (e : (T).CanonicalExecution h σ.horizon σ)
+      (d : (T).CanonicalSynchronization (H.boundedZeroTimeExtension 1) h σ.horizon e),
+      d.goalAtEnd ∧ (d.jointStart ⟨0,e.nonempty⟩).val ∈
+        ((T).canonicalProduct (H.boundedZeroTimeExtension 1) h σ.horizon).initial := by
+  obtain ⟨e,d,goal⟩ := goal_reached
+  exact ⟨e,d,goal,d.jointInitial⟩
+
+/-- The completed partition owns the singleton's time exactly once. -/
+theorem final_singleton_induces_open_suffix
+    (e : (T).CanonicalExecution h singletonSignal.horizon singletonSignal)
+    (zero : e.duration e.last = 0) :
+    ∃ (P : IntervalPartition singletonSignal.domain) (i : Fin P.size),
+      e.Induces P ∧ P.interval i = ⟨e.cut,singletonSignal.horizon,○,○⟩ := by
+  have same := (e.duration_zero_iff e.last).1 zero
+  have early : e.cut < singletonSignal.horizon := by
+    change e.time (Fin.last e.n) < singletonSignal.horizon
+    rw [← e.toTableauExecution.last_succ, ← same]
+    exact e.starts_before_horizon e.last
+  have marker := (IntervalPartition.singletonMarkers_compatible e.time e.isolated e.last same).2
+  change IntervalPartition.singletonMarkers e.time e.last.succ = ○ at marker
+  rw [e.toTableauExecution.last_succ] at marker
+  obtain ⟨P,layout⟩ := e.exists_induces
+  obtain ⟨hi,_,suffix⟩ := layout.suffix early
+  exact ⟨P,⟨e.n,hi⟩,layout,marker ▸ suffix⟩
 
 theorem goal_gives_original_trajectory : H.IsPrelimTrajectory σ :=
   (canonical_bounded_goal_formula (Clock := Nat) X root H 1 Set.finite_univ (by simp)
@@ -244,7 +257,7 @@ theorem goal_gives_original_trajectory : H.IsPrelimTrajectory σ :=
 run_elab do
   for decl in #[``rightClosedPartition_not_canonical, ``rightClosedPartition_recognizes,
       ``forward_from_rightClosedPartition, ``goal_reached_from_singleton, ``goal_reached,
-      ``actual_product_prefix,
+      ``actual_product_prefix, ``final_singleton_induces_open_suffix,
       ``goal_gives_original_trajectory, ``normalized_counter_finite_variability] do
     for ax in ← Lean.collectAxioms decl do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do

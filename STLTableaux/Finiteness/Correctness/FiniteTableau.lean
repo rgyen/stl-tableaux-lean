@@ -38,7 +38,9 @@ omit [DecidableEq Clock] in
 noncomputable def finitePairInventory (root : Formula Var) : Set (ClosureState Clock Var) :=
   {s | s.form ∈ finiteRootInventory root ∧ .ofState s.generator ∈ finiteRootInventory root}
 
-private noncomputable def boundedCore (X : Set Var) (root : Formula Var) :=
+/-- Restrict the simplified tableau to the finite inventory. -/
+noncomputable def finiteTableau (X : Set Var) (root : Formula Var) :
+    Tableau Clock Var (ClosureState Clock Var) :=
   Subgraph.restrict (simplifiedTableau X ((finiteRootClocks root : Finset Clock) : Set Clock) root)
     (finitePairInventory root)
 
@@ -48,19 +50,9 @@ def emptyFinalState : ClosureState Clock Var :=
 
 local notation "qEmpty" => (emptyFinalState (Clock := Clock) (Var := Var))
 
-/-- A final state has an empty next requirement. Its continuation uses the
-empty state already in the finite inventory, and adds no guard or reset. The
-empty state itself can continue flowing without a self-edge. -/
-noncomputable def finiteTableau (X : Set Var) (root : Formula Var) :
-    Tableau Clock Var (ClosureState Clock Var) :=
-  let T := boundedCore (Clock := Clock) X root
-  { T with edges := {e | e ∈ T.edges ∨
-      (e.1 ∈ T.final ∧ e.1 ≠ qEmpty ∧ e.2.1 = (qEmpty).incoming ∧ e.2.2 = qEmpty)} }
-
 section
 variable (X : Set Var) (root : Formula Var)
 local notation "FinTab" => finiteTableau (Clock := Clock) X root
-local notation "Bnd" => boundedCore (Clock := Clock) X root
 local notation "labs" => Generated.labels (Clock := Clock) (Var := Var)
 local notation "hfin" => Generated.labels_finite (Clock := Clock) (Var := Var)
 
@@ -88,125 +80,37 @@ omit [DecidableEq Clock] [Infinite Clock] in
   change (l ∈ (∅ : Set (Local Clock Var)) ∧ _) ↔ l ∈ (∅ : Set (Local Clock Var))
   simp
 
-theorem finiteTableau_final_empty_edge {q : ClosureState Clock Var}
-    (final : q ∈ (FinTab).final) (ne : q ≠ qEmpty) :
-    (q, (qEmpty).incoming, qEmpty) ∈ (FinTab).edges :=
-  Or.inr ⟨final, ne, rfl, rfl⟩
-
-private theorem boundedCore_no_final_edge {q q' : ClosureState Clock Var} {l : EdgeLabel Clock}
-    (hf : q ∈ (Bnd).final) (he : (q, l, q') ∈ (Bnd).edges) : False := by
-  obtain ⟨M, hn, _, _⟩ := he.1.2.2
-  have hnone : q.form.nextPart = none := hf.1
-  rw [hnone] at hn
-  contradiction
-
-theorem finiteTableau_final_successor
+theorem finiteTableau_edge_input
     {e : ClosureState Clock Var × EdgeLabel Clock × ClosureState Clock Var}
-    (final : e.1 ∈ (FinTab).final) (edge : e ∈ (FinTab).edges) : e.2.2 ∈ (FinTab).final := by
-  rcases edge with old | ⟨_, _, _, h⟩
-  · exact (boundedCore_no_final_edge X root final old).elim
-  · rw [h]
-    exact finiteTableau_empty_final X root
+    (h : e ∈ (FinTab).edges) :
+    ∃ M, e.1.form.nextPart = some M ∧ CompletedDerivation.Admitted M e.2.2.form := by
+  obtain ⟨M, hn, hM, _⟩ := h.1.2.2
+  exact ⟨M, hn, hM⟩
+
+theorem finiteTableau_no_final_edge {q q' : ClosureState Clock Var} {l : EdgeLabel Clock}
+    (final : q ∈ (FinTab).final) (edge : (q,l,q') ∈ (FinTab).edges) : False := by
+  obtain ⟨M, next, _⟩ := finiteTableau_edge_input X root edge
+  have missing : q.form.nextPart = none := final.1
+  rw [missing] at next
+  contradiction
 
 theorem finiteTableau_edge_states
     {e : ClosureState Clock Var × EdgeLabel Clock × ClosureState Clock Var}
-    (h : e ∈ (FinTab).edges) : e.1 ∈ (FinTab).states ∧ e.2.2 ∈ (FinTab).states := by
-  rcases h with old | ⟨final, _, _, eq⟩
-  · exact old.2
-  · exact ⟨final.2, eq ▸ (finiteTableau_empty_final X root).2⟩
+    (h : e ∈ (FinTab).edges) : e.1 ∈ (FinTab).states ∧ e.2.2 ∈ (FinTab).states :=
+  h.2
 
 theorem finiteTableau_edge_incoming
     {e : ClosureState Clock Var × EdgeLabel Clock × ClosureState Clock Var}
     (h : e ∈ (FinTab).edges) : e.2.1 = e.2.2.incoming := by
-  rcases h with old | ⟨_, _, he, ht⟩
-  · obtain ⟨_, _, _, eq⟩ := old.1.2.2
-    exact eq
-  · exact he.trans (congrArg ClosureState.incoming ht).symm
-
-theorem finiteTableau_edge_input_or_empty
-    {e : ClosureState Clock Var × EdgeLabel Clock × ClosureState Clock Var}
-    (h : e ∈ (FinTab).edges) :
-    (∃ M, e.1.form.nextPart = some M ∧
-      CompletedDerivation.Admitted M e.2.2.form) ∨ e.2.2 = qEmpty := by
-  rcases h with old | ⟨_, _, _, ht⟩
-  · obtain ⟨M, hn, hM, _⟩ := old.1.2.2
-    exact Or.inl ⟨M, hn, hM⟩
-  · exact Or.inr ht
-
-private theorem empty_no_edge {e : EdgeLabel Clock} {s : ClosureState Clock Var}
-    (edge : (qEmpty, e, s) ∈ (FinTab).edges) : False := by
-  rcases edge with old | ⟨_, ne, _, _⟩
-  · exact boundedCore_no_final_edge X root (finiteTableau_empty_final X root) old
-  · exact ne rfl
-
-/-- The optional last empty frame contributes no free clocks and may be removed. -/
-private theorem trim_final_empty (p : Path Clock (ClosureState Clock Var))
-    (valid : p.valid FinTab) :
-    ∃ q : Path Clock (ClosureState Clock Var), q.valid Bnd ∧
-      q.firstState = p.firstState ∧ q.firstIncoming = p.firstIncoming ∧
-      (p.lastState ∈ (FinTab).final → q.lastState ∈ (Bnd).final) ∧
-      (q.trace labs hfin).freeClocks = (p.trace labs hfin).freeClocks ∧
-      ∀ (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-        (α : ClockValuation Clock) k,
-        (p.trace labs hfin).holds σ P α k → (q.trace labs hfin).holds σ P α k := by
-  induction p with
-  | last e s => exact ⟨.last e s, valid, rfl, rfl, id, rfl, fun _ _ _ _ => id⟩
-  | step e s t ih =>
-    rcases valid.2.2 with old | added
-    · obtain ⟨u, hu, hs, hl, hg, hc, ht⟩ := ih valid.2.1
-      refine ⟨.step e s u, ⟨valid.1, hu, ?_⟩, rfl, rfl, hg, ?_, ?_⟩
-      · simpa only [hs, hl] using old
-      · simp only [Path.trace, Trace.freeClocks, hc]
-      · intro σ P α k sat
-        refine ⟨sat.1, ?_⟩
-        have tail := sat.2
-        by_cases hk : k.val < P.size
-        · simp only [dif_pos hk] at tail ⊢
-          exact ht _ _ _ _ tail
-        · simp only [dif_neg hk] at tail
-    · obtain ⟨final, _, he, hs⟩ := added
-      cases t with
-      | step l q rest =>
-        change q = qEmpty at hs
-        subst q
-        exact (empty_no_edge X root valid.2.1.2.2).elim
-      | last l q =>
-        change q = qEmpty at hs
-        change l = (qEmpty).incoming at he
-        subst q
-        subst l
-        refine ⟨.last e s, valid.1, rfl, rfl, fun _ => final, ?_,
-          fun _ _ _ _ sat => sat.1⟩
-        simp only [Path.trace, Trace.freeClocks, emptyFinalState_labels]
-        simp [ClosureState.incoming, emptyFinalState, Section3.TransitionForm.ofState,
-          Section3.StateForm.empty, Section3.StateForm.freeClocks, Section3.StateForm.guardClocks,
-          Section3.StateForm.localClocks]
-
-private theorem valid_of_bounded (p : Path Clock (ClosureState Clock Var))
-    (hv : p.valid Bnd) : p.valid FinTab := by
-  induction p with
-  | last => exact hv
-  | step l s p ih => exact ⟨hv.1, ih hv.2.1, Or.inl hv.2.2⟩
-
-private theorem recognizes_bounded_iff (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) :
-    (FinTab).recognizes hfin σ P ↔ (Bnd).recognizes hfin σ P := by
-  constructor
-  · rintro ⟨p, run, goal, trace⟩
-    obtain ⟨q, hq, hs, hl, hg, _, ht⟩ := trim_final_empty X root p run.1
-    exact ⟨q, ⟨hq, by rw [hs, hl]; exact run.2⟩, ⟨hq, hg goal.2⟩,
-      fun α => ht _ _ _ _ (trace α)⟩
-  · rintro ⟨p, run, goal, trace⟩
-    have v := valid_of_bounded X root p run.1
-    exact ⟨p, ⟨v, run.2⟩, ⟨v, goal.2⟩, trace⟩
+  obtain ⟨_, _, _, eq⟩ := h.1.2.2
+  exact eq
 
 theorem finiteTableau_trace_closed (p : Path Clock (ClosureState Clock Var))
     (hr : p.run FinTab) : (p.trace labs hfin).freeClocks = ∅ := by
-  obtain ⟨q, hq, hs, hl, _, hc, _⟩ := trim_final_empty X root p hr.1
-  have hcore : q.run Bnd := ⟨hq, by rw [hs, hl]; exact hr.2⟩
-  have hp := (Subgraph.run_iff _ _ q).1 hcore |>.1
+  have hp := (Subgraph.run_iff _ _ p).1 hr |>.1
   let Q : Set Clock := (finiteRootClocks root : Finset Clock)
   have hp' := PairedTableau.forget_run X Q (plainInitialState root)
-    CompletedDerivation.Admitted q hp
+    CompletedDerivation.Admitted p hp
   have hroot : (plainInitialState (Clock := Clock) root).freeClocks = ∅ := by
     ext c
     simp [plainInitialState, Section3.StateForm.ofLocal, Section3.StateForm.freeClocks,
@@ -214,8 +118,8 @@ theorem finiteTableau_trace_closed (p : Path Clock (ClosureState Clock Var))
       Local.toJudgement, Section3.Judgement.freeClocks]
   have ht := JudgementTableau.fullTrace_closed_of_run X Q (plainInitialState root)
     CompletedDerivation.Admitted (fun _ _ h => h.free_subset)
-    (JudgementTableau.forgetGenerator q) hp' hroot
-  rw [← hc, ← JudgementTableau.ordinary_trace_forward]
+    (JudgementTableau.forgetGenerator p) hp' hroot
+  rw [← JudgementTableau.ordinary_trace_forward]
   exact Set.eq_empty_of_subset_empty (ht ▸ ordinaryTrace_free_subset_fullTrace _)
 
 end
@@ -345,10 +249,8 @@ theorem finiteTableau_bounded_accepting_path
     (Equiv.refl Clock) hf (fun _ _ => rfl)
   · rw [hroot] at h
     obtain ⟨p,hr,ha,htrace,hgood⟩ := h
-    have hrun : p.run (boundedCore X root) := (Subgraph.run_iff _ _ p).2 ⟨hr,hgood⟩
-    have hacc := (Subgraph.accepting_iff _ _ p).2 ⟨ha,hgood⟩
-    have hvalid := valid_of_bounded X root p hrun.1
-    exact ⟨p, ⟨hvalid, hrun.2⟩, ⟨hvalid, hacc.2⟩, htrace⟩
+    exact ⟨p, (Subgraph.run_iff _ _ p).2 ⟨hr,hgood⟩,
+      (Subgraph.accepting_iff _ _ p).2 ⟨ha,hgood⟩, htrace⟩
   · intro β j N hI
     obtain ⟨O'⟩ := hI.1
     exact ⟨O'.holds,O'.fullInvariant,O'.stable.current⟩
@@ -397,8 +299,7 @@ theorem finiteTableau_sound (X : Set Var) (root : Formula Var)
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
     (h : (finiteTableau (Clock := Clock) X root).recognizes Generated.labels_finite σ P) :
     σ.Satisfies root ⟨0, le_rfl, σ.horizon_pos⟩ :=
-  simplifiedTableau_sound X _ root σ P (Subgraph.recognizes_lift _ _ _ σ P
-    ((recognizes_bounded_iff X root σ P).mp h))
+  simplifiedTableau_sound X _ root σ P (Subgraph.recognizes_lift _ _ _ σ P h)
 
 /-- Completeness in Theorem 4.37. On the given fully stable partition, one
 bounded accepting run has a satisfied trace for every initial clock valuation. -/
