@@ -37,7 +37,7 @@ and `Automata/Execution/`. The earlier typed-automaton visit and cut proofs,
 preliminary goal and prefix lemmas, `ProjectedFlowWord`, and `ForwardGoalCut` are in
 `Automata/Recognition/`, along with the earlier single-flow, singleton, and shortcut recognition proofs.
 The earlier observed-execution extraction, suffix, jump-block, and endpoint proofs
-are also in `Automata/Recognition/`. Their label proofs, trace assembly, and
+are also in `Automata/Recognition/`, alongside `ExecutionTraceGuards` and `PathFrameLabels`. Their label proofs, trace assembly, and
 zero-time shortcut proofs are in `Automata/Execution/`.
 The archived forward counterexample uses `Automata/Execution/AppendObservedFlow`,
 and the system–tableau jump lift uses `Automata/Recognition/PartitionJumpBoundary`.

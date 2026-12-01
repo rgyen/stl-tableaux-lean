@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionTraceGuards
+import STLTableauxArchive.Automata.Recognition.ExecutionTraceGuards
 
 open STLTableau.Section4
 

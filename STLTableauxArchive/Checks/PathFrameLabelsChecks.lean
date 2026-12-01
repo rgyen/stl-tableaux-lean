@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.PathFrameLabels
+import STLTableauxArchive.Automata.Recognition.PathFrameLabels
 
 open STLTableau STLTableau.Section4
 
