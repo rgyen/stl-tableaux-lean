@@ -39,6 +39,8 @@ preliminary goal and prefix lemmas, `ProjectedFlowWord`, and `ForwardGoalCut` ar
 The earlier observed-execution extraction, suffix, jump-block, and endpoint proofs
 are also in `Automata/Recognition/`. Their label proofs, trace assembly, and
 zero-time shortcut proofs are in `Automata/Execution/`.
+The archived forward counterexample uses `Automata/Execution/AppendObservedFlow`,
+and the system–tableau jump lift uses `Automata/Recognition/PartitionJumpBoundary`.
 The general `ProjectedFlowAssembly` remains in the
 production library. The seven earlier Section 5 model checking modules are in `ModelChecking/`, with their regression tests in
 `Checks/`. Build the archive with

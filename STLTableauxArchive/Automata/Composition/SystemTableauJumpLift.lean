@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Composition.SystemTableauFlowLift
-import STLTableaux.Automata.Recognition.PartitionJumpBoundary
+import STLTableauxArchive.Automata.Recognition.PartitionJumpBoundary
 
 /-! Realize a tableau edge between partition intervals using the endpoint
 of the system's continuous transition. The same guard and reset conditions
