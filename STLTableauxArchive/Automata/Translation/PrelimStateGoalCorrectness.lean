@@ -1,6 +1,6 @@
 import STLTableauxArchive.Automata.Translation.PrelimStateGoalForward
 import STLTableauxArchive.Automata.Translation.PrelimStateGoalReverse
-import STLTableaux.Automata.Recognition.PrelimGoalVisits
+import STLTableauxArchive.Automata.Recognition.PrelimGoalVisits
 
 /-! Translation correctness for the formulation with horizon certificates.
 The forward direction uses right continuity of atomic predicates, which

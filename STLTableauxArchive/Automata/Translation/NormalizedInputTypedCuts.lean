@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.TypedOrdinaryTrace
+import STLTableauxArchive.Automata.Recognition.TypedOrdinaryTrace
 import STLTableaux.Finiteness.Correctness.RootTraceClockIndependence
 import STLTableaux.Automata.Execution.TerminalPruning
 

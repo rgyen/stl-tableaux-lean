@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.PrelimTracePrefix
+import STLTableauxArchive.Automata.Recognition.PrelimTracePrefix
 import STLTableauxArchive.Automata.Translation.EndPositionReverse
 import STLTableauxArchive.Automata.Translation.EmptyContinuationSupport
 
