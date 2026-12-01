@@ -52,7 +52,6 @@ import STLTableaux.Automata.Recognition.ExecutionObservedSuffix
 import STLTableaux.Automata.Recognition.ExecutionPathTiming
 import STLTableaux.Automata.Recognition.ExecutionSuffixPartition
 import STLTableaux.Automata.Recognition.ExecutionTraceGuards
-import STLTableaux.Automata.Recognition.ForwardGoalCut
 import STLTableaux.Automata.Recognition.ForwardHorizon
 import STLTableaux.Automata.Recognition.ForwardTableauEntry
 import STLTableaux.Automata.Recognition.ForwardVisits
@@ -70,7 +69,6 @@ import STLTableaux.Automata.Recognition.PrelimGoalVisits
 import STLTableaux.Automata.Recognition.PrelimPartitionConnection
 import STLTableaux.Automata.Recognition.PrelimTracePrefix
 import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
-import STLTableaux.Automata.Recognition.ProjectedFlowWord
 import STLTableaux.Automata.Recognition.PrunedDwellGeometry
 import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
 import STLTableaux.Automata.Recognition.PrunedFlowFinalRecognition

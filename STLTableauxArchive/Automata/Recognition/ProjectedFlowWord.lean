@@ -1,6 +1,6 @@
 import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
 import STLTableaux.Automata.Composition.SharedParallelExecution
-import STLTableaux.Automata.Recognition.ForwardGoalCut
+import STLTableauxArchive.Automata.Recognition.ForwardGoalCut
 import STLTableaux.Automata.Recognition.TypedOrdinaryTrace
 import STLTableaux.Semantics.Partitions.BoundaryPartition
 

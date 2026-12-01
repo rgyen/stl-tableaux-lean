@@ -23,6 +23,7 @@ run_elab do
       translation ++ `LocalClosureGraph, translation ++ `NormalizedInputTypedCuts,
       recognition ++ `EarlyGoalPrefix, recognition ++ `EmptyContinuationRecognition,
       recognition ++ `LocalClosureRecognition, recognition ++ `EndPositionPrefix,
+      recognition ++ `ProjectedFlowWord, recognition ++ `ForwardGoalCut,
       execution ++ `ForwardEmptyGoal, execution ++ `ForwardTraceExecution,
       composition ++ `SystemTableauComposition, composition ++ `SystemTableauPasting,
       composition ++ `SystemTableauFlowLift, composition ++ `SystemTableauJumpLift,
