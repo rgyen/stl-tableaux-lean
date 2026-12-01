@@ -13,7 +13,7 @@ import STLTableauxArchive.Automata.Translation.FinalClosureSupport
 import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
 import STLTableaux.Finiteness.Derivation.DerivationRelation
 import STLTableauxArchive.Automata.Recognition.EarlyGoalPrefix
-import STLTableaux.Automata.Execution.AppendObservedFlow
+import STLTableauxArchive.Automata.Execution.AppendObservedFlow
 
 /-! A recognized signal for which `typedAutomaton` cannot reach a goal. -/
 

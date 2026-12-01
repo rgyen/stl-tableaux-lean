@@ -13,7 +13,6 @@ import STLTableaux.Automata.Composition.SharedParallelConstruction
 import STLTableaux.Automata.Composition.SharedParallelExecution
 import STLTableaux.Automata.Composition.SharedParallelGoalProjection
 import STLTableaux.Automata.Composition.SharedParallelPasting
-import STLTableaux.Automata.Execution.AppendObservedFlow
 import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
 import STLTableaux.Automata.Execution.ExecutionProjection
 import STLTableaux.Automata.Execution.ExecutionTimeRefinement
@@ -53,7 +52,6 @@ import STLTableaux.Automata.Recognition.IndexedRecognition
 import STLTableaux.Automata.Recognition.NormalizedInputFinalLabelSemantics
 import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
 import STLTableaux.Automata.Recognition.NormalizedInputMarkerPartition
-import STLTableaux.Automata.Recognition.PartitionJumpBoundary
 import STLTableaux.Automata.Recognition.PathFrameLabels
 import STLTableaux.Automata.Recognition.PrelimBoundedPartition
 import STLTableaux.Automata.Recognition.PrelimPartitionConnection
