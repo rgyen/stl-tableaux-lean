@@ -17,6 +17,7 @@ import STLTableaux.Tableau.Stability.GeneratorStability
 import STLTableaux.Tableau.Support.FreeClockRestriction
 import STLTableaux.Tableau.Traces.FullTraceFreeClocks
 import STLTableaux.Tableau.Traces.TableauTraceLemmas
+import STLTableaux.Tableau.Traces.TerminalPosition
 import STLTableaux.Tableau.Traces.TracePrefixTransport
 import STLTableaux.Tableau.Traces.TraceSubsumption
 

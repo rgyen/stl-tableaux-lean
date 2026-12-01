@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.DirectFlowRecognition
+import STLTableauxArchive.Automata.Recognition.DirectFlowRecognition
 import STLTableauxArchive.Automata.Execution.ZeroTimeShortcut
 
 /-! Compose certified zero-time shortcuts with execution-to-recognition.

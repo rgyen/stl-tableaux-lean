@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.NormalizedInputFinalLabelSemantics
+import STLTableauxArchive.Automata.Recognition.NormalizedInputFinalLabelSemantics
 
 open STLTableau.Section4.Finiteness
 

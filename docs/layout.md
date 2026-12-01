@@ -36,6 +36,9 @@ with their recognition and forward-execution proofs in `Automata/Recognition/`
 and `Automata/Execution/`. The earlier typed-automaton visit and cut proofs,
 preliminary goal and prefix lemmas, `ProjectedFlowWord`, and `ForwardGoalCut` are in
 `Automata/Recognition/`, along with the earlier single-flow, singleton, and shortcut recognition proofs.
+The direct-flow and indexed recognition proofs and their normalized-input final-label
+and marker-partition lemmas are in the same directory. The shared terminal-position
+lemma is in the production module `STLTableaux.Tableau.Traces.TerminalPosition`.
 The earlier observed-execution extraction, suffix, jump-block, and endpoint proofs
 are also in `Automata/Recognition/`, alongside `ExecutionTraceGuards` and `PathFrameLabels`. Their label proofs, trace assembly, and
 zero-time shortcut proofs are in `Automata/Execution/`. The shortcut uses the archived

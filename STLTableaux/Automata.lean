@@ -29,7 +29,6 @@ import STLTableaux.Automata.Execution.PrelimFlowRefinement
 import STLTableaux.Automata.Execution.TerminalPruning
 import STLTableaux.Automata.Execution.WellBehaved
 import STLTableaux.Automata.Recognition.ClosedFlowAtoms
-import STLTableaux.Automata.Recognition.DirectFlowRecognition
 import STLTableaux.Automata.Recognition.ExecutionBoundaryObservations
 import STLTableaux.Automata.Recognition.ExecutionBoundarySingletonAtoms
 import STLTableaux.Automata.Recognition.ExecutionFlowPartition
@@ -46,10 +45,7 @@ import STLTableaux.Automata.Recognition.ForwardTableauEntry
 import STLTableaux.Automata.Recognition.ForwardVisits
 import STLTableaux.Automata.Recognition.ForwardWellBehaved
 import STLTableaux.Automata.Recognition.IndexedPath
-import STLTableaux.Automata.Recognition.IndexedRecognition
-import STLTableaux.Automata.Recognition.NormalizedInputFinalLabelSemantics
 import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
-import STLTableaux.Automata.Recognition.NormalizedInputMarkerPartition
 import STLTableaux.Automata.Recognition.PrelimBoundedPartition
 import STLTableaux.Automata.Recognition.PrelimPartitionConnection
 import STLTableaux.Automata.Recognition.ProjectedFlowAssembly

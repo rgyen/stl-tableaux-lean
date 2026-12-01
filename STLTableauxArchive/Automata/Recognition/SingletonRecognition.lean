@@ -1,5 +1,5 @@
 import STLTableaux.Automata.Recognition.SingletonLabelPartition
-import STLTableaux.Automata.Recognition.DirectFlowRecognition
+import STLTableauxArchive.Automata.Recognition.DirectFlowRecognition
 import STLTableaux.Automata.Recognition.TableauDwellSchedule
 
 /-! Recognition for an execution-observed singleton/flow path at the horizon.

@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.NormalizedInputMarkerPartition
+import STLTableaux.Semantics.Partitions.BoundaryMarkerAssignment
 
 open STLTableau STLTableau.IntervalPartition
 
@@ -20,11 +20,8 @@ example {n : ℕ} (hn : 0 < n) :
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``exists_boundaryMarkers_iff, ``exists_markedPartition_of_requirements,
-      ``STLTableau.Section4.Finiteness.inputTableau_exists_flow_label_partition,
-      ``STLTableau.Section4.Finiteness.inputTableau_exists_flow_label_partition_with_duration,
-      ``STLTableau.Section4.Finiteness.inputTableau_terminal_exists_flow_label_partition,
-      ``STLTableau.Section4.Finiteness.inputTableau_exists_completed_flow_label_partition] do
+  for name in #[``exists_boundaryMarkers_iff,
+      ``exists_markedPartition_of_requirements] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do
         throwError "{name} uses unapproved axiom {ax}"

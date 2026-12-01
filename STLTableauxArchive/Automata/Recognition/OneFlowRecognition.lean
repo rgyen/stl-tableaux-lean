@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.NormalizedInputFinalLabelSemantics
+import STLTableauxArchive.Automata.Recognition.NormalizedInputFinalLabelSemantics
 import STLTableaux.Finiteness.Correctness.RootTraceClockIndependence
 
 /-! A complete execution-to-recognition bridge for one positive flow and one

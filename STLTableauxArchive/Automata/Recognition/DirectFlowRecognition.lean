@@ -1,6 +1,7 @@
-import STLTableaux.Automata.Recognition.NormalizedInputFinalLabelSemantics
-import STLTableaux.Automata.Recognition.IndexedRecognition
-import STLTableaux.Automata.Recognition.NormalizedInputMarkerPartition
+import STLTableaux.Tableau.Traces.TerminalPosition
+import STLTableauxArchive.Automata.Recognition.NormalizedInputFinalLabelSemantics
+import STLTableauxArchive.Automata.Recognition.IndexedRecognition
+import STLTableauxArchive.Automata.Recognition.NormalizedInputMarkerPartition
 
 /-! Arbitrarily many positive flows with direct interflow and final jumps.
 The chosen execution, not arbitrary zero-time blocks, supplies the path. -/
@@ -134,18 +135,6 @@ theorem inputTableau_recognizes_direct_flows
     inputTableau_exists_flow_and_final_partition X root h e hp hearly hfirst hconsistent hfinal
   exact ⟨P, inputTableau_recognizes_direct_flows_on_partition X root h e
     hgoal hinit hj hlast P (by omega) hflows hfinals hd⟩
-
-omit [DecidableEq Clock] [Infinite Clock] in
-/-- At the terminal position, exactly `*` and the closed marker can hold.
-In particular even a `true` predicate cannot label that position. -/
-theorem local_holds_terminal_iff (ρ : FiniteSignal Var) (P : IntervalPartition ρ.domain)
-    (β : ClockValuation Clock) (l : Local Clock Var) :
-    l.holds ρ P β ⟨P.size, by omega⟩ ↔ l = .terminal ∨ l = .marker ● := by
-  cases l with
-  | terminal => simp [Local.holds, Local.toJudgement, Section3.Judgement.holds]
-  | marker m =>
-    simp [Local.holds, Local.toJudgement, Section3.Judgement.holds]
-  | predicate p => simp [Local.holds, Local.toJudgement, Section3.Judgement.holds]
 
 /-- Horizon-stop specialization. Final-label compatibility is explicit and
 is not inferred merely from membership in terminal modes. No singleton at
