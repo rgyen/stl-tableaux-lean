@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.AlphaBranchwiseExpansion
 import STLTableaux.Closure.Expansion.BranchwiseUnion
 import STLTableaux.Closure.Expansion.BranchwiseRuleShape
 

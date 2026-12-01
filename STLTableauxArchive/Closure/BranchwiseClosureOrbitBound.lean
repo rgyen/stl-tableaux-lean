@@ -1,8 +1,9 @@
-import STLTableaux.Closure.Expansion.BranchwiseRename
-import STLTableaux.Closure.Expansion.BranchwiseLengthCore
-import STLTableaux.Closure.Expansion.PrefixOrbitTermination
+import STLTableauxArchive.Closure.BranchwiseRounds
+import STLTableauxArchive.Closure.BranchwiseRename
+import STLTableauxArchive.Closure.BranchwiseLengthCore
+import STLTableauxArchive.Closure.PrefixOrbitTermination
 import STLTableaux.Closure.Expansion.BranchwiseClosure
-import STLTableaux.Closure.Expansion.BranchwiseOrbitFinite
+import STLTableauxArchive.Closure.BranchwiseOrbitFinite
 
 /-! The common suffix bound in C.15, using orbits of entire expansion prefixes. -/
 

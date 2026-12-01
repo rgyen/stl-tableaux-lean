@@ -36,7 +36,7 @@ run_elab do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "Raw Section 5 uses unexpected axiom: {name}: {ax}"
     let deps := rawDependencies (← Lean.getEnv) name
-    for bad in #[``ConcreteContextual.catalogue, ``NextAlphaPath,
+    for bad in #[``ConcreteContextual.catalogue, `STLTableau.Section3.NextAlphaPath,
         ``TransitionForm.AlphaEquivalent, ``TransitionForm.alphaNext,
         ``TransitionForm.alphaOuter, ``STLTableau.exists_fresh_clock_permutation,
         ``FaithfulClosure.satisfied_closure_exists,

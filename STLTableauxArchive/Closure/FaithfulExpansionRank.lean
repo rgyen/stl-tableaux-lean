@@ -1,5 +1,5 @@
-import STLTableaux.Closure.Expansion.FaithfulExpansionLevels
-import STLTableaux.Closure.Expansion.FaithfulLevelComplexityBounded
+import STLTableauxArchive.Closure.FaithfulExpansionLevels
+import STLTableauxArchive.Closure.FaithfulLevelComplexityBounded
 import STLTableaux.Closure.Expansion.ExpansionRankTermination
 
 /-! The auxiliary closure search groups single-predicate steps into rounds

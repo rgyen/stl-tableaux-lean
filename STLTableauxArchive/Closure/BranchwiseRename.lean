@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.AlphaBranchwiseExpansion
 import STLTableaux.Closure.Expansion.BranchwiseExpansion
 import STLTableaux.Finiteness.ClockAllocation.SupportedClockPermutations
 

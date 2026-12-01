@@ -22,8 +22,14 @@ correspondence guide when theorem numbers or Lean declarations change.
 
 ## Archived proof modules
 
-The optional `STLTableauxArchive` library preserves the earlier alpha/orbit
-ranking and common-level proofs in `Closure/`, their dependency checks in
-`Checks/`, and the earlier final-jump reachability predicate in `Automata/`.
-Use `lake build STLTableauxArchive` to check those files separately. The paper
-library and its tests use the literal ranking and standard goal reachability.
+The optional `STLTableauxArchive` library contains the alpha-conversion
+versions of closure completeness and Lemma 4.13, the complete-round and
+orbit rankings, and the orbit proof of C.15 in `Closure/`. Their interface,
+dependency and fixed-order checks are in `Checks/`. The earlier final-jump
+reachability predicate is in `Automata/`. Build them with
+`lake build STLTableauxArchive`.
+
+The default `import STLTableaux` exports `tnf_exists_of_compatible`, literal
+ranking and closure completeness, and the permutation extending the incoming
+clock assignment in the finite tableau construction.
+[Default import regression](../STLTableauxTest/Regression/ArchivedClosureImportChecks.lean)

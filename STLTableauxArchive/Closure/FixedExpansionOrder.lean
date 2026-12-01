@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Expansion.MinimalClosureReachability
+import STLTableauxArchive.Closure.MinimalClosureReachability
 
 /-! Fixed predicate enumeration for complete expansion rounds. Every branch
 remains available, and every minimal closure is reached at a zero-rank level. -/

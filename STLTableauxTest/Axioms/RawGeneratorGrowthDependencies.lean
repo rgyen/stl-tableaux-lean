@@ -37,11 +37,11 @@ run_elab do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "Raw generator counterexample has an unexpected axiom: {name}: {ax}"
     let deps := rawDependencies (← Lean.getEnv) name
-    for bad in #[``ConcreteContextual.catalogue, ``NextAlphaPath,
+    for bad in #[``ConcreteContextual.catalogue, `STLTableau.Section3.NextAlphaPath,
         ``TransitionForm.AlphaEquivalent, ``TransitionForm.alphaNext,
         ``TransitionForm.alphaOuter, ``STLTableau.exists_fresh_clock_permutation,
         ``FaithfulClosure.satisfied_closure_exists,
-        ``GeneralClosure.satisfied_alpha_closure_exists] do
+        `STLTableau.Section3.GeneralClosure.satisfied_alpha_closure_exists] do
       if deps.contains bad then
         throwError "Raw generator counterexample uses alpha conversion: {name}: {bad}"
   let lower := rawDependencies (← Lean.getEnv) ``RawAccumulation.accepting_prefix_lower_bound

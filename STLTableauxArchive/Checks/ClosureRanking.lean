@@ -1,6 +1,7 @@
+import STLTableauxArchive.Closure.ClosureCompletenessViaLevels
 import STLTableauxArchive.Closure.BranchwiseClosureTermination
 import STLTableaux.Compatibility
-import STLTableaux.Closure.Expansion.BranchwiseClosureOrbitBound
+import STLTableauxArchive.Closure.BranchwiseClosureOrbitBound
 import STLTableauxTest.Axioms.ProjectDependencies
 
 open STLTableau.Section3.ConcreteContextual STLTableauxTest
@@ -63,3 +64,39 @@ run_elab do
         ``STLTableau.Section3.BranchwiseExpansion.rank] do
       if deps.contains bad then
         throwError "{name} depends on newly-seen one-step rank: {bad}"
+
+run_elab do
+  let forbidden := #[
+    ``STLTableau.Section3.FaithfulClosure.rank,
+    ``STLTableau.Section3.FaithfulClosure.potential,
+    ``STLTableau.Section3.FaithfulClosure.satisfied_closure_exists,
+    ``STLTableau.Section3.GeneralClosure.satisfied_alpha_closure_exists,
+    ``STLTableau.Section3.ClosureCatalogue.closed_form_of_decreasing_step,
+    ``STLTableau.Section3.ClosureCatalogue.anchored_closed_extension_of_decreasing_step]
+  let branchwiseClosure := #[``minimal_closure_mem_branchwise_level,
+    ``minimal_closure_mem_fixed_branchwise_rounds, ``satisfied_closure_branchwise_path]
+  for name in #[
+    ``STLTableau.Section3.ConcreteContextual.literal_level_rank_decrease,
+    ``STLTableau.Section3.ConcreteContextual.alpha_level_rank_decrease,
+    ``STLTableau.Section3.ConcreteContextual.literal_level_rank_eventually_zero,
+    ``STLTableau.Section3.ConcreteContextual.alpha_level_rank_eventually_zero,
+    ``STLTableau.Section3.ConcreteContextual.minimal_closure_mem_expansion_level,
+    ``STLTableau.Section3.ConcreteContextual.minimal_closure_expansion_sequence,
+    ``minimal_closure_mem_fixed_expansion_level_at_rank_zero,
+    ``minimal_closure_mem_fixed_alpha_expansion_level_at_rank_zero,
+    ``fixed_expansion_order_correct,
+    ``fixed_alpha_expansion_order_correct,
+    ``STLTableau.Section3.ConcreteContextual.satisfied_closure_exists_via_rounds] ++
+    branchwiseClosure do
+    let deps := collectProjectDependencies (← Lean.getEnv) name
+    for bad in forbidden do
+      if deps.contains bad then
+        throwError "{name} depends on the alternative proof: {bad}"
+  let invariantDeps := collectProjectDependencies (← Lean.getEnv)
+    ``satisfied_alphaBranchwise_preserving
+  for bad in #[
+    ``STLTableau.Section3.ClosureCatalogue.PExpansion,
+    ``STLTableau.Section3.ClosureCatalogue.pExpansion_exists_below,
+    ``satisfied_pExpansion_preserving, ``branchwise_of_pExpansion] do
+    if invariantDeps.contains bad then
+      throwError "Proposition 4.16 uses the auxiliary expansion relation: {bad}"

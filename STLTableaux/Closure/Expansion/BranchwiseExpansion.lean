@@ -87,31 +87,12 @@ theorem branchwisePExpansion_target_ruleClosed [DecidableEq Clock]
   · exact hc
   · exact Or.inr (branch_rebase hb hBG)
 
-/-- Source-next alpha-conversion affects no current predicate or reset. -/
-def AlphaBranchwisePExpansion [DecidableEq Clock] (p : Predicate Clock Var)
-    (F G : TransitionForm Clock Var) : Prop :=
-  ∃ F', NextAlphaPath F F' ∧ catalogue.BranchwisePExpansion p F' G
-
 def branchwiseCurrent (F : TransitionForm Clock Var) : Set (Predicate Clock Var) :=
   {p | Local.predicate p ∈ F.current.locals}
 
 abbrev branchwiseExpansionLevel [DecidableEq Clock] :=
   BranchwiseExpansion.level (catalogue (Clock := Clock) (Var := Var)).BranchwisePExpansion
     branchwiseCurrent
-
-abbrev alphaBranchwiseExpansionLevel [DecidableEq Clock] :=
-  BranchwiseExpansion.level (AlphaBranchwisePExpansion (Clock := Clock) (Var := Var))
-    branchwiseCurrent
-
-noncomputable def branchwiseLevelRank [DecidableEq Clock]
-    (F : TransitionForm Clock Var) (i : ℕ) : ℕ :=
-  BranchwiseExpansion.rank (catalogue (Clock := Clock) (Var := Var)).BranchwisePExpansion
-    branchwiseCurrent Predicate.complexity F i
-
-noncomputable def alphaBranchwiseLevelRank [DecidableEq Clock]
-    (F : TransitionForm Clock Var) (i : ℕ) : ℕ :=
-  BranchwiseExpansion.rank (AlphaBranchwisePExpansion (Clock := Clock) (Var := Var))
-    branchwiseCurrent Predicate.complexity F i
 
 end ConcreteContextual
 end STLTableau.Section3

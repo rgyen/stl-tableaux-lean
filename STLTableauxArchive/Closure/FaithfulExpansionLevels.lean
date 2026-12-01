@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.PreservingAlphaExpansion
 import STLTableaux.Closure.Expansion.FaithfulPExpansionProvenance
 
 /-! Auxiliary complete expansion rounds. A round processes all current

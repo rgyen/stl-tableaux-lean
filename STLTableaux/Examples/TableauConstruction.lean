@@ -4,7 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableaux.Tableau.Construction.GeneratorPath
-import STLTableaux.Closure.Expansion.FaithfulLevelRankBounds
+import STLTableaux.Closure.Expansion.RuleSourceComplexity
 import STLTableaux.Examples.UpperAlwaysClosure
 
 /-! Complexity (Example 4.12), trace unfolding (Example 4.26), tableau

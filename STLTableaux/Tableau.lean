@@ -13,7 +13,6 @@ import STLTableaux.Tableau.Construction.TableauState
 import STLTableaux.Tableau.Correctness.GeneratorPathCompleteness
 import STLTableaux.Tableau.Correctness.TableauCorrectness
 import STLTableaux.Tableau.Correctness.TableauSoundness
-import STLTableaux.Tableau.Stability.ClosureStability
 import STLTableaux.Tableau.Stability.GeneratorStability
 import STLTableaux.Tableau.Support.FreeClockRestriction
 import STLTableaux.Tableau.Traces.FullTraceFreeClocks
