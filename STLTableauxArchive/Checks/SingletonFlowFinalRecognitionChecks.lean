@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.SingletonFlowFinalRecognition
+import STLTableauxArchive.Automata.Recognition.SingletonFlowFinalRecognition
 
 open STLTableau STLTableau.Section4
 open STLTableau.Section4.Finiteness

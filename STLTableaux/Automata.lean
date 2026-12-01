@@ -18,7 +18,6 @@ import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
 import STLTableaux.Automata.Execution.ExecutionObservedLabels
 import STLTableaux.Automata.Execution.ExecutionProjection
 import STLTableaux.Automata.Execution.ExecutionTimeRefinement
-import STLTableaux.Automata.Execution.ExecutionTraceAssembly
 import STLTableaux.Automata.Execution.FlowConcatenation
 import STLTableaux.Automata.Execution.FlowSignalContinuity
 import STLTableaux.Automata.Execution.HybridAutomata
@@ -30,7 +29,6 @@ import STLTableaux.Automata.Execution.ObservedFlowSubdivision
 import STLTableaux.Automata.Execution.PrelimExecution
 import STLTableaux.Automata.Execution.PrelimFlowComposition
 import STLTableaux.Automata.Execution.PrelimFlowRefinement
-import STLTableaux.Automata.Execution.PrunedZeroTimeShortcut
 import STLTableaux.Automata.Execution.TerminalPruning
 import STLTableaux.Automata.Execution.WellBehaved
 import STLTableaux.Automata.Execution.ZeroTimeShortcut
@@ -58,7 +56,6 @@ import STLTableaux.Automata.Recognition.ForwardVisits
 import STLTableaux.Automata.Recognition.ForwardWellBehaved
 import STLTableaux.Automata.Recognition.IndexedPath
 import STLTableaux.Automata.Recognition.IndexedRecognition
-import STLTableaux.Automata.Recognition.OneFlowRecognition
 import STLTableaux.Automata.Recognition.NormalizedInputFinalLabelSemantics
 import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
 import STLTableaux.Automata.Recognition.NormalizedInputMarkerPartition
@@ -69,13 +66,11 @@ import STLTableaux.Automata.Recognition.PrelimPartitionConnection
 import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
 import STLTableaux.Automata.Recognition.PrunedDwellGeometry
 import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
-import STLTableaux.Automata.Recognition.PrunedFlowFinalRecognition
 import STLTableaux.Automata.Recognition.PrunedSingletonRecognition
 import STLTableaux.Automata.Recognition.RealClockTrace
 import STLTableaux.Automata.Recognition.ResetAgreement
 import STLTableaux.Automata.Recognition.ShortcutFlowRecognition
 import STLTableaux.Automata.Recognition.SingletonEarlyRecognition
-import STLTableaux.Automata.Recognition.SingletonFlowFinalRecognition
 import STLTableaux.Automata.Recognition.SingletonLabelPartition
 import STLTableaux.Automata.Recognition.SingletonRecognition
 import STLTableaux.Automata.Recognition.TableauClockValuations

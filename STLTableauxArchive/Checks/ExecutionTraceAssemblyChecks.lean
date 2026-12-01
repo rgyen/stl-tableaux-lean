@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Execution.ExecutionTraceAssembly
+import STLTableauxArchive.Automata.Execution.ExecutionTraceAssembly
 
 open STLTableau.Section4.Finiteness
 
