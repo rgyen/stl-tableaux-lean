@@ -1,9 +1,11 @@
 import STLTableaux.Closure.Expansion.BranchwiseUnion
 import STLTableaux.Closure.Expansion.BranchwiseRuleShape
 
-/-! Single-predicate expansion levels and the rank on current predicates
-with their clock names fixed. The orbit rank of Definition 4.18 is
-related to this rank in `BranchwiseRankOrbit.lean`. -/
+/-! Single-predicate alpha expansion levels and the rank on their exact
+current predicate labels. An auxiliary orbit presentation of this same
+alpha family is related to this rank in `BranchwiseRankOrbit.lean`.
+The raw-schema first-appearance ranking of Definition 4.18 is proved
+separately in `RawBranchwiseRank.lean`. -/
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
 
@@ -247,14 +249,15 @@ private theorem initial_bounded (F : TransitionForm Clock Var) :
     exact F.current.locals_finite.preimage hi.injOn
   exact (hf.image Predicate.complexity).bddAbove.imp (fun _ h _ hp => h ⟨_, hp, rfl⟩)
 
-/-- Lemma 4.19 (expansion rank decrease). -/
+/-- Alpha-family analogue of Lemma 4.19; this is not a rank theorem for
+the original raw rule-schema expansion family. -/
 theorem alpha_branchwise_rank_decrease [Infinite Clock] (F : TransitionForm Clock Var)
     (i : ℕ) (hi : 0 < alphaBranchwiseLevelRank F i) :
     alphaBranchwiseLevelRank F (i+1) < alphaBranchwiseLevelRank F i := by
   obtain ⟨N, hN⟩ := initial_bounded F
   exact rank_succ_lt_of_pos (alpha_branchwise_freshProvenance F) hN hi
 
-/-- Lemma 4.20: eventually there are no new
+/-- Alpha-family analogue of Lemma 4.20: eventually there are no new
 positive-complexity predicates; this does not assert rule-closure. -/
 theorem alpha_branchwise_rank_eventually_zero [Infinite Clock] (F : TransitionForm Clock Var) :
     ∃ k : ℕ, ∀ i ≥ k, alphaBranchwiseLevelRank F i = 0 := by

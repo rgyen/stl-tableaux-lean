@@ -1,8 +1,11 @@
+import STLTableaux.Automata.Translation.RawCanonicalSignalExtension
+import STLTableaux.Automata.Composition.CanonicalProductSignalProjection
 /-
 Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
+import STLTableaux.Automata.Translation.RawCanonicalTranslationCorrectness
 import STLTableaux.Automata.Composition.CanonicalTableauComposition
 import STLTableaux.Automata.Composition.ParallelComposition
 import STLTableaux.Automata.Composition.SharedParallelComposition

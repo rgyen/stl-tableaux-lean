@@ -158,8 +158,8 @@ theorem sysFinish_shared (i : Fin e.n) (x : T.realVariables) :
 noncomputable def jointStart (i : Fin e.n) : (B H h τ).State :=
   canonicalJoinState H h τ (d.sysStart i) (e.start i) (d.sysStart_shared i)
 
-noncomputable def jointFinish (i : Fin e.n) (before : e.time i.succ < τ) : (B H h τ).State :=
-  canonicalJoinState H h τ (d.sysFinish i) (e.toTableauExecution.strictFinish i before)
+noncomputable def jointFinish (i : Fin e.n) (_before : e.time i.succ < τ) : (B H h τ).State :=
+  canonicalJoinState H h τ (d.sysFinish i) (e.toTableauExecution.finishState i)
     (d.sysFinish_shared i)
 
 /-- The joined end valuation is available even at the terminal endpoint. -/
@@ -192,7 +192,7 @@ theorem jointInitial : (d.jointStart ⟨0,e.nonempty⟩).val ∈ (B H h τ).init
   rw [show d.sysStart ⟨0,e.nonempty⟩ = _ from begin, ← d.direct]
   exact d.system.initial_mem
 
-private theorem sysLink (i : Fin (e.n-1)) :
+theorem sysLink (i : Fin (e.n-1)) :
     let j : Fin e.n := ⟨i.val,by have := i.isLt; omega⟩
     let k : Fin e.n := ⟨i.val+1,by have := i.isLt; omega⟩
     d.sysFinish j = d.sysStart k ∨ H.DiscreteStep (d.sysFinish j) (d.sysStart k) := by
@@ -372,7 +372,7 @@ theorem jointFlow (i : Fin e.n) (pos : 0 < (e.duration i : ℝ))
   have eq : (fun u x => γ u (rightVar T.canonicalSystemName T.canonicalMonitorName x)) =
       e.curve i := funext (fun u => funext (mon u))
   rw [eq]
-  exact e.toTableauExecution.strictFlow i before
+  exact e.toTableauExecution.continuousStep i
 
 /-- The last flow can end at the horizon even when there is no terminal jump. -/
 theorem jointHorizonFlow (endTime : e.cut = τ) :
@@ -429,7 +429,7 @@ theorem joint_horizon_jump (terminal : e.toTableauExecution.terminalGoal) :
     (source.1.2, source.2 ∘ T.canonicalMonitorCoordinate)
     (target.1.2, target.2 ∘ T.canonicalMonitorCoordinate)
   rw [src, dst]
-  exact ⟨rfl, rfl, guard, fun _ => rfl, rfl, fun _ => next.at_horizon.ge⟩
+  exact ⟨rfl, rfl, guard, fun _ => rfl, rfl, Or.inr ⟨next.at_horizon,next.target⟩⟩
 
 theorem jointGoal (goal : e.goal) : d.goalAtEnd := by
   rcases goal with ordinary | terminal

@@ -1,31 +1,18 @@
 import STLTableaux.Closure.Expansion.BranchwiseClosure
-import STLTableaux.Closure.Expansion.BranchwiseClosureOrbitBound
+import STLTableaux.Closure.Expansion.BranchwisePotential
 import STLTableaux.Closure.Expansion.BranchwiseRankOrbit
 import STLTableaux.Closure.Expansion.FaithfulLevelRankBounds
 
-/-! Lemma C.15 for single-predicate expansion levels. Downward induction
-excludes infinite open-predicate suffixes, and finite branching of
-clock-renaming prefix orbits gives the common bound. The target-guided
-sequence stays subsumed by a fixed closure. -/
+/-! Lemma C.15 via an explicit open-predicate potential. Literal guided
+search has a uniform bound given by the source, without prefix orbits or
+clock renaming. The existing alpha-level statements remain compatibility
+wrappers; the stronger literal common-level result is in BranchwisePotential. -/
 
 namespace STLTableau.Section3.ConcreteContextual
 
 open BranchwiseExpansion
 
 variable {Clock Var : Type*} [DecidableEq Clock]
-
-/-- Apply the shared literal target-guided search with the common bound
-on prefixes modulo renaming. -/
-private theorem closure_reached_by_bound {F U : TransitionForm Clock Var} (k D : ℕ)
-    (bound : ∀ n A, PrefixOrbitTermination.Valid (ClosureSearchStep k) F n A → n ≤ k + D)
-    (hc : catalogue.IsClosure F U) :
-    ∃ i ≤ k + D, U ∈ alphaBranchwiseExpansionLevel F i := by
-  obtain ⟨i, hi, hm⟩ := guided_closure_of_length_bound (k + D) hc (fun n A h => by
-    refine bound n A ⟨h.start, ?_⟩
-    intro i hi
-    obtain ⟨p, hp, ho, hs⟩ := h.step i hi
-    exact ⟨p, hp, fun _ => ho, A i, .refl _, hs⟩)
-  exact ⟨i, hi, branchwiseExpansionLevel_subset_alpha F i hm⟩
 
 private theorem rank_zero_at_start_closed {F : TransitionForm Clock Var}
     (hz : alphaBranchwiseLevelRank F 0 = 0) : catalogue.IsClosed F := by
@@ -66,10 +53,12 @@ theorem all_closures_mem_branchwise_level_at_first_rank_zero
         simp [alphaBranchwiseLevelRank, rank, he]
       exact (ne_of_gt (hfirst 0 (by omega))) hz0
     obtain ⟨p, hp⟩ := hp
-    obtain ⟨D, hD⟩ := closureSearch_common_suffix_bound F k
+    let D := FaithfulClosure.rank catalogue F
     let N := k + D
     refine ⟨N, Nat.le_add_right k _, fun U hc => ?_⟩
-    obtain ⟨i, hi, hm⟩ := closure_reached_by_bound k D hD hc
+    obtain ⟨i, hiD, hmLiteral⟩ := minimal_closure_mem_branchwise_level_le_potential hc
+    have hi : i ≤ k + D := by omega
+    have hm := branchwiseExpansionLevel_subset_alpha F i hmLiteral
     have he : i + (N - i) = N := Nat.add_sub_of_le hi
     rw [← he]
     exact closed_mem_later_level hm hc.closed (hc.extension.current.locals hp) (N - i)
