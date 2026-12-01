@@ -1,10 +1,11 @@
 import STLTableaux.Closure.Expansion.BranchwiseRename
 import STLTableaux.Closure.Expansion.BranchwiseRank
 
-/-! Definition 4.18 compares current labels modulo clock permutations
-fixing the initial transition form. Every exact one-step family is
-already invariant under these permutations, so its quotient rank equals
-the literal rank. -/
+/-! An auxiliary orbit presentation of the alpha-enabled expansion family.
+This is not a change to the syntactic equality in manuscript Definition 4.18.
+The alpha family is invariant under permutations fixing the initial form,
+so its orbit rank equals the rank of that same family. This equality does
+not identify alpha-enabled levels with the original raw rule-schema levels. -/
 namespace STLTableau.Section3.ConcreteContextual
 
 open BranchwiseExpansion

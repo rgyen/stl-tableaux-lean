@@ -107,7 +107,7 @@ theorem SyntacticallySubsumed.numericProjectionTarget
   · intro N M hN hM l hl
     exact next_numeric_of_subsumed h σ P α k hi hN hl
 
-private theorem evaluatedNumeric_union
+theorem evaluatedNumeric_union
     {F B : TransitionForm Clock Var} (h : F.UnionCompatible B)
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
     (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P)

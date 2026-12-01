@@ -1,4 +1,5 @@
 import STLTableaux.Compatibility
+import STLTableaux.Closure.Expansion.BranchwiseClosureOrbitBound
 
 open STLTableau.Section3.ConcreteContextual
 
@@ -19,6 +20,19 @@ private partial def collectProjectDependencies (env : Lean.Environment)
   return seen
 
 run_elab do
+  -- The new raw-schema bound must not silently fall back to the larger
+  -- contextual catalogue or to alpha conversion of an existing clock.
+  for name in #[``STLTableau.Section3.ConcreteMixed.branchwise_open_potential_decrease,
+      ``STLTableau.Section3.ConcreteMixed.open_expansion_length_le_potential,
+      ``STLTableau.Section3.ConcreteMixed.no_infinite_open_expansions,
+      ``STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_potential] do
+    let deps := collectProjectDependencies (← Lean.getEnv) name
+    for bad in #[``STLTableau.Section3.ConcreteContextual.catalogue,
+        ``STLTableau.Section3.NextAlphaPath,
+        ``STLTableau.Section3.TransitionForm.AlphaEquivalent,
+        ``STLTableau.PrefixOrbitTermination.common_length_bound] do
+      if deps.contains bad then
+        throwError "Raw-schema termination depends on clock conversion: {name}: {bad}"
   let forbidden := #[
     ``STLTableau.Section3.FaithfulClosure.rank,
     ``STLTableau.Section3.FaithfulClosure.potential,
@@ -44,7 +58,7 @@ run_elab do
     ``fixed_expansion_order_correct,
     ``fixed_alpha_expansion_order_correct,
     ``STLTableau.Section3.ConcreteContextual.satisfied_closure_exists_via_rounds] ++
-    oneStep ++ branchwiseClosure ++ #[c15, commonExpansionLevel] do
+    oneStep ++ branchwiseClosure do
     let deps := collectProjectDependencies (← Lean.getEnv) name
     for bad in forbidden do
       if deps.contains bad then
@@ -68,20 +82,22 @@ run_elab do
       if deps.contains bad then
         throwError "{name} depends on auxiliary complete rounds: {bad}"
   let c15Deps := collectProjectDependencies (← Lean.getEnv) commonExpansionLevel
-  for required in #[``orbitBranchwiseLevelRank_eq, ``closureSearch_common_suffix_bound,
-      ``finite_alphaBranchwise_successor_cover,
-      ``guided_closure_of_length_bound,
-      ``STLTableau.Section3.BranchwiseLength.no_infinite_expansions,
-      ``STLTableau.PrefixOrbitTermination.common_length_bound,
-      ``STLTableau.PrefixOrbitTermination.lift_prefix_orbits,
-      ``exists_seq_forall_proj_of_forall_finite] do
+  for required in #[``orbitBranchwiseLevelRank_eq,
+      ``minimal_closure_mem_branchwise_level_le_potential,
+      ``ClosureGuidedPrefix.length_le_potential,
+      ``branchwise_open_potential_decrease,
+      ``STLTableau.Section3.FaithfulClosure.potential_decrease,
+      ``guided_closure_of_length_bound] do
     unless c15Deps.contains required do
-      throwError "C.15 is missing a step of the prefix-orbit proof: {required}"
-  for bad in #[``STLTableau.Section3.BranchwiseLength.length_le,
-      ``STLTableau.Section3.BranchwiseLength.bound,
-      ``ClosureGuidedPrefix.length_le_componentCount] do
+      throwError "C.15 is missing a step of the uniform-potential proof: {required}"
+  for bad in #[``closureSearch_common_suffix_bound,
+      ``finite_alphaBranchwise_successor_cover,
+      ``STLTableau.PrefixOrbitTermination.common_length_bound,
+      ``STLTableau.Section3.BranchwiseLength.length_le,
+      ``ClosureGuidedPrefix.length_le_componentCount,
+      ``STLTableau.Section3.TransitionForm.contextual_satisfied_union] do
     if c15Deps.contains bad then
-      throwError "C.15 uses the alternative quantitative length bound: {bad}"
+      throwError "C.15 uses an unnecessary orbit or target-specific bound: {bad}"
   let numeric := ``minimal_closure_numeric
   let numericDeps := collectProjectDependencies (← Lean.getEnv) numeric
   for required in #[``minimal_closure_numeric_of_guardTypes, ``minimal_closure_guided_path,

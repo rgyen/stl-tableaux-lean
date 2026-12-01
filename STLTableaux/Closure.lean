@@ -1,3 +1,8 @@
+import STLTableaux.Closure.Correctness.RawClosureSoundness
+import STLTableaux.Closure.Support.RawClosureReadiness
+import STLTableaux.Closure.Expansion.RawBranchwiseRank
+import STLTableaux.Closure.Correctness.RawRankZeroClosure
+import STLTableaux.Closure.Correctness.RawFiniteClockAllocation
 /-
 Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
@@ -16,14 +21,19 @@ import STLTableaux.Closure.Correctness.FaithfulClosureSoundness
 import STLTableaux.Closure.Correctness.FaithfulFreeClosure
 import STLTableaux.Closure.Correctness.GeneralClosureCompleteness
 import STLTableaux.Closure.Correctness.MixedConcreteClosure
+import STLTableaux.Closure.Correctness.RawClockSeparation
+import STLTableaux.Closure.Correctness.RawClosureStep
+import STLTableaux.Closure.Correctness.RawClosureCompleteness
 import STLTableaux.Closure.Correctness.NumericFromInvariant
 import STLTableaux.Closure.Correctness.SatisfiedAlphaClosure
+import STLTableaux.Closure.Counterexamples.ClockCapture
 import STLTableaux.Closure.Counterexamples.CounterexamplesClosure
 import STLTableaux.Closure.Counterexamples.Section4Counterexamples
 import STLTableaux.Closure.Expansion.BranchwiseClosure
 import STLTableaux.Closure.Expansion.BranchwiseClosureOrbitBound
 import STLTableaux.Closure.Expansion.BranchwiseClosureTermination
 import STLTableaux.Closure.Expansion.BranchwiseExpansion
+import STLTableaux.Closure.Expansion.BranchwisePotential
 import STLTableaux.Closure.Expansion.BranchwiseLengthCore
 import STLTableaux.Closure.Expansion.BranchwiseOrbitFinite
 import STLTableaux.Closure.Expansion.BranchwiseRank
@@ -82,6 +92,7 @@ import STLTableaux.Closure.Subsumption.InvariantTransport
 import STLTableaux.Closure.Subsumption.NumericGuardSubsumption
 import STLTableaux.Closure.Subsumption.SubsumptionAppendix
 import STLTableaux.Closure.Support.BranchFreeClocks
+import STLTableaux.Closure.Support.RawClosureFreeSupport
 import STLTableaux.Closure.Support.ClosureFreeSupport
 import STLTableaux.Closure.Support.ClosureGuardSupport
 

@@ -153,9 +153,9 @@ private def curveValue (s : T.HAVar → ℝ) (u : ℝ) (x : T.realVariables → 
   | .inr c => s (.inr c) + u
 
 private theorem invariant_of_atoms (q : T.states) (v : T.HAVar → ℝ)
-    (bound : v T.globalClock < σ.horizon)
+    (bound : v T.globalClock ≤ σ.horizon)
     (atoms : ∀ a, Local.predicate (.plain (.atom a)) ∈ T.label q.val → T.atomHolds a v) :
-    (q,v) ∈ (A).invariant := ⟨atoms,fun _ => bound⟩
+    (q,v) ∈ (A).invariant := ⟨atoms,bound⟩
 
 private structure Schedule where
   n : ℕ
@@ -318,14 +318,14 @@ private theorem build_execution
     change (P.interval (j i)).left < σ.horizon at bound
     exact bound
   have inv (i : Fin s.n) (u : Set.Icc (0 : ℝ) (STLTableau.Judgement.duration P (j i)))
-      (before : (P.interval (j i)).left + u.val < σ.horizon) :
+      (before : (P.interval (j i)).left + u.val ≤ σ.horizon) :
       (s.q i,γ i u) ∈ (A).invariant := by
     apply T.invariant_of_atoms h σ (s.q i) _ before
     intro p hp
     exact (T.atomHolds_iff p _ (sample (j i) u) (h.atom_variables _ (s.q i).property p hp)
       (fun _ => rfl)).2 (safe i u p hp)
   let a (i : Fin s.n) : (A).State := ⟨(s.q i,γ i ⟨0,by simp⟩),
-    inv _ _ (by simpa only [add_zero] using leftBefore i)⟩
+    inv _ _ (by simpa only [add_zero] using (leftBefore i).le)⟩
   let f (i : Fin s.n) : T.states × (T.HAVar → ℝ) :=
     (s.q i,γ i ⟨STLTableau.Judgement.duration P (j i),by simp⟩)
   have hstart (i : Fin s.n) : (a i).val = (s.q i,seed i) := by
@@ -345,17 +345,10 @@ private theorem build_execution
     refine ⟨⟨fun c => ?_,?_⟩,?_⟩
     · rw [hstart i]; rfl
     · rw [hstart i]; rfl
-    · intro before
-      apply inv
+    · apply inv
       have upper := u.property.2
       change u.val ≤ (P.interval (j i)).right - (P.interval (j i)).left at upper
-      have horizon := P.right_le_domain_right (j i)
-      rcases before with interior | early
-      · change u.val < (P.interval (j i)).right - (P.interval (j i)).left at interior
-        linarith
-      · rw [endGlobal] at early
-        exact (by linarith : (P.interval (j i)).left + u.val ≤ (P.interval (j i)).right).trans_lt
-          (lt_of_le_of_ne horizon early)
+      linarith [P.right_le_domain_right (j i)]
   have hobs (i : Fin s.n) (u : Set.Icc (0 : ℝ) (STLTableau.Judgement.duration P (j i)))
       (hu : u.val < STLTableau.Judgement.duration P (j i)) (x : T.realVariables) :
       γ i u (.inl x) = σ.value (pieceTime σ P (j i) ⟨u.val,u.property.1,hu⟩) x.val :=

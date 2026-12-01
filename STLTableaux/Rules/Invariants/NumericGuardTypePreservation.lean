@@ -165,8 +165,8 @@ private theorem infinite_shape [DecidableEq Clock]
         Predicate.ofUnbounded]
 
 private theorem raw_shape [DecidableEq Clock]
-    {p : Predicate Clock Var} {R : TransitionForm Clock Var}
-    (hR : ConcreteMixed.catalogue.Branch p ClockResetSet.empty R) :
+    {p : Predicate Clock Var} {Λ : ClockResetSet Clock} {R : TransitionForm Clock Var}
+    (hR : ConcreteMixed.catalogue.Branch p Λ R) :
     TerminalFree R ∨
       ∀ (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
         (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P),
@@ -188,6 +188,19 @@ private theorem raw_shape [DecidableEq Clock]
       TransitionForm.normalize?, TransitionForm.union, TransitionForm.unionNext,
       TransitionForm.ofState, TransitionForm.ofNextState, TransitionForm.underReset,
       StateForm.ofLocal, StateForm.ofGuard, StateForm.empty, StateForm.union]
+
+/-- Raw guard/type propagation, without selecting an alpha representative. -/
+theorem mixed_preserves_of_guardTypes [DecidableEq Clock]
+    {p : Predicate Clock Var} {Λ : ClockResetSet Clock} {B : TransitionForm Clock Var}
+    (hb : ConcreteMixed.catalogue.Branch p Λ B)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
+    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P)
+    (hi : ∀ hk : k.1 < P.size, p.Numeric (P.interval ⟨k.1,hk⟩) (Λ.apply α))
+    (hs : (B.restrictLocals Local.IsMarker Local.IsMarker).nonPredicateHolds σ P α k) :
+    B.EvaluatedNumeric σ P α k := by
+  rcases raw_shape hb with hf | hn
+  · exact mixed_preserves hb σ P α k hi (full_of_guardTypes B hf σ P α k hs)
+  · exact hn σ P α k
 
 /-- Numeric propagation needs guards and type judgements, not terminal truth. -/
 theorem contextual_preserves_of_guardTypes [DecidableEq Clock]
