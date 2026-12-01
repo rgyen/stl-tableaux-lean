@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionObservedExtraction
+import STLTableauxArchive.Automata.Recognition.ExecutionObservedExtraction
 
 open STLTableau.Section4
 

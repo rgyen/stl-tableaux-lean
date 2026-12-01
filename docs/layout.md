@@ -36,7 +36,9 @@ with their recognition and forward-execution proofs in `Automata/Recognition/`
 and `Automata/Execution/`. The earlier typed-automaton visit and cut proofs,
 preliminary goal and prefix lemmas, `ProjectedFlowWord`, and `ForwardGoalCut` are in
 `Automata/Recognition/`, along with the earlier single-flow, singleton, and shortcut recognition proofs.
-The trace assembly and zero-time shortcut proofs are in `Automata/Execution/`.
+The earlier observed-execution extraction, suffix, jump-block, and endpoint proofs
+are also in `Automata/Recognition/`. Their label proofs, trace assembly, and
+zero-time shortcut proofs are in `Automata/Execution/`.
 The general `ProjectedFlowAssembly` remains in the
 production library. The seven earlier Section 5 model checking modules are in `ModelChecking/`, with their regression tests in
 `Checks/`. Build the archive with

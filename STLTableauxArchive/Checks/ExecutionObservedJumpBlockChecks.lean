@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionObservedJumpBlock
+import STLTableauxArchive.Automata.Recognition.ExecutionObservedJumpBlock
 
 open STLTableau STLTableau.Section4
 

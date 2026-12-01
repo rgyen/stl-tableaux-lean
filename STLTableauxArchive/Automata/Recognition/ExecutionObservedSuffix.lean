@@ -1,5 +1,5 @@
 import STLTableaux.Automata.Recognition.ExecutionObservedPath
-import STLTableaux.Automata.Recognition.ExecutionObservedJumpBlock
+import STLTableauxArchive.Automata.Recognition.ExecutionObservedJumpBlock
 import STLTableaux.Automata.Recognition.PrunedDwellGeometry
 
 /-! Observe the actual final discrete tail when stopping inside the signal
