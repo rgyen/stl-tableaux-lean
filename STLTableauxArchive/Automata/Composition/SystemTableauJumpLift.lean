@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SystemTableauFlowLift
+import STLTableauxArchive.Automata.Composition.SystemTableauFlowLift
 import STLTableaux.Automata.Recognition.PartitionJumpBoundary
 
 /-! Realize a tableau edge between partition intervals using the endpoint

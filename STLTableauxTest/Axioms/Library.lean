@@ -7,6 +7,18 @@ of the physical directory of its source module. -/
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let env ← Lean.getEnv
+  for mod in env.header.moduleNames do
+    if (`STLTableauxArchive).isPrefixOf mod then
+      throwError "Production imports an archived module: {mod}"
+  let composition := `STLTableaux.Automata.Composition
+  for mod in #[`STLTableaux.Automata.Translation.CanonicalTranslationCorrectness,
+      composition ++ `SystemTableauComposition, composition ++ `SystemTableauPasting,
+      composition ++ `SystemTableauFlowLift, composition ++ `SystemTableauJumpLift,
+      composition ++ `SystemTableauProjectedCell, composition ++ `SystemTableauRunWord,
+      composition ++ `SystemTableauSingletonWord, composition ++ `SystemTableauRunAssembly,
+      composition ++ `SystemTableauForwardExecution] do
+    if env.header.moduleNames.contains mod then
+      throwError "Production imports an earlier Section 5 automaton module: {mod}"
   let mut checked : Nat := 0
   for (name, _) in env.constants.toList do
     if let some mod := env.getModuleFor? name then

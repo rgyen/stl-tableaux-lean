@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SystemTableauProjectedCell
+import STLTableauxArchive.Automata.Composition.SystemTableauProjectedCell
 
 /-! A constructed finite prefix consists of actual product flows and
 jumps over the original physical signal. The goal belongs to its last

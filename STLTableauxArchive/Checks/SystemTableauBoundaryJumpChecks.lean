@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SystemTableauJumpLift
+import STLTableauxArchive.Automata.Composition.SystemTableauJumpLift
 import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
 import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
 

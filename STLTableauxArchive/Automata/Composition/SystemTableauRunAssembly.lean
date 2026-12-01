@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SystemTableauSingletonWord
+import STLTableauxArchive.Automata.Composition.SystemTableauSingletonWord
 import STLTableaux.Automata.Recognition.PrelimBoundedPartition
 
 /-! Follow the given accepting tableau path over the refined actual SYSTEM

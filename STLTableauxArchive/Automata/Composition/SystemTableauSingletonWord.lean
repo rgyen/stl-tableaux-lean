@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SystemTableauRunWord
+import STLTableauxArchive.Automata.Composition.SystemTableauRunWord
 import STLTableaux.Automata.Recognition.PrelimPartitionConnection
 
 namespace STLTableau.Section4.Tableau

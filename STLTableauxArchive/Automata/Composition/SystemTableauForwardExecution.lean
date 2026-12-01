@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SystemTableauRunAssembly
+import STLTableauxArchive.Automata.Composition.SystemTableauRunAssembly
 
 /-! Pack the constructed product path into the actual flow-ending
 execution, keeping the original SYSTEM signal on every physical coordinate.

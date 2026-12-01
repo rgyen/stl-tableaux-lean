@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SystemTableauComposition
+import STLTableauxArchive.Automata.Composition.SystemTableauComposition
 import STLTableaux.Automata.Composition.SharedParallelPasting
 import STLTableaux.Automata.Execution.ExecutionTimeRefinement
 

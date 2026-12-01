@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SystemTableauComposition
+import STLTableauxArchive.Automata.Composition.SystemTableauComposition
 
 namespace SystemTableauCompositionChecks
 open STLTableau STLTableau.Section4

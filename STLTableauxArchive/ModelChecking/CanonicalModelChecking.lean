@@ -4,7 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: STLTableau contributors
 -/
 import STLTableaux.Semantics.Intervals.CanonicalPartitionRefinement
-import STLTableaux.Automata.Translation.CanonicalTranslationCorrectness
+import STLTableauxArchive.Automata.Translation.CanonicalTranslationCorrectness
 import STLTableaux.ModelChecking.Preprocessing.NormalizedVariability
 import STLTableaux.ModelChecking.Preprocessing.ClosedTableauInput
 import STLTableaux.ModelChecking.Preprocessing.NormalizedViolation

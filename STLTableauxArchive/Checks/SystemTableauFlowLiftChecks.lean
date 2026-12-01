@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SystemTableauFlowLift
+import STLTableauxArchive.Automata.Composition.SystemTableauFlowLift
 import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
 import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
 import STLTableaux.Automata.Translation.InitialAtomRetention

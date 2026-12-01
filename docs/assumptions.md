@@ -126,7 +126,7 @@
   check atomic invariants and the bound `c_g ≤ τ` on the closed duration
   interval. At the horizon an ordinary jump can enter only an existing
   final mode whose label holds at the terminal tableau position.
-  [Translation correctness](../STLTableaux/Automata/Translation/CanonicalTranslationCorrectness.lean#L48)
+  [Translation correctness](../STLTableaux/Automata/Translation/RawCanonicalTranslationCorrectness.lean#L92)
 - **Canonical reduction used in Theorem 5.7 and Corollary 5.8.** Both canonical results require a finite set covering the
   variables of the tableau input and continuous system flows. In each system
   execution reaching the fixed horizon, the end of each flow and the start
