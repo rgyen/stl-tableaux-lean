@@ -1,5 +1,5 @@
-import STLTableaux.Automata.Translation.PrelimStateGoalForward
-import STLTableaux.Automata.Translation.PrelimStateGoalReverse
+import STLTableauxArchive.Automata.Translation.PrelimStateGoalForward
+import STLTableauxArchive.Automata.Translation.PrelimStateGoalReverse
 import STLTableaux.Automata.Recognition.PrelimGoalVisits
 
 /-! Translation correctness for the formulation with horizon certificates.

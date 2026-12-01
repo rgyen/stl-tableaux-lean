@@ -27,7 +27,8 @@ versions of closure completeness and Lemma 4.13, the complete-round and
 orbit rankings, and the orbit proof of C.15 in `Closure/`. Their interface,
 dependency and fixed-order checks are in `Checks/`. The earlier final-jump
 reachability predicate is in `Automata/`. The earlier canonical translation
-correctness proof is in `Automata/Translation/`, and the nine system–tableau
+correctness proof, final-closure and initial-state lemmas, and preliminary
+forward and state-goal proofs are in `Automata/Translation/`. The nine system–tableau
 composition modules are in `Automata/Composition/`. Their regression tests
 and the initial post-guard audit are in `Checks/`. The seven earlier Section 5 model
 checking modules are in `ModelChecking/`, with their regression tests in

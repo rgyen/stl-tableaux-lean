@@ -1,8 +1,21 @@
 import STLTableauxTest.Regression.SynchronizationPrefixAudit
 import STLTableauxArchive.ModelChecking.ModelCheckingForward
+import STLTableauxArchive.Automata.Translation.PrelimStateGoalForward
 
 namespace SynchronizationPrefixAudit
 open STLTableau STLTableau.Section4 STLTableau.Section4.Finiteness
+
+/-- Both individual components really have the required witnesses. -/
+theorem monitor_goal_exists :
+    ∃ aug, U.TypedProjectsTo aug σ ∧
+      (U.prelimAutomaton ready σ.horizon).PrelimReachesState aug
+        (U.prelimGoal ready σ.horizon) := by
+  have recognized : U.recognizes JudgementTableau.labels_finite σ P :=
+    (emptyContinuation_recognizes_iff X root σ P).mpr
+      ((inputTableau_recognizes_iff X root σ P stable).mpr root_true)
+  apply empty_prelim_stateGoal_forward X root ready σ signal_wellBehaved _ P recognized
+  intro a sub
+  exact atom_subformula sub ▸ rfl
 
 /-- Set the real-valued system variables to zero and retain the horizon,
 clocks, and endpoint marker. -/
@@ -134,7 +147,7 @@ theorem bounded_prefix_reverse_obstruction (n : ℕ) :
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``no_composed_goal_for, ``no_composed_goal,
+  for name in #[``monitor_goal_exists, ``no_composed_goal_for, ``no_composed_goal,
       ``no_extended_composed_goal,
       ``prefix_synchronization_obstruction, ``negated_specification_normalizes,
       ``specification_finite_variability, ``specification_atoms_continuous,

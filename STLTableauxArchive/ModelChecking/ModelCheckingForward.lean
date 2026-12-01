@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Composition.SystemTableauComposition
-import STLTableaux.Automata.Translation.PrelimStateGoalCorrectness
+import STLTableauxArchive.Automata.Translation.PrelimStateGoalCorrectness
 import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
 
 /-! From a goal in the product, derive satisfaction of the tableau input.
