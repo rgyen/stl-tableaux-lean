@@ -1,6 +1,6 @@
 import STLTableaux.Closure.Expansion.BranchwiseClosure
 import STLTableaux.Closure.Expansion.BranchwisePotential
-import STLTableaux.Closure.Expansion.BranchwiseRankOrbit
+import STLTableauxArchive.Closure.BranchwiseRankOrbit
 import STLTableaux.Closure.Expansion.FaithfulLevelRankBounds
 
 /-! Lemma C.15 via an explicit open-predicate potential. Literal guided

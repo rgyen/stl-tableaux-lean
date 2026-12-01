@@ -1,0 +1,65 @@
+import STLTableauxArchive.Closure.BranchwiseClosureTermination
+import STLTableaux.Compatibility
+import STLTableaux.Closure.Expansion.BranchwiseClosureOrbitBound
+import STLTableauxTest.Axioms.ProjectDependencies
+
+open STLTableau.Section3.ConcreteContextual STLTableauxTest
+
+/-! Dependency and axiom checks for the historical alpha and orbit ranking proofs. -/
+run_elab do
+  let forbidden := #[
+    ``STLTableau.Section3.FaithfulClosure.rank,
+    ``STLTableau.Section3.FaithfulClosure.potential,
+    ``STLTableau.Section3.FaithfulClosure.satisfied_closure_exists,
+    ``STLTableau.Section3.GeneralClosure.satisfied_alpha_closure_exists,
+    ``STLTableau.Section3.ClosureCatalogue.closed_form_of_decreasing_step,
+    ``STLTableau.Section3.ClosureCatalogue.anchored_closed_extension_of_decreasing_step]
+  let oneStep := #[``alpha_branchwise_freshProvenance,
+    ``alpha_branchwise_rank_decrease, ``alpha_branchwise_rank_eventually_zero]
+  let c15 := ``all_closures_mem_branchwise_level_at_first_rank_zero
+  let commonExpansionLevel := ``all_closures_mem_branchwise_level_at_first_orbit_rank_zero
+  let branchwiseClosure := #[``minimal_closure_mem_branchwise_level,
+    ``minimal_closure_mem_fixed_branchwise_rounds, ``satisfied_closure_branchwise_path]
+  for name in oneStep do
+    let deps := collectProjectDependencies (← Lean.getEnv) name
+    for bad in forbidden do
+      if deps.contains bad then
+        throwError "{name} depends on the alternative proof: {bad}"
+  for name in oneStep ++ #[c15, commonExpansionLevel, ``rootClockOrbit,
+      ``orbitBranchwiseLevelRank, ``orbitBranchwiseLevelRank_eq] do
+    for ax in ← Lean.collectAxioms name do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name} uses unexpected axiom {ax}"
+  let roundOnly := #[``STLTableau.Section3.ExpansionFamily.level,
+    ``STLTableau.Section3.ExpansionFamily.familyRank_zero_iff_closed,
+    ``literalLevelRank, ``alphaLevelRank, ``literal_level_rank_decrease,
+    ``alpha_level_rank_decrease, ``literal_level_rank_eventually_zero,
+    ``alpha_level_rank_eventually_zero]
+  for name in oneStep ++ #[c15, commonExpansionLevel] do
+    let deps := collectProjectDependencies (← Lean.getEnv) name
+    for bad in roundOnly do
+      if deps.contains bad then
+        throwError "{name} depends on auxiliary complete rounds: {bad}"
+  let c15Deps := collectProjectDependencies (← Lean.getEnv) commonExpansionLevel
+  for required in #[``orbitBranchwiseLevelRank_eq,
+      ``minimal_closure_mem_branchwise_level_le_potential,
+      ``ClosureGuidedPrefix.length_le_potential,
+      ``branchwise_open_potential_decrease,
+      ``STLTableau.Section3.FaithfulClosure.potential_decrease,
+      ``guided_closure_of_length_bound] do
+    unless c15Deps.contains required do
+      throwError "C.15 is missing a step of the uniform-potential proof: {required}"
+  for bad in #[``closureSearch_common_suffix_bound,
+      ``finite_alphaBranchwise_successor_cover,
+      ``STLTableau.PrefixOrbitTermination.common_length_bound,
+      ``STLTableau.Section3.BranchwiseLength.length_le,
+      ``ClosureGuidedPrefix.length_le_componentCount,
+      ``STLTableau.Section3.TransitionForm.contextual_satisfied_union] do
+    if c15Deps.contains bad then
+      throwError "C.15 uses an unnecessary orbit or target-specific bound: {bad}"
+  for name in branchwiseClosure do
+    let deps := collectProjectDependencies (← Lean.getEnv) name
+    for bad in oneStep ++ #[``alphaBranchwiseLevelRank,
+        ``STLTableau.Section3.BranchwiseExpansion.rank] do
+      if deps.contains bad then
+        throwError "{name} depends on newly-seen one-step rank: {bad}"

@@ -1,3 +1,4 @@
+import STLTableaux.Closure.Correctness.RawRankZeroClosure
 import STLTableaux.Compatibility
 
 /-! Check the Section 4 closure and tableau declarations and their axioms,
@@ -72,9 +73,10 @@ through tableau completeness (Theorem 4.34). -/
 #check STLTableau.Section3.ConcreteContextual.branchwiseExpansionLevel
 #check STLTableau.Section3.ConcreteContextual.alphaBranchwiseExpansionLevel
 #check STLTableau.Section3.ConcreteContextual.alphaBranchwiseLevelRank
-#check STLTableau.Section3.ConcreteContextual.alpha_branchwise_freshProvenance
-#check STLTableau.Section3.ConcreteContextual.alpha_branchwise_rank_decrease
-#check STLTableau.Section3.ConcreteContextual.alpha_branchwise_rank_eventually_zero
+#check STLTableau.Section3.ConcreteMixed.literal_freshProvenance
+#check STLTableau.Section3.ConcreteMixed.literal_rank_decrease
+#check STLTableau.Section3.ConcreteMixed.literal_rank_eventually_zero
+#check STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero
 #check STLTableau.Section3.ConcreteContextual.branchwise_of_pExpansion
 #check STLTableau.Section3.ConcreteContextual.satisfied_alphaBranchwise_preserving
 #check STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path
@@ -82,12 +84,6 @@ through tableau completeness (Theorem 4.34). -/
 #check STLTableau.Section3.ConcreteContextual.minimal_closure_mem_branchwise_level
 #check STLTableau.Section3.ConcreteContextual.minimal_closure_mem_fixed_branchwise_rounds
 #check STLTableau.Section3.ConcreteContextual.satisfied_closure_branchwise_path
-open STLTableau.Section3.ConcreteContextual in
-#check all_closures_mem_branchwise_level_at_first_rank_zero
-open STLTableau.Section3.ConcreteContextual in
-#check all_closures_mem_branchwise_level_at_first_orbit_rank_zero
-open STLTableau.Section3.ConcreteContextual in
-#check orbitBranchwiseLevelRank_eq
 
 -- Auxiliary expansion by complete rounds.
 #check STLTableau.Section3.ClosureCatalogue.PExpansion
@@ -107,11 +103,10 @@ open STLTableau.Section3.ConcreteContextual in
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[
-    ``STLTableau.Section3.ConcreteContextual.orbitBranchwiseLevelRank_eq,
-    ``STLTableau.Section3.ConcreteContextual.all_closures_mem_branchwise_level_at_first_orbit_rank_zero,
-    ``STLTableau.Section3.ConcreteContextual.alpha_branchwise_freshProvenance,
-    ``STLTableau.Section3.ConcreteContextual.alpha_branchwise_rank_decrease,
-    ``STLTableau.Section3.ConcreteContextual.alpha_branchwise_rank_eventually_zero,
+    ``STLTableau.Section3.ConcreteMixed.literal_freshProvenance,
+    ``STLTableau.Section3.ConcreteMixed.literal_rank_decrease,
+    ``STLTableau.Section3.ConcreteMixed.literal_rank_eventually_zero,
+    ``STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero,
     ``STLTableau.Section3.ConcreteContextual.branchwise_of_pExpansion,
     ``STLTableau.Section3.ConcreteContextual.satisfied_alphaBranchwise_preserving,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path,

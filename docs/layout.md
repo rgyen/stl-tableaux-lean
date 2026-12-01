@@ -19,3 +19,11 @@ their checking intervals. [Checking intervals](checking-intervals.md)
 
 Add new library modules to the corresponding domain import. Update the
 correspondence guide when theorem numbers or Lean declarations change.
+
+## Archived proof modules
+
+The optional `STLTableauxArchive` library preserves the earlier alpha/orbit
+ranking and common-level proofs in `Closure/`, their dependency checks in
+`Checks/`, and the earlier final-jump reachability predicate in `Automata/`.
+Use `lake build STLTableauxArchive` to check those files separately. The paper
+library and its tests use the literal ranking and standard goal reachability.

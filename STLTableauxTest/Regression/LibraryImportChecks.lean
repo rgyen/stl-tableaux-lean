@@ -13,6 +13,10 @@ example {Var : Type*} (φ : Formula Var) (σ : FiniteSignal Var) (t : σ.Time) :
     σ.Satisfies φ.normalizeForTableau t ↔ σ.Satisfies φ t :=
   Formula.satisfies_normalizeForTableau φ σ t
 
--- Theorem 5.7 and Corollary 5.8 are available through the same import.
+-- Theorem 5.7 and Corollary 5.8 for ordinary goal reachability.
+#check STLTableau.Section4.RawFiniteness.hat_model_checking
+#check STLTableau.Section4.RawFiniteness.hat_robust_model_checking
+
+-- The earlier interface remains available to existing callers.
 #check canonical_model_checking
 #check canonical_robust_model_checking

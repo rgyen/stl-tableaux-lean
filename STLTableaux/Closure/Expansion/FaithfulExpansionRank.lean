@@ -4,7 +4,7 @@ import STLTableaux.Closure.Expansion.ExpansionRankTermination
 
 /-! The auxiliary closure search groups single-predicate steps into rounds
 and ranks unclosed predicates. The revised one-step rank, which
-instead counts newly appearing predicates, is in `BranchwiseRank`. -/
+instead counts newly appearing predicates, is in `RawBranchwiseRank`. -/
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
 namespace ExpansionFamily

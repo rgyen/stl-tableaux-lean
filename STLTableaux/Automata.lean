@@ -127,7 +127,6 @@ import STLTableaux.Automata.Translation.EndPositionReverse
 import STLTableaux.Automata.Translation.EndPositionTranslation
 import STLTableaux.Automata.Translation.FinalClosureSupport
 import STLTableaux.Automata.Translation.FinalEmptyContinuation
-import STLTableaux.Automata.Translation.FinalGoalStep
 import STLTableaux.Automata.Translation.InitialAtomRetention
 import STLTableaux.Automata.Translation.InitialClockSupport
 import STLTableaux.Automata.Translation.InitialRootReturn

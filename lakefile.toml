@@ -23,3 +23,7 @@ globs = ["STLTableaux.*"]
 [[lean_lib]]
 name = "STLTableauxTest"
 globs = ["STLTableauxTest.+"]
+
+[[lean_lib]]
+name = "STLTableauxArchive"
+globs = ["STLTableauxArchive.+"]
