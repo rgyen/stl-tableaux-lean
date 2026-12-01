@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ProjectedFlowWord
+import STLTableauxArchive.Automata.Recognition.ProjectedFlowWord
 import STLTableaux.Automata.Recognition.ForwardVisits
 import STLTableauxArchive.Automata.Translation.LocalClosureGraph
 
