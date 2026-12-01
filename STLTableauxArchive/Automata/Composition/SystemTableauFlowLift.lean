@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SystemTableauPasting
+import STLTableauxArchive.Automata.Composition.SystemTableauPasting
 import STLTableaux.Automata.Recognition.ForwardVisits
 import STLTableaux.Automata.Recognition.ClosedFlowAtoms
 

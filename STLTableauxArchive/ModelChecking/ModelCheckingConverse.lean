@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SystemTableauForwardExecution
+import STLTableauxArchive.Automata.Composition.SystemTableauForwardExecution
 import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
 import STLTableaux.Automata.Translation.EmptyContinuationSupport
 

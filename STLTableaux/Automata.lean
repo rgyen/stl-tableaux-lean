@@ -13,15 +13,6 @@ import STLTableaux.Automata.Composition.SharedParallelConstruction
 import STLTableaux.Automata.Composition.SharedParallelExecution
 import STLTableaux.Automata.Composition.SharedParallelGoalProjection
 import STLTableaux.Automata.Composition.SharedParallelPasting
-import STLTableaux.Automata.Composition.SystemTableauComposition
-import STLTableaux.Automata.Composition.SystemTableauFlowLift
-import STLTableaux.Automata.Composition.SystemTableauForwardExecution
-import STLTableaux.Automata.Composition.SystemTableauJumpLift
-import STLTableaux.Automata.Composition.SystemTableauPasting
-import STLTableaux.Automata.Composition.SystemTableauProjectedCell
-import STLTableaux.Automata.Composition.SystemTableauRunAssembly
-import STLTableaux.Automata.Composition.SystemTableauRunWord
-import STLTableaux.Automata.Composition.SystemTableauSingletonWord
 import STLTableaux.Automata.Execution.AppendObservedFlow
 import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
 import STLTableaux.Automata.Execution.ExecutionObservedLabels
@@ -120,7 +111,6 @@ import STLTableaux.Automata.Recognition.VisitCutSuffix
 import STLTableaux.Automata.Translation.CanonicalTableauCut
 import STLTableaux.Automata.Translation.CanonicalTableauExecution
 import STLTableaux.Automata.Translation.CanonicalTableauForward
-import STLTableaux.Automata.Translation.CanonicalTranslationCorrectness
 import STLTableaux.Automata.Translation.EmptyContinuationSupport
 import STLTableaux.Automata.Translation.EndPositionCorrectness
 import STLTableaux.Automata.Translation.EndPositionReverse

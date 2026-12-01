@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SystemTableauPasting
+import STLTableauxArchive.Automata.Composition.SystemTableauPasting
 
 namespace SystemTableauPastingChecks
 open STLTableau STLTableau.Section3 STLTableau.Section4

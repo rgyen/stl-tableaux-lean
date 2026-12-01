@@ -54,12 +54,14 @@ run_elab do
     ``STLTableau.Section4.Tableau.CanonicalExecution,
     ``STLTableau.Section4.Tableau.CanonicalExecution.GoalInduces,
     ``STLTableau.Section4.Tableau.CanonicalReaches,
-    ``STLTableau.Section4.Finiteness.canonical_translation_correctness,
-    ``STLTableau.Section4.Finiteness.canonical_forward_of_initialFlow,
+    ``STLTableau.Section4.RawFiniteness.ordinary_translation_correctness,
+    ``STLTableau.Section4.RawFiniteness.canonical_translation_correctness,
+    ``STLTableau.Section4.RawFiniteness.canonical_forward_of_initialFlow,
     -- Bounded zero-time jumps
     ``STLTableau.HybridAutomaton.boundedZeroTimeExtension_trajectory_iff,
     ``STLTableau.HybridAutomaton.initialJumpClosure_trajectory_iff,
     -- Theorem 5.7
+    ``STLTableau.Section4.Tableau.hat_extends_of_source_system,
     ``STLTableau.Section4.RawFiniteness.hat_model_checking,
     ``STLTableau.Section4.RawFiniteness.canonical_model_checking,
     ``STLTableau.Section4.RawFiniteness.canonical_negation_goal,

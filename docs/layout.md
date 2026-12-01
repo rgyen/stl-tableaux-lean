@@ -26,7 +26,10 @@ The optional `STLTableauxArchive` library contains the alpha-conversion
 versions of closure completeness and Lemma 4.13, the complete-round and
 orbit rankings, and the orbit proof of C.15 in `Closure/`. Their interface,
 dependency and fixed-order checks are in `Checks/`. The earlier final-jump
-reachability predicate is in `Automata/`. The seven earlier Section 5 model
+reachability predicate is in `Automata/`. The earlier canonical translation
+correctness proof is in `Automata/Translation/`, and the nine system–tableau
+composition modules are in `Automata/Composition/`. Their regression tests
+and the initial post-guard audit are in `Checks/`. The seven earlier Section 5 model
 checking modules are in `ModelChecking/`, with their regression tests in
 `Checks/`. Build the archive with
 `lake build STLTableauxArchive`.
