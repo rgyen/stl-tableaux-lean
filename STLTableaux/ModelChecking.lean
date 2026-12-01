@@ -22,13 +22,6 @@ import STLTableaux.ModelChecking.Preprocessing.Preprocessing
 import STLTableaux.ModelChecking.Preprocessing.RobustNegationNormalization
 import STLTableaux.ModelChecking.Preprocessing.RobustUntilElimination
 import STLTableaux.ModelChecking.Preprocessing.ThresholdPreprocessingMetadata
-import STLTableaux.ModelChecking.Reduction.CanonicalModelChecking
-import STLTableaux.ModelChecking.Reduction.FinalRobustModelChecking
-import STLTableaux.ModelChecking.Reduction.ModelCheckingConverse
-import STLTableaux.ModelChecking.Reduction.ModelCheckingForward
-import STLTableaux.ModelChecking.Reduction.ModelCheckingNegation
-import STLTableaux.ModelChecking.Reduction.RobustModelChecking
-import STLTableaux.ModelChecking.Reduction.SourceTrajectoryGoal
 
 /-! Model checking by reachability (Theorem 5.7) and its robust form
 (Corollary 5.8). -/

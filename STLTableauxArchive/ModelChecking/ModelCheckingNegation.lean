@@ -1,7 +1,7 @@
 import STLTableaux.ModelChecking.Preprocessing.NormalizedViolation
 import STLTableaux.Finiteness.Correctness.NormalizedRootTableau
-import STLTableaux.ModelChecking.Reduction.ModelCheckingForward
-import STLTableaux.ModelChecking.Reduction.ModelCheckingConverse
+import STLTableauxArchive.ModelChecking.ModelCheckingForward
+import STLTableauxArchive.ModelChecking.ModelCheckingConverse
 
 /-! Exact Boolean connections for normalized raw negation. Recognition works
 in the mixed grammar. Product results require the normalized input

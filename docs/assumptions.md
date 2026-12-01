@@ -127,7 +127,7 @@
   interval. At the horizon an ordinary jump can enter only an existing
   final mode whose label holds at the terminal tableau position.
   [Translation correctness](../STLTableaux/Automata/Translation/CanonicalTranslationCorrectness.lean#L48)
-- **Theorem 5.7 and Corollary 5.8.** Both require a finite set covering the
+- **Canonical reduction used in Theorem 5.7 and Corollary 5.8.** Both canonical results require a finite set covering the
   variables of the tableau input and continuous system flows. In each system
   execution reaching the fixed horizon, the end of each flow and the start
   of the next must admit a chain of one to `n` zero-time jumps. Reachability
@@ -137,7 +137,7 @@
   Corollary 5.8 applies the atom conditions to the original formula. The
   no-goal direction requires finite variability for the original formula
   in Theorem 5.7 and for `Formula.robustCounterInput φ ε` in Corollary 5.8.
-  [Model checking](../STLTableaux/ModelChecking/Reduction/CanonicalModelChecking.lean#L148) · [Robust model checking](../STLTableaux/ModelChecking/Reduction/CanonicalModelChecking.lean#L228)
+  [Model checking](../STLTableaux/ModelChecking/Reduction/RawCanonicalModelChecking.lean#L148) · [Robust model checking](../STLTableaux/ModelChecking/Reduction/RawCanonicalModelChecking.lean#L228)
 
 [Theorem and example index](correspondence.md)
 
@@ -253,7 +253,7 @@ The paper sources are unchanged.
 
 ## Canonical Section 5 endpoints on the raw graph
 
-The primary Lemma 5.5, Theorem 5.7 and Corollary 5.8 counterparts are now
+The raw translation and its canonical Boolean and robust reductions are
 `RawFiniteness.canonical_translation_correctness`, `.canonical_model_checking`
 and `.canonical_robust_model_checking`. The same canonical automaton and
 synchronized execution definitions are instantiated with the raw finite
@@ -271,8 +271,9 @@ allocated clocks, or clock-equivalence quotient is introduced.
 The canonical model-checking proofs use raw Section 4 soundness/completeness,
 actual system synchronization, initial jump closure and bounded extension
 trajectory equivalence. They do not call contextual correctness endpoints.
-The older endpoint names and alternative interfaces remain available for
-compatibility; the main correspondence table now selects the raw counterparts.
+The earlier model-checking interfaces require an explicit archive import.
+Theorem 5.7 and Corollary 5.8 use the composed monitor and ordinary goal
+reachability. [Composed-monitor reductions](../STLTableaux/ModelChecking/Reduction/HatModelChecking.lean)
 
 [Raw translation](../STLTableaux/Automata/Translation/RawCanonicalTranslationCorrectness.lean) ·
 [Raw model checking](../STLTableaux/ModelChecking/Reduction/RawCanonicalModelChecking.lean) ·

@@ -1,4 +1,4 @@
-import STLTableaux.ModelChecking.Reduction.ModelCheckingForward
+import STLTableauxArchive.ModelChecking.ModelCheckingForward
 import STLTableaux.Semantics.Partitions.BoundaryPartition
 
 namespace ModelCheckingForwardChecks

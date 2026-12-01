@@ -1,6 +1,6 @@
 import STLTableaux.ModelChecking.Preprocessing.ClosedTableauInput
-import STLTableaux.ModelChecking.Reduction.ModelCheckingConverse
-import STLTableaux.ModelChecking.Reduction.SourceTrajectoryGoal
+import STLTableauxArchive.ModelChecking.ModelCheckingConverse
+import STLTableauxArchive.ModelChecking.SourceTrajectoryGoal
 
 /-! Robustness bounds using `robustCounterInput`, the normalized tableau
 input obtained from the negation of the `ε`-strengthening with non-strict

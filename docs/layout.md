@@ -26,10 +26,16 @@ The optional `STLTableauxArchive` library contains the alpha-conversion
 versions of closure completeness and Lemma 4.13, the complete-round and
 orbit rankings, and the orbit proof of C.15 in `Closure/`. Their interface,
 dependency and fixed-order checks are in `Checks/`. The earlier final-jump
-reachability predicate is in `Automata/`. Build them with
+reachability predicate is in `Automata/`. The seven earlier Section 5 model
+checking modules are in `ModelChecking/`, with their regression tests in
+`Checks/`. Build the archive with
 `lake build STLTableauxArchive`.
 
 The default `import STLTableaux` exports `tnf_exists_of_compatible`, literal
 ranking and closure completeness, and the permutation extending the incoming
 clock assignment in the finite tableau construction.
 [Default import regression](../STLTableauxTest/Regression/ArchivedClosureImportChecks.lean)
+
+Section 5 exports the canonical raw reduction and the composed-monitor results
+`RawFiniteness.hat_model_checking` and `RawFiniteness.hat_robust_model_checking`.
+[Section 5 default import regression](../STLTableauxTest/Regression/LibraryImportChecks.lean)
