@@ -30,6 +30,7 @@ run_elab do
       recognition ++ `SingletonRecognition, execution ++ `ZeroTimeShortcut,
       recognition ++ `ExecutionObservedEndpoint, recognition ++ `ExecutionObservedExtraction,
       recognition ++ `ExecutionObservedJumpBlock, recognition ++ `ExecutionObservedSuffix,
+      recognition ++ `ExecutionTraceGuards, recognition ++ `PathFrameLabels,
       recognition ++ `PartitionJumpBoundary, execution ++ `AppendObservedFlow,
       execution ++ `ExecutionObservedLabels,
       execution ++ `ExecutionTraceAssembly, execution ++ `PrunedZeroTimeShortcut,

@@ -42,7 +42,6 @@ import STLTableaux.Automata.Recognition.ExecutionObservedPath
 import STLTableaux.Automata.Recognition.ExecutionObservedPiece
 import STLTableaux.Automata.Recognition.ExecutionPathTiming
 import STLTableaux.Automata.Recognition.ExecutionSuffixPartition
-import STLTableaux.Automata.Recognition.ExecutionTraceGuards
 import STLTableaux.Automata.Recognition.ForwardHorizon
 import STLTableaux.Automata.Recognition.ForwardTableauEntry
 import STLTableaux.Automata.Recognition.ForwardVisits
@@ -52,7 +51,6 @@ import STLTableaux.Automata.Recognition.IndexedRecognition
 import STLTableaux.Automata.Recognition.NormalizedInputFinalLabelSemantics
 import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
 import STLTableaux.Automata.Recognition.NormalizedInputMarkerPartition
-import STLTableaux.Automata.Recognition.PathFrameLabels
 import STLTableaux.Automata.Recognition.PrelimBoundedPartition
 import STLTableaux.Automata.Recognition.PrelimPartitionConnection
 import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
