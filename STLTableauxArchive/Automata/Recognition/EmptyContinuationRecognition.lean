@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.EmptyContinuationSupport
+import STLTableauxArchive.Automata.Translation.EmptyContinuationSupport
 
 /-! The unfiltered empty-continuation convention preserves recognition.
 Only an optional final empty tableau frame is removed for this language

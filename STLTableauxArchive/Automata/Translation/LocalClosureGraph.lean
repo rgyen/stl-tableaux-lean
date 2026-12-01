@@ -1,5 +1,5 @@
-import STLTableaux.Automata.Translation.FinalEmptyContinuation
-import STLTableaux.Automata.Translation.NormalizedInputTypedCuts
+import STLTableauxArchive.Automata.Translation.FinalEmptyContinuation
+import STLTableauxArchive.Automata.Translation.NormalizedInputTypedCuts
 
 namespace STLTableau.Section4.Finiteness
 open Section3

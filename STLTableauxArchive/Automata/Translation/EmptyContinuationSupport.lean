@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.EndPositionCorrectness
+import STLTableauxArchive.Automata.Translation.EndPositionCorrectness
 
 /-! Trace closure, normalized input support and final continuations for the
 unfiltered tableau. No local contradiction filter is imposed. -/

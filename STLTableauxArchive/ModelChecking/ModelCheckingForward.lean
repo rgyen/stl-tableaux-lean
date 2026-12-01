@@ -1,6 +1,6 @@
 import STLTableauxArchive.Automata.Composition.SystemTableauComposition
 import STLTableauxArchive.Automata.Translation.PrelimStateGoalCorrectness
-import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
+import STLTableauxArchive.Automata.Recognition.EmptyContinuationRecognition
 
 /-! From a goal in the product, derive satisfaction of the tableau input.
 The system projection realizes the whole signal when the product execution

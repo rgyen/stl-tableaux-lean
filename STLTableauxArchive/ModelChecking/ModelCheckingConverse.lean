@@ -1,6 +1,6 @@
 import STLTableauxArchive.Automata.Composition.SystemTableauForwardExecution
-import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
-import STLTableaux.Automata.Translation.EmptyContinuationSupport
+import STLTableauxArchive.Automata.Recognition.EmptyContinuationRecognition
+import STLTableauxArchive.Automata.Translation.EmptyContinuationSupport
 
 /-! Construct actual composed goal-reaching prefixes for checked normalized inputs.
 The SYSTEM witness is full, but the constructed product may stop at an early

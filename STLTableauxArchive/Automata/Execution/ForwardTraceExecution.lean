@@ -1,6 +1,6 @@
 import STLTableaux.Automata.Recognition.ForwardVisits
 import STLTableaux.Automata.Recognition.ProjectedFlowWord
-import STLTableaux.Automata.Execution.ForwardEmptyGoal
+import STLTableauxArchive.Automata.Execution.ForwardEmptyGoal
 
 namespace STLTableau.Section4.Tableau
 open Section3

@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.EndPositionCorrectness
+import STLTableauxArchive.Automata.Translation.EndPositionCorrectness
 import STLTableaux.Automata.Recognition.ForwardWellBehaved
 import STLTableaux.Finiteness.Inventory.RootFormulaInventory
 import Mathlib.Topology.Order.OrderClosed
@@ -8,11 +8,11 @@ import STLTableaux.Finiteness.Inventory.RootSlotPalette
 import STLTableaux.Automata.Translation.InitialTerminalSupport
 import STLTableaux.Finiteness.ClockAllocation.SelectedNextAnnotations
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchNormalization
-import STLTableaux.Automata.Translation.LocalClosureGraph
+import STLTableauxArchive.Automata.Translation.LocalClosureGraph
 import STLTableauxArchive.Automata.Translation.FinalClosureSupport
 import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
 import STLTableaux.Finiteness.Derivation.DerivationRelation
-import STLTableaux.Automata.Recognition.EarlyGoalPrefix
+import STLTableauxArchive.Automata.Recognition.EarlyGoalPrefix
 import STLTableaux.Automata.Execution.AppendObservedFlow
 
 /-! A recognized signal for which `typedAutomaton` cannot reach a goal. -/

@@ -5,6 +5,13 @@ import STLTableauxArchive.Automata.Translation.PrelimStateGoalForward
 namespace SynchronizationPrefixAudit
 open STLTableau STLTableau.Section4 STLTableau.Section4.Finiteness
 
+def X : Set Unit := Set.univ
+noncomputable abbrev U := withEmptyContinuation (Clock := Nat) X root
+
+theorem ready : U.TranslationReady :=
+  withEmptyContinuation_ready X root
+    (finiteRootTableau_translationReady X (Set.toFinite _) root.val (fun _ _ => trivial))
+
 /-- Both individual components really have the required witnesses. -/
 theorem monitor_goal_exists :
     ∃ aug, U.TypedProjectsTo aug σ ∧

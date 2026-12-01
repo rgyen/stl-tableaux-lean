@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Composition.SystemTableauJumpLift
-import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
+import STLTableauxArchive.Automata.Recognition.EmptyContinuationRecognition
 import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
 
 /-! A positive-time SYSTEM reset synchronizes with an actual finite-tableau

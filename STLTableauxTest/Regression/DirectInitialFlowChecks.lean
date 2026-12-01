@@ -1,5 +1,6 @@
 import STLTableaux.Automata.Execution.FlowSignalContinuity
-import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
+import STLTableaux.Finiteness.Correctness.RawFiniteTableau
+import STLTableaux.Automata.Translation.HatAutomaton
 import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
 
 /-! The system starts directly from x=0 with x(t)=t and has no jumps.
@@ -7,7 +8,7 @@ The atomic predicate x≤0 holds only on the initial singleton. The property
 automaton can leave that singleton without resetting shared real values. -/
 namespace DirectInitialFlowChecks
 open STLTableau STLTableau.HybridAutomaton
-open STLTableau.Section4 STLTableau.Section4.Finiteness
+open STLTableau.Section4
 
 def H : HybridAutomaton Unit Unit Unit where
   modes_finite := inferInstance
@@ -86,10 +87,6 @@ theorem continuous_flows : H.ContinuousFlows := by
 
 def p : AtomicProposition Unit := ⟨1, fun _ => (), fun v => -v 0, .ge⟩
 def root : Formula.NormalizedInput Unit := ⟨.atom p, .atom p⟩
-noncomputable def T := withEmptyContinuation (Clock := Nat) Set.univ root
-theorem ready : (inputTableau (Clock := Nat) Set.univ root).TranslationReady :=
-  finiteRootTableau_translationReady Set.univ Set.finite_univ root.val (by simp)
-
 theorem functions_continuous : ∀ a,
     Formula.IsSubformula (.atom a) root.val → Continuous a.function := by
   intro a sub
@@ -127,49 +124,42 @@ theorem stable : σ.StablePartition root.val P := by
     simp [IntervalPartition.markedBoundaryPiece, MarkedInterval.carrier_eq, bs, ms] at hu hv <;>
     grind
 
-theorem recognized : T.recognizes JudgementTableau.labels_finite σ P := by
-  apply (emptyContinuation_recognizes_iff (Clock := Nat) Set.univ root σ P).2
-  apply (inputTableau_recognizes_iff Set.univ root σ P stable).2
-  exact (p_iff_zero _).2 rfl
+theorem raw_recognized :
+    (RawFiniteness.finiteTableau (Clock := Nat) Set.univ root.val).recognizes
+      Generated.labels_finite σ P :=
+  (RawFiniteness.finiteTableau_recognizes_normalized_input Set.univ root σ P stable).2
+    ((p_iff_zero _).2 rfl)
 
-/-- In the actual finite graph, each valid closed early final singleton
-can exit to the empty continuation with all shared real coordinates fixed.
-This does not assert that arbitrary automaton jumps preserve real values. -/
-theorem singleton_jump_preserves_real
-    (a : (T.prelimAutomaton (withEmptyContinuation_ready _ _ ready) 1).State)
-    (hf : a.val.1.val ∈ (inputTableau (Clock := Nat) Set.univ root).final)
-    (hne : a.val.1.val ≠ emptyMode)
-    (ht : a.val.2 (.inl T.globalClock) < 1) (closed : a.val.2 T.bit = 1) :
-    ∃ b, (T.prelimAutomaton (withEmptyContinuation_ready _ _ ready) 1).DiscreteStep a b ∧
-      b.val.1.val = emptyMode ∧
-      ∀ x : T.realVariables, b.val.2 (.inl (.inl x)) = a.val.2 (.inl (.inl x)) := by
-  let v : T.TypedVar → ℝ := fun x => match x with
-    | .inl y => a.val.2 (.inl y)
-    | .inr _ => 0
-  let q : T.states := ⟨emptyMode, Or.inl rfl⟩
-  have hem : T.label q.val = ∅ := empty_label Set.univ root
-  have inv : (q, v) ∈ (T.prelimAutomaton (withEmptyContinuation_ready _ _ ready) 1).invariant := by
-    refine ⟨Or.inl rfl, fun _ => ht.le, ?_, ?_⟩
-    · intro p hp; rw [hem] at hp; exact hp.elim
-    · intro m hm; rw [hem] at hm; exact hm.elim
-  let b := (⟨(q, v), inv⟩ : (T.prelimAutomaton (withEmptyContinuation_ready _ _ ready) 1).State)
+section Hat
+variable {Clock Var State : Type*} {T : Tableau Clock Var State}
+variable {h : T.TranslationReady} {τ : ℝ}
+
+/-- Every zero-residence jump preserves each shared real coordinate. -/
+theorem hat_singleton_jump_preserves_real {a b : (T.hatAutomaton h τ).State}
+    (jump : (T.hatAutomaton h τ).DiscreteStep a b) (dwell : a.val.2 T.hatDwell = 0)
+    (x : T.realVariables) : T.hatOld b.val.2 (.inl x) = T.hatOld a.val.2 (.inl x) := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, keep⟩ := jump
+  exact keep dwell x
+
+/-- An early closed final singleton can commit to the waiting mode at its observed value. -/
+theorem hat_final_singleton_can_commit (a : (T.hatAutomaton h τ).State) (q : T.states)
+    (source : a.val.1 = T.hatObserve q true) (final : q ∈ T.goalModes)
+    (early : T.hatOld a.val.2 T.globalClock < τ) (dwell : a.val.2 T.hatDwell = 0) :
+    ∃ b : (T.hatAutomaton h τ).State, (T.hatAutomaton h τ).DiscreteStep a b ∧
+      b.val.1 = T.hatWait ∧
+      ∀ x : T.realVariables, T.hatOld b.val.2 (.inl x) = T.hatOld a.val.2 (.inl x) := by
+  let b : (T.hatAutomaton h τ).State :=
+    ⟨(T.hatWait, a.val.2), a.property.1, a.property.2.1, trivial⟩
   refine ⟨b, ?_, rfl, fun _ => rfl⟩
-  let edge := (a.val.1, emptyIncoming (Clock := Nat), q)
-  have he : edge ∈ (T.prelimAutomaton (withEmptyContinuation_ready _ _ ready) 1).edge :=
-    final_empty_edge Set.univ root _ hf hne
-  refine ⟨⟨edge, he⟩, rfl, rfl, rfl, rfl, ?_, ?_, rfl, rfl,
-    ?_, fun _ => ⟨closed, rfl⟩, ?_⟩
-  · intro g hg; exact hg.elim
-  · intro c; rfl
-  · change Section3.Local.terminal ∈ T.label q.val → _
-    rw [hem]
-    simp
-  · intro _ p hp; exact a.property.2.2.1 p hp
+  exact ⟨⟨(T.hatObserve q true, .commit, T.hatWait), final⟩,
+    source.symm, rfl, source, rfl, ⟨early, dwell⟩, rfl, dwell, rfl, fun _ _ => rfl⟩
+
+end Hat
 
 run_elab do
   for name in #[``full, ``initial_equals_first_curve, ``continuous_flows,
-      ``wellBehaved_system, ``signal_regularity_is_derived, ``recognized,
-      ``singleton_jump_preserves_real] do
+      ``wellBehaved_system, ``signal_regularity_is_derived, ``raw_recognized,
+      ``hat_singleton_jump_preserves_real, ``hat_final_singleton_can_commit] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name}: unexpected axiom {ax}"

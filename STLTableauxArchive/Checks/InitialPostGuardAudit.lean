@@ -1,7 +1,7 @@
 import STLTableauxArchive.Automata.Composition.SystemTableauComposition
 import STLTableauxArchive.Automata.Translation.InitialAtomRetention
 import STLTableaux.Automata.Execution.WellBehaved
-import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
+import STLTableauxArchive.Automata.Recognition.EmptyContinuationRecognition
 import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
 
 /-! Regression for the initial post-atom guard on an actual finite tableau.

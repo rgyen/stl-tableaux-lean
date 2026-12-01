@@ -30,7 +30,10 @@ reachability predicate is in `Automata/`. The earlier canonical translation
 correctness proof, final-closure and initial-state lemmas, and preliminary
 forward and state-goal proofs are in `Automata/Translation/`. The nine system–tableau
 composition modules are in `Automata/Composition/`. Their regression tests
-and the initial post-guard audit are in `Checks/`. The seven earlier Section 5 model
+and the initial post-guard audit are in `Checks/`. The empty-continuation and
+local-closure constructions and their end-position proofs are in `Automata/Translation/`,
+with their recognition and forward-execution proofs in `Automata/Recognition/`
+and `Automata/Execution/`. The seven earlier Section 5 model
 checking modules are in `ModelChecking/`, with their regression tests in
 `Checks/`. Build the archive with
 `lake build STLTableauxArchive`.

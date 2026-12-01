@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.EmptyContinuationSupport
+import STLTableauxArchive.Automata.Translation.EmptyContinuationSupport
 
 /-! Unclocked atomic predicates in the current part cannot be removed by structural normalization or
 resolution. In particular, translating an atomic input really constrains

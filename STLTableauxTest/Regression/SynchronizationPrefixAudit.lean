@@ -1,7 +1,7 @@
 import STLTableaux.Automata.Execution.FlowConcatenation
-import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
+import STLTableaux.Automata.Recognition.ForwardWellBehaved
 import STLTableaux.Semantics.Partitions.BoundaryPartition
-import STLTableaux.ModelChecking.Preprocessing.NormalizedInput
+import STLTableaux.Syntax.InputSyntax
 import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
 import Mathlib.Topology.Algebra.Polynomial
 
@@ -10,7 +10,6 @@ rules it out over the full horizon. The zero signal yields a full system
 trajectory and reaches a goal before the horizon. -/
 namespace SynchronizationPrefixAudit
 open STLTableau STLTableau.Section4
-open STLTableau.Section4.Finiteness
 
 def H : HybridAutomaton Unit Unit Unit where
   modes_finite := inferInstance
@@ -26,13 +25,6 @@ noncomputable def I : BoundedTimeInterval := ⟨1, 3 / 2, by norm_num, by norm_n
 def atom : AtomicProposition Unit := ⟨1, fun _ => (), fun v => v 0 - 1, .ge⟩
 noncomputable def root : Formula.NormalizedInput Unit :=
   ⟨.eventually I (.atom atom), .eventually I (.atom atom)⟩
-def X : Set Unit := Set.univ
-noncomputable abbrev U := withEmptyContinuation (Clock := Nat) X root
-
-theorem ready : U.TranslationReady :=
-  withEmptyContinuation_ready X root
-    (finiteRootTableau_translationReady X (Set.toFinite _) root.val (fun _ _ => trivial))
-
 noncomputable def σ : FiniteSignal Unit :=
   ⟨2, by norm_num, fun t _ => max 0 (2 * t.val - 1)⟩
 

@@ -12,10 +12,18 @@ run_elab do
       throwError "Production imports an archived module: {mod}"
   let composition := `STLTableaux.Automata.Composition
   let translation := `STLTableaux.Automata.Translation
+  let recognition := `STLTableaux.Automata.Recognition
+  let execution := `STLTableaux.Automata.Execution
   for mod in #[translation ++ `CanonicalTranslationCorrectness, translation ++ `FinalClosureSupport,
       translation ++ `InitialAtomRetention, translation ++ `InitialRootReturn,
       translation ++ `PrelimForward, translation ++ `PrelimStateGoalCorrectness,
       translation ++ `PrelimStateGoalForward, translation ++ `PrelimStateGoalReverse,
+      translation ++ `EmptyContinuationSupport, translation ++ `EndPositionCorrectness,
+      translation ++ `EndPositionReverse, translation ++ `FinalEmptyContinuation,
+      translation ++ `LocalClosureGraph, translation ++ `NormalizedInputTypedCuts,
+      recognition ++ `EarlyGoalPrefix, recognition ++ `EmptyContinuationRecognition,
+      recognition ++ `LocalClosureRecognition, recognition ++ `EndPositionPrefix,
+      execution ++ `ForwardEmptyGoal, execution ++ `ForwardTraceExecution,
       composition ++ `SystemTableauComposition, composition ++ `SystemTableauPasting,
       composition ++ `SystemTableauFlowLift, composition ++ `SystemTableauJumpLift,
       composition ++ `SystemTableauProjectedCell, composition ++ `SystemTableauRunWord,

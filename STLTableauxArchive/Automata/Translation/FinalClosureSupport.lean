@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.LocalClosureGraph
+import STLTableauxArchive.Automata.Translation.LocalClosureGraph
 import STLTableaux.Finiteness.Derivation.EmptyStateCompletion
 
 namespace STLTableau.Section4.Finiteness

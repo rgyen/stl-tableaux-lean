@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.LocalClosureRecognition
+import STLTableauxArchive.Automata.Recognition.LocalClosureRecognition
 
 namespace STLTableau.Section4.Finiteness
 open Section3
