@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Expansion.FaithfulExpansionRank
+import STLTableauxArchive.Closure.FaithfulExpansionRank
 
 /-! An auxiliary proof of closure completeness by complete expansion rounds.
 Choose a satisfied form at rank zero, then a minimal closed extension below it. -/

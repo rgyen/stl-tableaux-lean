@@ -1,7 +1,8 @@
+import STLTableauxArchive.Closure.AlphaBranchwiseExpansion
 import STLTableaux.Closure.Expansion.BranchwiseUnion
 import STLTableaux.Closure.Expansion.BranchwiseRuleShape
-import STLTableaux.Closure.Expansion.FiniteClockPalette
-import STLTableaux.Closure.Expansion.FiniteClockFormInventory
+import STLTableauxArchive.Closure.FiniteClockPalette
+import STLTableauxArchive.Closure.FiniteClockFormInventory
 import STLTableaux.Finiteness.ClockAllocation.SupportedClockPermutations
 import STLTableaux.Finiteness.Derivation.NormalizationSupport
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchNormalization

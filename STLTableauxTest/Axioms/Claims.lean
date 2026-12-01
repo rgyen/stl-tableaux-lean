@@ -19,16 +19,14 @@ run_elab do
     ``STLTableau.UnboundedClocked.rule_complete_preserving,
     -- Expansion levels and termination
     ``STLTableau.Section3.ClosureCatalogue.BranchwisePExpansion,
-    ``STLTableau.Section3.ConcreteContextual.AlphaBranchwisePExpansion,
-    ``STLTableau.Section3.ConcreteContextual.alphaBranchwiseExpansionLevel,
     ``STLTableau.Section3.ConcreteMixed.literal_freshProvenance,
     ``STLTableau.Section3.ConcreteMixed.literal_rank_decrease,
     ``STLTableau.Section3.ConcreteMixed.literal_rank_eventually_zero,
     ``STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero,
     -- Theorems 4.14 and 4.22
+    ``STLTableau.Section3.ConcreteMixed.minimal_closure_holds_of_atomicProjection,
+    ``STLTableau.Section3.RawClosure.satisfied_closure_exists_via_rank_zero,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_holds_of_atomicProjection,
-    ``STLTableau.Section3.ConcreteContextual.satisfied_alphaBranchwise_preserving,
-    ``STLTableau.Section3.ConcreteContextual.satisfied_closure_branchwise_path,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_numeric,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path,
     -- Theorems 4.32 and 4.34

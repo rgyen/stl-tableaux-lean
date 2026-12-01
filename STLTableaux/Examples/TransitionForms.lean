@@ -3,7 +3,7 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
-import STLTableaux.Closure.Expansion.FaithfulLevelRankBounds
+import STLTableaux.Closure.Expansion.RuleSourceComplexity
 import STLTableaux.Examples.UpperAlwaysClosure
 
 /-! Transition form (Example 4.2), syntactic subsumption (Example 4.4),

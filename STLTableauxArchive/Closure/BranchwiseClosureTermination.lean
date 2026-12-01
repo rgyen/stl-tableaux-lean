@@ -1,7 +1,8 @@
+import STLTableauxArchive.Closure.BranchwiseRounds
 import STLTableaux.Closure.Expansion.BranchwiseClosure
 import STLTableaux.Closure.Expansion.BranchwisePotential
 import STLTableauxArchive.Closure.BranchwiseRankOrbit
-import STLTableaux.Closure.Expansion.FaithfulLevelRankBounds
+import STLTableauxArchive.Closure.FaithfulLevelRankBounds
 
 /-! Lemma C.15 via an explicit open-predicate potential. Literal guided
 search has a uniform bound given by the source, without prefix orbits or

@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Normalization.ClosureCompatibility
+import STLTableauxArchive.Closure.ClosureCompatibility
 
 /-! Transport of literal subsumption through capture-free renaming of inherited
 next binders. The current source predicate and reset valuation are unchanged. -/

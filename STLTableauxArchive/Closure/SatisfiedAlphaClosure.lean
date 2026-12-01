@@ -1,5 +1,5 @@
-import STLTableaux.Closure.Normalization.ClosureAlphaNext
-import STLTableaux.Tableau.Stability.ClosureStability
+import STLTableauxArchive.Closure.ClosureAlphaNext
+import STLTableauxArchive.Closure.ClosureStability
 
 /-! Iteration of genuine minimal expansions with capture-free source
 representatives. A path records actual next-binder permutations, so the

@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Expansion.FixedExpansionOrder
+import STLTableauxArchive.Closure.FixedExpansionOrder
 
 open STLTableau (Formula AtomicProposition ClockResetSet)
 open STLTableau.Section3

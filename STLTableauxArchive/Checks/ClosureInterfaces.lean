@@ -1,0 +1,45 @@
+import STLTableauxArchive.Closure.AlphaTNFExistence
+import STLTableauxArchive.Closure.BranchwiseRounds
+import STLTableauxArchive.Closure.ClosureCompletenessViaLevels
+import STLTableauxArchive.Closure.SatisfiedAlphaClosure
+
+/-! Interface and axiom checks for the archived closure constructions. -/
+run_elab do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for name in #[
+    ``STLTableau.Section3.ExpansionFamily.familyRank_attained,
+    ``STLTableau.Section3.ExpansionFamily.familyRank_zero_iff_closed,
+    ``STLTableau.AlphaBranchRepresentation.closure_preservesCurrentStability,
+    ``STLTableau.AlphaBranchRepresentation.rank_alphaNext,
+    ``STLTableau.AlphaBranchRepresentation.ruleClosed_alphaNext_iff,
+    ``STLTableau.AlphaBranchRepresentation.satisfied_alphaClosure_exists,
+    ``STLTableau.AlphaBranchRepresentation.satisfied_pExpansion_of_rule_complete_up_to_alpha,
+    ``STLTableau.ConcreteRule.branch_current_subformula,
+    ``STLTableau.ConcreteRule.compatible_branch_preserving_current,
+    ``STLTableau.Section3.ClosureCatalogue.expansionLevel,
+    ``STLTableau.Section3.ConcreteContextual.AlphaBranchwisePExpansion,
+    ``STLTableau.Section3.ConcreteContextual.alphaBranchwiseExpansionLevel,
+    ``STLTableau.Section3.ConcreteContextual.alphaBranchwiseLevelRank,
+    ``STLTableau.Section3.ConcreteContextual.alphaExpansionLevel,
+    ``STLTableau.Section3.ConcreteContextual.alphaLevelRank,
+    ``STLTableau.Section3.ConcreteContextual.alpha_level_rank_decrease,
+    ``STLTableau.Section3.ConcreteContextual.alpha_level_rank_eventually_zero,
+    ``STLTableau.Section3.ConcreteContextual.alpha_level_satisfied,
+    ``STLTableau.Section3.ConcreteContextual.alpha_level_source,
+    ``STLTableau.Section3.ConcreteContextual.literalLevelRank,
+    ``STLTableau.Section3.ConcreteContextual.literal_level_rank_decrease,
+    ``STLTableau.Section3.ConcreteContextual.literal_level_rank_eventually_zero,
+    ``STLTableau.Section3.ConcreteContextual.minimal_closure_expansion_sequence,
+    ``STLTableau.Section3.ConcreteContextual.minimal_closure_mem_branchwise_level,
+    ``STLTableau.Section3.ConcreteContextual.minimal_closure_mem_expansion_level,
+    ``STLTableau.Section3.ConcreteContextual.minimal_closure_mem_fixed_branchwise_rounds,
+    ``STLTableau.Section3.ConcreteContextual.satisfied_alphaBranchwise_preserving,
+    ``STLTableau.Section3.ConcreteContextual.satisfied_closure_branchwise_path,
+    ``STLTableau.Section3.ConcreteContextual.satisfied_closure_exists_via_rounds,
+    ``STLTableau.Section3.ConcreteContextual.satisfied_closure_via_expansion_levels,
+    ``STLTableau.Section3.ConcreteContextual.satisfied_pExpansion_preserving,
+    ``STLTableau.Section3.GeneralClosure.satisfied_closure_exists_up_to_next_alpha,
+    ``STLTableau.Section3.TransitionForm.tnf_exists_up_to_alpha] do
+    for ax in ← Lean.collectAxioms name do
+      unless allowed.contains ax do
+        throwError "{name} depends on an unapproved axiom: {ax}"

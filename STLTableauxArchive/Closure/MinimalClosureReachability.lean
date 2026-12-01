@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Expansion.FaithfulExpansionRank
+import STLTableauxArchive.Closure.FaithfulExpansionRank
 
 /-! Reachability of minimal closures by complete expansion rounds. The
 search stays below a given closure and uses its fixed clock names. -/

@@ -1,5 +1,5 @@
-import STLTableaux.Closure.Expansion.FaithfulLevelRankBounds
-import STLTableaux.Closure.Expansion.FaithfulExpansionLevels
+import STLTableauxArchive.Closure.FaithfulLevelRankBounds
+import STLTableauxArchive.Closure.FaithfulExpansionLevels
 
 /-! The exact all-enumerations expansion family has `↑↓` predicate
 complexities even when its clock-name representatives form an infinite set. -/
