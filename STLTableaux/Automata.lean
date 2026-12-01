@@ -115,11 +115,8 @@ import STLTableaux.Automata.Translation.EmptyContinuationSupport
 import STLTableaux.Automata.Translation.EndPositionCorrectness
 import STLTableaux.Automata.Translation.EndPositionReverse
 import STLTableaux.Automata.Translation.EndPositionTranslation
-import STLTableaux.Automata.Translation.FinalClosureSupport
 import STLTableaux.Automata.Translation.FinalEmptyContinuation
-import STLTableaux.Automata.Translation.InitialAtomRetention
 import STLTableaux.Automata.Translation.InitialClockSupport
-import STLTableaux.Automata.Translation.InitialRootReturn
 import STLTableaux.Automata.Translation.InitialTerminalSupport
 import STLTableaux.Automata.Translation.LocalClosureGraph
 import STLTableaux.Automata.Translation.FiniteTableauTranslationSupport
@@ -127,11 +124,7 @@ import STLTableaux.Automata.Translation.NormalizedInputTranslation
 import STLTableaux.Automata.Translation.NormalizedInputReachability
 import STLTableaux.Automata.Translation.NormalizedInputTypedCuts
 import STLTableaux.Automata.Translation.PrelimEntryTimes
-import STLTableaux.Automata.Translation.PrelimForward
 import STLTableaux.Automata.Translation.PrelimStateGoal
-import STLTableaux.Automata.Translation.PrelimStateGoalCorrectness
-import STLTableaux.Automata.Translation.PrelimStateGoalForward
-import STLTableaux.Automata.Translation.PrelimStateGoalReverse
 import STLTableaux.Automata.Translation.PrelimTableauAutomata
 import STLTableaux.Automata.Translation.RootAutomata
 import STLTableaux.Automata.Translation.TableauAutomata

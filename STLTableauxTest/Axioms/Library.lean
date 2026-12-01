@@ -11,7 +11,11 @@ run_elab do
     if (`STLTableauxArchive).isPrefixOf mod then
       throwError "Production imports an archived module: {mod}"
   let composition := `STLTableaux.Automata.Composition
-  for mod in #[`STLTableaux.Automata.Translation.CanonicalTranslationCorrectness,
+  let translation := `STLTableaux.Automata.Translation
+  for mod in #[translation ++ `CanonicalTranslationCorrectness, translation ++ `FinalClosureSupport,
+      translation ++ `InitialAtomRetention, translation ++ `InitialRootReturn,
+      translation ++ `PrelimForward, translation ++ `PrelimStateGoalCorrectness,
+      translation ++ `PrelimStateGoalForward, translation ++ `PrelimStateGoalReverse,
       composition ++ `SystemTableauComposition, composition ++ `SystemTableauPasting,
       composition ++ `SystemTableauFlowLift, composition ++ `SystemTableauJumpLift,
       composition ++ `SystemTableauProjectedCell, composition ++ `SystemTableauRunWord,

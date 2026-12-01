@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.PrelimStateGoalCorrectness
+import STLTableaux.Automata.Execution.FlowSignalContinuity
 import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
 import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
 
@@ -132,19 +132,6 @@ theorem recognized : T.recognizes JudgementTableau.labels_finite σ P := by
   apply (inputTableau_recognizes_iff Set.univ root σ P stable).2
   exact (p_iff_zero _).2 rfl
 
-/-- The full finite-tableau forward theorem is applied without supplying
-an independent whole-signal right-continuity premise. -/
-theorem actual_forward :
-    ∃ aug, T.TypedProjectsTo aug σ ∧
-      (T.prelimAutomaton (withEmptyContinuation_ready _ _ ready) 1).PrelimReachesState aug
-        (T.prelimGoal (withEmptyContinuation_ready _ _ ready) 1) := by
-  apply prelim_stateGoal_forward_of_continuousInitialFlow (Clock := Nat)
-    Set.univ root Set.finite_univ (by simp) _ σ direct full starts_with_flow
-    continuous_flows functions_continuous P recognized
-  intro a sub
-  cases sub
-  rfl
-
 /-- In the actual finite graph, each valid closed early final singleton
 can exit to the empty continuation with all shared real coordinates fixed.
 This does not assert that arbitrary automaton jumps preserve real values. -/
@@ -182,7 +169,7 @@ theorem singleton_jump_preserves_real
 run_elab do
   for name in #[``full, ``initial_equals_first_curve, ``continuous_flows,
       ``wellBehaved_system, ``signal_regularity_is_derived, ``recognized,
-      ``actual_forward, ``singleton_jump_preserves_real] do
+      ``singleton_jump_preserves_real] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name}: unexpected axiom {ax}"

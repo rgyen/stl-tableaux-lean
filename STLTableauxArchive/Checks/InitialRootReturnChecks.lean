@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.InitialRootReturn
+import STLTableauxArchive.Automata.Translation.InitialRootReturn
 
 open STLTableau
 

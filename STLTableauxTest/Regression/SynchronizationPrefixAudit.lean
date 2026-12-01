@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.PrelimStateGoalCorrectness
+import STLTableaux.Automata.Execution.FlowConcatenation
 import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
 import STLTableaux.Semantics.Partitions.BoundaryPartition
 import STLTableaux.ModelChecking.Preprocessing.NormalizedInput
@@ -223,25 +223,13 @@ theorem stable : σ.StablePartition root.val P := by
 
 theorem finite_variability : σ.HasFiniteVariability root.val := ⟨P, stable⟩
 
-/-- Both individual components really have the required witnesses. -/
-theorem monitor_goal_exists :
-    ∃ aug, U.TypedProjectsTo aug σ ∧
-      (U.prelimAutomaton ready σ.horizon).PrelimReachesState aug
-        (U.prelimGoal ready σ.horizon) := by
-  have recognized : U.recognizes JudgementTableau.labels_finite σ P :=
-    (emptyContinuation_recognizes_iff X root σ P).mpr
-      ((inputTableau_recognizes_iff X root σ P stable).mpr root_true)
-  apply empty_prelim_stateGoal_forward X root ready σ signal_wellBehaved _ P recognized
-  intro a sub
-  exact atom_subformula sub ▸ rfl
-
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[``system_prefix, ``not_system_trajectory, ``prefix_not_trajectory,
       ``not_extended_system_trajectory, ``full_signal_with_early_goal,
       ``all_flows_continuous, ``flows_add,
       ``atomic_function_continuous, ``signal_wellBehaved, ``root_true,
-      ``finite_variability, ``monitor_goal_exists] do
+      ``finite_variability] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do throwError "{name} uses unexpected axiom {ax}"
 

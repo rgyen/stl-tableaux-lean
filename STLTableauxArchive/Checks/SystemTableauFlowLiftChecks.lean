@@ -1,7 +1,7 @@
 import STLTableauxArchive.Automata.Composition.SystemTableauFlowLift
 import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
 import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
-import STLTableaux.Automata.Translation.InitialAtomRetention
+import STLTableauxArchive.Automata.Translation.InitialAtomRetention
 
 /-! A recognizing run of the finite tableau supplies the atomic label for a
 product flow. The one-flow product execution covers the whole signal,

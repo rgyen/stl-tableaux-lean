@@ -1,5 +1,5 @@
-import STLTableaux.Automata.Translation.PrelimForward
-import STLTableaux.Automata.Translation.PrelimStateGoalForward
+import STLTableauxArchive.Automata.Translation.PrelimForward
+import STLTableauxArchive.Automata.Translation.PrelimStateGoalForward
 import STLTableaux.Automata.Translation.EndPositionTranslation
 import STLTableaux.Automata.Translation.LocalClosureGraph
 import STLTableaux.Automata.Recognition.ForwardWellBehaved

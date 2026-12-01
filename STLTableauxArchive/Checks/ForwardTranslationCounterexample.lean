@@ -9,7 +9,7 @@ import STLTableaux.Automata.Translation.InitialTerminalSupport
 import STLTableaux.Finiteness.ClockAllocation.SelectedNextAnnotations
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchNormalization
 import STLTableaux.Automata.Translation.LocalClosureGraph
-import STLTableaux.Automata.Translation.FinalClosureSupport
+import STLTableauxArchive.Automata.Translation.FinalClosureSupport
 import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
 import STLTableaux.Finiteness.Derivation.DerivationRelation
 import STLTableaux.Automata.Recognition.EarlyGoalPrefix
