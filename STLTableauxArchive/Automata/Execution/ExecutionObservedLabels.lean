@@ -1,7 +1,7 @@
 import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
 import STLTableaux.Automata.Recognition.ExecutionObservedAtoms
 import STLTableaux.Automata.Recognition.PathFrameLabels
-import STLTableaux.Automata.Recognition.ExecutionObservedEndpoint
+import STLTableauxArchive.Automata.Recognition.ExecutionObservedEndpoint
 import STLTableaux.Semantics.Partitions.PartitionDurationAlignment
 import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
 import STLTableaux.Automata.Recognition.ExecutionIntervalAssignment

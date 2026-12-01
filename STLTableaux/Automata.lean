@@ -15,7 +15,6 @@ import STLTableaux.Automata.Composition.SharedParallelGoalProjection
 import STLTableaux.Automata.Composition.SharedParallelPasting
 import STLTableaux.Automata.Execution.AppendObservedFlow
 import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
-import STLTableaux.Automata.Execution.ExecutionObservedLabels
 import STLTableaux.Automata.Execution.ExecutionProjection
 import STLTableaux.Automata.Execution.ExecutionTimeRefinement
 import STLTableaux.Automata.Execution.FlowConcatenation
@@ -40,12 +39,8 @@ import STLTableaux.Automata.Recognition.ExecutionInducedPartitionReview
 import STLTableaux.Automata.Recognition.ExecutionIntervalAssignment
 import STLTableaux.Automata.Recognition.ExecutionObservation
 import STLTableaux.Automata.Recognition.ExecutionObservedAtoms
-import STLTableaux.Automata.Recognition.ExecutionObservedEndpoint
-import STLTableaux.Automata.Recognition.ExecutionObservedExtraction
-import STLTableaux.Automata.Recognition.ExecutionObservedJumpBlock
 import STLTableaux.Automata.Recognition.ExecutionObservedPath
 import STLTableaux.Automata.Recognition.ExecutionObservedPiece
-import STLTableaux.Automata.Recognition.ExecutionObservedSuffix
 import STLTableaux.Automata.Recognition.ExecutionPathTiming
 import STLTableaux.Automata.Recognition.ExecutionSuffixPartition
 import STLTableaux.Automata.Recognition.ExecutionTraceGuards

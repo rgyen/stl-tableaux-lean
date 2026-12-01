@@ -2,7 +2,7 @@ import STLTableaux.Finiteness.Correctness.FiniteRootTableau
 import STLTableaux.Automata.Recognition.TableauDiscreteCorrespondence
 import STLTableaux.Automata.Recognition.TableauExecutionTime
 import STLTableaux.Automata.Execution.TerminalPruning
-import STLTableaux.Automata.Recognition.ExecutionObservedExtraction
+import STLTableauxArchive.Automata.Recognition.ExecutionObservedExtraction
 import STLTableaux.Automata.Recognition.ExecutionInducedPartitionReview
 
 /-! Eliminate an initial zero-time prefix by selecting an already admissible

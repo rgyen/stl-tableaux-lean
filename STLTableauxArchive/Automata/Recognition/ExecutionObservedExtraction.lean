@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionObservedSuffix
+import STLTableauxArchive.Automata.Recognition.ExecutionObservedSuffix
 
 /-! Extraction over the actual finite execution, retaining actual jump edges,
 residence times and observations together. Reflexive semantic-state steps in

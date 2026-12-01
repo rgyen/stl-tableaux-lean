@@ -1,7 +1,7 @@
 import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
 import STLTableaux.Automata.Recognition.ExecutionTraceGuards
-import STLTableaux.Automata.Recognition.ExecutionObservedExtraction
-import STLTableaux.Automata.Execution.ExecutionObservedLabels
+import STLTableauxArchive.Automata.Recognition.ExecutionObservedExtraction
+import STLTableauxArchive.Automata.Execution.ExecutionObservedLabels
 
 /-! Assemble the clock calculation and local labels on the same path.
 No alternate accepting path or external clock schedule is chosen. The execution
