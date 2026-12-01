@@ -1,5 +1,6 @@
 import STLTableaux.Automata.Translation.NormalizedInputReachability
-import STLTableaux.Automata.Recognition.DirectFlowRecognition
+import STLTableaux.Tableau.Traces.TerminalPosition
+import STLTableaux.Automata.Translation.InitialTerminalSupport
 import STLTableaux.Automata.Recognition.PrunedDwellGeometry
 import STLTableaux.Automata.Recognition.ExecutionObservedPiece
 import STLTableaux.Automata.Translation.TableauExecutionWitness

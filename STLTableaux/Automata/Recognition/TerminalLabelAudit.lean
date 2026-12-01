@@ -1,4 +1,5 @@
-import STLTableaux.Automata.Recognition.DirectFlowRecognition
+import STLTableaux.Tableau.Traces.TerminalPosition
+import STLTableaux.Automata.Recognition.TraceClockSchedule
 
 /-! Necessary local conditions for a genuine satisfied trace. These lemmas
 do not assert that arbitrary automaton paths satisfy these conditions. -/
