@@ -1,6 +1,6 @@
 import STLTableaux.Automata.Recognition.ProjectedFlowWord
 import STLTableaux.Automata.Recognition.ForwardVisits
-import STLTableaux.Automata.Translation.LocalClosureGraph
+import STLTableauxArchive.Automata.Translation.LocalClosureGraph
 
 namespace STLTableau.Section4.Tableau
 open Section3

@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Composition.SystemTableauJumpLift
-import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
+import STLTableauxArchive.Automata.Recognition.EmptyContinuationRecognition
 import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
 
 /-! The actual finite atomic-root graph admits the atomic initial singleton

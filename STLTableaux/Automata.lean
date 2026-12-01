@@ -21,8 +21,6 @@ import STLTableaux.Automata.Execution.ExecutionTimeRefinement
 import STLTableaux.Automata.Execution.ExecutionTraceAssembly
 import STLTableaux.Automata.Execution.FlowConcatenation
 import STLTableaux.Automata.Execution.FlowSignalContinuity
-import STLTableaux.Automata.Execution.ForwardEmptyGoal
-import STLTableaux.Automata.Execution.ForwardTraceExecution
 import STLTableaux.Automata.Execution.HybridAutomata
 import STLTableaux.Automata.Execution.HybridTrajectory
 import STLTableaux.Automata.Execution.IdentityJumpElimination
@@ -38,9 +36,6 @@ import STLTableaux.Automata.Execution.WellBehaved
 import STLTableaux.Automata.Execution.ZeroTimeShortcut
 import STLTableaux.Automata.Recognition.ClosedFlowAtoms
 import STLTableaux.Automata.Recognition.DirectFlowRecognition
-import STLTableaux.Automata.Recognition.EarlyGoalPrefix
-import STLTableaux.Automata.Recognition.EmptyContinuationRecognition
-import STLTableaux.Automata.Recognition.EndPositionPrefix
 import STLTableaux.Automata.Recognition.ExecutionBoundaryObservations
 import STLTableaux.Automata.Recognition.ExecutionBoundarySingletonAtoms
 import STLTableaux.Automata.Recognition.ExecutionFlowPartition
@@ -64,7 +59,6 @@ import STLTableaux.Automata.Recognition.ForwardVisits
 import STLTableaux.Automata.Recognition.ForwardWellBehaved
 import STLTableaux.Automata.Recognition.IndexedPath
 import STLTableaux.Automata.Recognition.IndexedRecognition
-import STLTableaux.Automata.Recognition.LocalClosureRecognition
 import STLTableaux.Automata.Recognition.OneFlowRecognition
 import STLTableaux.Automata.Recognition.NormalizedInputFinalLabelSemantics
 import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
@@ -111,18 +105,12 @@ import STLTableaux.Automata.Recognition.VisitCutSuffix
 import STLTableaux.Automata.Translation.CanonicalTableauCut
 import STLTableaux.Automata.Translation.CanonicalTableauExecution
 import STLTableaux.Automata.Translation.CanonicalTableauForward
-import STLTableaux.Automata.Translation.EmptyContinuationSupport
-import STLTableaux.Automata.Translation.EndPositionCorrectness
-import STLTableaux.Automata.Translation.EndPositionReverse
 import STLTableaux.Automata.Translation.EndPositionTranslation
-import STLTableaux.Automata.Translation.FinalEmptyContinuation
 import STLTableaux.Automata.Translation.InitialClockSupport
 import STLTableaux.Automata.Translation.InitialTerminalSupport
-import STLTableaux.Automata.Translation.LocalClosureGraph
 import STLTableaux.Automata.Translation.FiniteTableauTranslationSupport
 import STLTableaux.Automata.Translation.NormalizedInputTranslation
 import STLTableaux.Automata.Translation.NormalizedInputReachability
-import STLTableaux.Automata.Translation.NormalizedInputTypedCuts
 import STLTableaux.Automata.Translation.PrelimEntryTimes
 import STLTableaux.Automata.Translation.PrelimStateGoal
 import STLTableaux.Automata.Translation.PrelimTableauAutomata

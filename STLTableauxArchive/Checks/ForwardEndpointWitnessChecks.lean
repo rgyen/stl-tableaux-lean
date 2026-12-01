@@ -1,7 +1,7 @@
 import STLTableauxArchive.Automata.Translation.PrelimForward
 import STLTableauxArchive.Automata.Translation.PrelimStateGoalForward
 import STLTableaux.Automata.Translation.EndPositionTranslation
-import STLTableaux.Automata.Translation.LocalClosureGraph
+import STLTableauxArchive.Automata.Translation.LocalClosureGraph
 import STLTableaux.Automata.Recognition.ForwardWellBehaved
 import STLTableaux.Tableau.Construction.Tableau
 import STLTableaux.Semantics.Partitions.BoundaryPartition

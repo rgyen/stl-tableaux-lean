@@ -1,5 +1,5 @@
-import STLTableaux.Automata.Recognition.EndPositionPrefix
-import STLTableaux.Automata.Translation.LocalClosureGraph
+import STLTableauxArchive.Automata.Recognition.EndPositionPrefix
+import STLTableauxArchive.Automata.Translation.LocalClosureGraph
 
 namespace STLTableau.Section4.Tableau
 open Section3

@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.EndPositionCorrectness
+import STLTableauxArchive.Automata.Translation.EndPositionCorrectness
 import STLTableaux.Automata.Translation.PrelimEntryTimes
 
 namespace STLTableau.Section4.Tableau

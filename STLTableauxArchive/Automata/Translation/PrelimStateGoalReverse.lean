@@ -1,6 +1,6 @@
 import STLTableaux.Automata.Recognition.PrelimTracePrefix
-import STLTableaux.Automata.Translation.EndPositionReverse
-import STLTableaux.Automata.Translation.EmptyContinuationSupport
+import STLTableauxArchive.Automata.Translation.EndPositionReverse
+import STLTableauxArchive.Automata.Translation.EmptyContinuationSupport
 
 namespace STLTableau.Section4.Tableau
 variable {Clock Var State : Type*} (T : Tableau Clock Var State)

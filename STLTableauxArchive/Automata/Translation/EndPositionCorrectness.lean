@@ -1,5 +1,5 @@
-import STLTableaux.Automata.Execution.ForwardTraceExecution
-import STLTableaux.Automata.Translation.EndPositionReverse
+import STLTableauxArchive.Automata.Execution.ForwardTraceExecution
+import STLTableauxArchive.Automata.Translation.EndPositionReverse
 
 namespace STLTableau.Section4.Finiteness
 open Section3

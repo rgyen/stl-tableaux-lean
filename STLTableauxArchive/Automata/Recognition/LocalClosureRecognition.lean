@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.LocalClosureGraph
+import STLTableauxArchive.Automata.Translation.LocalClosureGraph
 
 /-! Transferring recognition to the original finite tableau. The only
 additional edge has an empty final continuation. Its deletion here is a

@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.EmptyContinuationSupport
+import STLTableauxArchive.Automata.Translation.EmptyContinuationSupport
 import STLTableaux.Automata.Translation.PrelimStateGoal
 
 namespace STLTableau.Section4.Tableau
