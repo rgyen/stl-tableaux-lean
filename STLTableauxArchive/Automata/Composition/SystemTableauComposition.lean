@@ -1,5 +1,5 @@
 import STLTableaux.Automata.Composition.SharedParallelGoalProjection
-import STLTableaux.Automata.Recognition.TypedOrdinaryTrace
+import STLTableauxArchive.Automata.Recognition.TypedOrdinaryTrace
 import STLTableaux.Automata.Composition.SharedParallelConstruction
 
 /-! The system and translated automaton share the real-valued variables.

@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.TypedExecutionCuts
+import STLTableauxArchive.Automata.Recognition.TypedExecutionCuts
 
 namespace STLTableau.Section4.Tableau
 variable {Clock Var State : Type*} (T : Tableau Clock Var State)

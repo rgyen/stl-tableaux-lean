@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.TypedVisitSequence
+import STLTableauxArchive.Automata.Recognition.TypedVisitSequence
 import STLTableaux.Automata.Recognition.ExecutionTraceGuards
 
 namespace STLTableau.Section4.Tableau

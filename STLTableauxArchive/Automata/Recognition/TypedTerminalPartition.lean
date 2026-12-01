@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.TypedVisitMarkers
+import STLTableauxArchive.Automata.Recognition.TypedVisitMarkers
 import STLTableaux.Automata.Recognition.ExecutionObservation
 
 namespace STLTableau.Section4.Tableau

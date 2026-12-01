@@ -1,5 +1,5 @@
-import STLTableaux.Automata.Recognition.TypedGuardTiming
-import STLTableaux.Automata.Recognition.TypedVisitAtoms
+import STLTableauxArchive.Automata.Recognition.TypedGuardTiming
+import STLTableauxArchive.Automata.Recognition.TypedVisitAtoms
 import STLTableaux.Automata.Recognition.VisitCutSuffix
 import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
 

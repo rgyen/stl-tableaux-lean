@@ -1,5 +1,5 @@
-import STLTableaux.Automata.Recognition.TypedVisitSequence
-import STLTableaux.Automata.Recognition.TypedResidencePartition
+import STLTableauxArchive.Automata.Recognition.TypedVisitSequence
+import STLTableauxArchive.Automata.Recognition.TypedResidencePartition
 
 namespace STLTableau.Section4.Tableau
 variable {Clock Var State : Type*} (T : Tableau Clock Var State)

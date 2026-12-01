@@ -1,5 +1,5 @@
 import STLTableaux.Automata.Translation.PrelimStateGoal
-import STLTableaux.Automata.Recognition.TypedOrdinaryTrace
+import STLTableauxArchive.Automata.Recognition.TypedOrdinaryTrace
 
 /-! Relate preliminary executions to the visit and partition lemmas. The
 construction aligns the initial physical coordinates and fills the

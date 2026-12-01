@@ -65,9 +65,7 @@ import STLTableaux.Automata.Recognition.NormalizedInputMarkerPartition
 import STLTableaux.Automata.Recognition.PartitionJumpBoundary
 import STLTableaux.Automata.Recognition.PathFrameLabels
 import STLTableaux.Automata.Recognition.PrelimBoundedPartition
-import STLTableaux.Automata.Recognition.PrelimGoalVisits
 import STLTableaux.Automata.Recognition.PrelimPartitionConnection
-import STLTableaux.Automata.Recognition.PrelimTracePrefix
 import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
 import STLTableaux.Automata.Recognition.PrunedDwellGeometry
 import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
@@ -90,15 +88,6 @@ import STLTableaux.Automata.Recognition.TableauRealClockSchedule
 import STLTableaux.Automata.Recognition.TableauSignalProjection
 import STLTableaux.Automata.Recognition.TerminalLabelAudit
 import STLTableaux.Automata.Recognition.TraceClockSchedule
-import STLTableaux.Automata.Recognition.TypedExecutionCuts
-import STLTableaux.Automata.Recognition.TypedExecutionVisits
-import STLTableaux.Automata.Recognition.TypedGuardTiming
-import STLTableaux.Automata.Recognition.TypedOrdinaryTrace
-import STLTableaux.Automata.Recognition.TypedResidencePartition
-import STLTableaux.Automata.Recognition.TypedTerminalPartition
-import STLTableaux.Automata.Recognition.TypedVisitAtoms
-import STLTableaux.Automata.Recognition.TypedVisitMarkers
-import STLTableaux.Automata.Recognition.TypedVisitSequence
 import STLTableaux.Automata.Recognition.VisitCutSuffix
 import STLTableaux.Automata.Translation.CanonicalTableauCut
 import STLTableaux.Automata.Translation.CanonicalTableauExecution
