@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ShortcutFlowRecognition
+import STLTableauxArchive.Automata.Recognition.ShortcutFlowRecognition
 
 open STLTableau STLTableau.Section4
 open STLTableau.Section4.Finiteness

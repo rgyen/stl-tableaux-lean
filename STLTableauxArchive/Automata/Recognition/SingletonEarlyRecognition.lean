@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.SingletonRecognition
+import STLTableauxArchive.Automata.Recognition.SingletonRecognition
 import STLTableaux.Semantics.Partitions.PointSuffixPartition
 
 /-! Early acceptance with retained singleton frames. The final observed point

@@ -1,4 +1,5 @@
-import STLTableaux.Automata.Recognition.SingletonRecognition
+import STLTableaux.Automata.Recognition.TableauDwellSchedule
+import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
 
 open STLTableau STLTableau.Section4
 
@@ -19,13 +20,13 @@ example {Clock Var State : Type*} (T : Tableau Clock Var State)
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``Tableau.DwellStep.mode_eq, ``Tableau.DwellStep.clock_eq,
-      ``Tableau.DwellStep.globalClock_eq, ``Tableau.dwell_entry_globalClock,
+  for name in #[``Tableau.DwellStep.mode_eq,
+      ``Tableau.DwellStep.clock_eq,
+      ``Tableau.DwellStep.globalClock_eq,
+      ``Tableau.dwell_entry_globalClock,
       ``Tableau.dwell_entry_nonterminal,
       ``IntervalPartition.singletonCompatible_boundary_lt_last,
-      ``Tableau.exists_dwell_schedule,
-      ``Finiteness.inputTableau_recognizes_singleton_path_at_horizon,
-      ``Finiteness.inputTableau_recognizes_observed_dwells_at_horizon] do
+      ``Tableau.exists_dwell_schedule] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do
         throwError "{name} uses unapproved axiom {ax}"

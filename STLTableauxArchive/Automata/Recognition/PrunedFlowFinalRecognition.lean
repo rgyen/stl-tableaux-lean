@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.PrunedSingletonRecognition
+import STLTableauxArchive.Automata.Recognition.PrunedSingletonRecognition
 import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
 
 /-! Acceptance in the last observed interval itself, including atomic final
