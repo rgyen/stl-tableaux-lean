@@ -31,14 +31,11 @@ import STLTableaux.Closure.Counterexamples.CounterexamplesClosure
 import STLTableaux.Closure.Counterexamples.Section4Counterexamples
 import STLTableaux.Closure.Expansion.BranchwiseClosure
 import STLTableaux.Closure.Expansion.BranchwiseClosureOrbitBound
-import STLTableaux.Closure.Expansion.BranchwiseClosureTermination
 import STLTableaux.Closure.Expansion.BranchwiseExpansion
 import STLTableaux.Closure.Expansion.BranchwisePotential
 import STLTableaux.Closure.Expansion.BranchwiseLengthCore
 import STLTableaux.Closure.Expansion.BranchwiseOrbitFinite
-import STLTableaux.Closure.Expansion.BranchwiseRank
 import STLTableaux.Closure.Expansion.BranchwiseRankCore
-import STLTableaux.Closure.Expansion.BranchwiseRankOrbit
 import STLTableaux.Closure.Expansion.BranchwiseRename
 import STLTableaux.Closure.Expansion.BranchwiseRuleShape
 import STLTableaux.Closure.Expansion.BranchwiseUnion

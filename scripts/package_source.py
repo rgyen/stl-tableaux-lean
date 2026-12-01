@@ -14,7 +14,7 @@ import subprocess
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
-DIRECTORIES = ['STLTableaux', 'STLTableauxTest', 'scripts', '.github']
+DIRECTORIES = ['STLTableaux', 'STLTableauxTest', 'STLTableauxArchive', 'scripts', '.github']
 ROOT_FILES = ['lakefile.toml', 'lake-manifest.json', 'lean-toolchain', '.gitignore',
               'README.md', 'LICENSE', 'STLTableaux.lean']
 

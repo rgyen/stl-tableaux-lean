@@ -1,5 +1,5 @@
 import STLTableaux.Closure.Expansion.BranchwiseRename
-import STLTableaux.Closure.Expansion.BranchwiseRank
+import STLTableauxArchive.Closure.BranchwiseRank
 
 /-! An auxiliary orbit presentation of the alpha-enabled expansion family.
 This is not a change to the syntactic equality in manuscript Definition 4.18.

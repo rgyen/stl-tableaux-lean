@@ -49,9 +49,10 @@ import STLTableaux.Closure.Expansion.FaithfulPExpansion
 import STLTableaux.Closure.Expansion.ClosureCompletenessViaLevels
 import STLTableaux.Closure.Expansion.MinimalClosureReachability
 import STLTableaux.Closure.Expansion.FixedExpansionOrder
-import STLTableaux.Closure.Expansion.BranchwiseRank
 import STLTableaux.Closure.Expansion.BranchwiseClosure
-import STLTableaux.Closure.Expansion.BranchwiseClosureTermination
+import STLTableaux.Closure.Expansion.BranchwisePotential
+import STLTableaux.Closure.Expansion.BranchwiseRename
+import STLTableaux.Closure.Expansion.BranchwiseRuleShape
 import STLTableaux.Tableau.Traces.TableauTraceLemmas
 import STLTableaux.Semantics.Invariants.NumericFiniteExactness
 import STLTableaux.Closure.Support.BranchFreeClocks

@@ -1,3 +1,4 @@
+import STLTableaux.Closure.Correctness.RawRankZeroClosure
 import STLTableaux.Compatibility
 import STLTableaux.Examples
 import Lean
@@ -106,11 +107,11 @@ run_elab do
     ``STLTableau.Section3.ConcreteContextual.satisfied_alphaBranchwise_preserving,
     ``STLTableau.Section3.ConcreteContextual.alphaBranchwiseExpansionLevel,
     ``STLTableau.Section3.ConcreteContextual.branchwiseExpansionLevel,
-    ``STLTableau.Section3.ConcreteContextual.orbitBranchwiseLevelRank,
-    ``STLTableau.Section3.ConcreteContextual.orbitBranchwiseLevelRank_eq,
+    ``STLTableau.Section3.ConcreteMixed.literal_freshProvenance,
+    ``STLTableau.Section3.ConcreteMixed.literal_rank_decrease,
+    ``STLTableau.Section3.ConcreteMixed.literal_rank_eventually_zero,
+    ``STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero,
     ``STLTableau.Section3.ConcreteContextual.alphaBranchwiseLevelRank,
-    ``STLTableau.Section3.ConcreteContextual.alpha_branchwise_rank_decrease,
-    ``STLTableau.Section3.ConcreteContextual.alpha_branchwise_rank_eventually_zero,
     ``STLTableau.Section3.ConcreteContextual.satisfied_closure_branchwise_path,
     ``STLTableau.Section4.Tableau,
     ``STLTableau.Section4.EdgeLabel,
@@ -145,13 +146,11 @@ run_elab do
     ``STLTableau.Section3.SyntacticallySubsumed.refl,
     ``STLTableau.Section3.SyntacticallySubsumed.antisymm,
     ``STLTableau.Section3.SyntacticallySubsumed.trans,
-    ``ConcreteContextual.all_closures_mem_branchwise_level_at_first_orbit_rank_zero,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_numeric,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_numeric_of_guardTypes,
     ``STLTableau.Section4.Generated.trace_invariant,
     ``STLTableau.Section4.Generated.trace_ftrace_implication,
-    ``STLTableau.Section3.ConcreteContextual.rootClockOrbit,
     ``STLTableau.Section4.Trace.ScopePreservingSubsumed.sound,
     ``STLTableau.Section4.Generated.atomic_trace_subsumed_fullTrace,
     ``STLTableau.Section4.Generated.fullTrace_freeClocks_subset_generator,
