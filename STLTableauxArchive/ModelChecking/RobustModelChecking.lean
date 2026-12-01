@@ -1,4 +1,4 @@
-import STLTableaux.ModelChecking.Reduction.ModelCheckingNegation
+import STLTableauxArchive.ModelChecking.ModelCheckingNegation
 import STLTableaux.Semantics.Robustness.RobustnessShift
 
 /-! Robustness bounds using a Boolean-equivalent normalization of the

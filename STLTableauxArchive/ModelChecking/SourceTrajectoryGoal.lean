@@ -1,4 +1,4 @@
-import STLTableaux.ModelChecking.Reduction.ModelCheckingForward
+import STLTableauxArchive.ModelChecking.ModelCheckingForward
 
 /-! A goal-reaching PRODUCT prefix can be interpreted on its supplied full
 SYSTEM trajectory. No continuation or full-horizon PRODUCT witness is required. -/

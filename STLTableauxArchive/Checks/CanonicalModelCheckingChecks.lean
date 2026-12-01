@@ -1,4 +1,4 @@
-import STLTableaux.ModelChecking.Reduction.CanonicalModelChecking
+import STLTableauxArchive.ModelChecking.CanonicalModelChecking
 
 /-! Construction and projection of a synchronized goal on a system with one
 positive flow. The tableau input is

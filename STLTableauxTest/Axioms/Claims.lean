@@ -60,11 +60,13 @@ run_elab do
     ``STLTableau.HybridAutomaton.boundedZeroTimeExtension_trajectory_iff,
     ``STLTableau.HybridAutomaton.initialJumpClosure_trajectory_iff,
     -- Theorem 5.7
-    ``STLTableau.Section4.Finiteness.canonical_model_checking,
-    ``STLTableau.Section4.Finiteness.canonical_negation_goal,
-    ``STLTableau.Section4.Finiteness.canonical_negation_no_goal,
+    ``STLTableau.Section4.RawFiniteness.hat_model_checking,
+    ``STLTableau.Section4.RawFiniteness.canonical_model_checking,
+    ``STLTableau.Section4.RawFiniteness.canonical_negation_goal,
+    ``STLTableau.Section4.RawFiniteness.canonical_negation_no_goal,
     -- Corollary 5.8
-    ``STLTableau.Section4.Finiteness.canonical_robust_model_checking,
+    ``STLTableau.Section4.RawFiniteness.hat_robust_model_checking,
+    ``STLTableau.Section4.RawFiniteness.canonical_robust_model_checking,
     ``STLTableau.Formula.robustCounterInput,
     ``STLTableau.Formula.satisfies_robustCounterInput_of_violation,
     ``STLTableau.Formula.robustness_le_of_satisfies_robustCounterInput,
