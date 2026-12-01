@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.TableauJumpPath
+import STLTableauxArchive.Automata.Recognition.TableauJumpPath
 
 open STLTableau STLTableau.Section4
 

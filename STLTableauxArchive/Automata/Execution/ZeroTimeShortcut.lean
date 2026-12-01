@@ -1,6 +1,6 @@
 import STLTableaux.Finiteness.Correctness.FiniteRootTableau
-import STLTableaux.Automata.Execution.IdentityJumpElimination
-import STLTableaux.Automata.Recognition.ResetAgreement
+import STLTableauxArchive.Automata.Execution.IdentityJumpElimination
+import STLTableauxArchive.Automata.Recognition.ResetAgreement
 
 /-! Existing-edge shortcuts for equal literal next generators. This is not
 closure of the automaton edge set under arbitrary zero-time composition. -/

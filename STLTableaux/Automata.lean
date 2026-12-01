@@ -20,7 +20,6 @@ import STLTableaux.Automata.Execution.FlowConcatenation
 import STLTableaux.Automata.Execution.FlowSignalContinuity
 import STLTableaux.Automata.Execution.HybridAutomata
 import STLTableaux.Automata.Execution.HybridTrajectory
-import STLTableaux.Automata.Execution.IdentityJumpElimination
 import STLTableaux.Automata.Execution.ObservedFlowChain
 import STLTableaux.Automata.Execution.ObservedFlowExecution
 import STLTableaux.Automata.Execution.ObservedFlowSubdivision
@@ -57,14 +56,12 @@ import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
 import STLTableaux.Automata.Recognition.PrunedDwellGeometry
 import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
 import STLTableaux.Automata.Recognition.RealClockTrace
-import STLTableaux.Automata.Recognition.ResetAgreement
 import STLTableaux.Automata.Recognition.SingletonLabelPartition
 import STLTableaux.Automata.Recognition.TableauClockValuations
 import STLTableaux.Automata.Recognition.TableauDiscreteCorrespondence
 import STLTableaux.Automata.Recognition.TableauDwellSchedule
 import STLTableaux.Automata.Recognition.TableauExecutionPath
 import STLTableaux.Automata.Recognition.TableauExecutionTime
-import STLTableaux.Automata.Recognition.TableauJumpPath
 import STLTableaux.Automata.Recognition.TableauRealClockSchedule
 import STLTableaux.Automata.Recognition.TableauSignalProjection
 import STLTableaux.Automata.Recognition.TerminalLabelAudit
