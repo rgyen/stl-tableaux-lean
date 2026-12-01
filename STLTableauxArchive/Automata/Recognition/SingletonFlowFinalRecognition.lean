@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.SingletonRecognition
+import STLTableauxArchive.Automata.Recognition.SingletonRecognition
 
 /-! Horizon acceptance in the final positive/observed interval itself.
 Unlike the terminal-tail theorem, the accepting final frame may contain atoms.

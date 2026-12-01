@@ -31,7 +31,6 @@ import STLTableaux.Automata.Execution.PrelimFlowComposition
 import STLTableaux.Automata.Execution.PrelimFlowRefinement
 import STLTableaux.Automata.Execution.TerminalPruning
 import STLTableaux.Automata.Execution.WellBehaved
-import STLTableaux.Automata.Execution.ZeroTimeShortcut
 import STLTableaux.Automata.Recognition.ClosedFlowAtoms
 import STLTableaux.Automata.Recognition.DirectFlowRecognition
 import STLTableaux.Automata.Recognition.ExecutionBoundaryObservations
@@ -66,13 +65,9 @@ import STLTableaux.Automata.Recognition.PrelimPartitionConnection
 import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
 import STLTableaux.Automata.Recognition.PrunedDwellGeometry
 import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
-import STLTableaux.Automata.Recognition.PrunedSingletonRecognition
 import STLTableaux.Automata.Recognition.RealClockTrace
 import STLTableaux.Automata.Recognition.ResetAgreement
-import STLTableaux.Automata.Recognition.ShortcutFlowRecognition
-import STLTableaux.Automata.Recognition.SingletonEarlyRecognition
 import STLTableaux.Automata.Recognition.SingletonLabelPartition
-import STLTableaux.Automata.Recognition.SingletonRecognition
 import STLTableaux.Automata.Recognition.TableauClockValuations
 import STLTableaux.Automata.Recognition.TableauDiscreteCorrespondence
 import STLTableaux.Automata.Recognition.TableauDwellSchedule

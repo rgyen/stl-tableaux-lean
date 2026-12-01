@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.SingletonRecognition
+import STLTableauxArchive.Automata.Recognition.SingletonRecognition
 import STLTableaux.Automata.Execution.TerminalPruning
 import STLTableaux.Automata.Recognition.PrunedDwellGeometry
 
