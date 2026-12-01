@@ -1,5 +1,5 @@
 import STLTableaux.Automata.Recognition.TableauDiscreteCorrespondence
-import STLTableaux.Automata.Recognition.TableauJumpPath
+import STLTableauxArchive.Automata.Recognition.TableauJumpPath
 
 /-! Safe elimination of a repeated mode with an identity reset. This is not
 an erasure rule for arbitrary intermediate modes or arbitrary trace positions. -/

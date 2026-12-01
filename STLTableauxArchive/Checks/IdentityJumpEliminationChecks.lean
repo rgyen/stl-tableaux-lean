@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Execution.IdentityJumpElimination
+import STLTableauxArchive.Automata.Execution.IdentityJumpElimination
 
 open STLTableau.Section4
 

@@ -66,17 +66,14 @@ import STLTableaux.Automata.Recognition.TableauDiscreteCorrespondence
 import STLTableaux.Automata.Recognition.TableauExecutionPath
 import STLTableaux.Automata.Recognition.TableauSignalProjection
 import STLTableaux.Automata.Recognition.TableauClockValuations
-import STLTableaux.Automata.Recognition.TableauJumpPath
 import STLTableaux.Automata.Recognition.IndexedPath
 import STLTableaux.Automata.Recognition.ExecutionFlowPartition
 import STLTableaux.Automata.Recognition.ExecutionObservation
-import STLTableaux.Automata.Execution.IdentityJumpElimination
 import STLTableaux.Automata.Recognition.ExecutionSuffixPartition
 import STLTableaux.Tableau.Traces.TracePrefixTransport
 import STLTableaux.Automata.Recognition.TraceClockSchedule
 import STLTableaux.Automata.Recognition.RealClockTrace
 import STLTableaux.Automata.Recognition.TableauRealClockSchedule
-import STLTableaux.Automata.Recognition.ResetAgreement
 import STLTableaux.Semantics.IntervalSemantics
 import STLTableaux.Semantics.Intervals.IntervalLemmas
 import STLTableaux.Rules.Unbounded.Unbounded
