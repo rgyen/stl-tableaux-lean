@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Execution.PrunedZeroTimeShortcut
+import STLTableauxArchive.Automata.Execution.PrunedZeroTimeShortcut
 
 open STLTableau.Section4.Finiteness
 
