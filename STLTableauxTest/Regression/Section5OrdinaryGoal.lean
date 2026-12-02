@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Kyungmin Bae
+-/
 import STLTableauxTest.Regression.CanonicalProductObservationCounterexample
 
 /-! The unrestricted finite-goal reading of Section 5.7(1), after the actual

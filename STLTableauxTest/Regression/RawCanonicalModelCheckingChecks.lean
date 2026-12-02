@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Kyungmin Bae
+-/
 import STLTableaux.ModelChecking.Reduction.RawCanonicalModelChecking
 
 /-! Construction and projection of a synchronized goal on a system with one

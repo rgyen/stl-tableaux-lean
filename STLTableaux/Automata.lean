@@ -1,9 +1,9 @@
 import STLTableaux.Automata.Translation.RawCanonicalSignalExtension
 import STLTableaux.Automata.Composition.CanonicalProductSignalProjection
 /-
-Copyright (c) 2026 Geunyeol Yu. All rights reserved.
+Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
-Authors: Geunyeol Yu
+Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import STLTableaux.Automata.Translation.RawCanonicalTranslationCorrectness
 import STLTableaux.Automata.Composition.CanonicalTableauComposition

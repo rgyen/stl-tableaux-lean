@@ -1,9 +1,9 @@
 import STLTableaux.Finiteness.Correctness.RawPairedTableau
 import STLTableaux.Tableau.Correctness.RawTableauCorrectness
 /-
-Copyright (c) 2026 STLTableau contributors. All rights reserved.
+Copyright (c) 2026 Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
-Authors: STLTableau contributors
+Authors: Kyungmin Bae
 -/
 import STLTableaux.Finiteness.Derivation.SimplifiedClosure
 import STLTableaux.Finiteness.Correctness.SimplifiedTableau

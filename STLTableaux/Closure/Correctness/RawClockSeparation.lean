@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Kyungmin Bae
+-/
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchSupport
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchPrivacy
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchCanonical
