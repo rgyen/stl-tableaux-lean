@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionBoundaryObservations
+import STLTableaux.Automata.Recognition.ExecutionObservedPiece
 import STLTableaux.Automata.Recognition.ExecutionPathTiming
 
 /-! Observation annotations for a fixed path. This is not a partition, and a
