@@ -46,6 +46,8 @@ zero-time shortcut proofs are in `Automata/Execution/`. The shortcut uses the ar
 `TableauJumpPath` and `NormalizedInputFinalLabelSemantics` use the archived `TableauClockValuations`.
 The archived forward counterexample uses `Automata/Execution/AppendObservedFlow`,
 and the system–tableau jump lift uses `Automata/Recognition/PartitionJumpBoundary`.
+The observed-index selection and curve reconstruction proofs are in
+`Automata/Recognition/ExecutionObservedIndex`.
 The general `ProjectedFlowAssembly` remains in the
 production library. The seven earlier Section 5 model checking modules are in `ModelChecking/`, with their regression tests in
 `Checks/`. Build the archive with
