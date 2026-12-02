@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Bounds.TruthOriginBoundary
+import STLTableauxArchive.Finiteness.TruthOriginBoundary
 open STLTableau.Section4.Finiteness.TruthPartitionIntervals
 #print axioms blockOf_last_of_false_successor
 #print axioms reset_endpoint_of_false_successor

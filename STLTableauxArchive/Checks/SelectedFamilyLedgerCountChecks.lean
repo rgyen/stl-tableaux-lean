@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Bounds.SelectedFamilyLedgerCount
+import STLTableauxArchive.Finiteness.SelectedFamilyLedgerCount
 open STLTableau.Section4.Finiteness
 #check SelectedTree.bounded_family_ledger_le_input
 #check SelectedTree.upper_family_ledger_le_one

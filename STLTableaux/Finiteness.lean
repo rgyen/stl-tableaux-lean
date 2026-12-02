@@ -14,7 +14,6 @@ import STLTableaux.Finiteness.Bounds.ResolutionClockBudget
 import STLTableaux.Finiteness.Bounds.RightClockAge
 import STLTableaux.Finiteness.Bounds.RightClockContext
 import STLTableaux.Finiteness.Bounds.RootTemporalBudgetCore
-import STLTableaux.Finiteness.Bounds.SelectedFamilyLedgerCount
 import STLTableaux.Finiteness.Bounds.SelectedOriginCount
 import STLTableaux.Finiteness.Bounds.SelectedResolutionBudget
 import STLTableaux.Finiteness.Bounds.SelectedRetainedCount
@@ -22,7 +21,6 @@ import STLTableaux.Finiteness.Bounds.SelectedRootBudget
 import STLTableaux.Finiteness.Bounds.SelectedSuccessorSlotCount
 import STLTableaux.Finiteness.Bounds.TemporalLocalClockBudget
 import STLTableaux.Finiteness.Bounds.TruthIntervalCount
-import STLTableaux.Finiteness.Bounds.TruthOriginBoundary
 import STLTableaux.Finiteness.Bounds.TruthPartitionIntervals
 import STLTableaux.Finiteness.ClockAllocation.AllocatedRootPath
 import STLTableaux.Finiteness.ClockAllocation.AllocatedSelectedPath
@@ -60,7 +58,6 @@ import STLTableaux.Finiteness.ClockAllocation.TypedRootPath
 import STLTableaux.Finiteness.ClockAllocation.TypedSelectedPath
 import STLTableaux.Finiteness.Correctness.FiniteRootTableau
 import STLTableaux.Finiteness.Correctness.FiniteRootTableauEdges
-import STLTableaux.Finiteness.Correctness.JudgementPathLifting
 import STLTableaux.Finiteness.Correctness.JudgementTableau
 import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
 import STLTableaux.Finiteness.Correctness.JudgementTraceFreeSupport
@@ -152,7 +149,6 @@ import STLTableaux.Finiteness.Derivation.Pending.PendingNextPrivacy
 import STLTableaux.Finiteness.Derivation.Pending.PendingOrdinaryBase
 import STLTableaux.Finiteness.Derivation.Pending.PendingOrdinaryChild
 import STLTableaux.Finiteness.Derivation.Pending.PendingOrdinarySolo
-import STLTableaux.Finiteness.Derivation.Pending.PendingOuterAssembly
 import STLTableaux.Finiteness.Derivation.Pending.PendingOwnership
 import STLTableaux.Finiteness.Derivation.Pending.PendingResetAgreement
 import STLTableaux.Finiteness.Derivation.Pending.PendingResetProjection
@@ -190,7 +186,6 @@ import STLTableaux.Finiteness.Derivation.Selection.SelectedRetainedPredicates
 import STLTableaux.Finiteness.Derivation.Selection.SelectedSuccessorOrigins
 import STLTableaux.Finiteness.Derivation.Selection.SelectedUpperConsumption
 import STLTableaux.Finiteness.Derivation.Selection.SelectedUpperTruth
-import STLTableaux.Finiteness.Derivation.SharedResetCompatibility
 import STLTableaux.Finiteness.Derivation.StateInputLocals
 import STLTableaux.Finiteness.Derivation.StateInputOwnership
 import STLTableaux.Finiteness.Inventory.BranchFormulaConfinement

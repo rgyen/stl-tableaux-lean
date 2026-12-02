@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.JudgementPathLifting
+import STLTableauxArchive.Finiteness.JudgementPathLifting
 
 open STLTableau.Section4.Finiteness.JudgementTableau
 

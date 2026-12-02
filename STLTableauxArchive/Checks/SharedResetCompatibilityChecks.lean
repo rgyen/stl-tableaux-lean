@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Derivation.SharedResetCompatibility
+import STLTableauxArchive.Finiteness.SharedResetCompatibility
 
 open STLTableau.Section4.Finiteness.SharedResetCompatibility
 
