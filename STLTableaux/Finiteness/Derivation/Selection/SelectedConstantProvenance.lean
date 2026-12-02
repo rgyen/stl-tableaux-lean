@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Inventory.SignatureNumericProvenance
+import STLTableaux.Finiteness.Inventory.RootClockConstants
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchNormalization
 
 /-! Immediate-source constants of actual raw branches. Plain expansions only

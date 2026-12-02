@@ -198,7 +198,6 @@ import STLTableaux.Finiteness.Inventory.RootSlotPalette
 import STLTableaux.Finiteness.Inventory.RootTableauInventory
 import STLTableaux.Finiteness.Inventory.RootTemporalSignatures
 import STLTableaux.Finiteness.Inventory.RootUnboundedEventualSignatures
-import STLTableaux.Finiteness.Inventory.SignatureNumericProvenance
 import STLTableaux.Finiteness.Inventory.StateSignatureConfinement
 import STLTableaux.Finiteness.Inventory.Subgraph
 import STLTableaux.Finiteness.Inventory.TemporalFamilyInventory
