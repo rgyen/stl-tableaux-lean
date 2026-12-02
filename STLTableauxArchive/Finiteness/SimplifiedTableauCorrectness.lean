@@ -5,7 +5,7 @@ Authors: STLTableau contributors
 -/
 import STLTableauxArchive.Tableau.ContextualGeneratorPath
 import STLTableauxArchive.Finiteness.SimplifiedClosure
-import STLTableaux.Finiteness.Correctness.SimplifiedTableau
+import STLTableauxArchive.Finiteness.SimplifiedTableau
 import STLTableaux.Tableau.Correctness.GeneratorPathCompleteness
 
 /-! Soundness of the simplified tableau (Lemma D.5) and correspondence of
