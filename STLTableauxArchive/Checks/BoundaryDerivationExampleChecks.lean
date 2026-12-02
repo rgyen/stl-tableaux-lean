@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Derivation.BoundaryDerivationExample
+import STLTableauxArchive.Finiteness.BoundaryDerivationExample
 
 open STLTableau.Section4.Finiteness.BoundaryExample
 #check input
