@@ -35,16 +35,10 @@ through tableau completeness (Theorem 4.34). -/
 #check STLTableau.Section3.GeneratorStability.opening_branch_stable
 #check STLTableau.Section4Counterexamples.same_variable_generator_closed_extension_counterexample
 
-#check STLTableau.Section3.FaithfulClosure.satisfied_closure_exists
-#check STLTableau.Section4.Generated.generator_path_exists
-#check STLTableau.Section3.FaithfulClosure.preserving_step
 #check STLTableau.Section3.ConcreteContextual.union_rank_decrease
 #check STLTableau.Section3.SyntacticallySubsumed.evaluatedInvariant
 
-#check STLTableau.Section4.Generated.generator_path_exists_with_closure
 #check STLTableau.Section3.ConcreteMixed.branch_freeClocks
-#check STLTableau.Section4.Generated.recognizes_of_satisfied_closed_generator
-#check STLTableau.Section4.Generated.recognizes_of_formula
 #check STLTableau.Section3.NumericBranch.contextual_preserves
 #check STLTableau.Section3.NumericBranch.contextual_sound
 #check STLTableau.Section3.ConcreteContextual.minimal_closure_numeric
@@ -104,17 +98,10 @@ run_elab do
     ``STLTableau.Section3.NumericBranch.contextual_preserves,
     ``STLTableau.Section3.NumericBranch.contextual_sound,
     ``STLTableau.Section3.TransitionForm.numeric_of_invariant,
-    ``STLTableau.Section4.Generated.recognizes_of_satisfied_closed_generator,
-    ``STLTableau.Section4.Generated.recognizes_of_formula,
-    ``STLTableau.Section3.FaithfulClosure.satisfied_closure_exists_free,
     ``STLTableau.Section3.SyntacticallySubsumed.nonPredicateHolds,
     ``STLTableau.Section3.ConcreteMixed.branch_freeClocks,
     ``STLTableau.Section3.TransitionForm.freeClocks_union_subset,
     ``STLTableau.Section3.TransitionForm.freeClocks_underReset_subset,
-    ``STLTableau.Section4.Generated.generator_path_exists_with_closure,
-    ``STLTableau.Section3.FaithfulClosure.satisfied_closure_exists,
-    ``STLTableau.Section4.Generated.generator_path_exists,
-    ``STLTableau.Section3.FaithfulClosure.preserving_step,
     ``STLTableau.Section3.ConcreteContextual.union_rank_decrease,
     ``STLTableau.Section3.SyntacticallySubsumed.evaluatedInvariant,
     ``STLTableau.Section3.Judgement.underlyingStable_plain,

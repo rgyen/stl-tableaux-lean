@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Correctness.FaithfulClosureCompleteness
+import STLTableauxArchive.Closure.FaithfulClosureCompleteness
 import STLTableaux.Closure.Support.BranchFreeClocks
 namespace STLTableau.Section3
 variable {Clock Var : Type*}

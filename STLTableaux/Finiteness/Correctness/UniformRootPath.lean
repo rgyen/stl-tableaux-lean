@@ -78,23 +78,4 @@ theorem uniform_root_path_of_satisfied_run
   uniform_root_path_of_formula X Q φ hReady σ P α hStable
     (formula_of_satisfied_derives_run X Q φ σ P α p hr ha hs)
 
-/-- Constructs a bounded path from a satisfied accepting full trace of the
-original closure tableau. -/
-theorem uniform_root_path_of_original_run
-    (X : Set Var) (Q : Set Clock) (φ : Formula Var) (hReady : φ.MixedReady)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (hStable : σ.StablePartition φ P) (p : Path Clock (ClosureState Clock Var))
-    (hr : p.run (Generated.closureTableau ConcreteContextual.catalogue X Q
-      (Section3.StateForm.ofLocal (.predicate (.plain φ)))))
-    (ha : p.accepting (Generated.closureTableau ConcreteContextual.catalogue X Q
-      (Section3.StateForm.ofLocal (.predicate (.plain φ)))))
-    (hs : p.fullTrace.holds σ P α ⟨0,by omega⟩) :
-    ∃ q : Path Clock (Section3.TransitionForm Clock Var),
-      q.run (JudgementTableau.tableau X Q (plainInitialState (Clock := Clock) φ) Derives) ∧
-      q.accepting (JudgementTableau.tableau X Q (plainInitialState (Clock := Clock) φ) Derives) ∧
-      (JudgementTableau.fullTrace q).holds σ P α ⟨0,by omega⟩ ∧
-      Subgraph.AllStates {F | UniformStateBounds (rootStepBudget φ) F ∧
-        Finiteness.FormFormulasBelow φ F ∧ OriginCertifiedState σ P F} q := by
-  obtain ⟨q,hq,haq,hsq⟩ := (step1_satisfied_accepting_iff X Q φ hReady σ P hStable α).1 ⟨p,hr,ha,hs⟩
-  exact uniform_root_path_of_satisfied_run X Q φ hReady σ P α hStable q hq haq hsq
 end STLTableau.Section4.Finiteness

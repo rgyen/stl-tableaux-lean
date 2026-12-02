@@ -14,11 +14,9 @@ import STLTableaux.Closure.Catalogue.FaithfulContextualFreshBranch
 import STLTableaux.Closure.Catalogue.FaithfulFreshBranch
 import STLTableaux.Closure.Correctness.ClosureSoundness
 import STLTableaux.Closure.Correctness.ConcreteClosure
-import STLTableaux.Closure.Correctness.FaithfulClosureCompleteness
 import STLTableaux.Closure.Correctness.FaithfulClosureIteration
 import STLTableaux.Closure.Correctness.FaithfulClosureProgress
 import STLTableaux.Closure.Correctness.FaithfulClosureSoundness
-import STLTableaux.Closure.Correctness.FaithfulFreeClosure
 import STLTableaux.Closure.Correctness.MixedConcreteClosure
 import STLTableaux.Closure.Correctness.RawClockSeparation
 import STLTableaux.Closure.Correctness.RawClosureStep
@@ -62,7 +60,6 @@ import STLTableaux.Closure.Residual.ClosureExistence
 import STLTableaux.Closure.Residual.ClosureSemantics
 import STLTableaux.Closure.Residual.FreshNormalization
 import STLTableaux.Closure.Residual.SatisfiedClosure
-import STLTableaux.Closure.Subsumption.FaithfulAlphaSubsumption
 import STLTableaux.Closure.Subsumption.FaithfulClosureOrder
 import STLTableaux.Closure.Subsumption.FaithfulClosureRestriction
 import STLTableaux.Closure.Subsumption.InvariantTransport

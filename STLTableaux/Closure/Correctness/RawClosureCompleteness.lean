@@ -1,3 +1,4 @@
+import STLTableaux.Closure.Subsumption.InvariantTransport
 import STLTableaux.Closure.Correctness.RawClosureStep
 
 namespace STLTableau.Section3.RawClosure

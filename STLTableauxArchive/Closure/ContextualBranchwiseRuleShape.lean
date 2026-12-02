@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.FaithfulAlphaSubsumption
 import STLTableaux.Closure.Expansion.BranchwiseRuleShape
 import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchCurrentShape

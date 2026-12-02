@@ -1,3 +1,4 @@
+import STLTableauxArchive.Tableau.ContextualGeneratorPath
 import STLTableaux.Tableau.Correctness.TableauSoundness
 
 /-! Soundness and completeness of the tableau of Definition 4.28. -/

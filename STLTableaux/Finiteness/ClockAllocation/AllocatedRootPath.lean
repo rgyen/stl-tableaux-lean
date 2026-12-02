@@ -186,26 +186,4 @@ theorem allocated_root_path_of_satisfied_run
   allocated_root_path_of_formula X Q φ hQ hReady σ P α hStable
     (formula_of_satisfied_derives_run X Q₀ φ σ P α p hr ha hs)
 
-/-- The same allocated construction from the original closure tableau on the
-same signal and fully stable partition. -/
-theorem allocated_root_path_of_original_run
-    (X : Set Var) (Q₀ : Set Clock) (Q : Finset Clock) (φ : Formula Var)
-    (hQ : 4*rootStepBudget φ ≤ Q.card) (hReady : φ.MixedReady)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (hStable : σ.StablePartition φ P) (p : Path Clock (ClosureState Clock Var))
-    (hr : p.run (Generated.closureTableau ConcreteContextual.catalogue X Q₀
-      (Section3.StateForm.ofLocal (.predicate (.plain φ)))))
-    (ha : p.accepting (Generated.closureTableau ConcreteContextual.catalogue X Q₀
-      (Section3.StateForm.ofLocal (.predicate (.plain φ)))))
-    (hs : p.fullTrace.holds σ P α ⟨0,by omega⟩) :
-    ∃ q : Path Clock (Section3.TransitionForm Clock Var),
-      q.run (JudgementTableau.tableau X (Q : Set Clock) (plainInitialState (Clock := Clock) φ) FreeDerives) ∧
-      q.accepting (JudgementTableau.tableau X (Q : Set Clock) (plainInitialState (Clock := Clock) φ) FreeDerives) ∧
-      q.run (JudgementTableau.tableau X (Q : Set Clock) (plainInitialState (Clock := Clock) φ) Derives) ∧
-      q.accepting (JudgementTableau.tableau X (Q : Set Clock) (plainInitialState (Clock := Clock) φ) Derives) ∧
-      (∀β : ClockValuation Clock,(JudgementTableau.fullTrace q).holds σ P β ⟨0,by omega⟩) ∧
-      Subgraph.AllStates {F | F.allClocks ⊆ (Q : Set Clock) ∧
-        F.current.locals_finite.toFinset.card ≤ rootStepBudget φ+3} q := by
-  obtain ⟨q,hq,haq,hsq⟩ := (step1_satisfied_accepting_iff X Q₀ φ hReady σ P hStable α).1 ⟨p,hr,ha,hs⟩
-  exact allocated_root_path_of_satisfied_run X Q₀ Q φ hQ hReady σ P α hStable q hq haq hsq
 end STLTableau.Section4.Finiteness

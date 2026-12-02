@@ -1,3 +1,4 @@
+import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableaux.Closure.Expansion.FaithfulPExpansion
 
 /-! Predicate complexity for an open rule in the contextual catalogue. -/

@@ -39,7 +39,7 @@ run_elab do
     for bad in #[``ConcreteContextual.catalogue, `STLTableau.Section3.NextAlphaPath,
         ``TransitionForm.AlphaEquivalent, ``TransitionForm.alphaNext,
         ``TransitionForm.alphaOuter, ``STLTableau.exists_fresh_clock_permutation,
-        ``FaithfulClosure.satisfied_closure_exists,
+        `STLTableau.Section3.FaithfulClosure.satisfied_closure_exists,
         ``ConcreteContextual.minimal_closure_numeric,
         ``Generated.formula_of_recognizes] do
       if deps.contains bad then

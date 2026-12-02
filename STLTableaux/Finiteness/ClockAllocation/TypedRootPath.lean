@@ -129,24 +129,6 @@ theorem finiteRootTableau_accepting_path_of_revised_run
   finiteRootTableau_accepting_path_of_formula X root hReady σ P α hStable
     (formula_of_satisfied_derives_run X Q₀ root σ P α p hr ha hs)
 
-/-- The actual finite-tableau construction from an arbitrary satisfied original
-closure-tableau run. No equality of full-trace languages is asserted. -/
-theorem finiteRootTableau_accepting_path_of_original_run
-    (X : Set Var) (Q₀ : Set Clock) (root : Formula Var) (hReady : root.MixedReady)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (hStable : σ.StablePartition root P) (p : Path Clock (ClosureState Clock Var))
-    (hr : p.run (Generated.closureTableau ConcreteContextual.catalogue X Q₀
-      (Section3.StateForm.ofLocal (.predicate (.plain root)))))
-    (ha : p.accepting (Generated.closureTableau ConcreteContextual.catalogue X Q₀
-      (Section3.StateForm.ofLocal (.predicate (.plain root)))))
-    (hs : p.fullTrace.holds σ P α ⟨0,by omega⟩) :
-    ∃q : Path Clock (Section3.TransitionForm Clock Var),
-      q.run (finiteRootTableau (Clock := Clock) X root) ∧
-      q.accepting (finiteRootTableau (Clock := Clock) X root) ∧
-      ∀β : ClockValuation Clock,(JudgementTableau.fullTrace q).holds σ P β ⟨0,by omega⟩ := by
-  obtain ⟨q,hq,haq,hsq⟩ := (step1_satisfied_accepting_iff X Q₀ root hReady σ P hStable α).1 ⟨p,hr,ha,hs⟩
-  exact finiteRootTableau_accepting_path_of_revised_run X Q₀ root hReady σ P α hStable q hq haq hsq
-
 /-- Completeness of the concrete finite tableau, with the fully stable
 partition API and mixed-readiness assumptions explicit. -/
 theorem finiteRootTableau_complete
