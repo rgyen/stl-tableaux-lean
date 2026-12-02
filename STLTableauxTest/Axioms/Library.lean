@@ -57,6 +57,12 @@ run_elab do
       finiteness ++ `pruned_execution_original_accepting_timed_path] do
     if env.contains name then
       throwError "Production exports an archived accepting path theorem: {name}"
+  let traceNs := `STLTableau.Section4.Trace
+  for name in #[traceNs ++ `frame_locals_satisfiable, traceNs ++ `terminal_frame_compatible,
+      traceNs ++ `not_holds_of_terminal_predicate, traceNs ++ `not_holds_of_terminal_open_marker,
+      traceNs ++ `frame_markers_equal] do
+    if env.contains name then
+      throwError "Production exports a terminal-label test theorem: {name}"
   let mut checked : Nat := 0
   for (name, _) in env.constants.toList do
     if let some mod := env.getModuleFor? name then

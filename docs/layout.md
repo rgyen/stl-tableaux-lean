@@ -8,7 +8,9 @@ Signal semantics is defined in `Semantics/Signals.lean`. Interval-predicate
 satisfaction is defined in `Semantics/IntervalSemantics.lean`.
 
 `STLTableauxTest/` contains interface and axiom checks, regressions, and
-supplemental checks. Lake builds the test library as a separate target.
+supplemental checks. The terminal-label trace lemmas used by the regression tests
+are in `STLTableauxTest/Support/TerminalLabelAudit.lean`. Lake builds the test
+library as a separate target.
 The import check catches production imports of test modules. [Import check](../scripts/check_library_imports.py)
 
 The correspondence guide connects theorem numbers to Lean declarations and
