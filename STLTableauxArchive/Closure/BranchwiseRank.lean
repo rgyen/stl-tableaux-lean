@@ -1,6 +1,6 @@
 import STLTableauxArchive.Closure.AlphaBranchwiseExpansion
 import STLTableaux.Closure.Expansion.BranchwiseUnion
-import STLTableaux.Closure.Expansion.BranchwiseRuleShape
+import STLTableauxArchive.Closure.ContextualBranchwiseRuleShape
 
 /-! Single-predicate alpha expansion levels and the rank on their exact
 current predicate labels. An auxiliary orbit presentation of this same
