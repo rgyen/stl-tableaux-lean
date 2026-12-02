@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Residual.AlphaClosure
+import STLTableauxArchive.Closure.AlphaClosure
 
 namespace STLTableau.ConcreteRule
 open scoped STL

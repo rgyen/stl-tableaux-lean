@@ -13,6 +13,13 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.AlphaBranchRepresentation,
+      `STLTableau.AlphaBranchRepresentation.closed_satisfies_of_atomicProjection,
+      `STLTableau.AlphaBranchRepresentation.closed_atomicProjection_iff,
+      `STLTableau.AlphaBranchRepresentation.closure_sound,
+      `STLTableau.AlphaBranchRepresentation.satisfied_pExpansion_of_compatible_branch,
+      `STLTableau.AlphaBranchRepresentation.satisfied_pExpansion_of_rule_complete,
+      `STLTableau.Formula.TableauInput.projected_closure_sound,
       `STLTableau.PrefixOrbitTermination.common_length_bound,
       contextual ++ `closureSearch_common_suffix_bound,
       contextual ++ `all_closures_mem_branchwise_level_at_first_orbit_rank_zero,

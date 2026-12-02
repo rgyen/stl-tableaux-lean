@@ -24,6 +24,12 @@ correspondence guide when theorem numbers or Lean declarations change.
 
 ## Archived proof modules
 
+`STLTableauxArchive/Closure/` contains the residual `AlphaTransport`, `AlphaClosure`,
+and `BranchExtension` modules. Their projection and satisfied-expansion theorems
+are in `AlphaClosureSemantics` and `AlphaSatisfiedClosure`. The general closure
+existence theorems and concrete rule soundness and completeness remain in the
+production library.
+
 The contextual recognition equivalence and the free-clock bound for full traces
 of `freeSafeTableau` are in `STLTableauxArchive/Tableau/`. Their interface and
 axiom checks are in `STLTableauxArchive/Checks/ContextualTableauChecks.lean`.

@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableaux.Closure.Residual.ClosureExistence
+import STLTableauxArchive.Closure.AlphaClosure
 
 /-! # Fresh branches extending the original enclosing transition form -/
 namespace STLTableau
