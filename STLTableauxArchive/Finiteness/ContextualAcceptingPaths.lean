@@ -1,3 +1,4 @@
+import STLTableauxArchive.Finiteness.OriginalPathInclusion
 import STLTableauxArchive.Tableau.ContextualGeneratorPath
 import STLTableaux.Finiteness.ClockAllocation.TypedRootPath
 import STLTableaux.Finiteness.Correctness.UniformRootPath

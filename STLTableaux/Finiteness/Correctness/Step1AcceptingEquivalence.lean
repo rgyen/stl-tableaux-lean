@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.OriginalPathInclusion
+import STLTableaux.Finiteness.Derivation.DerivationRelation
 
 /-! Trace projection and formula soundness for satisfied runs of the derivation tableau. -/
 namespace STLTableau.Section4.Finiteness

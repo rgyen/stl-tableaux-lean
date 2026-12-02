@@ -16,7 +16,6 @@ import STLTableaux.Finiteness.Correctness.RawFiniteTableau
 bounds and clock assignments. -/
 open STLTableau.Section4 STLTableau.Section4.Finiteness
 
-#check original_accepting_run_forward
 #check origin_certified_path_of_formula
 #check uniform_root_accepting_path
 #check uniform_root_path_of_formula
@@ -60,7 +59,6 @@ open STLTableau.Section4 STLTableau.Section4.Finiteness
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[
-    ``original_accepting_run_forward,
     ``origin_certified_path_of_formula,
     ``uniform_root_accepting_path,
     ``uniform_root_path_of_formula,
