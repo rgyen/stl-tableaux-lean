@@ -59,7 +59,6 @@ import STLTableaux.Automata.Recognition.TableauExecutionPath
 import STLTableaux.Automata.Recognition.TableauExecutionTime
 import STLTableaux.Automata.Recognition.TableauRealClockSchedule
 import STLTableaux.Automata.Recognition.TableauSignalProjection
-import STLTableaux.Automata.Recognition.TerminalLabelAudit
 import STLTableaux.Automata.Recognition.TraceClockSchedule
 import STLTableaux.Automata.Recognition.VisitCutSuffix
 import STLTableaux.Automata.Translation.CanonicalTableauCut
