@@ -24,6 +24,11 @@ correspondence guide when theorem numbers or Lean declarations change.
 
 ## Archived proof modules
 
+The contextual successor lemmas for `LiteralDerives` are in
+`STLTableauxArchive/Finiteness/LiteralSuccessor.lean`, with their axiom checks
+in `STLTableauxArchive/Checks/LiteralSuccessorChecks.lean`. The production
+library still exports `LiteralRootTableau`.
+
 The optional `STLTableauxArchive` library contains the alpha-conversion
 versions of closure completeness and Lemma 4.13, the complete-round and
 orbit rankings, and the orbit proof of C.15 in `Closure/`. Their interface,
