@@ -147,7 +147,6 @@ run_elab do
     ``STLTableau.Section4.Generated.trace_ftrace_implication,
     ``STLTableau.Section4.Trace.ScopePreservingSubsumed.sound,
     ``STLTableau.Section4.Generated.atomic_trace_subsumed_fullTrace,
-    ``STLTableau.Section4.Generated.fullTrace_freeClocks_subset_generator,
   ]
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in names do

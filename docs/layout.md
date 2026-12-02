@@ -24,6 +24,10 @@ correspondence guide when theorem numbers or Lean declarations change.
 
 ## Archived proof modules
 
+The contextual recognition equivalence and the free-clock bound for full traces
+of `freeSafeTableau` are in `STLTableauxArchive/Tableau/`. Their interface and
+axiom checks are in `STLTableauxArchive/Checks/ContextualTableauChecks.lean`.
+
 The contextual successor lemmas for `LiteralDerives` are in
 `STLTableauxArchive/Finiteness/LiteralSuccessor.lean`, with their axiom checks
 in `STLTableauxArchive/Checks/LiteralSuccessorChecks.lean`. The production

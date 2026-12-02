@@ -51,6 +51,11 @@ run_elab do
       observation ++ `signal_eq_observed_curve] do
     if env.contains name then
       throwError "Production exports an archived observation declaration: {name}"
+  let generated := `STLTableau.Section4.Generated
+  for name in #[generated ++ `recognizes_iff_formula,
+      generated ++ `fullTrace_freeClocks_subset_generator] do
+    if env.contains name then
+      throwError "Production exports an archived contextual tableau theorem: {name}"
   let finiteness := `STLTableau.Section4.Finiteness
   for name in #[finiteness ++ `LiteralDerives.ready, finiteness ++ `LiteralDerives.next_data,
       finiteness ++ `LiteralDerives.next_closure_exists,
