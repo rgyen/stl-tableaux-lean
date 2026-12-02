@@ -30,11 +30,9 @@ import STLTableaux.Automata.Recognition.PrelimPartitionConnection
 import STLTableaux.Automata.Recognition.PrelimBoundedPartition
 import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
 import STLTableaux.Tableau.Construction.GeneratorPath
-import STLTableaux.Tableau.Correctness.TableauCorrectness
 import STLTableaux.Closure.Normalization.FaithfulTNFExistence
 import STLTableaux.Closure.Subsumption.SubsumptionAppendix
 import STLTableaux.Tableau.Traces.TraceSubsumption
-import STLTableaux.Tableau.Traces.FullTraceFreeClocks
 import STLTableaux.Closure.Expansion.FaithfulPExpansion
 import STLTableaux.Closure.Expansion.BranchwiseClosure
 import STLTableaux.Closure.Expansion.BranchwisePotential

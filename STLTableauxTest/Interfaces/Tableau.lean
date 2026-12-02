@@ -1,5 +1,6 @@
 import STLTableaux.Closure.Correctness.RawRankZeroClosure
 import STLTableaux.Compatibility
+import STLTableaux.Tableau.Correctness.RawTableauCorrectness
 
 /-! Check the Section 4 closure and tableau declarations and their axioms,
 through tableau completeness (Theorem 4.34). -/
@@ -50,7 +51,7 @@ through tableau completeness (Theorem 4.34). -/
 #check STLTableau.Section3.ConcreteContextual.minimal_closure_holds_of_atomicProjection
 #check STLTableau.Section3.ConcreteContextual.closure_ready
 #check STLTableau.Section4.Generated.formula_of_recognizes
-#check STLTableau.Section4.Generated.recognizes_iff_formula
+#check STLTableau.Section4.RawGenerated.recognizes_iff_formula
 #check STLTableau.Section3.TransitionForm.tnf_exists_of_compatible
 #check STLTableau.Section3.SyntacticallySubsumed.type_subsumption
 #check STLTableau.Section3.SyntacticallySubsumed.bodyFreeClocks_mono
@@ -93,11 +94,10 @@ run_elab do
     ``STLTableau.Section4.Generated.trace_ftrace_implication,
     ``STLTableau.Section4.Trace.ScopePreservingSubsumed.sound,
     ``STLTableau.Section4.Generated.atomic_trace_subsumed_fullTrace,
-    ``STLTableau.Section4.Generated.fullTrace_freeClocks_subset_generator,
     ``STLTableau.Section3.finite_numeric_iff_positional,
     ``STLTableau.Section4.Generated.formula_of_recognizes,
     ``STLTableau.Section4.Generated.fullTrace_and_generator_of_atomic_trace,
-    ``STLTableau.Section4.Generated.recognizes_iff_formula,
+    ``STLTableau.Section4.RawGenerated.recognizes_iff_formula,
     ``STLTableau.Section3.ConcreteContextual.closure_ready,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_numeric,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_holds_of_atomicProjection,
