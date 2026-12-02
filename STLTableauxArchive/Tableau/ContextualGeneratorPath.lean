@@ -1,5 +1,6 @@
 import STLTableaux.Tableau.Correctness.GeneratorPathCompleteness
 import STLTableauxArchive.Closure.FaithfulFreeClosure
+import STLTableauxArchive.Tableau.FreeSafeTableau
 
 /-! Accepting generator paths obtained by contextual closure selection. -/
 namespace STLTableau.Section4.Generated
