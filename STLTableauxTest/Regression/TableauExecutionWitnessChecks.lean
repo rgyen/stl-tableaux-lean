@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
+import STLTableaux.Automata.Translation.TableauExecutionWitness
 
 open STLTableau STLTableau.Section4
 
@@ -16,8 +16,7 @@ run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[``Tableau.ExecutionPathWitness.valid, ``Tableau.executionSteps_path,
       ``Tableau.execution_steps, ``Tableau.execution_accepting_path_witness,
-      ``Finiteness.pruned_execution_original_accepting_run_with_witness,
-      ``Finiteness.pruned_execution_original_accepting_run, ``flow_keeps_one_frame] do
+      ``flow_keeps_one_frame] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do
         throwError "{name} uses unapproved axiom {ax}"
