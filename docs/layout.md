@@ -35,6 +35,13 @@ are in `AlphaClosureSemantics` and `AlphaSatisfiedClosure`. The general closure
 existence theorems and concrete rule soundness and completeness remain in the
 production library.
 
+The alpha subsumption and contextual closure completeness proofs are in
+`STLTableauxArchive/Closure/`. Their accepting paths are in
+`Tableau/ContextualGeneratorPath`, `Finiteness/ContextualAcceptingPaths` and
+`Finiteness/ContextualSimplifiedTableauPaths` under the same archive. The
+production library retains `ConcreteContextual.catalogue` and the generic
+induction `Generated.generator_path_exists_of_closure_selection`.
+
 The contextual recognition equivalence and the free-clock bound for full traces
 of `freeSafeTableau` are in `STLTableauxArchive/Tableau/`. Their interface and
 axiom checks are in `STLTableauxArchive/Checks/ContextualTableauChecks.lean`.

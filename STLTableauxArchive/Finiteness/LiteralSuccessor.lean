@@ -1,6 +1,6 @@
 import STLTableaux.Finiteness.Correctness.LiteralRootTableau
 import STLTableaux.Closure.Subsumption.InvariantTransport
-import STLTableaux.Closure.Correctness.FaithfulFreeClosure
+import STLTableauxArchive.Closure.FaithfulFreeClosure
 
 /-! Continue with the actual next judgement of a literal closure.
 No next judgement from the extended derivation graph is substituted. -/

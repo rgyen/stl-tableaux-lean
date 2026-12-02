@@ -1,5 +1,7 @@
 import STLTableaux.Finiteness.Derivation.DerivationReady
-import STLTableaux.Closure.Correctness.FaithfulClosureCompleteness
+import STLTableaux.Tableau.Stability.GeneratorStability
+import STLTableaux.Rules.Finite.Preservation
+import STLTableaux.Rules.Unbounded.UnboundedOpeningPreservation
 
 /-! Actual branch selection on the same signal and stable partition. This
 module does not assume existence of a satisfied branch or a representative

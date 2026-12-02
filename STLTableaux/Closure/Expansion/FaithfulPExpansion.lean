@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Correctness.FaithfulClosureCompleteness
+import STLTableaux.Closure.Subsumption.FaithfulClosureOrder
 
 /-! The globally minimal single-predicate step used to guide closure search.
 It is included in the revised branchwise relation; it takes only the identity

@@ -133,8 +133,6 @@ run_elab do
     ``STLTableau.Section4.Path.fullTrace,
     ``STLTableau.Section4.Generated.trace_equivalence,
     ``STLTableau.Section4.Generated.formula_of_recognizes,
-    ``STLTableau.Section4.Generated.generator_path_exists_with_closure,
-    ``STLTableau.Section4.Generated.recognizes_of_formula,
     ``STLTableau.Section3.SyntacticallySubsumed.type_subsumption,
     ``STLTableau.Section3.SyntacticallySubsumed.bodyFreeClocks_mono,
     ``STLTableau.Section3.SyntacticallySubsumed.refl,

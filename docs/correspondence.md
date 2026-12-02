@@ -33,8 +33,8 @@ Import the library with `import STLTableaux`.
 Run the full check to execute the checks in the table. The assumptions
 guide distinguishes the literal rule-schema catalogue from the alpha-enabled
 legacy catalogue. The raw accepting construction uses the two-stage rank-zero proof below.
-The raw C.16, trace, simplified and finite endpoints are now connected. The Section 5 translation and both model-checking theorems use this raw finite tableau. Legacy contextual and alternative translation
-APIs remain separate compatibility interfaces.
+The raw C.16, trace, simplified and finite endpoints are now connected. The Section 5 translation and both model-checking theorems use this raw finite tableau. The contextual closure completeness and accepting-path proofs are available through
+`STLTableauxArchive`. Alternative translations retain separate interfaces.
 [Validation](validation.md) · [Assumptions](assumptions.md)
 
 ## Scope

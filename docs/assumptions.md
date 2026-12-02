@@ -34,8 +34,8 @@
   [Axiom and no-renaming checks](../STLTableauxTest/Axioms/RawClosureProofDependencies.lean)
 - **Legacy contextual APIs.** `ConcreteContextual.catalogue` additionally
   permits alpha-conversion of a normalized raw branch. The older completeness
-  and accepting-path APIs using that catalogue remain available; they are not
-  identified with the raw catalogue. Their state-form closure result requires
+  and accepting-path proofs using that catalogue are in `STLTableauxArchive`.
+  Their state-form closure result requires
   satisfaction, evaluated invariants and underlying-formula stability, but no
   construction-wide separation premise. Use the raw APIs above for the literal
   construction with existing clocks preserved.

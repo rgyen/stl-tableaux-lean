@@ -32,7 +32,7 @@ run_elab do
     for bad in #[``ConcreteContextual.catalogue, `STLTableau.Section3.NextAlphaPath,
         ``TransitionForm.AlphaEquivalent, ``TransitionForm.alphaNext,
         ``TransitionForm.alphaOuter, ``STLTableau.exists_fresh_clock_permutation,
-        ``FaithfulClosure.satisfied_closure_exists,
+        `STLTableau.Section3.FaithfulClosure.satisfied_closure_exists,
         `STLTableau.Section3.GeneralClosure.satisfied_alpha_closure_exists] do
       if deps.contains bad then
         throwError "Raw ranking/allocation uses alpha conversion: {name}: {bad}"

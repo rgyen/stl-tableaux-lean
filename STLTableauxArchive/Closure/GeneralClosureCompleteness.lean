@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Correctness.FaithfulClosureCompleteness
+import STLTableauxArchive.Closure.FaithfulClosureCompleteness
 
 /-! Faithful closure completeness for arbitrary transition forms. Existing
 next binders may require alpha conversion before literal minimization; the

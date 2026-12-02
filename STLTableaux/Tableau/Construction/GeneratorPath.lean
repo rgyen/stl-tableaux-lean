@@ -2,7 +2,6 @@ import STLTableaux.Tableau.Construction.TableauState
 import STLTableaux.Closure.Subsumption.FaithfulClosureOrder
 import STLTableaux.Semantics.Invariants.EvaluatedInvariant
 import STLTableaux.Closure.Normalization.NormalizedStability
-import STLTableaux.Closure.Correctness.FaithfulClosureCompleteness
 
 /-! Tableau construction (Definition 4.28) and generator path existence
 (Lemma 4.33). Backward induction on partition positions uses a satisfied
@@ -151,47 +150,6 @@ theorem generator_path_exists_of_preserving_closures
   refine ⟨Φ, hc, hΦ, ?_⟩
   intro N hN hj
   exact ⟨hstΦ.next N hN, hiΦ.2 N hN hj⟩
-
-/-- Lemma 4.33 (generator path existence). A satisfied state-form judgement
-with stable underlying formulas and evaluated invariants has an accepting
-path whose full trace is satisfied. -/
-theorem generator_path_exists [DecidableEq Clock] [Infinite Clock]
-    (X : Set Var) (Xc : Set Clock) (initialGenerator : Section3.StateForm Clock Var)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P)
-    (S : Section3.StateForm Clock Var) (hst : S.UnderlyingStable σ P)
-    (hi : S.EvaluatedInvariant σ P α k) (hs : S.holds σ P α k) :
-    ∃ p : Path Clock (ClosureState Clock Var),
-      p.firstState.generator = S ∧ p.firstIncoming = p.firstState.incoming ∧
-      p.accepting (closureTableau ConcreteContextual.catalogue X Xc initialGenerator) ∧
-      p.fullTrace.holds σ P α k :=
-  generator_path_exists_of_preserving_closures ConcreteContextual.catalogue X Xc
-    initialGenerator σ P (fun β j G hstG hiG hsG =>
-      FaithfulClosure.satisfied_closure_exists G σ P β j hsG hiG hstG) α k S hst hi hs
-
-/-- Lemma 4.33 with the starting state exhibited as a closure and generator pair. -/
-theorem generator_path_exists_with_closure [DecidableEq Clock] [Infinite Clock]
-    (X : Set Var) (Xc : Set Clock) (initialGenerator : Section3.StateForm Clock Var)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P)
-    (S : Section3.StateForm Clock Var) (hst : S.UnderlyingStable σ P)
-    (hi : S.EvaluatedInvariant σ P α k) (hs : S.holds σ P α k) :
-    ∃ (Φ : Section3.TransitionForm Clock Var) (p : Path Clock (ClosureState Clock Var)),
-      ConcreteContextual.catalogue.IsClosure (Section3.TransitionForm.ofState S) Φ ∧
-      p.firstState = ⟨Φ,S⟩ ∧ p.firstIncoming = p.firstState.incoming ∧
-      p.accepting (closureTableau ConcreteContextual.catalogue X Xc initialGenerator) ∧
-      p.fullTrace.holds σ P α k := by
-  obtain ⟨p, hpS, hpE, hpA, hpH⟩ :=
-    generator_path_exists X Xc initialGenerator σ P α k S hst hi hs
-  have hc := Path.first_mem_of_valid _ p hpA.1
-  change ConcreteContextual.catalogue.IsClosure
-    (Section3.TransitionForm.ofState p.firstState.generator) p.firstState.form at hc
-  rw [hpS] at hc
-  refine ⟨p.firstState.form, p, hc, ?_, hpE, hpA, hpH⟩
-  cases h : p.firstState with
-  | mk F G =>
-      have : G = S := by simpa only [h] using hpS
-      simp only [h, this]
 
 end Generated
 end STLTableau.Section4
