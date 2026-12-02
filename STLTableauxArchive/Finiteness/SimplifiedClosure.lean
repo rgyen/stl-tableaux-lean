@@ -3,7 +3,7 @@ Copyright (c) 2026 STLTableau contributors. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: STLTableau contributors
 -/
-import STLTableaux.Finiteness.Derivation.CompletedDerivation
+import STLTableaux.Finiteness.Derivation.CompletedFreeClocks
 import STLTableaux.Finiteness.Derivation.ResetTrimming
 
 /-! The collection `C(M)` of Definition D.4. Original closures are admitted
@@ -12,26 +12,8 @@ unused resets. Unused resets are removed from the completed output. -/
 namespace STLTableau.Section4.Finiteness.CompletedDerivation
 
 open Section3 ResetTrimming
-open Finiteness.LocalResetSupport
 
 variable {Clock Var : Type*}
-
-@[simp] theorem trimState_idempotent (S : Section3.StateForm Clock Var) :
-    trimState (trimState S) = trimState S := by
-  classical
-  have reset_ext {R T : ClockResetSet Clock} (h : R.value = T.value) : R = T := by
-    cases R
-    cases T
-    cases h
-    rfl
-  have hr : restrictResets (restrictResets S.resets S.localClocks) S.localClocks =
-      restrictResets S.resets S.localClocks := by
-    apply reset_ext
-    funext c
-    by_cases hc : c ∈ S.localClocks
-    · simp only [restrictResets, if_pos hc]
-    · simp only [restrictResets, if_neg hc]
-  exact congrArg (fun R => { S with resets := R }) hr
 
 /-- `Admitted M F` represents `F ∈ C(M)`: an original closure or a completed
 construction with unused resets removed. Replaying on an input with the same
@@ -100,5 +82,19 @@ theorem admitted_localLaws [DecidableEq Clock] [Nontrivial Clock] :
         ((state_numeric_of_trim_eq he σ P α k).2 hi)
         ((trim_atomicProjection_holds _ σ P α k).1 hs)
       exact ⟨(trim_holds _ σ P α k).2 hf, (state_holds_of_trim_eq he σ P α k).1 hn⟩
+
+variable [DecidableEq Clock]
+
+/-- Replaying and trimming unused resets preserves the same free-clock bound. -/
+theorem Admitted.free_subset {N : Section3.StateForm Clock Var}
+    {F : Section3.TransitionForm Clock Var} (h : Admitted N F) :
+    F.freeClocks ⊆ N.freeClocks := by
+  cases h with
+  | original hc hr => exact (Member.original hc hr).free_subset
+  | replayed he hm ht =>
+    rw [← ht]
+    have hfree := congrArg Section3.StateForm.freeClocks he
+    simp only [trimState_freeClocks] at hfree
+    simpa only [trim_freeClocks, hfree] using hm.free_subset
 
 end STLTableau.Section4.Finiteness.CompletedDerivation

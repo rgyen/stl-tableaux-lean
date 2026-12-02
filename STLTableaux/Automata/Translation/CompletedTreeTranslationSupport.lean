@@ -3,7 +3,7 @@ Copyright (c) 2026 STLTableau contributors. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: STLTableau contributors
 -/
-import STLTableaux.Finiteness.Derivation.SimplifiedClosure
+import STLTableaux.Finiteness.Derivation.CompletedDerivation
 import STLTableaux.Automata.Translation.InitialTerminalSupport
 import STLTableaux.ModelChecking.Preprocessing.NormalizedInputPreservation
 
@@ -12,7 +12,6 @@ namespace STLTableau.Section4.Finiteness
 open Section3
 
 namespace CompletedDerivation
-open ResetTrimming
 variable {Clock Var : Type*} [DecidableEq Clock]
 
 omit [DecidableEq Clock] in
