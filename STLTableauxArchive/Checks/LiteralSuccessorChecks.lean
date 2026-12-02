@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.LiteralSuccessor
+import STLTableauxArchive.Finiteness.LiteralSuccessor
 
 open STLTableau.Section4.Finiteness
 

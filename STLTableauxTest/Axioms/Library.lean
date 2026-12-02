@@ -52,6 +52,11 @@ run_elab do
     if env.contains name then
       throwError "Production exports an archived observation declaration: {name}"
   let finiteness := `STLTableau.Section4.Finiteness
+  for name in #[finiteness ++ `LiteralDerives.ready, finiteness ++ `LiteralDerives.next_data,
+      finiteness ++ `LiteralDerives.next_closure_exists,
+      finiteness ++ `finiteLiteralRootTableau_exists_minimal_state_preserving] do
+    if env.contains name then
+      throwError "Production exports an archived literal successor theorem: {name}"
   for name in #[finiteness ++ `pruned_execution_original_accepting_run_with_witness,
       finiteness ++ `pruned_execution_original_accepting_run,
       finiteness ++ `pruned_execution_original_accepting_timed_path] do

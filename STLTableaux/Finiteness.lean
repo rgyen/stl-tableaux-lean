@@ -66,7 +66,6 @@ import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
 import STLTableaux.Finiteness.Correctness.JudgementTraceFreeSupport
 import STLTableaux.Finiteness.Correctness.LiteralMinimization
 import STLTableaux.Finiteness.Correctness.LiteralRootTableau
-import STLTableaux.Finiteness.Correctness.LiteralSuccessor
 import STLTableaux.Finiteness.Correctness.NormalizedRootTableau
 import STLTableaux.Finiteness.Correctness.OriginalPathInclusion
 import STLTableaux.Finiteness.Correctness.FiniteTableau
