@@ -11,7 +11,6 @@ import STLTableaux.Tableau.Construction.RawGeneratorPath
 import STLTableaux.Tableau.Construction.Tableau
 import STLTableaux.Tableau.Construction.TableauState
 import STLTableaux.Tableau.Correctness.GeneratorPathCompleteness
-import STLTableaux.Tableau.Correctness.TableauSoundness
 import STLTableaux.Tableau.Stability.GeneratorStability
 import STLTableaux.Tableau.Support.FreeClockRestriction
 import STLTableaux.Tableau.Traces.TableauTraceLemmas

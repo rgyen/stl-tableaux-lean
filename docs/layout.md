@@ -42,6 +42,9 @@ The alpha subsumption and contextual closure completeness proofs are in
 production library retains `ConcreteContextual.catalogue` and the generic
 induction `Generated.generator_path_exists_of_closure_selection`.
 
+The contextual tableau soundness and trace proofs are in
+`STLTableauxArchive/Tableau/TableauSoundness.lean` and `ContextualTraceLemmas.lean`.
+`TableauTraceLemmas` retains the shared `Path` declarations for scoped suffixes.
 The contextual recognition equivalence and the free-clock bound for full traces
 of `freeSafeTableau` are in `STLTableauxArchive/Tableau/`. Their interface and
 axiom checks are in `STLTableauxArchive/Checks/ContextualTableauChecks.lean`.

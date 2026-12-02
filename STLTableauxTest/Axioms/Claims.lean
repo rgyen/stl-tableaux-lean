@@ -31,7 +31,6 @@ run_elab do
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path,
     -- Theorems 4.32 and 4.34
     ``STLTableau.Section4.RawGenerated.recognizes_iff_formula,
-    ``STLTableau.Section4.Generated.formula_of_recognizes,
 
     -- Lemmas 4.35 and 4.36
     ``STLTableau.Section4.Finiteness.RawCompletedDerivation.Admitted,

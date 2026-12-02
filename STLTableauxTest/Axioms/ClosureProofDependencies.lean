@@ -44,8 +44,6 @@ run_elab do
       ``STLTableau.Section3.SyntacticallySubsumed.numericProjectionTarget] do
     if numericDeps.contains bad then
       throwError "Closure numeric invariant depends on an alternative proof: {bad}"
-  for name in #[``minimal_closure_holds_of_atomicProjection,
-      ``STLTableau.Section4.Generated.trace_invariant,
-      ``STLTableau.Section4.Generated.trace_equivalence] do
-    unless (collectProjectDependencies (← Lean.getEnv) name).contains numeric do
-      throwError "{name} does not use the guided closure-invariant proof"
+  let recover := ``minimal_closure_holds_of_atomicProjection
+  unless (collectProjectDependencies (← Lean.getEnv) recover).contains numeric do
+    throwError "{recover} does not use the guided closure-invariant proof"

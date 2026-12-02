@@ -1,5 +1,6 @@
 import STLTableaux.Finiteness.Correctness.JudgementTableau
-import STLTableaux.Tableau.Correctness.TableauSoundness
+import STLTableaux.Tableau.Correctness.GeneratorPathCompleteness
+import STLTableaux.Semantics.Invariants.NumericInvariant
 
 /-! Conditional graph induction for judgement states. These are local algebraic
 laws of a relation, not an instantiation of the new structural relation or a

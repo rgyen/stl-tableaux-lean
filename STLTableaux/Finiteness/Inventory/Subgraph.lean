@@ -1,4 +1,4 @@
-import STLTableaux.Tableau.Correctness.TableauSoundness
+import STLTableaux.Tableau.Construction.GeneratorPath
 import STLTableaux.Finiteness.Inventory.FiniteInventory
 
 /-! Restriction of the actual Section 4 tableau tuple. Paths retain all incoming

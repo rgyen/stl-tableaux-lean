@@ -131,8 +131,6 @@ run_elab do
     ``STLTableau.Examples.TableauConstruction.release_generated_final,
     ``STLTableau.Examples.TableauConstruction.release_generated_accepting_path,
     ``STLTableau.Section4.Path.fullTrace,
-    ``STLTableau.Section4.Generated.trace_equivalence,
-    ``STLTableau.Section4.Generated.formula_of_recognizes,
     ``STLTableau.Section3.SyntacticallySubsumed.type_subsumption,
     ``STLTableau.Section3.SyntacticallySubsumed.bodyFreeClocks_mono,
     ``STLTableau.Section3.SyntacticallySubsumed.refl,
@@ -141,8 +139,6 @@ run_elab do
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_numeric,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_numeric_of_guardTypes,
-    ``STLTableau.Section4.Generated.trace_invariant,
-    ``STLTableau.Section4.Generated.trace_ftrace_implication,
     ``STLTableau.Section4.Trace.ScopePreservingSubsumed.sound,
     ``STLTableau.Section4.Generated.atomic_trace_subsumed_fullTrace,
   ]

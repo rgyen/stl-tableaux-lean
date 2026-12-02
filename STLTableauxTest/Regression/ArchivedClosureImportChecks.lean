@@ -20,6 +20,14 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.Section4.Generated.nonPredicate_of_atomic_trace,
+      `STLTableau.Section4.Generated.fullTrace_and_generator_of_atomic_trace,
+      `STLTableau.Section4.Generated.formula_of_recognizes,
+      `STLTableau.Section4.Generated.numeric_along_of_atomic_trace,
+      `STLTableau.Section4.Generated.trace_invariant,
+      `STLTableau.Section4.Generated.trace_equivalence,
+      `STLTableau.Section4.Generated.form_generator_of_fullTrace,
+      `STLTableau.Section4.Generated.trace_ftrace_implication,
       `STLTableau.Section3.FaithfulClosure.predicate_rename_injective,
       `STLTableau.Section3.FaithfulClosure.statePredicates_rename,
       `STLTableau.Section3.FaithfulClosure.alpha_current_card,
