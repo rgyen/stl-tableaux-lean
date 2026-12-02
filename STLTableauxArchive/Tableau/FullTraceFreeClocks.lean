@@ -1,4 +1,4 @@
-import STLTableaux.Tableau.Correctness.GeneratorPathCompleteness
+import STLTableauxArchive.Tableau.FreeSafeTableau
 
 namespace STLTableau.Section4.Generated
 open Section3
