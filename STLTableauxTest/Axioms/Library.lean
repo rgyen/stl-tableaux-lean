@@ -57,6 +57,11 @@ run_elab do
     if env.contains name then
       throwError "Production exports an archived contextual tableau theorem: {name}"
   let finiteness := `STLTableau.Section4.Finiteness
+  for name in #[finiteness ++ `simplified_satisfied_accepting_iff, finiteness ++ `simplifiedTableau,
+      finiteness ++ `finiteTableau, finiteness ++ `finiteTableau_complete,
+      finiteness ++ `finiteTableau_translationReady] do
+    if env.contains name then
+      throwError "Production exports an archived finite tableau declaration: {name}"
   for name in #[finiteness ++ `LiteralDerives.ready, finiteness ++ `LiteralDerives.next_data,
       finiteness ++ `LiteralDerives.next_closure_exists,
       finiteness ++ `finiteLiteralRootTableau_exists_minimal_state_preserving] do

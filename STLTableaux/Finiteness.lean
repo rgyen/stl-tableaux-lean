@@ -68,10 +68,8 @@ import STLTableaux.Finiteness.Correctness.LiteralMinimization
 import STLTableaux.Finiteness.Correctness.LiteralRootTableau
 import STLTableaux.Finiteness.Correctness.NormalizedRootTableau
 import STLTableaux.Finiteness.Correctness.OriginalPathInclusion
-import STLTableaux.Finiteness.Correctness.FiniteTableau
 import STLTableaux.Finiteness.Correctness.SimplifiedTableau
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths
-import STLTableaux.Finiteness.Correctness.SimplifiedTableauCorrectness
 import STLTableaux.Finiteness.Correctness.RootIntervalNecessity
 import STLTableaux.Finiteness.Correctness.RootTraceClockIndependence
 import STLTableaux.Finiteness.Correctness.SelectedAcceptingPath
@@ -208,6 +206,7 @@ import STLTableaux.Finiteness.Inventory.RootFiniteAlwaysSignatures
 import STLTableaux.Finiteness.Inventory.RootFiniteEventualSignatures
 import STLTableaux.Finiteness.Inventory.RootFormulaInventory
 import STLTableaux.Finiteness.Inventory.RootSlotPalette
+import STLTableaux.Finiteness.Inventory.RootTableauInventory
 import STLTableaux.Finiteness.Inventory.RootTemporalSignatures
 import STLTableaux.Finiteness.Inventory.RootUnboundedEventualSignatures
 import STLTableaux.Finiteness.Inventory.SignatureNumericProvenance

@@ -8,7 +8,7 @@ Authors: STLTableau contributors
 -/
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths
 import STLTableaux.Finiteness.Derivation.CompletedFreeClocks
-import STLTableaux.Finiteness.Correctness.SimplifiedTableauCorrectness
+import STLTableaux.Finiteness.Inventory.RootTableauInventory
 import STLTableaux.Finiteness.ClockAllocation.SelectedTypedExtension
 import STLTableaux.Finiteness.ClockAllocation.InitialSlotFrame
 import STLTableaux.Tableau.Correctness.GeneratorPathCompleteness
@@ -29,18 +29,15 @@ noncomputable def simplifiedTableau (X : Set Var) (Q : Set Clock) (root : Formul
 
 omit [DecidableEq Clock] in
 noncomputable def finiteRootClocks (root : Formula Var) : Finset Clock :=
-  FiniteInventory.clocks (rootSlotTriples root)
+  Finiteness.finiteRootClocks root
 
 omit [DecidableEq Clock] in
 noncomputable def finiteRootInventory (root : Formula Var) : Set (TransitionForm Clock Var) :=
-  let ts := rootSlotTriples (Clock := Clock) root
-  let locals := FiniteInventory.locals (Finiteness.rootPlainFormulas root) ts
-  {F | FiniteInventory.TransitionWithin locals
-    (FiniteInventory.guards ts) (FiniteInventory.resets ts) F}
+  Finiteness.finiteRootInventory root
 
 omit [DecidableEq Clock] in
 noncomputable def finitePairInventory (root : Formula Var) : Set (ClosureState Clock Var) :=
-  {s | s.form ∈ finiteRootInventory root ∧ .ofState s.generator ∈ finiteRootInventory root}
+  Finiteness.finitePairInventory root
 
 /-- Restrict the simplified tableau to the finite inventory. -/
 noncomputable def finiteTableau (X : Set Var) (root : Formula Var) :

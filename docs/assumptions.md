@@ -206,8 +206,8 @@ The reduction is already part of the paper's proof, separate from the later
 on-the-fly clock-equivalence optimization. It can replace old obligations by
 a merged predicate, rather than preserve their individual syntactic inclusion.
 
-The existing Lean `finiteTableau` is defined by restricting `simplifiedTableau`,
-which admits `CompletedDerivation` reductions. Its bounded-run proof is
+The Lean `RawFiniteness.finiteTableau` restricts `RawFiniteness.simplifiedTableau`,
+which uses `RawCompletedDerivation.Admitted`. Its bounded-run proof is
 existential, and original unreduced runs may remain admissible in the larger
 simplified graph. The final restricted graph is finite. These distinctions are
 essential to the intended proof flow.
@@ -215,7 +215,7 @@ essential to the intended proof flow.
 The existing reduced finite tableau recognizes the exact counterexample signal
 on the same supplied stable partition, for a clock palette depending only on
 the root. This and the raw obstruction are verified together in
-[ReducedFinitenessSeparationChecks](../STLTableauxTest/Regression/ReducedFinitenessSeparationChecks.lean).
+[RawReducedFinitenessChecks](../STLTableauxTest/Regression/RawReducedFinitenessChecks.lean).
 Thus a partition change or a weakening of the paper's finiteness statement does
 not follow from the raw counterexample. The remaining audit concerns fidelity
 of the reduced definitions and proofs to the paper, and extension of clock

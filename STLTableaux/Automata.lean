@@ -67,7 +67,7 @@ import STLTableaux.Automata.Translation.CanonicalTableauForward
 import STLTableaux.Automata.Translation.EndPositionTranslation
 import STLTableaux.Automata.Translation.InitialClockSupport
 import STLTableaux.Automata.Translation.InitialTerminalSupport
-import STLTableaux.Automata.Translation.FiniteTableauTranslationSupport
+import STLTableaux.Automata.Translation.CompletedTreeTranslationSupport
 import STLTableaux.Automata.Translation.NormalizedInputTranslation
 import STLTableaux.Automata.Translation.NormalizedInputReachability
 import STLTableaux.Automata.Translation.PrelimEntryTimes
