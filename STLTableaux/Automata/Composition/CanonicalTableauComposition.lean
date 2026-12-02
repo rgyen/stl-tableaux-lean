@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Geunyeol Yu, Kyungmin Bae
+-/
 import STLTableaux.Automata.Translation.CanonicalTableauExecution
 import STLTableaux.Automata.Composition.SharedParallelConstruction
 import STLTableaux.Automata.Composition.SharedParallelExecution

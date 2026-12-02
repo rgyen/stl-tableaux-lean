@@ -2,9 +2,9 @@ import STLTableaux.Finiteness.Inventory.ClockSupport
 import STLTableaux.Finiteness.Correctness.RawSimplifiedTableauPaths
 import STLTableaux.Finiteness.Correctness.RawSimplifiedTableauCorrectness
 /-
-Copyright (c) 2026 STLTableau contributors. All rights reserved.
+Copyright (c) 2026 Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
-Authors: STLTableau contributors
+Authors: Kyungmin Bae
 -/
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths
 import STLTableaux.Finiteness.Derivation.CompletedFreeClocks

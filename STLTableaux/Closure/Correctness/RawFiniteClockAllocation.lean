@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Kyungmin Bae
+-/
 import STLTableaux.Closure.Expansion.RawBranchwiseRank
 
 /-! A fixed finite palette for each raw closure construction. The palette is

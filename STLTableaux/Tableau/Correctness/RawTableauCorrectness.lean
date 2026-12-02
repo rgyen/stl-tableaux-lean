@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Kyungmin Bae
+-/
 import STLTableaux.Tableau.Traces.RawTableauTraceLemmas
 import STLTableaux.Tableau.Construction.RawGeneratorPath
 namespace STLTableau.Section4.RawGenerated

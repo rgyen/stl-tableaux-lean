@@ -4,9 +4,9 @@ import STLTableaux.Closure.Expansion.RawBranchwiseRank
 import STLTableaux.Closure.Correctness.RawRankZeroClosure
 import STLTableaux.Closure.Correctness.RawFiniteClockAllocation
 /-
-Copyright (c) 2026 Geunyeol Yu. All rights reserved.
+Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
-Authors: Geunyeol Yu
+Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import STLTableaux.Closure.Catalogue.FaithfulAlphaCatalogue
 import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
