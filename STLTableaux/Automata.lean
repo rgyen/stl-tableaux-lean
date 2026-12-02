@@ -53,7 +53,6 @@ import STLTableaux.Automata.Recognition.PrunedDwellGeometry
 import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
 import STLTableaux.Automata.Recognition.RealClockTrace
 import STLTableaux.Automata.Recognition.SingletonLabelPartition
-import STLTableaux.Automata.Recognition.TableauClockValuations
 import STLTableaux.Automata.Recognition.TableauDiscreteCorrespondence
 import STLTableaux.Automata.Recognition.TableauDwellSchedule
 import STLTableaux.Automata.Recognition.TableauExecutionPath

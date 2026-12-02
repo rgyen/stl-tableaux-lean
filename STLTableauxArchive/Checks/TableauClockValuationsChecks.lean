@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.TableauClockValuations
+import STLTableauxArchive.Automata.Recognition.TableauClockValuations
 
 open STLTableau.Section4.Tableau
 

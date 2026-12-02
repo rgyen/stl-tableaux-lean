@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.TableauClockValuations
+import STLTableauxArchive.Automata.Recognition.TableauClockValuations
 import STLTableaux.Closure.Residual.BranchNormalization
 
 /-! Extract one structural path and its sequential guarded clock witness from
