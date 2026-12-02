@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.ContextualFreshBranch
 import STLTableaux.Closure.Normalization.FaithfulTNFExistence
 
 namespace STLTableau.Section3.TransitionForm
