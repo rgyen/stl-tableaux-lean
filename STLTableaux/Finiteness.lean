@@ -74,7 +74,6 @@ import STLTableaux.Finiteness.Correctness.SparseDerivesTableau
 import STLTableaux.Finiteness.Correctness.Step1AcceptingEquivalence
 import STLTableaux.Finiteness.Correctness.UniformRootPath
 import STLTableaux.Finiteness.Correctness.UniformSelectedPath
-import STLTableaux.Finiteness.Derivation.BoundaryDerivationExample
 import STLTableaux.Finiteness.Derivation.BoundaryExtension
 import STLTableaux.Finiteness.Derivation.BoundaryGuardScope
 import STLTableaux.Finiteness.Derivation.BoundaryInvariant
