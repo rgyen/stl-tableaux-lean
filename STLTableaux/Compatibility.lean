@@ -65,7 +65,6 @@ import STLTableaux.Automata.Recognition.TableauExecutionTime
 import STLTableaux.Automata.Recognition.TableauDiscreteCorrespondence
 import STLTableaux.Automata.Recognition.TableauExecutionPath
 import STLTableaux.Automata.Recognition.TableauSignalProjection
-import STLTableaux.Automata.Recognition.TableauClockValuations
 import STLTableaux.Automata.Recognition.IndexedPath
 import STLTableaux.Automata.Recognition.ExecutionFlowPartition
 import STLTableaux.Automata.Recognition.ExecutionObservation

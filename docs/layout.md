@@ -43,6 +43,7 @@ The earlier observed-execution extraction, suffix, jump-block, and endpoint proo
 are also in `Automata/Recognition/`, alongside `ExecutionTraceGuards` and `PathFrameLabels`. Their label proofs, trace assembly, and
 zero-time shortcut proofs are in `Automata/Execution/`. The shortcut uses the archived
 `IdentityJumpElimination`, `TableauJumpPath`, and `ResetAgreement` modules.
+`TableauJumpPath` and `NormalizedInputFinalLabelSemantics` use the archived `TableauClockValuations`.
 The archived forward counterexample uses `Automata/Execution/AppendObservedFlow`,
 and the system–tableau jump lift uses `Automata/Recognition/PartitionJumpBoundary`.
 The general `ProjectedFlowAssembly` remains in the

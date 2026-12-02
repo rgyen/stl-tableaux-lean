@@ -31,7 +31,7 @@ run_elab do
       recognition ++ `ExecutionObservedEndpoint, recognition ++ `ExecutionObservedExtraction,
       recognition ++ `ExecutionObservedJumpBlock, recognition ++ `ExecutionObservedSuffix,
       recognition ++ `TableauJumpPath, recognition ++ `ResetAgreement,
-      execution ++ `IdentityJumpElimination,
+      recognition ++ `TableauClockValuations, execution ++ `IdentityJumpElimination,
       recognition ++ `DirectFlowRecognition, recognition ++ `IndexedRecognition,
       recognition ++ `NormalizedInputFinalLabelSemantics, recognition ++ `NormalizedInputMarkerPartition,
       recognition ++ `ExecutionTraceGuards, recognition ++ `PathFrameLabels,

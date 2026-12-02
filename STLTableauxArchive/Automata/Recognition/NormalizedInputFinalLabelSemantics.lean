@@ -1,6 +1,6 @@
 import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
 import STLTableaux.Automata.Recognition.ExecutionSuffixPartition
-import STLTableaux.Automata.Recognition.TableauClockValuations
+import STLTableauxArchive.Automata.Recognition.TableauClockValuations
 import STLTableaux.Semantics.Partitions.BoundaryMarkerAssignment
 
 /-! Observed early endpoints discharge all final atoms for checked inputs.
