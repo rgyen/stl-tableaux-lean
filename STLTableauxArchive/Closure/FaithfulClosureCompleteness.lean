@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.ContextualFreshBranch
 import STLTableauxArchive.Closure.ContextualPotential
 import STLTableauxArchive.Closure.ContextualAlphaRank
 import STLTableaux.Tableau.Stability.GeneratorStability

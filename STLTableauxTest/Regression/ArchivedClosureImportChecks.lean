@@ -33,6 +33,8 @@ run_elab do
       `STLTableau.Section4.Generated.trace_equivalence,
       `STLTableau.Section4.Generated.form_generator_of_fullTrace,
       `STLTableau.Section4.Generated.trace_ftrace_implication,
+      `STLTableau.Section3.TransitionForm.contextual_compatible_branch,
+      `STLTableau.Section3.TransitionForm.contextual_satisfied_union,
       `STLTableau.Section3.FaithfulClosure.predicate_rename_injective,
       `STLTableau.Section3.FaithfulClosure.statePredicates_rename,
       `STLTableau.Section3.FaithfulClosure.alpha_current_card,

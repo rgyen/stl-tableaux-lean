@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.ContextualFreshBranch
 import STLTableauxArchive.Closure.AlphaBranchwiseExpansion
 import STLTableauxArchive.Closure.ContextualExpansionProvenance
 import STLTableauxArchive.Closure.ContextualBranchwiseRuleShape
