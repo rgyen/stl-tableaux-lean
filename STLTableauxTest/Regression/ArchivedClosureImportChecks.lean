@@ -6,6 +6,7 @@ finite clock allocation, while historical closure proofs require an archive impo
 #check STLTableau.Section3.TransitionForm.AlphaEquivalent.current_property
 #check STLTableau.Section3.TransitionForm.exists_fresh_next
 #check STLTableau.Section3.TransitionForm.tnf_exists_of_compatible
+#check STLTableau.Section3.ConcreteContextual.mixed_raw
 #check STLTableau.Section3.ConcreteMixed.literal_rank_decrease
 #check STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero
 #check STLTableau.Section3.RawClosure.satisfied_closure_exists_via_rank_zero
@@ -16,6 +17,10 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      contextual ++ `opening_branch,
+      contextual ++ `branch_no_bounded_child,
+      contextual ++ `branch_upper_child,
+      contextual ++ `alpha_current_reset_zero,
       `STLTableau.Section3.ClosureCatalogue.alphaSaturated,
       `STLTableau.Section3.ClosureCatalogue.alphaSaturated_branch_iff,
       `STLTableau.Section3.ClosureCatalogue.alphaSaturated_branch_alpha,

@@ -1,3 +1,4 @@
+import STLTableaux.Finiteness.Derivation.Branches.RawBranchCurrentShape
 import STLTableaux.Closure.Expansion.RawRankReplay
 
 /-! Lemmas 4.19–4.20 for exact syntactic labels of the raw schema family.

@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.ContextualBranchwiseRuleShape
 import STLTableauxArchive.Closure.AlphaSaturatedCatalogue
 import STLTableauxArchive.Closure.FreshBranchUnion
 import STLTableauxArchive.Closure.AlphaClosureSemantics
@@ -10,6 +11,10 @@ import STLTableauxArchive.Closure.SatisfiedAlphaClosure
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[
+    ``STLTableau.Section3.ConcreteContextual.opening_branch,
+    ``STLTableau.Section3.ConcreteContextual.branch_no_bounded_child,
+    ``STLTableau.Section3.ConcreteContextual.branch_upper_child,
+    ``STLTableau.Section3.ConcreteContextual.alpha_current_reset_zero,
     ``STLTableau.Section3.ClosureCatalogue.alphaSaturated,
     ``STLTableau.Section3.ClosureCatalogue.alphaSaturated_branch_iff,
     ``STLTableau.Section3.ClosureCatalogue.alphaSaturated_branch_alpha,
