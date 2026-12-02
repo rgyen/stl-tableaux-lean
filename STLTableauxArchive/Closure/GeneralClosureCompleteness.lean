@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.ContextualPotential
 import STLTableauxArchive.Closure.FaithfulClosureCompleteness
 
 /-! Faithful closure completeness for arbitrary transition forms. Existing

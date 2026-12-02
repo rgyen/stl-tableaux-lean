@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.ContextualPotential
 import STLTableauxArchive.Closure.FaithfulClosureCompleteness
 import STLTableaux.Closure.Support.BranchFreeClocks
 namespace STLTableau.Section3

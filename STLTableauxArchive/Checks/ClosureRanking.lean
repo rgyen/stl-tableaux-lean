@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.ContextualPotential
 import STLTableauxArchive.Closure.ClosureCompletenessViaLevels
 import STLTableauxArchive.Closure.BranchwiseClosureTermination
 import STLTableaux.Compatibility
@@ -100,3 +101,22 @@ run_elab do
     ``satisfied_pExpansion_preserving, ``branchwise_of_pExpansion] do
     if invariantDeps.contains bad then
       throwError "Proposition 4.16 uses the auxiliary expansion relation: {bad}"
+
+#check STLTableau.Section3.ConcreteContextual.union_rank_decrease
+
+run_elab do
+  for name in #[
+      ``STLTableau.Section3.FaithfulClosure.predicate_rename_injective,
+      ``STLTableau.Section3.FaithfulClosure.statePredicates_rename,
+      ``STLTableau.Section3.FaithfulClosure.alpha_current_card,
+      ``STLTableau.Section3.ConcreteContextual.ruleClosed_mono,
+      ``STLTableau.Section3.ConcreteContextual.branch_card,
+      ``STLTableau.Section3.ConcreteContextual.union_rank_decrease,
+      ``STLTableau.Section3.ConcreteContextual.branchwise_open_potential_decrease,
+      ``STLTableau.Section3.ConcreteContextual.ClosureGuidedPrefix.length_le_potential,
+      ``STLTableau.Section3.ConcreteContextual.minimal_closure_mem_branchwise_level_le_potential,
+      ``STLTableau.Section3.ConcreteContextual.closed_mem_later_literal_level,
+      ``STLTableau.Section3.ConcreteContextual.all_closures_mem_branchwise_level_at_potential] do
+    for ax in ← Lean.collectAxioms name do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name} uses unexpected axiom {ax}"

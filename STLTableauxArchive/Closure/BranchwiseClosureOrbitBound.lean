@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.ContextualPotential
 import STLTableauxArchive.Closure.BranchwiseRounds
 import STLTableauxArchive.Closure.BranchwiseRename
 import STLTableauxArchive.Closure.BranchwiseLengthCore
