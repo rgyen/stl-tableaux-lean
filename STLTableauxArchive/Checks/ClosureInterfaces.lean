@@ -1,3 +1,5 @@
+import STLTableauxArchive.Closure.AlphaSaturatedCatalogue
+import STLTableauxArchive.Closure.FreshBranchUnion
 import STLTableauxArchive.Closure.AlphaClosureSemantics
 import STLTableauxArchive.Closure.AlphaTNFExistence
 import STLTableauxArchive.Closure.BranchwiseRounds
@@ -8,6 +10,11 @@ import STLTableauxArchive.Closure.SatisfiedAlphaClosure
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[
+    ``STLTableau.Section3.ClosureCatalogue.alphaSaturated,
+    ``STLTableau.Section3.ClosureCatalogue.alphaSaturated_branch_iff,
+    ``STLTableau.Section3.ClosureCatalogue.alphaSaturated_branch_alpha,
+    ``STLTableau.Section3.TransitionForm.compatible_branch_preserving_current,
+    ``STLTableau.Section3.TransitionForm.satisfied_fresh_branch_union,
     ``STLTableau.AlphaBranchRepresentation.closed_satisfies_of_atomicProjection,
     ``STLTableau.AlphaBranchRepresentation.closed_atomicProjection_iff,
     ``STLTableau.AlphaBranchRepresentation.closure_sound,

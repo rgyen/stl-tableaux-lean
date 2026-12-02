@@ -24,6 +24,11 @@ correspondence guide when theorem numbers or Lean declarations change.
 
 ## Archived proof modules
 
+`STLTableauxArchive/Closure/AlphaSaturatedCatalogue.lean` defines the alpha-saturated
+catalogue. Its companion `FreshBranchUnion.lean` contains the compatible-branch and
+satisfied-union lemmas. The production library retains `exists_fresh_next` and the
+common renaming lemmas.
+
 `STLTableauxArchive/Closure/` contains the residual `AlphaTransport`, `AlphaClosure`,
 and `BranchExtension` modules. Their projection and satisfied-expansion theorems
 are in `AlphaClosureSemantics` and `AlphaSatisfiedClosure`. The general closure
