@@ -1,5 +1,6 @@
 import STLTableaux.Finiteness.Derivation.DerivationRelation
 import STLTableaux.Finiteness.Derivation.EmptyStateCompletion
+import STLTableaux.Finiteness.Derivation.NextInputNormalization
 import STLTableaux.Finiteness.Inventory.Subgraph
 
 /-! Actual finite-partition path assembly in the judgement-state tableau.
