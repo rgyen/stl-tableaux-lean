@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.AlphaClosureSemantics
 import STLTableauxArchive.Closure.AlphaTNFExistence
 import STLTableauxArchive.Closure.BranchwiseRounds
 import STLTableauxArchive.Closure.ClosureCompletenessViaLevels
@@ -7,6 +8,12 @@ import STLTableauxArchive.Closure.SatisfiedAlphaClosure
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[
+    ``STLTableau.AlphaBranchRepresentation.closed_satisfies_of_atomicProjection,
+    ``STLTableau.AlphaBranchRepresentation.closed_atomicProjection_iff,
+    ``STLTableau.AlphaBranchRepresentation.closure_sound,
+    ``STLTableau.AlphaBranchRepresentation.satisfied_pExpansion_of_compatible_branch,
+    ``STLTableau.AlphaBranchRepresentation.satisfied_pExpansion_of_rule_complete,
+    ``STLTableau.Formula.TableauInput.projected_closure_sound,
     ``STLTableau.Section3.ExpansionFamily.familyRank_attained,
     ``STLTableau.Section3.ExpansionFamily.familyRank_zero_iff_closed,
     ``STLTableau.AlphaBranchRepresentation.closure_preservesCurrentStability,

@@ -54,10 +54,7 @@ import STLTableaux.Closure.Normalization.NumericAlphaTransport
 import STLTableaux.Closure.Normalization.NumericFiniteNormalization
 import STLTableaux.Closure.Normalization.NumericInfiniteNormalization
 import STLTableaux.Closure.Normalization.UnboundedConcreteNormalization
-import STLTableaux.Closure.Residual.AlphaClosure
 import STLTableaux.Closure.Residual.AlphaConversion
-import STLTableaux.Closure.Residual.AlphaTransport
-import STLTableaux.Closure.Residual.BranchExtension
 import STLTableaux.Closure.Residual.BranchNormalization
 import STLTableaux.Closure.Residual.BranchTransitionForm
 import STLTableaux.Closure.Residual.Closure
