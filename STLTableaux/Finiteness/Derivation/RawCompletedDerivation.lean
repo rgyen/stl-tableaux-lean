@@ -3,6 +3,7 @@ Copyright (c) 2026 Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Kyungmin Bae
 -/
+import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
 import STLTableaux.Finiteness.Derivation.CompletedFreeClocks
 import STLTableaux.Finiteness.Derivation.ResetTrimming
 import STLTableaux.Closure.Correctness.RawClosureSoundness

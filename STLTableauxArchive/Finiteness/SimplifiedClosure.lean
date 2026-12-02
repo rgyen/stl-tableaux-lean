@@ -3,8 +3,8 @@ Copyright (c) 2026 STLTableau contributors. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: STLTableau contributors
 -/
-import STLTableaux.Finiteness.Derivation.CompletedFreeClocks
 import STLTableaux.Finiteness.Derivation.ResetTrimming
+import STLTableauxArchive.Finiteness.CompletedMember
 
 /-! The collection `C(M)` of Definition D.4. Original closures are admitted
 unchanged. A finite completion may start from an input differing only in

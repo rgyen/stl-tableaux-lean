@@ -62,6 +62,14 @@ run_elab do
     if env.contains name then
       throwError "Production exports an archived contextual tableau theorem: {name}"
   let finiteness := `STLTableau.Section4.Finiteness
+  let completed := finiteness ++ `CompletedDerivation
+  for name in #[completed ++ `Member, completed ++ `Member.original, completed ++ `Member.completed,
+      completed ++ `member_localLaws, completed ++ `Member.free_subset, completed ++ `Admitted,
+      completed ++ `Admitted.original, completed ++ `Admitted.replayed, completed ++ `admitted_trim,
+      completed ++ `admitted_localLaws, completed ++ `Admitted.free_subset,
+      finiteness ++ `ResolvedCertificate.completed_admitted] do
+    if env.contains name then
+      throwError "Production exports an archived contextual membership declaration: {name}"
   let contextual := `STLTableau.Section3.ConcreteContextual
   for name in #[contextual ++ `branch_current_guards_empty, contextual ++ `closure_current_guards_eq,
       finiteness ++ `derives_closed_input_guards_empty, finiteness ++ `finiteRootTableau_initial_guards_empty] do

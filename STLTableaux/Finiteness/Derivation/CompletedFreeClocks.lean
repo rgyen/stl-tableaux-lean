@@ -5,9 +5,8 @@ Authors: STLTableau contributors
 -/
 import STLTableaux.Finiteness.Derivation.CompletedDerivation
 import STLTableaux.Finiteness.Derivation.ResolveFreeSupport
-import STLTableaux.Closure.Support.ClosureFreeSupport
 
-/-! Free clock support for the C(M) constructors. -/
+/-! Free-clock support for completed derivation trees. -/
 namespace STLTableau.Section4.Finiteness.CompletedDerivation
 
 open Section3
@@ -106,16 +105,5 @@ theorem Tree.freeClocks_outputs {J H A : MixedJ Clock Var} (D : Tree J H A) :
 
 theorem Tree.free_subset {J H A : MixedJ Clock Var} (D : Tree J H A) :
     H.freeClocks ⊆ J.freeClocks := D.freeClocks_outputs.1
-
-/-- A full C(M) output cannot read any fresh free name. -/
-theorem Member.free_subset {N : Section3.StateForm Clock Var}
-    {F : Section3.TransitionForm Clock Var}
-    (h : Member N F) : F.freeClocks ⊆ N.freeClocks := by
-  have hs : F.freeClocks ⊆ (Section3.TransitionForm.ofState N).freeClocks := by
-    cases h with
-    | original hc _ => exact ConcreteContextual.closure_freeClocks_subset hc
-    | completed D hJ hH _ => rw [hH.freeClocks_eq, hJ.freeClocks_eq]; exact D.free_subset
-  simpa only [Section3.TransitionForm.ofState, Section3.TransitionForm.freeClocks,
-    Section3.TransitionForm.bodyFreeClocks, Set.union_empty, Section3.StateForm.freeClocks] using hs
 
 end STLTableau.Section4.Finiteness.CompletedDerivation

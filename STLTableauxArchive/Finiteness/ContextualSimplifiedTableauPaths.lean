@@ -1,3 +1,7 @@
+import STLTableaux.Finiteness.Correctness.SimplifiedTableau
+import STLTableaux.Finiteness.ClockAllocation.AllocatedSelectedPath
+import STLTableaux.Closure.Normalization.FaithfulAlphaInvariant
+import STLTableaux.Closure.Normalization.FaithfulAlphaStability
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths
 import STLTableauxArchive.Finiteness.SimplifiedClosure
 import STLTableauxArchive.Tableau.ContextualGeneratorPath
