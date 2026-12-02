@@ -14,7 +14,6 @@ import STLTableaux.Closure.Catalogue.FaithfulContextualFreshBranch
 import STLTableaux.Closure.Catalogue.FaithfulFreshBranch
 import STLTableaux.Closure.Correctness.ClosureSoundness
 import STLTableaux.Closure.Correctness.ConcreteClosure
-import STLTableaux.Closure.Correctness.FaithfulClosureIteration
 import STLTableaux.Closure.Correctness.FaithfulClosureProgress
 import STLTableaux.Closure.Correctness.FaithfulClosureSoundness
 import STLTableaux.Closure.Correctness.MixedConcreteClosure

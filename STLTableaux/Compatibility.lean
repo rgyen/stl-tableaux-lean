@@ -98,7 +98,6 @@ import STLTableaux.Automata.Execution.TerminalPruning
 import STLTableaux.Automata.Recognition.ExecutionInducedPartitionReview
 import STLTableaux.Automata.Recognition.ExecutionBoundarySingletonAtoms
 -- Re-export the specialized outside-guard theorem.
-import STLTableaux.Finiteness.Derivation.Pending.PendingOuterAssembly
 
 /-! Compatibility import for interval semantics, tableau construction, and
 hybrid automata. Import `STLTableaux` for the full library or `STLTableaux.Finiteness`
