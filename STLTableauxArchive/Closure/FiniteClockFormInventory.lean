@@ -1,3 +1,4 @@
+import STLTableaux.Closure.Normalization.FaithfulUnion
 import STLTableaux.Finiteness.Inventory.FiniteInventory
 import STLTableaux.Finiteness.Inventory.RootClockConstants
 import STLTableaux.Closure.Normalization.NormalizedStability
