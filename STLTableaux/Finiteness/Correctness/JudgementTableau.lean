@@ -1,5 +1,4 @@
 import STLTableaux.Tableau.Construction.GeneratorPath
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
 
 /-! A structural judgement-state tableau combinator and the forward original
 path projection. Its graph definition has no semantic soundness field. The
@@ -137,17 +136,5 @@ theorem original_recognizes_forward (E : ClosureCatalogue Clock Var)
     (Generated.closureTableau E X Q root).recognizes Generated.labels_finite σ P →
       (tableau X Q root R).recognizes labels_finite σ P :=
   recognizes_forward X Q root _ R hinc σ P
-
-/-- The concrete original mixed catalogue, still requiring only structural
-closure inclusion; no Step 1 reverse or soundness hypothesis is hidden here. -/
-theorem concrete_original_recognizes_forward [DecidableEq Clock]
-    (X : Set Var) (Q : Set Clock) (root : Section3.StateForm Clock Var)
-    (R : Section3.StateForm Clock Var → Section3.TransitionForm Clock Var → Prop)
-    (hinc : ∀ N F, ConcreteContextual.catalogue.IsClosure
-      (Section3.TransitionForm.ofState N) F → R N F)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) :
-    (Generated.closureTableau ConcreteContextual.catalogue X Q root).recognizes Generated.labels_finite σ P →
-      (tableau X Q root R).recognizes labels_finite σ P :=
-  original_recognizes_forward _ X Q root R hinc σ P
 
 end STLTableau.Section4.Finiteness.JudgementTableau

@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.OriginalPathInclusion
+import STLTableauxArchive.Finiteness.OriginalPathInclusion
 
 open STLTableau.Section4.Finiteness
 #check original_valid_forward
@@ -9,6 +9,8 @@ open STLTableau.Section4.Finiteness
 #print axioms original_run_forward
 #print axioms original_accepting_run_forward
 #print axioms original_recognizes_forward
+#check JudgementTableau.concrete_original_recognizes_forward
+#print axioms JudgementTableau.concrete_original_recognizes_forward
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]

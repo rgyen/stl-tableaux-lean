@@ -1,7 +1,26 @@
+import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableaux.Finiteness.Derivation.DerivationRelation
 
 /-! Original path inclusion from a ready root. Readiness is propagated along
 actual closures; no assertion that arbitrary original generators are ready. -/
+namespace STLTableau.Section4.Finiteness.JudgementTableau
+open Section3
+variable {Clock Var : Type*}
+
+/-- The concrete original mixed catalogue, still requiring only structural
+closure inclusion; no Step 1 reverse or soundness hypothesis is hidden here. -/
+theorem concrete_original_recognizes_forward [DecidableEq Clock]
+    (X : Set Var) (Q : Set Clock) (root : Section3.StateForm Clock Var)
+    (R : Section3.StateForm Clock Var → Section3.TransitionForm Clock Var → Prop)
+    (hinc : ∀ N F, ConcreteContextual.catalogue.IsClosure
+      (Section3.TransitionForm.ofState N) F → R N F)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) :
+    (Generated.closureTableau ConcreteContextual.catalogue X Q root).recognizes Generated.labels_finite σ P →
+      (tableau X Q root R).recognizes labels_finite σ P :=
+  original_recognizes_forward _ X Q root R hinc σ P
+
+end STLTableau.Section4.Finiteness.JudgementTableau
+
 namespace STLTableau.Section4.Finiteness
 open Section3
 variable {Clock Var : Type*} [DecidableEq Clock]
