@@ -46,6 +46,11 @@ run_elab do
       composition ++ `SystemTableauForwardExecution] do
     if env.header.moduleNames.contains mod then
       throwError "Production imports an earlier Section 5 automaton module: {mod}"
+  let observation := `STLTableau.HybridAutomaton.Execution
+  for name in #[observation ++ `observedIndex, observation ++ `observedIndex_spec,
+      observation ++ `signal_eq_observed_curve] do
+    if env.contains name then
+      throwError "Production exports an archived observation declaration: {name}"
   let mut checked : Nat := 0
   for (name, _) in env.constants.toList do
     if let some mod := env.getModuleFor? name then
