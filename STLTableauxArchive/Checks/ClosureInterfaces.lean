@@ -3,6 +3,7 @@ Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
+import STLTableauxArchive.Closure.ContextualExpansionProvenance
 import STLTableauxArchive.Closure.ContextualBranchwiseRuleShape
 import STLTableauxArchive.Closure.AlphaSaturatedCatalogue
 import STLTableauxArchive.Closure.FreshBranchUnion
@@ -16,6 +17,8 @@ import STLTableauxArchive.Closure.SatisfiedAlphaClosure
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[
+    ``STLTableau.Section3.ConcreteContextual.pExpansion_new_current_witness,
+    ``STLTableau.Section3.ConcreteContextual.pExpansion_new_current_complexity,
     ``STLTableau.Section3.ConcreteContextual.opening_branch,
     ``STLTableau.Section3.ConcreteContextual.branch_no_bounded_child,
     ``STLTableau.Section3.ConcreteContextual.branch_upper_child,

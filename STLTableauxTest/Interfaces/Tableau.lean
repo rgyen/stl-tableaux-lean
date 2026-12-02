@@ -77,8 +77,6 @@ run_elab do
     ``STLTableau.Section3.ConcreteContextual.branchwise_of_pExpansion,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_numeric_of_guardTypes,
-    ``STLTableau.Section3.ConcreteContextual.pExpansion_new_current_witness,
-    ``STLTableau.Section3.ConcreteContextual.pExpansion_new_current_complexity,
     ``STLTableau.Section3.ClosureCatalogue.pExpansion_exists_below,
     ``STLTableau.Section3.TransitionForm.tnf_exists_of_compatible,
     ``STLTableau.Section3.SyntacticallySubsumed.type_subsumption,
