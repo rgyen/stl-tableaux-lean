@@ -1,6 +1,6 @@
 import STLTableauxArchive.Closure.BranchwiseRounds
 import STLTableaux.Closure.Expansion.BranchwiseClosure
-import STLTableaux.Closure.Expansion.BranchwisePotential
+import STLTableauxArchive.Closure.ContextualPotential
 import STLTableauxArchive.Closure.BranchwiseRankOrbit
 import STLTableauxArchive.Closure.FaithfulLevelRankBounds
 

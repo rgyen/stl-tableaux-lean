@@ -4,8 +4,7 @@ import STLTableaux.Closure.Expansion.BranchwiseClosure
 /-! A uniform bound for literal, open-predicate closure search. The potential
 counts only predicates that are not yet rule-closed. This proof does not
 alpha-convert the working transition, quotient prefixes, or replay branches.
-The raw `ConcreteMixed` results and the alpha-enabled `ConcreteContextual`
-results are separate; this module does not identify the two catalogues. -/
+The bound applies to the literal branches of `ConcreteMixed.catalogue`. -/
 namespace STLTableau.Section3
 
 variable {Clock Var : Type*} [DecidableEq Clock]
@@ -256,95 +255,13 @@ theorem all_closures_mem_literal_level_at_potential (F : TransitionForm Clock Va
 
 end ConcreteMixed
 
-namespace ConcreteContextual
-/-- A literal expansion at an open predicate strictly decreases the sum of
-`3 ^ complexity` over the open current predicates. -/
-theorem branchwise_open_potential_decrease
-    {F G : TransitionForm Clock Var} {p : Predicate Clock Var}
-    (hp : p ∈ branchwiseCurrent F) (ho : ¬ catalogue.RuleClosedFor F p)
-    (hs : catalogue.BranchwisePExpansion p F G) :
-    FaithfulClosure.rank catalogue G < FaithfulClosure.rank catalogue F := by
-  rcases hs.eq_union_or_identity with ⟨hc, _⟩ | ⟨B, hb, hu, rfl⟩
-  · exact (ho hc).elim
-  · exact union_rank_decrease F B p hp ho hb hu
-
-/-- Every open literal search prefix is bounded by the initial potential,
-uniformly in the target closure and in every choice of fresh names. -/
-theorem ClosureGuidedPrefix.length_le_potential
-    {F U : TransitionForm Clock Var} {n : ℕ}
-    {A : ℕ → TransitionForm Clock Var} (h : ClosureGuidedPrefix F U n A) :
-    n ≤ FaithfulClosure.rank catalogue F := by
-  have aux : ∀ i ≤ n,
-      FaithfulClosure.rank catalogue (A i) + i ≤ FaithfulClosure.rank catalogue F := by
-    intro i
-    induction i with
-    | zero => intro _; simp only [h.start, Nat.add_zero, le_refl]
-    | succ i ih =>
-      intro hi
-      obtain ⟨p, hp, ho, hs⟩ := h.step i (by omega)
-      have hd := branchwise_open_potential_decrease hp ho hs
-      have hb := ih (by omega)
-      omega
-  have := aux n le_rfl
-  omega
-
-/-- Every minimal closure is reached at a literal expansion level bounded
-by the same finite potential of the source. No finiteness of the clock type
-or of an expansion level is assumed. -/
-theorem minimal_closure_mem_branchwise_level_le_potential
-    {F U : TransitionForm Clock Var} (hc : catalogue.IsClosure F U) :
-    ∃ i ≤ FaithfulClosure.rank catalogue F, U ∈ branchwiseExpansionLevel F i :=
-  guided_closure_of_length_bound (FaithfulClosure.rank catalogue F) hc
-    (fun _ _ h => h.length_le_potential)
-
-/-- A closed form can stutter at any current predicate in the literal family. -/
-theorem closed_mem_later_literal_level
-    {F U : TransitionForm Clock Var} {i : ℕ}
-    (h : U ∈ branchwiseExpansionLevel F i) (hc : catalogue.IsClosed U)
-    {p : Predicate Clock Var} (hp : p ∈ branchwiseCurrent U) :
-    ∀ j, U ∈ branchwiseExpansionLevel F (i + j) := by
-  intro j
-  induction j with
-  | zero => exact h
-  | succ j ih => exact ⟨U, ih, p, hp, Or.inl ⟨hc p hp, rfl⟩⟩
-
-/-- Strengthened C.15: the source's open-predicate potential is an explicit
-common *literal* expansion level for all its minimal closures. -/
-theorem all_closures_mem_branchwise_level_at_potential
-    (F : TransitionForm Clock Var) :
-    ∀ U, catalogue.IsClosure F U →
-      U ∈ branchwiseExpansionLevel F (FaithfulClosure.rank catalogue F) := by
-  classical
-  intro U hc
-  obtain ⟨i, hi, hm⟩ := minimal_closure_mem_branchwise_level_le_potential hc
-  by_cases hp : (branchwiseCurrent F).Nonempty
-  · obtain ⟨p, hp⟩ := hp
-    have hpU : p ∈ branchwiseCurrent U := hc.extension.current.locals hp
-    have he : i + (FaithfulClosure.rank catalogue F - i) =
-        FaithfulClosure.rank catalogue F := Nat.add_sub_of_le hi
-    rw [← he]
-    exact closed_mem_later_literal_level hm hc.closed hpU _
-  · have hz : FaithfulClosure.rank catalogue F = 0 := by
-      have he : FaithfulClosure.openPredicates catalogue F = ∅ := by
-        apply Finset.eq_empty_iff_forall_notMem.mpr
-        intro p hpOpen
-        exact hp ⟨p, ((FaithfulClosure.mem_openPredicates catalogue F p).1 hpOpen).1⟩
-      simp [FaithfulClosure.rank, FaithfulClosure.potential, he]
-    have hi0 : i = 0 := by omega
-    simpa only [hz, hi0] using hm
-
 run_elab do
   for name in #[``ConcreteMixed.branchwise_open_potential_decrease,
       ``ConcreteMixed.open_expansion_length_le_potential,
       ``ConcreteMixed.no_infinite_open_expansions,
-      ``ConcreteMixed.all_closures_mem_literal_level_at_potential,
-      ``branchwise_open_potential_decrease,
-      ``ClosureGuidedPrefix.length_le_potential,
-      ``minimal_closure_mem_branchwise_level_le_potential,
-      ``all_closures_mem_branchwise_level_at_potential] do
+      ``ConcreteMixed.all_closures_mem_literal_level_at_potential] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "literal potential bound: unexpected axiom {ax}"
 
-end ConcreteContextual
 end STLTableau.Section3

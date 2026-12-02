@@ -33,7 +33,6 @@ example (N M : StateForm Nat Unit) (hfree : 0 ∈ N.localClocks \ N.resets.clock
 run_elab do
   for name in #[``ConcreteMixed.all_closures_mem_literal_level_at_potential,
       ``ConcreteMixed.no_infinite_open_expansions,
-      ``ConcreteContextual.all_closures_mem_branchwise_level_at_potential,
       ``next_capture_no_common_extension,
       ``next_reset_conflict_no_common_extension] do
     for ax in ← Lean.collectAxioms name do

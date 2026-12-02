@@ -20,6 +20,17 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.Section3.FaithfulClosure.predicate_rename_injective,
+      `STLTableau.Section3.FaithfulClosure.statePredicates_rename,
+      `STLTableau.Section3.FaithfulClosure.alpha_current_card,
+      contextual ++ `ruleClosed_mono,
+      contextual ++ `branch_card,
+      contextual ++ `union_rank_decrease,
+      contextual ++ `branchwise_open_potential_decrease,
+      contextual ++ `ClosureGuidedPrefix.length_le_potential,
+      contextual ++ `minimal_closure_mem_branchwise_level_le_potential,
+      contextual ++ `closed_mem_later_literal_level,
+      contextual ++ `all_closures_mem_branchwise_level_at_potential,
       `STLTableau.Section3.FaithfulClosure.preserving_step,
       `STLTableau.Section3.FaithfulClosure.satisfied_closure_exists,
       `STLTableau.Section3.FaithfulClosure.preserving_step_free,

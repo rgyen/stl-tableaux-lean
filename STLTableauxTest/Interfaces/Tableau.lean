@@ -35,7 +35,6 @@ through tableau completeness (Theorem 4.34). -/
 #check STLTableau.Section3.GeneratorStability.opening_branch_stable
 #check STLTableau.Section4Counterexamples.same_variable_generator_closed_extension_counterexample
 
-#check STLTableau.Section3.ConcreteContextual.union_rank_decrease
 #check STLTableau.Section3.SyntacticallySubsumed.evaluatedInvariant
 
 #check STLTableau.Section3.ConcreteMixed.branch_freeClocks
@@ -102,7 +101,6 @@ run_elab do
     ``STLTableau.Section3.ConcreteMixed.branch_freeClocks,
     ``STLTableau.Section3.TransitionForm.freeClocks_union_subset,
     ``STLTableau.Section3.TransitionForm.freeClocks_underReset_subset,
-    ``STLTableau.Section3.ConcreteContextual.union_rank_decrease,
     ``STLTableau.Section3.SyntacticallySubsumed.evaluatedInvariant,
     ``STLTableau.Section3.Judgement.underlyingStable_plain,
     ``STLTableau.Section3.GeneratorStability.finite_branch_subformula,
