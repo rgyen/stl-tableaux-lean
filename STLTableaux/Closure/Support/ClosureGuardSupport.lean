@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
+import STLTableaux.Closure.Subsumption.FaithfulClosureOrder
 
 /-! Minimal rule-closed extensions cannot introduce current guards when
 rule branches have no current guards. No free-clock safety is assumed. -/
@@ -30,17 +30,5 @@ theorem ClosureCatalogue.IsClosure.current_guards_eq
       exact Set.empty_subset _
   exact Set.Subset.antisymm (hc.minimal V hΦV hclosed hVU).current.guards
     hc.extension.current.guards
-
-theorem ConcreteContextual.branch_current_guards_empty [DecidableEq Clock]
-    {p : Predicate Clock Var} {Λ : ClockResetSet Clock} {B : TransitionForm Clock Var}
-    (hb : ConcreteContextual.catalogue.Branch p Λ B) : B.current.guards = ∅ := by
-  obtain ⟨R, A, hr, ha, rfl⟩ := hb
-  exact ha.current_guards.trans (FaithfulClosure.mixed_branch_currentGuards_empty hr)
-
-theorem ConcreteContextual.closure_current_guards_eq [DecidableEq Clock]
-    {Φ U : TransitionForm Clock Var}
-    (hc : ConcreteContextual.catalogue.IsClosure Φ U) :
-    U.current.guards = Φ.current.guards :=
-  hc.current_guards_eq (fun _ _ _ hb => branch_current_guards_empty hb)
 
 end STLTableau.Section3
