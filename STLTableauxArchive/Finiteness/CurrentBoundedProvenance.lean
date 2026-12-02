@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Inventory.NextLocalProvenance
+import STLTableauxArchive.Finiteness.NextLocalProvenance
 
 /-! Current-local provenance from literal closure minimality. No semantic,
 expansion-history, or concrete-rule hypothesis is used. -/

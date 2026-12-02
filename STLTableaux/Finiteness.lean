@@ -191,10 +191,8 @@ import STLTableaux.Finiteness.Derivation.StateInputOwnership
 import STLTableaux.Finiteness.Inventory.BranchFormulaConfinement
 import STLTableaux.Finiteness.Inventory.ClockSupport
 import STLTableaux.Finiteness.Inventory.ClosureFormulaConfinement
-import STLTableaux.Finiteness.Inventory.CurrentBoundedProvenance
 import STLTableaux.Finiteness.Inventory.FiniteInventory
 import STLTableaux.Finiteness.Inventory.LocalResetSupport
-import STLTableaux.Finiteness.Inventory.NextLocalProvenance
 import STLTableaux.Finiteness.Inventory.RoleTypedInventory
 import STLTableaux.Finiteness.Inventory.RootClockConstants
 import STLTableaux.Finiteness.Inventory.RootFiniteAlwaysSignatures

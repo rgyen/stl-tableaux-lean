@@ -1,5 +1,5 @@
 import STLTableaux.Finiteness.Inventory.BranchFormulaConfinement
-import STLTableaux.Finiteness.Inventory.CurrentBoundedProvenance
+import STLTableaux.Closure.Subsumption.FaithfulClosureRestriction
 
 /-! Literal minimality confines every actual closure predicate to the
 subformula envelope of the original input. No expansion history is assumed. -/
