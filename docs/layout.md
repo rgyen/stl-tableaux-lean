@@ -47,7 +47,8 @@ zero-time shortcut proofs are in `Automata/Execution/`. The shortcut uses the ar
 The archived forward counterexample uses `Automata/Execution/AppendObservedFlow`,
 and the system–tableau jump lift uses `Automata/Recognition/PartitionJumpBoundary`.
 The observed-index selection and curve reconstruction proofs are in
-`Automata/Recognition/ExecutionObservedIndex`.
+`Automata/Recognition/ExecutionObservedIndex`. The accepting path extraction proofs for
+pruned executions are in `Automata/Recognition/PrunedExecutionAcceptingPath`.
 The general `ProjectedFlowAssembly` remains in the
 production library. The seven earlier Section 5 model checking modules are in `ModelChecking/`, with their regression tests in
 `Checks/`. Build the archive with

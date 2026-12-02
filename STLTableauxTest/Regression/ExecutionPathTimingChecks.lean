@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
+import STLTableaux.Automata.Recognition.ExecutionPathTiming
 
 open STLTableau STLTableau.Section4
 
@@ -18,8 +18,7 @@ run_elab do
   for name in #[``Tableau.ExecutionPathWitness.timing,
       ``Tableau.TimedPath.total_duration, ``Tableau.TimedPath.frame_count,
       ``Tableau.residenceBoundary_step, ``Tableau.residenceBoundary_monotone,
-      ``Tableau.execution_accepting_timed_path,
-      ``Finiteness.pruned_execution_original_accepting_timed_path] do
+      ``Tableau.execution_accepting_timed_path] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do
         throwError "{name} uses unapproved axiom {ax}"
