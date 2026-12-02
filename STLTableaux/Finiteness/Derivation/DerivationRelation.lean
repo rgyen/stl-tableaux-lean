@@ -1,3 +1,4 @@
+import STLTableaux.Closure.Correctness.FaithfulClosureSoundness
 import STLTableaux.Finiteness.Derivation.DerivationNormalizationSoundness
 import STLTableaux.Finiteness.Derivation.DerivationNumeric
 import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness

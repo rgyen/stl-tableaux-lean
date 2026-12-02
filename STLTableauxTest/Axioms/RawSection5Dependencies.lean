@@ -41,7 +41,7 @@ run_elab do
         ``TransitionForm.alphaOuter, ``STLTableau.exists_fresh_clock_permutation,
         `STLTableau.Section3.FaithfulClosure.satisfied_closure_exists,
         ``ConcreteContextual.minimal_closure_numeric,
-        ``Generated.formula_of_recognizes] do
+        `STLTableau.Section4.Generated.formula_of_recognizes] do
       if deps.contains bad then
         throwError "Raw Section 5 uses legacy alpha reasoning: {name}: {bad}"
   let translation := rawDependencies (← Lean.getEnv) ``RawFiniteness.canonical_translation_correctness

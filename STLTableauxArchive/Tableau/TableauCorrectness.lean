@@ -1,5 +1,5 @@
 import STLTableauxArchive.Tableau.ContextualGeneratorPath
-import STLTableaux.Tableau.Correctness.TableauSoundness
+import STLTableauxArchive.Tableau.TableauSoundness
 
 /-! Soundness and completeness of the tableau of Definition 4.28. -/
 namespace STLTableau.Section4.Generated
