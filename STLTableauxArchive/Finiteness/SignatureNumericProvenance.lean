@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Inventory.RootClockConstants
+import STLTableauxArchive.Finiteness.ContextualRootClockConstants
 
 /-! Signature-local numeric provenance. Inherited outer resets are deliberately
 excluded from the contextual conclusion. -/

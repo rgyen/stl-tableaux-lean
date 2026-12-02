@@ -7,7 +7,7 @@ import STLTableaux.Finiteness.ClockAllocation.SupportedClockPermutations
 import STLTableaux.Finiteness.Derivation.NormalizationSupport
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchNormalization
 import STLTableaux.Finiteness.Inventory.BranchFormulaConfinement
-import STLTableaux.Finiteness.Inventory.RootClockConstants
+import STLTableauxArchive.Finiteness.ContextualRootClockConstants
 import STLTableaux.Finiteness.Inventory.RootFormulaInventory
 
 /-! Local finiteness of successor orbits. Alpha conversion may split names
