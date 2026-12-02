@@ -2,6 +2,9 @@ import STLTableaux
 
 /-! The default paper import exposes compatible transition forms and the
 finite clock allocation, while historical closure proofs require an archive import. -/
+#check STLTableau.Section3.Predicate.complexity_rename
+#check STLTableau.Section3.TransitionForm.AlphaEquivalent.current_property
+#check STLTableau.Section3.TransitionForm.exists_fresh_next
 #check STLTableau.Section3.TransitionForm.tnf_exists_of_compatible
 #check STLTableau.Section3.ConcreteMixed.literal_rank_decrease
 #check STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero
@@ -13,6 +16,11 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.Section3.ClosureCatalogue.alphaSaturated,
+      `STLTableau.Section3.ClosureCatalogue.alphaSaturated_branch_iff,
+      `STLTableau.Section3.ClosureCatalogue.alphaSaturated_branch_alpha,
+      `STLTableau.Section3.TransitionForm.compatible_branch_preserving_current,
+      `STLTableau.Section3.TransitionForm.satisfied_fresh_branch_union,
       `STLTableau.AlphaBranchRepresentation,
       `STLTableau.AlphaBranchRepresentation.closed_satisfies_of_atomicProjection,
       `STLTableau.AlphaBranchRepresentation.closed_atomicProjection_iff,
