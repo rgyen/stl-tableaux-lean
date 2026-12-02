@@ -62,6 +62,11 @@ run_elab do
     if env.contains name then
       throwError "Production exports an archived contextual tableau theorem: {name}"
   let finiteness := `STLTableau.Section4.Finiteness
+  let contextual := `STLTableau.Section3.ConcreteContextual
+  for name in #[contextual ++ `branch_current_guards_empty, contextual ++ `closure_current_guards_eq,
+      finiteness ++ `derives_closed_input_guards_empty, finiteness ++ `finiteRootTableau_initial_guards_empty] do
+    if env.contains name then
+      throwError "Production exports an archived initial guard theorem: {name}"
   for name in #[finiteness ++ `simplified_satisfied_accepting_iff, finiteness ++ `simplifiedTableau,
       finiteness ++ `finiteTableau, finiteness ++ `finiteTableau_complete,
       finiteness ++ `finiteTableau_translationReady] do
