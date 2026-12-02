@@ -4,10 +4,6 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: STLTableau contributors
 -/
 import STLTableaux.Finiteness.Derivation.CompletedDerivation
-import STLTableaux.Finiteness.Correctness.SimplifiedTableau
-import STLTableaux.Finiteness.ClockAllocation.AllocatedSelectedPath
-import STLTableaux.Closure.Normalization.FaithfulAlphaInvariant
-import STLTableaux.Closure.Normalization.FaithfulAlphaStability
 
 /-! Replay selected resolution steps as completed derivation trees. -/
 namespace STLTableau.Section4.Finiteness
