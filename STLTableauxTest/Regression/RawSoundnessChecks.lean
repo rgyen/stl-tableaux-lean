@@ -1,6 +1,6 @@
 import STLTableaux.Tableau.Correctness.RawTableauCorrectness
 import STLTableaux.Finiteness.Correctness.RawFiniteTableau
-import STLTableaux.Finiteness.Correctness.FiniteTableau
+import STLTableaux.Finiteness.Inventory.RootTableauInventory
 
 namespace STLTableau.Section3
 variable {Clock Var : Type*} [DecidableEq Clock]

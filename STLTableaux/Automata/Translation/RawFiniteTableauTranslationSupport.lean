@@ -1,5 +1,6 @@
 import STLTableaux.Finiteness.Correctness.RawFiniteTableau
-import STLTableaux.Automata.Translation.FiniteTableauTranslationSupport
+import STLTableaux.Automata.Translation.CompletedTreeTranslationSupport
+import STLTableaux.Automata.Translation.TableauAutomata
 
 /-! The Section 5 translation reads the actual raw finite graph. The completed
 reduction trees and automaton construction are unchanged. Literal minimality

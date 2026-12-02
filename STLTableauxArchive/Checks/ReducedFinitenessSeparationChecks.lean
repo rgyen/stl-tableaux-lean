@@ -1,5 +1,5 @@
 import STLTableaux.Closure.Counterexamples.RawAtomicGrowth
-import STLTableaux.Finiteness.Correctness.FiniteTableau
+import STLTableauxArchive.Finiteness.FiniteTableau
 
 /-! The raw accumulation counterexample does not refute the paper's reduced
 finite tableau. Both facts hold on the exact same signal and stable partition.

@@ -209,13 +209,13 @@ The raw growth theorem therefore does not apply to this reduction step.
 This uses the existing reduction, not clock-equivalence quotienting or a
 change to syntactic equality.
 
-`ReducedFinitenessSeparationChecks.lean` instantiates the existing finite-tableau
+`RawReducedFinitenessChecks.lean` instantiates the existing finite-tableau
 completeness theorem on the exact same signal and stable partition as the raw
 counterexample. It also combines the positive reduced conclusion and the
 negative raw conclusion using the very same formula-dependent finite palette.
 Both are Lean-checked together without a partition change.
 
-[Target separation regression](../STLTableauxTest/Regression/ReducedFinitenessSeparationChecks.lean)
+[Target separation regression](../STLTableauxTest/Regression/RawReducedFinitenessChecks.lean)
 
 ## Raw C.16 through fixed finite allocation
 

@@ -28,6 +28,12 @@ The contextual recognition equivalence and the free-clock bound for full traces
 of `freeSafeTableau` are in `STLTableauxArchive/Tableau/`. Their interface and
 axiom checks are in `STLTableauxArchive/Checks/ContextualTableauChecks.lean`.
 
+The contextual `SimplifiedTableauCorrectness` and `FiniteTableau` modules are in
+`STLTableauxArchive/Finiteness/`, with `FiniteTableauTranslationSupport` in
+`STLTableauxArchive/Automata/Translation/`. Both finite tableaux use the inventories
+in `RootTableauInventory` and the tree lemmas in `CompletedTreeTranslationSupport`
+support both translations.
+
 The contextual successor lemmas for `LiteralDerives` are in
 `STLTableauxArchive/Finiteness/LiteralSuccessor.lean`, with their axiom checks
 in `STLTableauxArchive/Checks/LiteralSuccessorChecks.lean`. The production

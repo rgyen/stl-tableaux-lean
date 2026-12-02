@@ -5,7 +5,7 @@ Authors: STLTableau contributors
 -/
 import STLTableaux.Automata.Translation.CanonicalTableauForward
 import STLTableaux.Automata.Translation.CanonicalTableauCut
-import STLTableaux.Automata.Translation.FiniteTableauTranslationSupport
+import STLTableauxArchive.Automata.Translation.FiniteTableauTranslationSupport
 
 /-! Translation correctness for the finite tableau and the automaton of
 Definition 5.3. -/

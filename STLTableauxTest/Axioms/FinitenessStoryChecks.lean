@@ -3,13 +3,13 @@ import STLTableaux.Finiteness.Correctness.UniformRootPath
 import STLTableaux.Finiteness.ClockAllocation.AllocatedRootPath
 import STLTableaux.Finiteness.ClockAllocation.TypedRootPath
 import STLTableaux.Finiteness.Correctness.FiniteRootTableauEdges
-import STLTableaux.Finiteness.Correctness.FiniteTableau
+import STLTableaux.Finiteness.Correctness.RawFiniteTableau
 
 /-! Interface and axiom checks for the correspondence of accepting runs
 (Lemma 4.35), bounded accepting runs (Lemma 4.36), and the finite tableau
 (Theorem 4.37). Also checks the auxiliary derivation tableau, including its
 bounds and clock assignments. -/
-open STLTableau.Section4.Finiteness
+open STLTableau.Section4 STLTableau.Section4.Finiteness
 
 #check original_accepting_run_forward
 #check step1_satisfied_accepting_iff
@@ -42,11 +42,11 @@ open STLTableau.Section4.Finiteness
 #check finiteRootTableau_edges_finite
 #check finiteRootTableau_initial_finite
 #check finiteRootTableau_final_finite
-#check finiteTableau_bounded_accepting_path
-#check simplified_satisfied_accepting_iff
-#check finiteTableau_recognizes_normalized_input
-#check finiteTableau_state_card_le
-#check finiteTableau_clock_card_le
+#check RawFiniteness.finiteTableau_bounded_accepting_path
+#check RawFiniteness.simplified_satisfied_accepting_iff
+#check RawFiniteness.finiteTableau_recognizes_normalized_input
+#check RawFiniteness.finiteTableau_state_card_le
+#check RawFiniteness.finiteTableau_clock_card_le
 
 #print axioms step1_satisfied_accepting_iff
 #print axioms uniform_root_path_of_formula
@@ -93,15 +93,15 @@ run_elab do
     ``finiteRootTableau_edges_finite,
     ``finiteRootTableau_initial_finite,
     ``finiteRootTableau_final_finite,
-    ``finiteTableau_bounded_accepting_path,
-    ``simplified_satisfied_accepting_iff,
-    ``simplified_fullTrace_and_formula_of_atomic,
-    ``finiteTableau_recognizes_normalized_input,
-    ``finiteTableau_state_card_le,
-    ``finiteTableau_clock_card_le,
-    ``finiteTableau_edges_finite,
-    ``finiteTableau_initial_finite,
-    ``finiteTableau_final_finite
+    ``RawFiniteness.finiteTableau_bounded_accepting_path,
+    ``RawFiniteness.simplified_satisfied_accepting_iff,
+    ``RawFiniteness.simplified_fullTrace_and_formula_of_atomic,
+    ``RawFiniteness.finiteTableau_recognizes_normalized_input,
+    ``RawFiniteness.finiteTableau_state_card_le,
+    ``RawFiniteness.finiteTableau_clock_card_le,
+    ``RawFiniteness.finiteTableau_edges_finite,
+    ``RawFiniteness.finiteTableau_initial_finite,
+    ``RawFiniteness.finiteTableau_final_finite
   ] do
     for axiomName in ← Lean.collectAxioms name do
       unless allowed.contains axiomName do

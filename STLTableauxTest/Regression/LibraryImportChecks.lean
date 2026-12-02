@@ -2,7 +2,7 @@ import STLTableaux
 
 /-! These examples use the finite tableau and model checking results through
 `import STLTableaux`. -/
-open STLTableau STLTableau.Section4.Finiteness
+open STLTableau STLTableau.Section4.RawFiniteness
 
 example {Clock Var : Type*} [DecidableEq Clock] [Infinite Clock]
     (X : Set Var) (root : Formula Var) :
