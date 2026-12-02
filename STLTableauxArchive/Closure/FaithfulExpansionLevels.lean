@@ -1,7 +1,7 @@
 import STLTableauxArchive.Closure.ContextualPotential
 import STLTableauxArchive.Closure.ContextualAlphaRank
 import STLTableauxArchive.Closure.PreservingAlphaExpansion
-import STLTableaux.Closure.Expansion.FaithfulPExpansionProvenance
+import STLTableauxArchive.Closure.ContextualExpansionProvenance
 
 /-! Auxiliary complete expansion rounds. A round processes all current
 predicates, with separate relations for fixed clock names and for

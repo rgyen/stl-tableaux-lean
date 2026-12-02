@@ -1,5 +1,5 @@
 import STLTableauxArchive.Closure.AlphaBranchwiseExpansion
-import STLTableaux.Closure.Expansion.BranchwiseUnion
+import STLTableauxArchive.Closure.ContextualExpansionProvenance
 import STLTableauxArchive.Closure.ContextualBranchwiseRuleShape
 
 /-! Single-predicate alpha expansion levels and the rank on their exact
