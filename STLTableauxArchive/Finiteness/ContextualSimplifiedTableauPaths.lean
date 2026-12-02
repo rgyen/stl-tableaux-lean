@@ -1,4 +1,5 @@
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths
+import STLTableauxArchive.Finiteness.SimplifiedClosure
 import STLTableauxArchive.Tableau.ContextualGeneratorPath
 
 namespace STLTableau.Section4.Finiteness
@@ -6,6 +7,19 @@ open Section3 ResetTrimming
 local notation "StateForm" => Section3.StateForm
 local notation "TransitionForm" => Section3.TransitionForm
 variable {Clock Var : Type*} [DecidableEq Clock] [Infinite Clock]
+
+theorem ResolvedCertificate.completed_admitted
+    {M : StateForm Clock Var} {F : TransitionForm Clock Var}
+    (C : ResolvedCertificate M F) (e : Equiv.Perm Clock) :
+    CompletedDerivation.Admitted (trimState (M.rename e)) (trim (renameTransition e F)) := by
+  have hJ : SafeNormalization (renameJudgement e C.input) (.ofState (M.rename e)) := by
+    simpa only [rename_ofState] using C.input_safe.rename e
+  have hH := C.full_safe.rename e
+  have hA : SafeNormalization (renameJudgement e C.erased)
+      (renameTransition e F).atomicProjection := by
+    simpa only [rename_atomicProjection] using C.erased_safe.rename e
+  have D := C.resolves.rename e
+  exact CompletedDerivation.admitted_trim (.completed D.completedTree hJ hH hA)
 
 /-- The original closure needed for the stored generator is chosen after
 renaming and trim, under the same signal and partition invariants. -/

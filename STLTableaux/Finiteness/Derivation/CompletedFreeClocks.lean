@@ -3,14 +3,14 @@ Copyright (c) 2026 STLTableau contributors. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: STLTableau contributors
 -/
-import STLTableaux.Finiteness.Derivation.SimplifiedClosure
+import STLTableaux.Finiteness.Derivation.CompletedDerivation
 import STLTableaux.Finiteness.Derivation.ResolveFreeSupport
 import STLTableaux.Closure.Support.ClosureFreeSupport
 
 /-! Free clock support for the C(M) constructors. -/
 namespace STLTableau.Section4.Finiteness.CompletedDerivation
 
-open Section3 ResetTrimming
+open Section3
 open scoped STL
 variable {Clock Var : Type*} [DecidableEq Clock]
 
@@ -117,17 +117,5 @@ theorem Member.free_subset {N : Section3.StateForm Clock Var}
     | completed D hJ hH _ => rw [hH.freeClocks_eq, hJ.freeClocks_eq]; exact D.free_subset
   simpa only [Section3.TransitionForm.ofState, Section3.TransitionForm.freeClocks,
     Section3.TransitionForm.bodyFreeClocks, Set.union_empty, Section3.StateForm.freeClocks] using hs
-
-/-- Replaying and trimming unused resets preserves the same free-clock bound. -/
-theorem Admitted.free_subset {N : Section3.StateForm Clock Var}
-    {F : Section3.TransitionForm Clock Var} (h : Admitted N F) :
-    F.freeClocks ⊆ N.freeClocks := by
-  cases h with
-  | original hc hr => exact (Member.original hc hr).free_subset
-  | replayed he hm ht =>
-    rw [← ht]
-    have hfree := congrArg Section3.StateForm.freeClocks he
-    simp only [trimState_freeClocks] at hfree
-    simpa only [trim_freeClocks, hfree] using hm.free_subset
 
 end STLTableau.Section4.Finiteness.CompletedDerivation

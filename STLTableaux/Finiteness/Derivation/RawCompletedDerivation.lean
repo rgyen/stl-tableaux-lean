@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Kyungmin Bae
 -/
 import STLTableaux.Finiteness.Derivation.CompletedFreeClocks
+import STLTableaux.Finiteness.Derivation.ResetTrimming
 import STLTableaux.Closure.Correctness.RawClosureSoundness
 import STLTableaux.Closure.Support.RawClosureFreeSupport
 

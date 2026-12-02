@@ -125,7 +125,6 @@ import STLTableaux.Finiteness.Derivation.NextStatePrivacy
 import STLTableaux.Finiteness.Derivation.NormalizationRenaming
 import STLTableaux.Finiteness.Derivation.NormalizationSupport
 import STLTableaux.Finiteness.Derivation.CompletedDerivation
-import STLTableaux.Finiteness.Derivation.SimplifiedClosure
 import STLTableaux.Finiteness.Derivation.CompletedFreeClocks
 import STLTableaux.Finiteness.Derivation.ResetTrimming
 import STLTableaux.Finiteness.Derivation.Pending.PendingAllocatedChild
