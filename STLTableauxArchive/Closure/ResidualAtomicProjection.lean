@@ -9,6 +9,15 @@ import STLTableaux.Closure.Residual.ClosureSemantics
 namespace STLTableau
 open scoped STL
 
+namespace StateForm
+variable {Clock Var : Type*}
+theorem nonPredicateSatisfies_of_satisfies {σ : FiniteSignal Var}
+    {P : IntervalPartition σ.domain} {α : ClockValuation Clock}
+    {k : Judgement.Position P} {S : StateForm Clock Var} (h : S.Satisfies σ P α k) :
+    S.NonPredicateSatisfies σ P α k :=
+  ⟨h.1, fun J hJ => Judgement.nonPredicateSatisfies_of_satisfies (h.2 J hJ)⟩
+end StateForm
+
 namespace TransitionForm
 variable {Clock Var : Type*}
 

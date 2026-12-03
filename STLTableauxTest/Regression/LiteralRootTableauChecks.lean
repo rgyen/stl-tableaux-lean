@@ -20,20 +20,6 @@ example (root : Formula.NormalizedInput Var) (τ : ℝ) (hτ : 0 < τ) :
           (finiteRootTableau_translationReady _ (Finset.finite_toSet _)
             root.val (fun _ hx => hx)) τ hτ := rfl
 
-example (X : Set Var) (root : Formula.NormalizedInput Var)
-    (F : STLTableau.Section3.TransitionForm Clock Var) (l : EdgeLabel Clock)
-    (hi : (l, F) ∈ (literalInputTableau X root).initial) :
-    STLTableau.Section3.ConcreteContextual.catalogue.IsClosure
-      (.ofState (.ofLocal (.predicate (.plain root.val)))) F :=
-  finiteLiteralRootTableau_initial_closure X root.val hi
-
-example (X : Set Var) (root : Formula.NormalizedInput Var)
-    (F G : STLTableau.Section3.TransitionForm Clock Var) (l : EdgeLabel Clock)
-    (he : (F, l, G) ∈ (literalInputTableau X root).edges) :
-    ∃ N, F.nextPart = some N ∧
-      STLTableau.Section3.ConcreteContextual.catalogue.IsClosure (.ofState N) G :=
-  finiteLiteralRootTableau_edge_closure X root.val he
-
 -- These automaton wrappers use the restriction to original minimal closures.
 example (root : Formula.NormalizedInput Var) (τ : ℝ) (hτ : 0 < τ) :
     literalInputAutomaton (Clock := Clock) root τ hτ =
@@ -51,8 +37,7 @@ end
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``finiteLiteralRootTableau_initial_closure,
-      ``finiteLiteralRootTableau_edge_closure, ``finiteLiteralRootTableau_states_finite,
+  for name in #[``finiteLiteralRootTableau_states_finite,
       ``finiteLiteralRootTableau_edges_finite, ``finiteLiteralRootTableau_state_clock_support,
       ``finiteLiteralRootTableau_recognizes_to_extended,
       ``literalInputTableau_sound, ``literalInputTableau_pruned_sound,

@@ -46,7 +46,8 @@ The residual one-hole judgement contexts, concrete branch representatives, and
 their invariant and atomic-projection proofs are in `STLTableauxArchive/Closure/`.
 The same archive contains the free-clock bound for contextual closures and
 `ResidualExpansionInvariant`, which transports branch invariants through
-residual expansions, paths, and closures. The
+residual expansions, paths, and closures. The enclosing reset and invariant
+used by those branch representatives are in `ResidualBranchEvaluation`. The
 raw closure free-clock bound remains in `Closure/Support/RawClosureFreeSupport`.
 
 `STLTableauxArchive/Finiteness/` contains the contextual origin-certified,
@@ -71,7 +72,8 @@ support both translations.
 The specialization of generator path selection to invariant-preserving contextual
 closures is in `STLTableauxArchive/Tableau/ContextualGeneratorPath.lean`.
 The empty-local derivation is in `STLTableauxArchive/Finiteness/EmptyNextTerminal.lean`.
-The minimal-state and successor lemmas for `LiteralDerives` are in
+The initial and edge closure lemmas for the literal tableau, together with
+the minimal-state and successor lemmas for `LiteralDerives`, are in
 `STLTableauxArchive/Finiteness/LiteralSuccessor.lean`, with their axiom checks
 in `STLTableauxArchive/Checks/LiteralSuccessorChecks.lean`. The production
 library still exports `LiteralRootTableau`.
