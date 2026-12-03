@@ -1,5 +1,6 @@
 import STLTableauxArchive.Closure.AlphaSatisfiedClosure
 import STLTableauxArchive.Closure.BranchExtension
+import STLTableauxArchive.Closure.ResidualAlphaSatisfaction
 
 /-! Compatible source representatives for satisfied expansion branches.
 Only inherited next binders of the source are freshened; the current source,
