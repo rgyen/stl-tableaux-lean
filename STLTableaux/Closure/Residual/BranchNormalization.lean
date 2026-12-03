@@ -5,7 +5,7 @@ Authors: Geunyeol Yu
 -/
 import STLTableaux.Closure.Residual.BranchTransitionForm
 
-/-! Reset operations, evaluated invariants, and marker guards for residual transition forms. -/
+/-! Reset operations, invariant congruence, and marker guards for residual judgements. -/
 namespace STLTableau
 open scoped STL
 
@@ -30,33 +30,6 @@ theorem apply_union_eq_comp {Clock : Type*} (inner outer : ClockResetSet Clock)
   cases inner.value c <;> rfl
 
 end ClockResetSet
-
-namespace TransitionForm
-
-/-- Surround a branch form with its enclosing resets. Branch forms have no
-current clock constraints; nested resets retain their original precedence. -/
-def underReset {Clock Var : Type*} (Λ : ClockResetSet Clock)
-    (Φ : TransitionForm Clock Var) : TransitionForm Clock Var :=
-  { Φ with current := { Φ.current with resets := Φ.current.resets.union Λ } }
-
-
-/-- Traverse predicate invariants at the same positions and valuations as a
-transition form. An absent current interval contributes no predicate tests. -/
-def evaluatedInvariant {Clock Var : Type*} (Φ : TransitionForm Clock Var)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Judgement.Position P) : Prop :=
-  (∀ Ψ ∈ Φ.current.locals,
-    Judgement.EvaluatedInvariant σ P (Φ.current.resets.apply α) k Ψ) ∧
-  match Φ.nextPart with
-  | none => True
-  | some N =>
-      if h : k.1 < P.size then
-        ∀ Ψ ∈ N.locals, Judgement.EvaluatedInvariant σ P
-          (N.resets.apply (ClockResetSet.elapse (Φ.current.resets.apply α)
-            (Judgement.duration P ⟨k.1, h⟩))) ⟨k.1 + 1, by omega⟩ Ψ
-      else False
-
-end TransitionForm
 
 namespace Judgement
 

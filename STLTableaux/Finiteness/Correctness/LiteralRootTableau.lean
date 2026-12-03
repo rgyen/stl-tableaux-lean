@@ -33,22 +33,6 @@ theorem finiteLiteralRootTableau_states_subset (X : Set Var) (root : Formula Var
   rintro F ⟨⟨N, hN⟩, hF⟩
   exact ⟨⟨N, hN.toDerives⟩, hF⟩
 
-/-- Edge admission uses the predecessor's actual next generator, not merely
-the fact that the target is a closure of some unrelated generator. -/
-theorem finiteLiteralRootTableau_edge_closure (X : Set Var) (root : Formula Var)
-    {F G : Section3.TransitionForm Clock Var} {l : EdgeLabel Clock}
-    (he : (F, l, G) ∈ (finiteLiteralRootTableau X root).edges) :
-    ∃ N, F.nextPart = some N ∧
-      Section3.ConcreteContextual.catalogue.IsClosure (.ofState N) G := by
-  obtain ⟨_, _, N, hn, hd, _⟩ := he.1
-  exact ⟨N, hn, hd.1⟩
-
-theorem finiteLiteralRootTableau_initial_closure (X : Set Var) (root : Formula Var)
-    {F : Section3.TransitionForm Clock Var} {l : EdgeLabel Clock}
-    (hi : (l, F) ∈ (finiteLiteralRootTableau X root).initial) :
-    Section3.ConcreteContextual.catalogue.IsClosure
-      (.ofState (.ofLocal (.predicate (.plain root)))) F := hi.1.1.1
-
 theorem finiteLiteralRootTableau_edges_subset (X : Set Var) (root : Formula Var) :
     (finiteLiteralRootTableau (Clock := Clock) X root).edges ⊆
       (finiteRootTableau X root).edges := by
