@@ -52,7 +52,8 @@ raw closure free-clock bound remains in `Closure/Support/RawClosureFreeSupport`.
 
 `STLTableauxArchive/Finiteness/` contains the contextual origin-certified,
 uniform, and allocated root path proofs, the normalized derivation tableau,
-and its trace clock-independence results. The basic library retains the
+and its trace clock-independence results. `UniformSelectedPath` includes the
+two whole-form clock cardinality bounds used by that path. The basic library retains the
 resolved certificates, permutation lemmas, and typed allocation used by the
 finite tableau.
 
@@ -69,6 +70,15 @@ The earlier bound restricted to always-formula truth blocks is in
 uses the bound for both temporal operators in `Finiteness/Bounds/TruthIntervalCount`.
 The partition-prefix congruence lemmas and their checks are in
 `STLTableauxArchive/Tableau/TracePrefixTransport.lean` and `STLTableauxArchive/Checks/`.
+
+`BranchwiseRounds` contains the path weakening and level-membership lemmas
+for contextual rounds. The residual satisfied-extension induction and the
+branch invariant transport lemmas are in `AlphaSatisfiedClosure` and
+`ResidualExpansionInvariant`; `AlphaStabilityTransport` contains the union
+stability lemma used by alpha expansions. The forward map from generator
+pairs to judgement states is in `JudgementPathLifting` and its literal
+closure specialization is in `OriginalPathInclusion`. The path projection
+and both trace equalities remain in the production `JudgementTableau` module.
 
 The contextual tableau soundness and trace proofs are in
 `STLTableauxArchive/Tableau/TableauSoundness.lean` and `ContextualTraceLemmas.lean`.

@@ -1,9 +1,67 @@
 import STLTableaux.Finiteness.Correctness.JudgementTableau
 
-/-! Restore generators without changing the path, for the SAME admission
-relation. This neither replaces Derives by literal closure nor contracts jumps. -/
+/-! Project generator paths along inclusion of admission relations, and lift
+judgement paths back to generator pairs for the same relation. -/
 namespace STLTableau.Section4.Finiteness.JudgementTableau
 variable {Clock Var : Type*}
+
+/-- Original edges are retained from a syntactic inclusion of closure relations,
+not from any assumed implication between recognition semantics. -/
+theorem edge_forward (X : Set Var) (Q : Set Clock) (root : Section3.StateForm Clock Var)
+    (C R : Section3.StateForm Clock Var → Section3.TransitionForm Clock Var → Prop)
+    (hinc : ∀ N F, C N F → R N F) (s t : ClosureState Clock Var) (e : EdgeLabel Clock)
+    (h : (s,e,t) ∈ (Generated.tableau X Q root C).edges) :
+    (s.form,e,t.form) ∈ (tableau X Q root R).edges :=
+  ⟨⟨s.generator,hinc _ _ h.1⟩,⟨t.generator,hinc _ _ h.2.1⟩,
+    t.generator,h.2.2.1,hinc _ _ h.2.1,h.2.2.2⟩
+
+theorem valid_forward (X : Set Var) (Q : Set Clock) (root : Section3.StateForm Clock Var)
+    (C R : Section3.StateForm Clock Var → Section3.TransitionForm Clock Var → Prop)
+    (hinc : ∀ N F, C N F → R N F) (p : Path Clock (ClosureState Clock Var))
+    (hp : p.valid (Generated.tableau X Q root C)) :
+    (forgetGenerator p).valid (tableau X Q root R) := by
+  induction p with
+  | last e s => exact ⟨s.generator,hinc _ _ hp⟩
+  | step e s t ih =>
+    refine ⟨⟨s.generator,hinc _ _ hp.1⟩,ih hp.2.1,?_⟩
+    rw [first_state,first_incoming]
+    exact edge_forward X Q root C R hinc s t.firstState t.firstIncoming hp.2.2
+
+theorem run_forward (X : Set Var) (Q : Set Clock) (root : Section3.StateForm Clock Var)
+    (C R : Section3.StateForm Clock Var → Section3.TransitionForm Clock Var → Prop)
+    (hinc : ∀ N F, C N F → R N F) (p : Path Clock (ClosureState Clock Var))
+    (hp : p.run (Generated.tableau X Q root C)) :
+    (forgetGenerator p).run (tableau X Q root R) := by
+  refine ⟨valid_forward X Q root C R hinc p hp.1,?_⟩
+  rw [first_state,first_incoming]
+  have hr := hinc _ _ hp.2.1
+  rw [hp.2.2.1] at hr
+  exact ⟨hr,hp.2.2.2⟩
+
+theorem accepting_forward (X : Set Var) (Q : Set Clock) (root : Section3.StateForm Clock Var)
+    (C R : Section3.StateForm Clock Var → Section3.TransitionForm Clock Var → Prop)
+    (hinc : ∀ N F, C N F → R N F) (p : Path Clock (ClosureState Clock Var))
+    (hp : p.accepting (Generated.tableau X Q root C)) :
+    (forgetGenerator p).accepting (tableau X Q root R) := by
+  refine ⟨valid_forward X Q root C R hinc p hp.1,?_⟩
+  change (forgetGenerator p).lastState.nextPart = none
+  rw [last_state]
+  exact hp.2
+
+/-- The same single mapped accepting run works for every initial valuation. -/
+theorem recognizes_forward (X : Set Var) (Q : Set Clock) (root : Section3.StateForm Clock Var)
+    (C R : Section3.StateForm Clock Var → Section3.TransitionForm Clock Var → Prop)
+    (hinc : ∀ N F, C N F → R N F) (σ : FiniteSignal Var)
+    (P : IntervalPartition σ.domain) :
+    (Generated.tableau X Q root C).recognizes Generated.labels_finite σ P →
+      (tableau X Q root R).recognizes labels_finite σ P := by
+  rintro ⟨p,hr,ha,hs⟩
+  refine ⟨forgetGenerator p,run_forward X Q root C R hinc p hr,
+    accepting_forward X Q root C R hinc p ha,?_⟩
+  intro α
+  change ((forgetGenerator p).trace labels labels_finite).holds σ P α ⟨0,by omega⟩
+  rw [ordinary_trace_forward]
+  exact hs α
 
 theorem exists_generator_lift_valid
     (X : Set Var) (Q : Set Clock) (root : Section3.StateForm Clock Var)

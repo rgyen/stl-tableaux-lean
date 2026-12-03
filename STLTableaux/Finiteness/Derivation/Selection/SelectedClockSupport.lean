@@ -385,51 +385,6 @@ theorem input_clock_support_of_safe {J : MixedJ Clock Var} {N : Section3.StateFo
   intro c hc
   exact Or.inr (Or.inl hc)
 
-/-- The normalized WHOLE form counts all current/next guards and reset names,
-with at most one budgeted fresh name per actual raw expansion. -/
-theorem SelectedTree.normalized_clock_card
-    {E : Set (Predicate Clock Var)} {U : Set Clock}
-    {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
-    {owned : OwnedPending J R W} {H Er : MixedJ Clock Var}
-    (T : SelectedTree E U owned H Er) {F : Section3.TransitionForm Clock Var}
-    (hSafe : SafeNormalization H F) :
-    F.allClocks_finite.toFinset.card ≤
-      ((syntaxClocks_finite J).union R.finite_domain).toFinset.card + T.rawLedger.length := by
-  classical
-  let A : Finset Clock := ((syntaxClocks_finite J).union R.finite_domain).toFinset
-  have hsub : F.allClocks_finite.toFinset ⊆ A ∪ T.freshClocks.toFinset := by
-    intro c hc
-    have hm := T.normalized_clock_support hSafe ((Set.Finite.mem_toFinset _).1 hc)
-    apply Finset.mem_union.2
-    rcases hm with hc | hc
-    · exact Or.inl ((Set.Finite.mem_toFinset _).2 hc)
-    · exact Or.inr (List.mem_toFinset.2 hc)
-  calc
-    F.allClocks_finite.toFinset.card ≤ (A∪T.freshClocks.toFinset).card := Finset.card_le_card hsub
-    _ ≤ A.card+T.freshClocks.toFinset.card := Finset.card_union_le _ _
-    _ ≤ A.card+T.freshClocks.length := Nat.add_le_add_left (List.toFinset_card_le _) _
-    _ = A.card+T.rawLedger.length := congrArg (fun n => A.card+n) T.freshClocks_length
-
-/-- Input support is the actual normalized state support, not an arbitrary
-history budget or an assumed formula-specific inventory. -/
-theorem SelectedTree.normalized_clock_card_of_input
-    {E : Set (Predicate Clock Var)} {U : Set Clock}
-    {J : MixedJ Clock Var} {N : Section3.StateForm Clock Var} {W : Set Clock}
-    {owned : OwnedPending J N.resets W} {H Er : MixedJ Clock Var}
-    (T : SelectedTree E U owned H Er) (hInput : SafeNormalization J (.ofState N))
-    {F : Section3.TransitionForm Clock Var} (hSafe : SafeNormalization H F) :
-    F.allClocks_finite.toFinset.card ≤
-      (Section3.TransitionForm.ofState N).allClocks_finite.toFinset.card+T.rawLedger.length := by
-  have he : ((syntaxClocks_finite J).union N.resets.finite_domain).toFinset =
-      (Section3.TransitionForm.ofState N).allClocks_finite.toFinset := by
-    ext c
-    simp only [Set.Finite.mem_toFinset]
-    change c∈inputClockSupport J N.resets ↔ c∈(Section3.TransitionForm.ofState N).allClocks
-    rw [input_clock_support_of_safe hInput]
-  have hh := T.normalized_clock_card hSafe
-  rw [he] at hh
-  exact hh
-
 omit [DecidableEq Clock] in
 /-- Public actual local support interface for subsequent allocation proofs. -/
 theorem OwnedPending.local_clock_support
