@@ -47,6 +47,7 @@ run_elab do
       `STLTableau.Section3.FaithfulClosure.predicate_rename_injective,
       `STLTableau.Section3.FaithfulClosure.statePredicates_rename,
       `STLTableau.Section3.FaithfulClosure.alpha_current_card,
+      contextual ++ `branchwise_of_pExpansion,
       contextual ++ `ruleClosed_mono,
       contextual ++ `branch_card,
       contextual ++ `union_rank_decrease,

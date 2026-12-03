@@ -60,7 +60,6 @@ through tableau completeness (Theorem 4.34). -/
 #check STLTableau.Section3.ConcreteMixed.literal_rank_decrease
 #check STLTableau.Section3.ConcreteMixed.literal_rank_eventually_zero
 #check STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero
-#check STLTableau.Section3.ConcreteContextual.branchwise_of_pExpansion
 #check STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path
 #check STLTableau.Section3.ConcreteContextual.minimal_closure_numeric_of_guardTypes
 
@@ -74,7 +73,6 @@ run_elab do
     ``STLTableau.Section3.ConcreteMixed.literal_rank_decrease,
     ``STLTableau.Section3.ConcreteMixed.literal_rank_eventually_zero,
     ``STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero,
-    ``STLTableau.Section3.ConcreteContextual.branchwise_of_pExpansion,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_numeric_of_guardTypes,
     ``STLTableau.Section3.ClosureCatalogue.pExpansion_exists_below,

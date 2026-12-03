@@ -7,6 +7,7 @@ import STLTableauxArchive.Closure.ContextualFreshBranch
 import STLTableauxArchive.Closure.ContextualPotential
 import STLTableauxArchive.Closure.ClosureCompletenessViaLevels
 import STLTableauxArchive.Closure.BranchwiseClosureTermination
+import STLTableauxArchive.Closure.BranchwiseRounds
 import STLTableaux.Compatibility
 import STLTableauxArchive.Closure.BranchwiseClosureOrbitBound
 import STLTableauxTest.Axioms.ProjectDependencies
@@ -108,6 +109,7 @@ run_elab do
     if invariantDeps.contains bad then
       throwError "Proposition 4.16 uses the auxiliary expansion relation: {bad}"
 
+#check STLTableau.Section3.ConcreteContextual.branchwise_of_pExpansion
 #check STLTableau.Section3.ConcreteContextual.union_rank_decrease
 
 run_elab do
