@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Derivation.Selection.SelectedBranch
+import STLTableauxArchive.Finiteness.SelectedBranch
 
 open STLTableau.Section4.Finiteness
 #check exists_selected_branch

@@ -1,4 +1,5 @@
-import STLTableaux.Finiteness.Bounds.AlwaysTruthBlocks
+import STLTableaux.Finiteness.Bounds.BoundedAlternation
+import Mathlib.Data.Finset.Sort
 
 /-! Bounds the number of temporal truth intervals by counting their distinct
 endpoints. Used in the proof of Lemma 4.36. -/

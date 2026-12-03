@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Derivation.Pending.PendingResetProjection
+import STLTableauxArchive.Finiteness.PendingResetProjection
 import STLTableaux.Finiteness.Derivation.CurrentGuardProjection
 import STLTableaux.Finiteness.Derivation.Pending.PendingCompletionBase
 import STLTableaux.Finiteness.Derivation.CompletionInvariantTransport

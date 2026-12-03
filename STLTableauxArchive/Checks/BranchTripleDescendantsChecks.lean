@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Derivation.Branches.BranchTripleDescendants
+import STLTableauxArchive.Finiteness.BranchTripleDescendants
 open STLTableau.Section4.Finiteness
 #check OrdinaryChoice.exists_annotation_triple
 #print axioms OrdinaryChoice.exists_annotation_triple

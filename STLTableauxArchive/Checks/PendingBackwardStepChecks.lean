@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Derivation.Pending.PendingBackwardStep
+import STLTableauxArchive.Finiteness.PendingBackwardStep
 
 open STLTableau.Section4.Finiteness
 

@@ -56,6 +56,20 @@ and its trace clock-independence results. The basic library retains the
 resolved certificates, permutation lemmas, and typed allocation used by the
 finite tableau.
 
+The same finiteness archive contains the branch selection without a retained
+history (`SelectedBranch`), the branch-local triple lemmas
+(`BranchTripleDescendants`), and the earlier ordinary pending-completion
+assembly (`PendingBackwardStep`, `PendingGeneralOuterAssembly`,
+`PendingOrdinaryBase`, and `PendingResetProjection`). Their checks are in
+`STLTableauxArchive/Checks/`. The selected-tree construction uses
+`SelectedBranchHistory` and `CombinedSelection`.
+
+The earlier bound restricted to always-formula truth blocks is in
+`STLTableauxArchive/Finiteness/AlwaysTruthBlocks.lean`. The finite construction
+uses the bound for both temporal operators in `Finiteness/Bounds/TruthIntervalCount`.
+The partition-prefix congruence lemmas and their checks are in
+`STLTableauxArchive/Tableau/TracePrefixTransport.lean` and `STLTableauxArchive/Checks/`.
+
 The contextual tableau soundness and trace proofs are in
 `STLTableauxArchive/Tableau/TableauSoundness.lean` and `ContextualTraceLemmas.lean`.
 `TableauTraceLemmas` retains the shared `Path` declarations for scoped suffixes.

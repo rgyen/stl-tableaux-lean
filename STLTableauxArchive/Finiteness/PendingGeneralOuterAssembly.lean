@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Derivation.Pending.PendingOrdinaryBase
+import STLTableauxArchive.Finiteness.PendingOrdinaryBase
 import STLTableaux.Finiteness.Derivation.Pending.PendingStep
 
 /-! Outside-guard assembly with an arbitrary additional tail guard footprint.

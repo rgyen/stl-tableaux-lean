@@ -66,7 +66,6 @@ import STLTableaux.Automata.Recognition.IndexedPath
 import STLTableaux.Automata.Recognition.ExecutionFlowPartition
 import STLTableaux.Automata.Recognition.ExecutionObservation
 import STLTableaux.Automata.Recognition.ExecutionSuffixPartition
-import STLTableaux.Tableau.Traces.TracePrefixTransport
 import STLTableaux.Automata.Recognition.TraceClockSchedule
 import STLTableaux.Automata.Recognition.RealClockTrace
 import STLTableaux.Automata.Recognition.TableauRealClockSchedule

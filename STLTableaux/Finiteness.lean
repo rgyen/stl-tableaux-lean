@@ -6,7 +6,6 @@ Authors: Geunyeol Yu, Kyungmin Bae
 import STLTableaux.Finiteness.Correctness.RawFiniteTableau
 import STLTableaux.Finiteness.Bounds.AlwaysCheckingCells
 import STLTableaux.Finiteness.Bounds.AlwaysCheckingGeometry
-import STLTableaux.Finiteness.Bounds.AlwaysTruthBlocks
 import STLTableaux.Finiteness.Bounds.BoundedAlternation
 import STLTableaux.Finiteness.Bounds.FullStateClockSupport
 import STLTableaux.Finiteness.Bounds.OrderedIntervalPacking
@@ -77,7 +76,6 @@ import STLTableaux.Finiteness.Derivation.BoundaryRuleConditions
 import STLTableaux.Finiteness.Derivation.Branches.BranchBoundedSupport
 import STLTableaux.Finiteness.Derivation.Branches.BranchPlainOpening
 import STLTableaux.Finiteness.Derivation.Branches.BranchTripleAnnotations
-import STLTableaux.Finiteness.Derivation.Branches.BranchTripleDescendants
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchCanonical
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchCompleteness
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchCurrentShape
@@ -121,7 +119,6 @@ import STLTableaux.Finiteness.Derivation.CompletedFreeClocks
 import STLTableaux.Finiteness.Derivation.ResetTrimming
 import STLTableaux.Finiteness.Derivation.Pending.PendingAllocatedChild
 import STLTableaux.Finiteness.Derivation.Pending.PendingBackwardSemantics
-import STLTableaux.Finiteness.Derivation.Pending.PendingBackwardStep
 import STLTableaux.Finiteness.Derivation.Pending.PendingBoundaryBackward
 import STLTableaux.Finiteness.Derivation.Pending.PendingBoundaryChild
 import STLTableaux.Finiteness.Derivation.Pending.PendingBoundaryCopiedChild
@@ -133,16 +130,13 @@ import STLTableaux.Finiteness.Derivation.Pending.PendingComplexity
 import STLTableaux.Finiteness.Derivation.Pending.PendingComplexityBarrier
 import STLTableaux.Finiteness.Derivation.Pending.PendingFixedGuardSupport
 import STLTableaux.Finiteness.Derivation.Pending.PendingFold
-import STLTableaux.Finiteness.Derivation.Pending.PendingGeneralOuterAssembly
 import STLTableaux.Finiteness.Derivation.Pending.PendingInputSemantics
 import STLTableaux.Finiteness.Derivation.Pending.PendingMaximalSelection
 import STLTableaux.Finiteness.Derivation.Pending.PendingNextPrivacy
-import STLTableaux.Finiteness.Derivation.Pending.PendingOrdinaryBase
 import STLTableaux.Finiteness.Derivation.Pending.PendingOrdinaryChild
 import STLTableaux.Finiteness.Derivation.Pending.PendingOrdinarySolo
 import STLTableaux.Finiteness.Derivation.Pending.PendingOwnership
 import STLTableaux.Finiteness.Derivation.Pending.PendingResetAgreement
-import STLTableaux.Finiteness.Derivation.Pending.PendingResetProjection
 import STLTableaux.Finiteness.Derivation.Pending.PendingSelectedBoundary
 import STLTableaux.Finiteness.Derivation.Pending.PendingSelectedExposure
 import STLTableaux.Finiteness.Derivation.Pending.PendingSelectedSolo
@@ -159,7 +153,6 @@ import STLTableaux.Finiteness.Derivation.Selection.NextEntryProvenance
 import STLTableaux.Finiteness.Derivation.Selection.SelectedAnnotationProvenance
 import STLTableaux.Finiteness.Derivation.Selection.SelectedBoundedConsumption
 import STLTableaux.Finiteness.Derivation.Selection.SelectedBoundedLedger
-import STLTableaux.Finiteness.Derivation.Selection.SelectedBranch
 import STLTableaux.Finiteness.Derivation.Selection.SelectedBranchHistory
 import STLTableaux.Finiteness.Derivation.Selection.SelectedClockSupport
 import STLTableaux.Finiteness.Derivation.Selection.SelectedConstantProvenance

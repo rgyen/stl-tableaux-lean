@@ -1,4 +1,6 @@
-import STLTableaux.Finiteness.Derivation.Selection.SelectedBranch
+import STLTableaux.Finiteness.Derivation.Branches.RawBranchCompleteness
+import STLTableaux.Finiteness.Derivation.Branches.RawBranchNormalization
+import STLTableaux.Closure.Normalization.NormalizedStability
 
 /-! Concrete branch selection avoiding every name in a finite retained history.
 The actual pending context is unchanged. This is one local branch selection,

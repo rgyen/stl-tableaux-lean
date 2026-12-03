@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Derivation.Pending.PendingGeneralOuterAssembly
+import STLTableauxArchive.Finiteness.PendingGeneralOuterAssembly
 
 /-! Reattach the original outside guard spine after completing its inherited
 pending body. Current guards may overlap the body's reset support. -/
