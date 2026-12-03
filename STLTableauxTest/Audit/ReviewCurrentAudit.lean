@@ -123,6 +123,5 @@ theorem unsupportedForm_unsatisfied (σ : FiniteSignal Unit)
 #print axioms Formula.prepare?_sound
 #print axioms ConcreteRule.branch_tableauReady
 #print axioms BranchTransitionForms.not_hasRule_iff_atomic
-#print axioms Formula.TableauInput.closure_nonatomic_has_branch
 #print axioms shifted_until_not_prepared
 end STLTableau.CurrentAudit

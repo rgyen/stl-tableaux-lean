@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableauxArchive.Closure.Correctness.FaithfulClosureSoundness
+import STLTableauxArchive.Syntax.ContextualReadiness
 import STLTableauxArchive.Closure.ContextualClosureFreeSupport
 import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
 import STLTableaux.Finiteness.Derivation.CompletedFreeClocks

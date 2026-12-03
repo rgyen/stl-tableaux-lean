@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Execution.TerminalPruning
+import STLTableauxArchive.Automata.Execution.TerminalPruning
 
 open STLTableau STLTableau.Section4
 

@@ -1,0 +1,3 @@
+import STLTableauxArchive.Closure.Residual.ResidualExpansionRanking
+
+#print axioms STLTableau.ExpansionRules.PExpansion.rankDecrease

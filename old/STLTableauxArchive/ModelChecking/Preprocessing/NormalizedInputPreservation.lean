@@ -1,4 +1,5 @@
 import STLTableauxArchive.Finiteness.Derivation.DerivationRelation
+import STLTableauxArchive.ModelChecking.Preprocessing.ResolutionNormalizedInput
 import STLTableaux.ModelChecking.Preprocessing.NormalizedInputPreservation
 
 namespace STLTableau.Section3

@@ -1,4 +1,5 @@
 import STLTableauxArchive.Finiteness.Derivation.DerivationRelation
+import STLTableauxArchive.Automata.Translation.ResolutionTerminalSupport
 import STLTableaux.Automata.Translation.InitialTerminalSupport
 import STLTableauxArchive.Automata.Translation.RootAutomata
 import STLTableauxArchive.Automata.Recognition.TableauExecutionTime

@@ -51,7 +51,6 @@ theorem invariantAt_last_interval
 
 #print axioms toTransitionForm_reset_guard_changes_meaning
 #print axioms terminal_wait_reset_is_not_fresh
-#print axioms ExpansionRules.PExpansion.rankDecrease
 #print axioms Judgement.plain_eventually_fixed_marker_equiv
 #print axioms Judgement.plain_always_fixed_marker_equiv
 #print axioms Judgement.upper_split_equiv

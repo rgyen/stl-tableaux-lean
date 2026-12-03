@@ -1,0 +1,11 @@
+/-
+Copyright (c) 2026 Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Kyungmin Bae
+-/
+import STLTableauxArchive.Closure.Residual.ResidualExpansionRanking
+
+#check STLTableau.ExpansionRules.ExpansionPath.preserve
+#check STLTableau.ExpansionRules.PExpansion.rankDecrease
+#check STLTableau.ExpansionRules.PExpansion.preservesAllCurrentPredicates
+#check STLTableau.SyntacticallySubsumed.next_incoming_agree

@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.JudgementRestrictionFiniteness
+import STLTableauxArchive.Finiteness.Correctness.JudgementRestrictionFiniteness
 
 open STLTableau.Section4.Finiteness
 #check Subgraph.judgement_restriction_edges_finite

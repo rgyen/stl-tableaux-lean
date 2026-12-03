@@ -43,9 +43,6 @@ through tableau completeness (Theorem 4.34). -/
 #check STLTableau.Section3.SyntacticallySubsumed.evaluatedInvariant
 
 #check STLTableau.Section3.ConcreteMixed.branch_freeClocks
-#check STLTableau.Section3.NumericBranch.contextual_preserves
-#check STLTableau.Section3.NumericBranch.contextual_sound
-#check STLTableau.Section3.ConcreteContextual.closure_ready
 #check STLTableau.Section4.RawGenerated.recognizes_iff_formula
 #check STLTableau.Section3.TransitionForm.tnf_exists_of_compatible
 #check STLTableau.Section3.SyntacticallySubsumed.type_subsumption
@@ -72,9 +69,6 @@ run_elab do
     ``STLTableau.Section4.Generated.atomic_trace_subsumed_fullTrace,
     ``STLTableau.Section3.finite_numeric_iff_positional,
     ``STLTableau.Section4.RawGenerated.recognizes_iff_formula,
-    ``STLTableau.Section3.ConcreteContextual.closure_ready,
-    ``STLTableau.Section3.NumericBranch.contextual_preserves,
-    ``STLTableau.Section3.NumericBranch.contextual_sound,
     ``STLTableau.Section3.TransitionForm.numeric_of_invariant,
     ``STLTableau.Section3.SyntacticallySubsumed.nonPredicateHolds,
     ``STLTableau.Section3.ConcreteMixed.branch_freeClocks,

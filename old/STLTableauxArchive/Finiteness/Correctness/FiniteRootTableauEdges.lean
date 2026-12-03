@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.JudgementRestrictionFiniteness
+import STLTableauxArchive.Finiteness.Correctness.JudgementRestrictionFiniteness
 import STLTableauxArchive.Finiteness.Correctness.FiniteRootTableau
 
 namespace STLTableau.Section4.Finiteness

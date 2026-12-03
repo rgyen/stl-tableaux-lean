@@ -1,0 +1,3 @@
+import STLTableauxArchive.ModelChecking.Preprocessing.ResidualClosureReadiness
+
+#print axioms STLTableau.Formula.TableauInput.closure_nonatomic_has_branch

@@ -12,7 +12,6 @@ import STLTableauxArchive.Finiteness.Derivation.DerivationRelation
 import STLTableauxArchive.Automata.Translation.RootAutomata
 import STLTableaux.Automata.Recognition.ExecutionPathTiming
 import STLTableaux.Syntax.InputSyntax
-import STLTableaux.Automata.Execution.TerminalPruning
 import STLTableaux.Automata.Recognition.ExecutionFlowPartition
 import STLTableauxTest.Regression.ZeroDurationPartitionChecks
 import STLTableauxArchive.Automata.Translation.NormalizedInputTranslation

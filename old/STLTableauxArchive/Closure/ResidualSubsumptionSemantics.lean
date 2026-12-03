@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableaux.Closure.Residual.Closure
+import STLTableauxArchive.Closure.Residual.ResidualExpansionRanking
 
 /-! Semantic subsumption and conjunction for residual transition forms. -/
 namespace STLTableau

@@ -1,6 +1,5 @@
 import STLTableauxArchive.Automata.Recognition.TypedOrdinaryTrace
 import STLTableauxArchive.Finiteness.RootTraceClockIndependence
-import STLTableaux.Automata.Execution.TerminalPruning
 
 namespace STLTableau.Section4.Tableau
 variable {Clock Var State : Type*} (T : Tableau Clock Var State)

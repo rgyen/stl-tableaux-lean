@@ -10,7 +10,6 @@ run_elab do
       ``RawBranch.noCurrentTerminal,
       ``ACIdem.noCurrentTerminal_iff,
       ``noCurrentTerminal_withBoundaryGuard,
-      ``Resolve.noCurrentTerminal,
       ``mixed_branch_no_terminal] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do

@@ -1,6 +1,6 @@
 import STLTableauxArchive.Automata.Recognition.ExecutionObservedPath
 import STLTableaux.Automata.Recognition.TraceClockSchedule
-import STLTableaux.Automata.Execution.TerminalPruning
+import STLTableauxArchive.Automata.Execution.TerminalPruning
 
 /-! Endpoint labels follow from actual frame start times and terminal pruning,
 not merely from the number of partition positions. -/

@@ -1,4 +1,5 @@
 import STLTableaux.Closure.Correctness.FaithfulClosureSoundness
+import STLTableauxArchive.Rules.Invariants.ContextualNumericGuardTypes
 import STLTableauxArchive.Closure.Expansion.BranchwiseClosure
 
 namespace STLTableau.Section3

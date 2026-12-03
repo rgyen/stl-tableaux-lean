@@ -1,5 +1,5 @@
 import STLTableauxArchive.Finiteness.ClockAllocation.AllocatedSelectedPath
-import STLTableaux.Finiteness.Correctness.SelectedAcceptingPath
+import STLTableauxArchive.Finiteness.Correctness.SelectedAcceptingPath
 import STLTableaux.Finiteness.Correctness.JudgementTraceFreeSupport
 
 /-! Path composition interface for a LOCAL typed owner allocator. This module

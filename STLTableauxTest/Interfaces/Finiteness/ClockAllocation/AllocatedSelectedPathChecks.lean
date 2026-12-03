@@ -1,19 +1,13 @@
 import STLTableaux.Finiteness.ClockAllocation.AllocatedSelectedPath
 
 open STLTableau.Section4.Finiteness
-#print axioms extend_supported_permutation
 #print axioms ofState_support
 #print axioms next_whole_support
-#print axioms renamed_whole_support
-#print axioms renamed_local_card
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``extend_supported_permutation,
-      ``ofState_support,
-      ``next_whole_support,
-      ``renamed_whole_support,
-      ``renamed_local_card] do
+  for name in #[``ofState_support,
+      ``next_whole_support] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do
         throwError "unapproved axiom: {ax}"

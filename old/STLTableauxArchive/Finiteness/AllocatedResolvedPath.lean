@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableauxArchive.Finiteness.ClockAllocation.AllocatedSelectedPath
+import STLTableauxArchive.Finiteness.ClockAllocation.AllocatedPathPermutation
 import STLTableaux.Finiteness.Inventory.Subgraph
 
 namespace STLTableau.Section4.Finiteness

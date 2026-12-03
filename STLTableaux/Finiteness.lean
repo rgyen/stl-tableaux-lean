@@ -52,13 +52,10 @@ import STLTableaux.Finiteness.ClockAllocation.SelectedUpperLeftOrigin
 import STLTableaux.Finiteness.ClockAllocation.SelectedUsedNames
 import STLTableaux.Finiteness.ClockAllocation.SlotFrame
 import STLTableaux.Finiteness.ClockAllocation.SupportedClockPermutations
-import STLTableaux.Finiteness.Correctness.JudgementRestrictionFiniteness
 import STLTableaux.Finiteness.Correctness.JudgementTableau
 import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
 import STLTableaux.Finiteness.Correctness.JudgementTraceFreeSupport
-import STLTableaux.Finiteness.Correctness.LiteralMinimization
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths
-import STLTableaux.Finiteness.Correctness.SelectedAcceptingPath
 import STLTableaux.Finiteness.Correctness.Step1AcceptingEquivalence
 import STLTableaux.Finiteness.Derivation.BoundaryExtension
 import STLTableaux.Finiteness.Derivation.BoundaryGuardScope

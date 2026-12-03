@@ -34,7 +34,6 @@ run_elab do
       ``RawBranch.normalizedReady,
       ``ACIdem.normalizedReady_iff,
       ``withBoundaryGuard_normalizedReady,
-      ``Resolve.normalizedReady,
       ``normalizedReady_plain_not_false] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do

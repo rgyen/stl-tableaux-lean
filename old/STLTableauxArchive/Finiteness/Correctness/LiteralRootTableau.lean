@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Translation.RootAutomata
-import STLTableaux.Finiteness.Correctness.LiteralMinimization
+import STLTableauxArchive.Finiteness.Correctness.LiteralMinimization
 
 /-! Restricts the finite graph to original minimal closures. Each initial
 state and each successor uses a minimal closure of its generator. Inclusion

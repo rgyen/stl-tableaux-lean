@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.SelectedAcceptingPath
+import STLTableauxArchive.Finiteness.Correctness.SelectedAcceptingPath
 open STLTableau.Section4.Finiteness
 #check initial_accepting_path_of_relation_steps
 #print axioms initial_accepting_path_of_relation_steps

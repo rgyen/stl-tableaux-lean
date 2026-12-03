@@ -88,7 +88,6 @@ import STLTableaux.Semantics.Counterexamples.Counterexamples
 import STLTableaux.Rules.Merging.ConnectedMergeStability
 import STLTableaux.Rules.Merging.ConnectedMergeTransport
 import STLTableaux.Rules.Merging.ConnectedDeferMerge
-import STLTableaux.Automata.Execution.TerminalPruning
 import STLTableaux.Automata.Recognition.ExecutionInducedPartitionReview
 -- Re-export the specialized outside-guard theorem.
 

@@ -30,11 +30,7 @@ finite clock allocation, while historical closure proofs require an archive impo
 #check STLTableau.Section3.ConcreteContextual.catalogue
 #check STLTableau.Section4.Generated.generator_path_exists_of_closure_selection
 #check STLTableau.ConcreteRule.branch_complete
-#check STLTableau.ExpansionRules.ExpansionPath.preserve
-#check STLTableau.ExpansionRules.PExpansion.rankDecrease
-#check STLTableau.ExpansionRules.PExpansion.preservesAllCurrentPredicates
 #check STLTableau.TransitionForm.InvariantAt
-#check STLTableau.SyntacticallySubsumed.next_incoming_agree
 #check STLTableau.Section3.TransitionForm.underReset
 #check STLTableau.Section3.TransitionForm.EvaluatedInvariant
 
@@ -42,6 +38,10 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.ExpansionRules.ExpansionPath.preserve,
+      `STLTableau.ExpansionRules.PExpansion.preservesAllCurrentPredicates,
+      `STLTableau.ExpansionRules.PExpansion.rankDecrease,
+      `STLTableau.SyntacticallySubsumed.next_incoming_agree,
       `STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path,
       `STLTableau.Section3.ConcreteContextual.minimal_closure_numeric,
       `STLTableau.Section4.Finiteness.Derives,

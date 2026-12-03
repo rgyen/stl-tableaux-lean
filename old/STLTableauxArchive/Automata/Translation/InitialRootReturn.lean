@@ -1,5 +1,4 @@
 import STLTableauxArchive.Finiteness.Correctness.FiniteRootTableau
-import STLTableaux.Automata.Execution.TerminalPruning
 import STLTableauxArchive.Automata.Recognition.ExecutionObservedExtraction
 import STLTableaux.Automata.Recognition.ExecutionInducedPartitionReview
 

@@ -127,24 +127,6 @@ theorem noCurrentTerminal_withBoundaryGuard (c : Clock) (b : Marker) (J : MixedJ
     NoCurrentTerminal (withBoundaryGuard c b J) ↔ NoCurrentTerminal J := by
   cases b <;> simp [withBoundaryGuard, NoCurrentTerminal]
 
-theorem Resolve.noCurrentTerminal [DecidableEq Clock]
-    {J H A : MixedJ Clock Var} (hd : Resolve J H A)
-    (hj : NoCurrentTerminal J) : NoCurrentTerminal H := by
-  induction hd with
-  | leaf => exact hj
-  | conj _ _ ih ig => exact ⟨ih hj.1, ig hj.2⟩
-  | reset _ _ ih => exact ih hj
-  | structural he _ ih => exact ih (he.noCurrentTerminal_iff.mp hj)
-  | expandCtx hb _ _ _ ih => exact ⟨trivial, ih ⟨hb.noCurrentTerminal, hj.2⟩⟩
-  | expandSolo hb _ _ _ ih => exact ⟨trivial, ih hb.noCurrentTerminal⟩
-  | boundaryRequired _ _ _ ih =>
-    apply ih
-    simpa only [NoCurrentTerminal, noCurrentTerminal_withBoundaryGuard, true_and] using hj.2
-  | boundaryOptional _ _ _ ih =>
-    apply ih
-    simpa only [NoCurrentTerminal, noCurrentTerminal_withBoundaryGuard, true_and] using hj.2
-  | unusedReset _ _ _ _ _ ih => exact ih hj
-
 theorem mixed_branch_no_terminal [DecidableEq Clock]
     {p : Predicate Clock Var} {Λ : ClockResetSet Clock}
     {B : Section3.TransitionForm Clock Var}

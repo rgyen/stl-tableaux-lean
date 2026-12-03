@@ -1,5 +1,4 @@
 import STLTableaux.Automata.Translation.RawCanonicalSignalExtension
-import STLTableaux.Automata.Composition.CanonicalProductSignalProjection
 /-
 Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
@@ -26,7 +25,6 @@ import STLTableaux.Automata.Execution.ObservedFlowSubdivision
 import STLTableaux.Automata.Execution.PrelimExecution
 import STLTableaux.Automata.Execution.PrelimFlowComposition
 import STLTableaux.Automata.Execution.PrelimFlowRefinement
-import STLTableaux.Automata.Execution.TerminalPruning
 import STLTableaux.Automata.Execution.WellBehaved
 import STLTableaux.Automata.Recognition.ClosedFlowAtoms
 import STLTableaux.Automata.Recognition.ExecutionFlowPartition

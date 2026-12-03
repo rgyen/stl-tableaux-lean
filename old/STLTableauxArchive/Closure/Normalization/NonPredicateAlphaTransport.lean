@@ -1,0 +1,87 @@
+import STLTableaux.Closure.Normalization.NonPredicateAlphaTransport
+
+namespace STLTableau.Section3
+variable {Clock Var : Type*}
+
+namespace StateForm
+
+theorem alphaReset_nonPredicate (S : StateForm Clock Var) (e : Equiv.Perm Clock)
+    (hfix : ∀ c ∈ S.localClocks \ S.resets.clocks, e c = c)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
+    (k : STLTableau.Judgement.Position P) :
+    (S.alphaReset e).nonPredicateHolds σ P α k ↔ S.nonPredicateHolds σ P α k := by
+  simp only [alphaReset, rename, nonPredicateHolds, Set.forall_mem_image, Local.nonPredicate_rename,
+    ClockResetSet.apply_rename]
+  apply and_congr Iff.rfl
+  apply forall_congr'
+  intro l
+  apply forall_congr'
+  intro hl
+  apply Local.nonPredicate_congr_of_agree
+  exact fun c hc => S.resets.apply_pullback_agree e S.localClocks hfix α c ⟨l,hl,hc⟩
+
+end StateForm
+
+namespace TransitionForm
+
+theorem alphaNext_nonPredicate (Φ : TransitionForm Clock Var) (e : Equiv.Perm Clock)
+    (hfix : ∀ N, Φ.nextPart = some N →
+      ∀ c ∈ N.localClocks \ N.resets.clocks, e c = c)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
+    (k : STLTableau.Judgement.Position P) :
+    (Φ.alphaNext e).nonPredicateHolds σ P α k ↔ Φ.nonPredicateHolds σ P α k := by
+  cases hn : Φ.nextPart with
+  | none => simp [alphaNext, nonPredicateHolds, hn]
+  | some N => simp [alphaNext, nonPredicateHolds, hn, N.alphaReset_nonPredicate e (hfix N hn)]
+
+theorem alphaOuter_nonPredicate (Φ : TransitionForm Clock Var) (e : Equiv.Perm Clock)
+    (hfix : ∀ c ∈ Φ.bodyFreeClocks \ Φ.current.resets.clocks, e c = c)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
+    (k : STLTableau.Judgement.Position P) :
+    (Φ.alphaOuter e).nonPredicateHolds σ P α k ↔ Φ.nonPredicateHolds σ P α k := by
+  have hagree := Φ.current.resets.apply_pullback_agree e Φ.bodyFreeClocks hfix α
+  simp only [alphaOuter, nonPredicateHolds, StateForm.alphaReset, StateForm.rename, StateForm.nonPredicateHolds,
+    Set.forall_mem_image, Local.nonPredicate_rename, ClockResetSet.apply_rename]
+  apply and_congr
+  · apply and_congr Iff.rfl
+    apply forall_congr'
+    intro l
+    apply forall_congr'
+    intro hl
+    exact Local.nonPredicate_congr_of_agree l σ P _ _ k
+      (fun c hc => hagree c (Or.inl ⟨l,hl,hc⟩))
+  · cases hn : Φ.nextPart with
+    | none => rfl
+    | some N =>
+        simp only [Option.map_some]
+        split
+        · change (N.rename e).nonPredicateHolds σ P _ _ ↔ N.nonPredicateHolds σ P _ _
+          rw [StateForm.nonPredicate_rename]
+          have he : ClockResetSet.elapse ((Φ.current.resets.rename e).apply α)
+              (STLTableau.Judgement.duration P ⟨k.1,‹_›⟩) ∘ e =
+              ClockResetSet.elapse (Φ.current.resets.apply (α ∘ e))
+                (STLTableau.Judgement.duration P ⟨k.1,‹_›⟩) := by
+            funext c
+            exact congrArg (fun x => x + STLTableau.Judgement.duration P ⟨k.1,‹_›⟩)
+              (congrFun (Φ.current.resets.apply_rename e α) c)
+          rw [he]
+          apply StateForm.nonPredicate_congr_of_agree
+          intro c hc
+          exact congrArg (fun x => x + STLTableau.Judgement.duration P ⟨k.1,‹_›⟩)
+            (hagree c (Or.inr (by simpa only [hn] using hc)))
+        · rfl
+
+theorem AlphaEquivalent.nonPredicate {Φ Ψ : TransitionForm Clock Var} (h : AlphaEquivalent Φ Ψ)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
+    (k : STLTableau.Judgement.Position P) :
+    Φ.nonPredicateHolds σ P α k ↔ Ψ.nonPredicateHolds σ P α k := by
+  induction h with
+  | refl => rfl
+  | outer Φ e hf => exact Φ.alphaOuter_nonPredicate e hf σ P α k
+  | next Φ e hf => exact Φ.alphaNext_nonPredicate e hf σ P α k
+  | symm h ih => exact ih.symm
+  | trans h g ih ig => exact ih.trans ig
+
+end TransitionForm
+
+end STLTableau.Section3
