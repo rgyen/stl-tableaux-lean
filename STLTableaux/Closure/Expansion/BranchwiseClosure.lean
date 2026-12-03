@@ -38,20 +38,6 @@ theorem branch_under_source_subsumed [DecidableEq Clock]
     exact Set.disjoint_left.1 hFG.outerFresh hcG
       ⟨Or.inl ⟨.predicate p, hp, hcP⟩, fun h => hn (Or.inr h)⟩
 
-/-- Global minimality among all rule-closed targets implies minimality for
-one of their witnessing branches. This implication need not be reversible. -/
-theorem branchwise_of_pExpansion [DecidableEq Clock]
-    {p : Predicate Clock Var} {F G : TransitionForm Clock Var}
-    (hp : Local.predicate p ∈ F.current.locals) (h : catalogue.PExpansion p F G) :
-    catalogue.BranchwisePExpansion p F G := by
-  rcases h with hi | ⟨hopen, hFG, hclosed, hmin⟩
-  · exact Or.inl hi
-  · rcases hclosed with hnone | ⟨B, hB, hBG⟩
-    · exact (hnone (branch_exists_of_not_ruleClosed hopen G.current.resets)).elim
-    obtain ⟨A, hA, hAG⟩ := branch_under_source_subsumed hp hFG hB hBG
-    exact Or.inr ⟨A, hA, hFG, hAG,
-      fun H hFH hAH hHG => hmin H hFH (Or.inr (branch_rebase hA hAH)) hHG⟩
-
 end ConcreteContextual
 
 namespace ExpansionFamily
