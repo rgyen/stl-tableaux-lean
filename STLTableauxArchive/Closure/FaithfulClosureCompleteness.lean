@@ -10,7 +10,7 @@ import STLTableaux.Closure.Normalization.NormalizedInfiniteInvariant
 import STLTableaux.Closure.Normalization.NormalizedStability
 import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableauxArchive.Closure.FaithfulClosureIteration
-import STLTableaux.Closure.Normalization.FaithfulAlphaStability
+import STLTableauxArchive.Closure.AlphaStabilityTransport
 import STLTableaux.Closure.Subsumption.InvariantTransport
 
 /-! Branch selection and closure completeness using Section 3 satisfaction. -/

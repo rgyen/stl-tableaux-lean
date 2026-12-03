@@ -45,11 +45,4 @@ theorem TransitionForm.AlphaEquivalent.underlyingFormulas
   | symm h ih => exact ih.symm
   | trans h g ih ig => exact ih.trans ig
 
-theorem TransitionForm.AlphaEquivalent.underlyingStable
-    {F G : TransitionForm Clock Var} (h : AlphaEquivalent F G)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) :
-    F.UnderlyingStable σ P ↔ G.UnderlyingStable σ P := by
-  unfold UnderlyingStable
-  rw [h.underlyingFormulas]
-
 end STLTableau.Section3
