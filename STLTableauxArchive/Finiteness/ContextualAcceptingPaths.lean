@@ -1,7 +1,10 @@
 import STLTableauxArchive.Finiteness.OriginalPathInclusion
+import STLTableauxArchive.Finiteness.SatisfiedDerivesRun
+import STLTableauxArchive.Finiteness.RevisedRunFinitePath
+import STLTableauxArchive.Finiteness.AllocatedRootPaths
 import STLTableauxArchive.Tableau.ContextualGeneratorPath
 import STLTableaux.Finiteness.ClockAllocation.TypedRootPath
-import STLTableaux.Finiteness.Correctness.UniformRootPath
+import STLTableauxArchive.Finiteness.UniformRootPath
 
 /-! Path and palette results starting from the contextual closure tableau. -/
 namespace STLTableau.Section4.Finiteness

@@ -4,6 +4,9 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: STLTableau contributors
 -/
 import STLTableauxArchive.Finiteness.ContextualSimplifiedTableauPaths
+import STLTableaux.Finiteness.Derivation.Selection.SelectedSuccessorOrigins
+import STLTableaux.Finiteness.Derivation.NextInputNormalization
+import STLTableaux.Finiteness.Derivation.EmptyStateCompletion
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths
 import STLTableaux.Finiteness.Derivation.CompletedFreeClocks
 import STLTableauxArchive.Finiteness.SimplifiedTableauCorrectness

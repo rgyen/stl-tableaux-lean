@@ -1,4 +1,5 @@
 import STLTableauxArchive.Closure.AlphaSatisfiedClosure
+import STLTableauxArchive.Closure.ResidualBranchRepresentation
 import STLTableauxArchive.Closure.BranchExtension
 import STLTableauxArchive.Closure.ResidualAlphaSatisfaction
 

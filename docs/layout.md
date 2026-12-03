@@ -42,6 +42,17 @@ The alpha subsumption and contextual closure completeness proofs are in
 production library retains `ConcreteContextual.catalogue` and the generic
 induction `Generated.generator_path_exists_of_closure_selection`.
 
+The residual one-hole judgement contexts, concrete branch representatives, and
+their invariant and atomic-projection proofs are in `STLTableauxArchive/Closure/`.
+The same archive contains the free-clock bound for contextual closures. The
+raw closure free-clock bound remains in `Closure/Support/RawClosureFreeSupport`.
+
+`STLTableauxArchive/Finiteness/` contains the contextual origin-certified,
+uniform, and allocated root path proofs, the normalized derivation tableau,
+and its trace clock-independence results. The basic library retains the
+resolved certificates, permutation lemmas, and typed allocation used by the
+finite tableau.
+
 The contextual tableau soundness and trace proofs are in
 `STLTableauxArchive/Tableau/TableauSoundness.lean` and `ContextualTraceLemmas.lean`.
 `TableauTraceLemmas` retains the shared `Path` declarations for scoped suffixes.

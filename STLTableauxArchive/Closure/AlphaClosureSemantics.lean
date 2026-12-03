@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableaux.Closure.Residual.ClosureSemantics
+import STLTableauxArchive.Closure.ResidualAtomicProjection
 import STLTableauxArchive.Closure.AlphaClosure
 
 /-! Projection and soundness of closures built from alpha branch representations. -/

@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.UniformSelectedPath
+import STLTableauxArchive.Finiteness.UniformSelectedPath
 open STLTableau.Section4.Finiteness
 #print axioms uniform_path_of_local_counts
 run_elab do

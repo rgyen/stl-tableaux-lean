@@ -1,4 +1,5 @@
 import STLTableauxArchive.Closure.AlphaClosure
+import STLTableauxArchive.Closure.ResidualBranchRepresentation
 
 namespace STLTableau.ConcreteRule
 open scoped STL

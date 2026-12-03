@@ -1,4 +1,6 @@
 import STLTableauxArchive.Closure.AlphaTransport
+import STLTableauxArchive.Closure.ResidualRuleInvariant
+import STLTableauxArchive.Closure.ResidualBranchRepresentation
 import STLTableauxArchive.Closure.ResidualAlphaSatisfaction
 
 /-! # Branch representations and closure transport up to alpha-conversion

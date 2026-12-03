@@ -63,16 +63,11 @@ import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
 import STLTableaux.Finiteness.Correctness.JudgementTraceFreeSupport
 import STLTableaux.Finiteness.Correctness.LiteralMinimization
 import STLTableaux.Finiteness.Correctness.LiteralRootTableau
-import STLTableaux.Finiteness.Correctness.NormalizedRootTableau
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths
 import STLTableaux.Finiteness.Correctness.RootIntervalNecessity
-import STLTableaux.Finiteness.Correctness.RootTraceClockIndependence
 import STLTableaux.Finiteness.Correctness.SelectedAcceptingPath
-import STLTableaux.Finiteness.Correctness.SelectedOriginPath
 import STLTableaux.Finiteness.Correctness.SparseDerivesTableau
 import STLTableaux.Finiteness.Correctness.Step1AcceptingEquivalence
-import STLTableaux.Finiteness.Correctness.UniformRootPath
-import STLTableaux.Finiteness.Correctness.UniformSelectedPath
 import STLTableaux.Finiteness.Derivation.BoundaryExtension
 import STLTableaux.Finiteness.Derivation.BoundaryGuardScope
 import STLTableaux.Finiteness.Derivation.BoundaryInvariant

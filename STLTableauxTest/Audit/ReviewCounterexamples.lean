@@ -58,6 +58,4 @@ theorem invariantAt_last_interval
 #print axioms Judgement.upper_eventually_split_equiv
 #print axioms Judgement.upper_always_split_equiv
 #print axioms ConcreteRule.branchFreeClocks
-#print axioms BranchTransitionForms.expansion_preservesInvariantAt
-#print axioms BranchTransitionForms.closure_preservesInvariantAt
 end STLTableau.Review

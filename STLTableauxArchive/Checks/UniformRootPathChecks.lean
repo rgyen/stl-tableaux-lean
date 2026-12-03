@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.UniformRootPath
+import STLTableauxArchive.Finiteness.UniformRootPath
 open STLTableau.Section4.Finiteness
 #print axioms uniform_root_accepting_path
 #print axioms uniform_root_path_of_formula

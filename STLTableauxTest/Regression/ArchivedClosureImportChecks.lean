@@ -29,6 +29,18 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.ConcreteRule.branch_normalization_in_context,
+      `STLTableau.BranchRepresentation,
+      `STLTableau.BranchTransitionForms.concrete_closure_preservesInvariantAt,
+      `STLTableau.BranchTransitionForms.expansion_preservesInvariantAt,
+      `STLTableau.TransitionForm.atomicProjection,
+      `STLTableau.SyntacticallySubsumed.restrictCurrent_right,
+      `STLTableau.Section3.ConcreteContextual.closure_freeClocks_subset,
+      `STLTableau.Judgement.rename_equivalent,
+      `STLTableau.Judgement.Context,
+      `STLTableau.Judgement.Context.fill,
+      `STLTableau.Judgement.Context.fill_equivalent,
+      `STLTableau.Judgement.Context.fill_rename_equivalent,
       `STLTableau.Section4.Generated.nonPredicate_of_atomic_trace,
       `STLTableau.Section4.Generated.fullTrace_and_generator_of_atomic_trace,
       `STLTableau.Section4.Generated.formula_of_recognizes,

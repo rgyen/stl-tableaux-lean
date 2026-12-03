@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Recognition.NormalizedInputFinalLabelSemantics
-import STLTableaux.Finiteness.Correctness.RootTraceClockIndependence
+import STLTableauxArchive.Finiteness.RootTraceClockIndependence
 
 /-! A complete execution-to-recognition bridge for one positive flow and one
 final jump. Marker and direct initial-entry conditions are explicit;

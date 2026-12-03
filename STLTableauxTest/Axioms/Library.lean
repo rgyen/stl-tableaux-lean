@@ -62,6 +62,12 @@ run_elab do
     if env.contains name then
       throwError "Production exports an archived contextual tableau theorem: {name}"
   let finiteness := `STLTableau.Section4.Finiteness
+  for name in #[finiteness ++ `normalizedRootTableau, finiteness ++ `finiteRootTableau_trace_closed,
+      finiteness ++ `OriginCertifiedState, finiteness ++ `UniformStateBounds,
+      finiteness ++ `uniform_root_path_of_formula, finiteness ++ `allocated_path_of_resolved_steps,
+      finiteness ++ `allocated_root_accepting_path, finiteness ++ `formula_of_satisfied_derives_run,
+      finiteness ++ `finiteRootTableau_accepting_path_of_revised_run] do
+    if env.contains name then throwError "Production exports an archived derivation path: {name}"
   let completed := finiteness ++ `CompletedDerivation
   for name in #[completed ++ `Member, completed ++ `Member.original, completed ++ `Member.completed,
       completed ++ `member_localLaws, completed ++ `Member.free_subset, completed ++ `Admitted,

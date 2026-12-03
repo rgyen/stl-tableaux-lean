@@ -1,5 +1,5 @@
 import STLTableaux.ModelChecking.Preprocessing.NormalizedViolation
-import STLTableaux.Finiteness.Correctness.NormalizedRootTableau
+import STLTableauxArchive.Finiteness.NormalizedRootTableau
 import STLTableauxArchive.ModelChecking.ModelCheckingForward
 import STLTableauxArchive.ModelChecking.ModelCheckingConverse
 

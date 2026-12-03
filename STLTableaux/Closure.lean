@@ -65,7 +65,6 @@ import STLTableaux.Closure.Subsumption.NumericGuardSubsumption
 import STLTableaux.Closure.Subsumption.SubsumptionAppendix
 import STLTableaux.Closure.Support.BranchFreeClocks
 import STLTableaux.Closure.Support.RawClosureFreeSupport
-import STLTableaux.Closure.Support.ClosureFreeSupport
 import STLTableaux.Closure.Support.ClosureGuardSupport
 
 /-! Syntactic subsumption, closures, and expansion levels. Closure soundness

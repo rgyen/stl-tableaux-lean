@@ -1,5 +1,5 @@
 import STLTableaux.Finiteness.Correctness.FiniteRootTableauEdges
-import STLTableaux.Finiteness.Correctness.NormalizedRootTableau
+import STLTableaux.ModelChecking.Preprocessing.NormalizedInput
 import STLTableaux.Automata.Translation.TableauAutomata
 
 /-! Discharge the translation interface for the concrete finite root tableau.
