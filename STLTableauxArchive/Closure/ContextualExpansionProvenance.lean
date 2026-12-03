@@ -5,6 +5,7 @@ Authors: Geunyeol Yu
 -/
 import STLTableaux.Closure.Expansion.BranchwiseUnion
 import STLTableaux.Closure.Expansion.FaithfulPExpansionProvenance
+import STLTableauxArchive.Closure.FaithfulPExpansion
 
 /-! Current and next locals and free-clock support for contextual expansions. -/
 namespace STLTableau.Section3.ConcreteContextual

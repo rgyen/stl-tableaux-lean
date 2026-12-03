@@ -1,5 +1,5 @@
 import STLTableauxArchive.Closure.ContextualFreshBranch
-import STLTableaux.Closure.Expansion.FaithfulPExpansion
+import STLTableauxArchive.Closure.FaithfulPExpansion
 import STLTableauxArchive.Closure.GeneralClosureCompleteness
 
 namespace STLTableau.Section3

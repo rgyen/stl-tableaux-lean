@@ -1,19 +1,8 @@
-import STLTableaux.Closure.Expansion.FaithfulPExpansion
 import STLTableaux.Closure.Subsumption.FaithfulClosureRestriction
 
-/-! Rule-closed sources and branch existence for open contextual sources. -/
+/-! Branch existence for open contextual sources. -/
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
-namespace ClosureCatalogue
-
-theorem PExpansion.eq_of_source_ruleClosed {E : ClosureCatalogue Clock Var}
-    {p : Predicate Clock Var} {F G : TransitionForm Clock Var}
-    (h : E.PExpansion p F G) (hc : E.RuleClosedFor F p) : G = F := by
-  rcases h with ⟨_,he⟩ | ⟨hn,_⟩
-  · exact he
-  · exact (hn hc).elim
-end ClosureCatalogue
-
 namespace ConcreteContextual
 
 /-- A genuinely open source has contextual branches at every surrounding

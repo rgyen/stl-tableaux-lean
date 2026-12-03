@@ -50,6 +50,13 @@ theorem PExpansion.target_ruleClosed {E : ClosureCatalogue Clock Var}
     (h : E.PExpansion p F G) : E.RuleClosedFor G p := by
   rcases h with ⟨h, rfl⟩ | ⟨_, _, h, _⟩ <;> exact h
 
+theorem PExpansion.eq_of_source_ruleClosed {E : ClosureCatalogue Clock Var}
+    {p : Predicate Clock Var} {F G : TransitionForm Clock Var}
+    (h : E.PExpansion p F G) (hc : E.RuleClosedFor F p) : G = F := by
+  rcases h with ⟨_,he⟩ | ⟨hn,_⟩
+  · exact he
+  · exact (hn hc).elim
+
 end ClosureCatalogue
 
 end STLTableau.Section3
