@@ -31,9 +31,10 @@ common renaming lemmas.
 
 `STLTableauxArchive/Closure/` contains the residual `AlphaTransport`, `AlphaClosure`,
 and `BranchExtension` modules. Their projection and satisfied-expansion theorems
-are in `AlphaClosureSemantics` and `AlphaSatisfiedClosure`. The general closure
-existence theorems and concrete rule soundness and completeness remain in the
-production library.
+are in `AlphaClosureSemantics` and `AlphaSatisfiedClosure`. The general residual
+closure existence theorems and their auxiliary rank lemmas are in
+`ClosureExistence` and `ResidualExpansionRank` in the same archive.
+Concrete rule soundness and completeness remain in the production library.
 
 The alpha subsumption and contextual closure completeness proofs are in
 `STLTableauxArchive/Closure/`. Their accepting paths are in
@@ -58,8 +59,9 @@ resolved certificates, permutation lemmas, and typed allocation used by the
 finite tableau.
 
 The same finiteness archive contains the branch selection without a retained
-history (`SelectedBranch`), the branch-local triple lemmas
-(`BranchTripleDescendants`), and the earlier ordinary pending-completion
+history (`SelectedBranch`, including its existential fresh-name corollaries), the
+branch-local triple lemmas (`BranchTripleDescendants`), and the earlier ordinary
+pending-completion
 assembly (`PendingBackwardStep`, `PendingGeneralOuterAssembly`,
 `PendingOrdinaryBase`, and `PendingResetProjection`). Their checks are in
 `STLTableauxArchive/Checks/`. The selected-tree construction uses

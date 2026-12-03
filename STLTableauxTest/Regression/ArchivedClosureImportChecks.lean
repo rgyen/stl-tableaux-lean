@@ -24,6 +24,9 @@ finite clock allocation, while historical closure proofs require an archive impo
 
 #check STLTableau.Section3.ConcreteContextual.catalogue
 #check STLTableau.Section4.Generated.generator_path_exists_of_closure_selection
+#check STLTableau.ConcreteRule.branch_complete
+#check STLTableau.ExpansionRules.ExpansionPath.preserve
+#check STLTableau.ExpansionRules.PExpansion.rankDecrease
 #check STLTableau.ExpansionRules.PExpansion.preservesAllCurrentPredicates
 #check STLTableau.TransitionForm.InvariantAt
 #check STLTableau.SyntacticallySubsumed.next_incoming_agree
@@ -34,6 +37,24 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.StateForm.nonPredicateSatisfies_of_extension,
+      `STLTableau.transitionForm_nonPredicate_subsumption_sound,
+      `STLTableau.ClockResetSet.apply_agree_of_fresh_extension,
+      `STLTableau.ExpansionRules.ExpansionPath.subsumed,
+      `STLTableau.ExpansionRules.PExpansion.refl_of_ruleClosed,
+      `STLTableau.ExpansionRules.PExpansion.eq_of_source_ruleClosed,
+      `STLTableau.ExpansionRules.mem_rank_iff,
+      `STLTableau.ExpansionRules.rank_eq_zero_iff_closed,
+      `STLTableau.ExpansionRules.PExpansion.source_complexity_mem_rank,
+      `STLTableau.ExpansionRules.PExpansion.target_predicate_closed,
+      `STLTableau.ExpansionRules.PExpansion.rank_member_classification,
+      `STLTableau.ExpansionRules.pExpansion_exists_of_extension,
+      `STLTableau.ExpansionRules.closure_exists_of_closed_extension,
+      `STLTableau.ExpansionRules.closed_extension_exists,
+      `STLTableau.ExpansionRules.closure_exists,
+      `STLTableau.Section4.Finiteness.finite_fresh_rule,
+      `STLTableau.Section4.Finiteness.infinite_fresh_rule,
+      `STLTableau.Section4.Finiteness.RawBranch.exists_preserving_fresh,
       `STLTableau.Section4.Finiteness.SelectedTree.normalized_clock_card,
       `STLTableau.Section4.Finiteness.SelectedTree.normalized_clock_card_of_input,
       `STLTableau.SyntacticallySubsumed.currentInvariant_of_source,

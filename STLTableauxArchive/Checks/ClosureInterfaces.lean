@@ -3,6 +3,9 @@ Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
+import STLTableauxArchive.Closure.ResidualExpansionInvariant
+import STLTableauxArchive.Closure.ResidualBranchRepresentation
+import STLTableauxArchive.Closure.ClosureExistence
 import STLTableauxArchive.Closure.ContextualExpansionProvenance
 import STLTableauxArchive.Closure.ContextualBranchwiseRuleShape
 import STLTableauxArchive.Closure.AlphaSaturatedCatalogue
@@ -17,6 +20,21 @@ import STLTableauxArchive.Closure.SatisfiedAlphaClosure
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[
+    ``STLTableau.StateForm.nonPredicateSatisfies_of_extension,
+    ``STLTableau.transitionForm_nonPredicate_subsumption_sound,
+    ``STLTableau.ClockResetSet.apply_agree_of_fresh_extension,
+    ``STLTableau.ExpansionRules.ExpansionPath.subsumed,
+    ``STLTableau.ExpansionRules.PExpansion.refl_of_ruleClosed,
+    ``STLTableau.ExpansionRules.PExpansion.eq_of_source_ruleClosed,
+    ``STLTableau.ExpansionRules.mem_rank_iff,
+    ``STLTableau.ExpansionRules.rank_eq_zero_iff_closed,
+    ``STLTableau.ExpansionRules.PExpansion.source_complexity_mem_rank,
+    ``STLTableau.ExpansionRules.PExpansion.target_predicate_closed,
+    ``STLTableau.ExpansionRules.PExpansion.rank_member_classification,
+    ``STLTableau.ExpansionRules.pExpansion_exists_of_extension,
+    ``STLTableau.ExpansionRules.closure_exists_of_closed_extension,
+    ``STLTableau.ExpansionRules.closed_extension_exists,
+    ``STLTableau.ExpansionRules.closure_exists,
     ``STLTableau.Section3.ConcreteContextual.pExpansion_new_current_witness,
     ``STLTableau.Section3.ConcreteContextual.pExpansion_new_current_complexity,
     ``STLTableau.Section3.ConcreteContextual.opening_branch,

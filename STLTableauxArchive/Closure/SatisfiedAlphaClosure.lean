@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.ClosureExistence
 import STLTableauxArchive.Closure.ClosureAlphaNext
 import STLTableauxArchive.Closure.ResidualAtomicProjection
 import STLTableauxArchive.Closure.ClosureStability

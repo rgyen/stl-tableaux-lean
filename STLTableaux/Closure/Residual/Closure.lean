@@ -780,26 +780,6 @@ theorem StateForm.satisfies_of_extension
   exact Set.disjoint_left.1 hfresh hextra
     (Set.mem_iUnion.2 ⟨Ψ, Set.mem_iUnion.2 ⟨hΨ, ⟨hc, hextra.2⟩⟩⟩)
 
-theorem StateForm.nonPredicateSatisfies_of_extension
-    {S₁ S₂ : StateForm Clock Var}
-    (hC : S₁.constraints ⊆ S₂.constraints)
-    (hΛ : S₁.resets.Subset S₂.resets)
-    (hL : S₁.locals ⊆ S₂.locals)
-    (hfresh : Disjoint (S₂.resets.clocks \ S₁.resets.clocks)
-      (⋃ Ψ ∈ S₁.locals, Ψ.freeClocks \ S₁.resets.clocks))
-    {σ : FiniteSignal Var} {P : IntervalPartition σ.domain}
-    {α : ClockValuation Clock} {k : Judgement.Position P}
-    (h₂ : S₂.NonPredicateSatisfies σ P α k) : S₁.NonPredicateSatisfies σ P α k := by
-  refine ⟨fun g hg => h₂.1 g (hC hg), ?_⟩
-  intro Ψ hΨ
-  have hsat₂ := h₂.2 Ψ (hL hΨ)
-  apply (Judgement.nonPredicateSatisfies_congr_of_agree (σ := σ) (P := P) (k := k) ?_).1 hsat₂
-  intro c hc
-  apply ClockResetSet.apply_eq_of_subset_of_not_extra hΛ α
-  intro hextra
-  exact Set.disjoint_left.1 hfresh hextra
-    (Set.mem_iUnion.2 ⟨Ψ, Set.mem_iUnion.2 ⟨hΨ, ⟨hc, hextra.2⟩⟩⟩)
-
 /-- Satisfaction of two compatible state forms combines into satisfaction
 of their componentwise union. -/
 theorem StateForm.satisfies_union_of (S T : StateForm Clock Var)
@@ -1174,51 +1154,6 @@ theorem transitionForm_subsumption_sound {Y : Set Clock}
       · simp only [dif_neg hk] at h₂
         exact False.elim h₂.2.2
 
-theorem transitionForm_nonPredicate_subsumption_sound {Y : Set Clock}
-    {Φ₁ Φ₂ : TransitionForm Clock Var} (hsub : Φ₁ ⊑[Y] Φ₂)
-    {σ : FiniteSignal Var} {P : IntervalPartition σ.domain}
-    {α : ClockValuation Clock} {k : Judgement.Position P}
-    (h₂ : Φ₂.NonPredicateSatisfies σ P α k) : Φ₁.NonPredicateSatisfies σ P α k := by
-  have hcurrentFresh : Disjoint
-      (Φ₂.current.resets.clocks \ Φ₁.current.resets.clocks)
-      (⋃ Ψ ∈ Φ₁.current.locals,
-        Ψ.freeClocks \ Φ₁.current.resets.clocks) := by
-    apply hsub.outerFresh.mono_right
-    rintro c hc
-    obtain ⟨Ψ, hΨ, hc, hcr⟩ := Set.mem_iUnion₂.1 hc
-    exact ⟨Or.inl (Set.mem_iUnion₂.2 ⟨Ψ, hΨ, hc⟩), hcr⟩
-  have hstate₁ : Φ₁.current.NonPredicateSatisfies σ P α k :=
-    StateForm.nonPredicateSatisfies_of_extension hsub.currentConstraints hsub.currentResets
-      hsub.currentLocals hcurrentFresh ⟨h₂.1, h₂.2.1⟩
-  refine ⟨hstate₁.1, hstate₁.2, ?_⟩
-  cases h₁ : Φ₁.nextPart with
-  | none => simp
-  | some N₁ =>
-      have hsome₂ : Φ₂.nextPart.isSome = true := by
-        exact hsub.nextShape (by simp [h₁])
-      obtain ⟨N₂, h₂next⟩ := Option.isSome_iff_exists.mp hsome₂
-      simp only [TransitionForm.NonPredicateSatisfies, h₂next] at h₂
-      simp only
-      by_cases hk : k.1 < P.size
-      · simp only [dif_pos hk] at h₂ ⊢
-        let δ := Judgement.duration P ⟨k.1, hk⟩
-        let β₁ := ClockResetSet.elapse (Φ₁.current.resets.apply α) δ
-        let β₂ := ClockResetSet.elapse (Φ₂.current.resets.apply α) δ
-        have hN₂ : N₂.NonPredicateSatisfies σ P β₂ ⟨k.1 + 1, by omega⟩ := by
-          simpa [β₂, δ] using h₂.2.2
-        have hN₁₂ : N₁.NonPredicateSatisfies σ P β₂ ⟨k.1 + 1, by omega⟩ :=
-          StateForm.nonPredicateSatisfies_of_extension
-            (hsub.nextConstraints N₁ N₂ h₁ h₂next)
-            (hsub.nextResets N₁ N₂ h₁ h₂next)
-            (hsub.nextLocals N₁ N₂ h₁ h₂next)
-            (hsub.nextFresh N₁ N₂ h₁ h₂next) hN₂
-        have hagree : ∀ c ∈ N₁.freeClocks, β₂ c = β₁ c :=
-          fun _ hc => hsub.next_incoming_agree h₁ α δ hc
-        exact (StateForm.nonPredicateSatisfies_congr_of_agree N₁ hagree σ P
-          ⟨k.1 + 1, by omega⟩).1 hN₁₂
-      · simp only [dif_neg hk] at h₂
-        exact False.elim h₂.2.2
-
 /-- Judgement implication form of Lemma 4.5. -/
 theorem transitionForm_subsumption_implies {Φ₁ Φ₂ : TransitionForm Clock Var}
     (hsub : Φ₁ ⊑ Φ₂) :
@@ -1399,20 +1334,6 @@ theorem TransitionForm.normalization_subsumptions
     (Φ ⊑ Φ.union Ψ) ∧ (Ψ ⊑ Φ.union Ψ) :=
   ⟨h.leftSubsumed, h.rightSubsumed⟩
 
-/-- Extra resets disjoint from a branch's unbound free clocks preserve its
-valuation. This is the reset-agreement step used in rule-closure monotonicity. -/
-theorem ClockResetSet.apply_agree_of_fresh_extension
-    {Λ₁ Λ₂ : ClockResetSet Clock} {Ψ : Judgement Clock Var}
-    (hsub : Λ₁.Subset Λ₂)
-    (hfresh : Disjoint (Λ₂.clocks \ Λ₁.clocks) (Ψ.freeClocks \ Λ₁.clocks))
-    (α : ClockValuation Clock) :
-    ∀ c ∈ Ψ.freeClocks, Λ₁.apply α c = Λ₂.apply α c := by
-  intro c hc
-  symm
-  apply ClockResetSet.apply_eq_of_subset_of_not_extra hsub α
-  intro hextra
-  exact Set.disjoint_left.1 hfresh hextra ⟨hc, hextra.2⟩
-
 /-- The expansion information needed by closure construction.  `rule` is a
 relation because clocked rules choose fresh clock names. `branchTransitionForm`
 records the alpha-conversion and reset merging described at
@@ -1566,11 +1487,6 @@ end TransitionForm
 
 namespace ExpansionRules
 
-theorem PExpansion.refl_of_ruleClosed {E : ExpansionRules Clock Var}
-    {p : IntervalPredicate Clock Var} {Φ : TransitionForm Clock Var}
-    (h : E.RuleClosedFor Φ p) : E.PExpansion p Φ Φ := by
-  exact ⟨h.1, Or.inl ⟨h, rfl⟩⟩
-
 theorem PExpansion.extension {E : ExpansionRules Clock Var}
     {p : IntervalPredicate Clock Var} {Φ Φ' : TransitionForm Clock Var}
     (h : E.PExpansion p Φ Φ') : Φ ⊑ Φ' := by
@@ -1585,13 +1501,6 @@ theorem PExpansion.target_ruleClosed {E : ExpansionRules Clock Var}
   rcases h.2 with ⟨hc, rfl⟩ | h
   · exact hc
   · exact h.2.2.1
-
-theorem PExpansion.eq_of_source_ruleClosed {E : ExpansionRules Clock Var}
-    {p : IntervalPredicate Clock Var} {Φ Φ' : TransitionForm Clock Var}
-    (h : E.PExpansion p Φ Φ') (hc : E.RuleClosedFor Φ p) : Φ' = Φ := by
-  rcases h.2 with h | h
-  · exact h.2
-  · exact (h.1 hc).elim
 
 /-- The complexity part of the local expansion shape argument, once a newly added
 predicate has been located in the branch witnessing rule-closure. -/
@@ -1800,79 +1709,6 @@ theorem count_rank (E : ExpansionRules Clock Var)
     rankSupport]
   rfl
 
-theorem mem_rank_iff {E : ExpansionRules Clock Var}
-    {Φ : TransitionForm Clock Var} {n : ℕ} :
-    n ∈ E.rank Φ ↔ ∃ p, Judgement.predicate p ∈ Φ.current.locals ∧
-      ¬ E.RuleClosedFor Φ p ∧ p.complexity = n := by
-  classical
-  rw [rank, Multiset.mem_filterMap]
-  constructor
-  · rintro ⟨J, hJ, hentry⟩
-    have hJ' : J ∈ Φ.current.locals :=
-      Φ.current.locals_finite.mem_toFinset.mp hJ
-    cases J with
-    | predicate p =>
-        simp only [rankEntry] at hentry
-        split at hentry
-        · contradiction
-        · simp only [Option.some.injEq] at hentry
-          exact ⟨p, hJ', by assumption, hentry⟩
-    | terminal | clock | leftMarker | next | reset | conj =>
-        simp [rankEntry] at hentry
-  · rintro ⟨p, hp, hopen, rfl⟩
-    have hp' : Judgement.predicate p ∈ Φ.current.locals_finite.toFinset :=
-      Φ.current.locals_finite.mem_toFinset.mpr hp
-    refine ⟨Judgement.predicate p, hp', ?_⟩
-    simp [rankEntry, hopen]
-
-theorem rank_eq_zero_iff_closed {E : ExpansionRules Clock Var}
-    {Φ : TransitionForm Clock Var} : E.rank Φ = 0 ↔ E.IsClosed Φ := by
-  constructor
-  · intro hrank p hp
-    by_contra hopen
-    have hmem : p.complexity ∈ E.rank Φ :=
-      mem_rank_iff.mpr ⟨p, hp, hopen, rfl⟩
-    rw [hrank] at hmem
-    simp at hmem
-  · intro hclosed
-    rw [Multiset.eq_zero_iff_forall_notMem]
-    intro n hmem
-    obtain ⟨p, hp, hopen, _⟩ := mem_rank_iff.mp hmem
-    exact hopen (hclosed p hp)
-
-theorem PExpansion.source_complexity_mem_rank
-    {E : ExpansionRules Clock Var} {p : IntervalPredicate Clock Var}
-    {Φ Φ' : TransitionForm Clock Var}
-    (hopen : ¬ E.RuleClosedFor Φ p) (hexp : E.PExpansion p Φ Φ') :
-    p.complexity ∈ E.rank Φ :=
-  mem_rank_iff.mpr ⟨p, hexp.1, hopen, rfl⟩
-
-theorem PExpansion.target_predicate_closed
-    {E : ExpansionRules Clock Var} {p : IntervalPredicate Clock Var}
-    {Φ Φ' : TransitionForm Clock Var} (hexp : E.PExpansion p Φ Φ') :
-    E.RuleClosedFor Φ' p :=
-  hexp.target_ruleClosed
-
-/-- The elementwise core of the multiset rank-decrease argument: every rank contribution
-after expansion either already occurred before expansion, or is strictly
-smaller than than the removed contribution of `p`. -/
-theorem PExpansion.rank_member_classification
-    {E : ExpansionRules Clock Var} {p : IntervalPredicate Clock Var}
-    {Φ Φ' : TransitionForm Clock Var}
-    (hopen : ¬ E.RuleClosedFor Φ p) (hexp : E.PExpansion p Φ Φ')
-    {n : ℕ} (hn : n ∈ E.rank Φ') :
-    n ∈ E.rank Φ ∨ n < p.complexity := by
-  obtain ⟨q, hq', hqopen, hqcomp⟩ := mem_rank_iff.mp hn
-  by_cases hq : Judgement.predicate q ∈ Φ.current.locals
-  · left
-    apply mem_rank_iff.mpr
-    refine ⟨q, hq, ?_, hqcomp⟩
-    intro hqclosed
-    exact hqopen (hqclosed.mono hexp.extension)
-  · right
-    rw [← hqcomp]
-    exact hexp.localExpansionShape hopen hq' hq
-
 theorem PExpansion.rankSupport_subset
     {E : ExpansionRules Clock Var} {p : IntervalPredicate Clock Var}
     {Φ Φ' : TransitionForm Clock Var}
@@ -2072,13 +1908,6 @@ theorem ExpansionPath.preserve
   induction hpath with
   | refl => exact hΦ₀
   | step hopen hexp _ ih => exact ih (hstep hopen hexp hΦ₀)
-
-/-- Every form on an expansion sequence is subsumed by its endpoint. -/
-theorem ExpansionPath.subsumed {E : ExpansionRules Clock Var}
-    {Φ Φ' : TransitionForm Clock Var} (hpath : E.ExpansionPath Φ Φ') : Φ ⊑ Φ' := by
-  induction hpath with
-  | refl => exact syntacticallySubsumed_refl ∅ _ (by simp)
-  | step _ hexp _ ih => exact hexp.extension.trans ih
 
 /-- One expansion step that remains below a chosen closure. -/
 structure ClosureStep (E : ExpansionRules Clock Var)

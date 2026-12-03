@@ -10,6 +10,71 @@ namespace STLTableau
 open scoped STL
 variable {Clock Var : Type*}
 
+theorem StateForm.nonPredicateSatisfies_of_extension
+    {S₁ S₂ : StateForm Clock Var}
+    (hC : S₁.constraints ⊆ S₂.constraints)
+    (hΛ : S₁.resets.Subset S₂.resets)
+    (hL : S₁.locals ⊆ S₂.locals)
+    (hfresh : Disjoint (S₂.resets.clocks \ S₁.resets.clocks)
+      (⋃ Ψ ∈ S₁.locals, Ψ.freeClocks \ S₁.resets.clocks))
+    {σ : FiniteSignal Var} {P : IntervalPartition σ.domain}
+    {α : ClockValuation Clock} {k : Judgement.Position P}
+    (h₂ : S₂.NonPredicateSatisfies σ P α k) : S₁.NonPredicateSatisfies σ P α k := by
+  refine ⟨fun g hg => h₂.1 g (hC hg), ?_⟩
+  intro Ψ hΨ
+  have hsat₂ := h₂.2 Ψ (hL hΨ)
+  apply (Judgement.nonPredicateSatisfies_congr_of_agree (σ := σ) (P := P) (k := k) ?_).1 hsat₂
+  intro c hc
+  apply ClockResetSet.apply_eq_of_subset_of_not_extra hΛ α
+  intro hextra
+  exact Set.disjoint_left.1 hfresh hextra
+    (Set.mem_iUnion.2 ⟨Ψ, Set.mem_iUnion.2 ⟨hΨ, ⟨hc, hextra.2⟩⟩⟩)
+
+theorem transitionForm_nonPredicate_subsumption_sound {Y : Set Clock}
+    {Φ₁ Φ₂ : TransitionForm Clock Var} (hsub : Φ₁ ⊑[Y] Φ₂)
+    {σ : FiniteSignal Var} {P : IntervalPartition σ.domain}
+    {α : ClockValuation Clock} {k : Judgement.Position P}
+    (h₂ : Φ₂.NonPredicateSatisfies σ P α k) : Φ₁.NonPredicateSatisfies σ P α k := by
+  have hcurrentFresh : Disjoint
+      (Φ₂.current.resets.clocks \ Φ₁.current.resets.clocks)
+      (⋃ Ψ ∈ Φ₁.current.locals,
+        Ψ.freeClocks \ Φ₁.current.resets.clocks) := by
+    apply hsub.outerFresh.mono_right
+    rintro c hc
+    obtain ⟨Ψ, hΨ, hc, hcr⟩ := Set.mem_iUnion₂.1 hc
+    exact ⟨Or.inl (Set.mem_iUnion₂.2 ⟨Ψ, hΨ, hc⟩), hcr⟩
+  have hstate₁ : Φ₁.current.NonPredicateSatisfies σ P α k :=
+    StateForm.nonPredicateSatisfies_of_extension hsub.currentConstraints hsub.currentResets
+      hsub.currentLocals hcurrentFresh ⟨h₂.1, h₂.2.1⟩
+  refine ⟨hstate₁.1, hstate₁.2, ?_⟩
+  cases h₁ : Φ₁.nextPart with
+  | none => simp
+  | some N₁ =>
+      have hsome₂ : Φ₂.nextPart.isSome = true := by
+        exact hsub.nextShape (by simp [h₁])
+      obtain ⟨N₂, h₂next⟩ := Option.isSome_iff_exists.mp hsome₂
+      simp only [TransitionForm.NonPredicateSatisfies, h₂next] at h₂
+      simp only
+      by_cases hk : k.1 < P.size
+      · simp only [dif_pos hk] at h₂ ⊢
+        let δ := Judgement.duration P ⟨k.1, hk⟩
+        let β₁ := ClockResetSet.elapse (Φ₁.current.resets.apply α) δ
+        let β₂ := ClockResetSet.elapse (Φ₂.current.resets.apply α) δ
+        have hN₂ : N₂.NonPredicateSatisfies σ P β₂ ⟨k.1 + 1, by omega⟩ := by
+          simpa [β₂, δ] using h₂.2.2
+        have hN₁₂ : N₁.NonPredicateSatisfies σ P β₂ ⟨k.1 + 1, by omega⟩ :=
+          StateForm.nonPredicateSatisfies_of_extension
+            (hsub.nextConstraints N₁ N₂ h₁ h₂next)
+            (hsub.nextResets N₁ N₂ h₁ h₂next)
+            (hsub.nextLocals N₁ N₂ h₁ h₂next)
+            (hsub.nextFresh N₁ N₂ h₁ h₂next) hN₂
+        have hagree : ∀ c ∈ N₁.freeClocks, β₂ c = β₁ c :=
+          fun _ hc => hsub.next_incoming_agree h₁ α δ hc
+        exact (StateForm.nonPredicateSatisfies_congr_of_agree N₁ hagree σ P
+          ⟨k.1 + 1, by omega⟩).1 hN₁₂
+      · simp only [dif_neg hk] at h₂
+        exact False.elim h₂.2.2
+
 /-- Existing current predicate invariants survive a syntactically fresh reset
 extension. -/
 theorem SyntacticallySubsumed.currentInvariant_of_source
@@ -213,6 +278,13 @@ theorem not_subsumed_eraseNextLocal
 end TransitionForm
 
 namespace ExpansionRules
+
+/-- Every form on an expansion sequence is subsumed by its endpoint. -/
+theorem ExpansionPath.subsumed {E : ExpansionRules Clock Var}
+    {Φ Φ' : TransitionForm Clock Var} (hpath : E.ExpansionPath Φ Φ') : Φ ⊑ Φ' := by
+  induction hpath with
+  | refl => exact syntacticallySubsumed_refl ∅ _ (by simp)
+  | step _ hexp _ ih => exact hexp.extension.trans ih
 
 /-- A rule-closed satisfied form supplies a satisfied branch transition form whenever
 the selected predicate has a rule. This is the semantic bridge needed by the

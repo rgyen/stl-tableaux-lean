@@ -11,6 +11,21 @@ namespace STLTableau
 open scoped STL
 
 variable {Clock Var : Type*} in
+/-- Extra resets disjoint from a branch's unbound free clocks preserve its
+valuation. This is the reset-agreement step used in rule-closure monotonicity. -/
+theorem ClockResetSet.apply_agree_of_fresh_extension
+    {Λ₁ Λ₂ : ClockResetSet Clock} {Ψ : Judgement Clock Var}
+    (hsub : Λ₁.Subset Λ₂)
+    (hfresh : Disjoint (Λ₂.clocks \ Λ₁.clocks) (Ψ.freeClocks \ Λ₁.clocks))
+    (α : ClockValuation Clock) :
+    ∀ c ∈ Ψ.freeClocks, Λ₁.apply α c = Λ₂.apply α c := by
+  intro c hc
+  symm
+  apply ClockResetSet.apply_eq_of_subset_of_not_extra hsub α
+  intro hextra
+  exact Set.disjoint_left.1 hfresh hextra ⟨hc, hextra.2⟩
+
+variable {Clock Var : Type*} in
 /-- The branch and its non-predicate part both retain their meaning under
 an irrelevant extension of the enclosing reset set. -/
 theorem Judgement.equivalent_of_fresh_reset_extension

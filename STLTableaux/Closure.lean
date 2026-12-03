@@ -54,7 +54,6 @@ import STLTableaux.Closure.Residual.AlphaConversion
 import STLTableaux.Closure.Residual.BranchNormalization
 import STLTableaux.Closure.Residual.BranchTransitionForm
 import STLTableaux.Closure.Residual.Closure
-import STLTableaux.Closure.Residual.ClosureExistence
 import STLTableaux.Closure.Residual.ClosureSemantics
 import STLTableaux.Closure.Residual.FreshNormalization
 import STLTableaux.Closure.Residual.SatisfiedClosure
