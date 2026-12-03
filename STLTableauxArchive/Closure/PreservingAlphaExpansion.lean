@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.AlphaStabilityTransport
 import STLTableauxArchive.Closure.ContextualFreshBranch
 import STLTableauxArchive.Closure.FaithfulPExpansion
 import STLTableauxArchive.Closure.GeneralClosureCompleteness
