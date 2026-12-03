@@ -26,4 +26,5 @@ globs = ["STLTableauxTest.+"]
 
 [[lean_lib]]
 name = "STLTableauxArchive"
+srcDir = "old"
 globs = ["STLTableauxArchive.+"]

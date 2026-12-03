@@ -24,12 +24,16 @@ correspondence guide when theorem numbers or Lean declarations change.
 
 ## Archived proof modules
 
-`STLTableauxArchive/Closure/AlphaSaturatedCatalogue.lean` defines the alpha-saturated
+`old/` is the Lake source directory for the optional `STLTableauxArchive` library.
+Its dedicated tests live in `old/STLTableauxArchive/Checks/` and use the
+`STLTableauxArchive.Checks` module prefix.
+
+`old/STLTableauxArchive/Closure/AlphaSaturatedCatalogue.lean` defines the alpha-saturated
 catalogue. Its companion `FreshBranchUnion.lean` contains the compatible-branch and
 satisfied-union lemmas. The production library retains `exists_fresh_next` and the
 common renaming lemmas.
 
-`STLTableauxArchive/Closure/` contains the residual `AlphaTransport`, `AlphaClosure`,
+`old/STLTableauxArchive/Closure/` contains the residual `AlphaTransport`, `AlphaClosure`,
 and `BranchExtension` modules. Their projection and satisfied-expansion theorems
 are in `AlphaClosureSemantics` and `AlphaSatisfiedClosure`. The general residual
 closure existence theorems and their auxiliary rank lemmas are in
@@ -37,7 +41,7 @@ closure existence theorems and their auxiliary rank lemmas are in
 Concrete rule soundness and completeness remain in the production library.
 
 The alpha subsumption and contextual closure completeness proofs are in
-`STLTableauxArchive/Closure/`. Their accepting paths are in
+`old/STLTableauxArchive/Closure/`. Their accepting paths are in
 `Tableau/ContextualGeneratorPath`, `Finiteness/ContextualAcceptingPaths` and
 `Finiteness/ContextualSimplifiedTableauPaths` under the same archive. The
 production library retains `ConcreteContextual.catalogue` and the generic
@@ -52,14 +56,14 @@ and parent-set finiteness results. The root signature inventories remain in
 the production library.
 
 The residual one-hole judgement contexts, concrete branch representatives, and
-their invariant and atomic-projection proofs are in `STLTableauxArchive/Closure/`.
+their invariant and atomic-projection proofs are in `old/STLTableauxArchive/Closure/`.
 The same archive contains the free-clock bound for contextual closures and
 `ResidualExpansionInvariant`, which transports branch invariants through
 residual expansions, paths, and closures. The enclosing reset and invariant
 used by those branch representatives are in `ResidualBranchEvaluation`. The
 raw closure free-clock bound remains in `Closure/Support/RawClosureFreeSupport`.
 
-`STLTableauxArchive/Finiteness/` contains the contextual origin-certified,
+`old/STLTableauxArchive/Finiteness/` contains the contextual origin-certified,
 uniform, and allocated root path proofs, the normalized derivation tableau,
 and its trace clock-independence results. `UniformSelectedPath` includes the
 two whole-form clock cardinality bounds used by that path. The basic library retains the
@@ -72,14 +76,14 @@ branch-local triple lemmas (`BranchTripleDescendants`), and the earlier ordinary
 pending-completion
 assembly (`PendingBackwardStep`, `PendingGeneralOuterAssembly`,
 `PendingOrdinaryBase`, and `PendingResetProjection`). Their checks are in
-`STLTableauxArchive/Checks/`. The selected-tree construction uses
+`old/STLTableauxArchive/Checks/`. The selected-tree construction uses
 `SelectedBranchHistory` and `CombinedSelection`.
 
 The earlier bound restricted to always-formula truth blocks is in
-`STLTableauxArchive/Finiteness/AlwaysTruthBlocks.lean`. The finite construction
+`old/STLTableauxArchive/Finiteness/AlwaysTruthBlocks.lean`. The finite construction
 uses the bound for both temporal operators in `Finiteness/Bounds/TruthIntervalCount`.
 The partition-prefix congruence lemmas and their checks are in
-`STLTableauxArchive/Tableau/TracePrefixTransport.lean` and `STLTableauxArchive/Checks/`.
+`old/STLTableauxArchive/Tableau/TracePrefixTransport.lean` and `old/STLTableauxArchive/Checks/`.
 
 `BranchwiseRounds` contains the path weakening and level-membership lemmas
 for contextual rounds. The residual satisfied-extension induction and the
@@ -91,29 +95,29 @@ closure specialization is in `OriginalPathInclusion`. The path projection
 and both trace equalities remain in the production `JudgementTableau` module.
 
 The contextual tableau soundness and trace proofs are in
-`STLTableauxArchive/Tableau/TableauSoundness.lean` and `ContextualTraceLemmas.lean`.
+`old/STLTableauxArchive/Tableau/TableauSoundness.lean` and `ContextualTraceLemmas.lean`.
 `TableauTraceLemmas` retains the shared `Path` declarations for scoped suffixes.
 The contextual recognition equivalence and the free-clock bound for full traces
-of `freeSafeTableau` are in `STLTableauxArchive/Tableau/`. Their interface and
-axiom checks are in `STLTableauxArchive/Checks/ContextualTableauChecks.lean`.
+of `freeSafeTableau` are in `old/STLTableauxArchive/Tableau/`. Their interface and
+axiom checks are in `old/STLTableauxArchive/Checks/ContextualTableauChecks.lean`.
 
 The contextual `SimplifiedTableauCorrectness` and `FiniteTableau` modules are in
-`STLTableauxArchive/Finiteness/`, with `FiniteTableauTranslationSupport` in
-`STLTableauxArchive/Automata/Translation/`. Both finite tableaux use the inventories
+`old/STLTableauxArchive/Finiteness/`, with `FiniteTableauTranslationSupport` in
+`old/STLTableauxArchive/Automata/Translation/`. Both finite tableaux use the inventories
 in `RootTableauInventory` and the tree lemmas in `CompletedTreeTranslationSupport`
 support both translations.
 
 The specialization of generator path selection to invariant-preserving contextual
-closures is in `STLTableauxArchive/Tableau/ContextualGeneratorPath.lean`.
-The empty-local derivation is in `STLTableauxArchive/Finiteness/EmptyNextTerminal.lean`.
+closures is in `old/STLTableauxArchive/Tableau/ContextualGeneratorPath.lean`.
+The empty-local derivation is in `old/STLTableauxArchive/Finiteness/EmptyNextTerminal.lean`.
 The initial and edge closure lemmas for the literal tableau, together with
 the minimal-state and successor lemmas for `LiteralDerives`, are in
-`STLTableauxArchive/Finiteness/LiteralSuccessor.lean`, with their axiom checks
-in `STLTableauxArchive/Checks/LiteralSuccessorChecks.lean`. The target-guided contextual closure proof and its numeric invariants are in
-`STLTableauxArchive/Closure/`. The auxiliary
+`old/STLTableauxArchive/Finiteness/LiteralSuccessor.lean`, with their axiom checks
+in `old/STLTableauxArchive/Checks/LiteralSuccessorChecks.lean`. The target-guided contextual closure proof and its numeric invariants are in
+`old/STLTableauxArchive/Closure/`. The auxiliary
 `Derives` relation, its finite and literal root tableaux, and their normalized-input
 automata are also archived. The concrete until paths are checked in
-`STLTableauxArchive/Checks/UntilInitialPathAdmissionChecks.lean`. Their general
+`old/STLTableauxArchive/Checks/UntilInitialPathAdmissionChecks.lean`. Their general
 zero-duration partition lemmas remain in `STLTableauxTest/Regression/ZeroDurationPartitionChecks.lean`.
 
 The optional `STLTableauxArchive` library contains the alpha-conversion

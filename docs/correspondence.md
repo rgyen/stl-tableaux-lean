@@ -93,7 +93,7 @@ subsumption, semantics, and the final tableau theorem statements are unchanged.
 The raw catalogue also has `all_closures_mem_literal_level_at_potential`,
 which reaches every given minimal raw closure at the source potential.
 The corresponding contextual theorem `all_closures_mem_branchwise_level_at_potential`
-is in [ContextualPotential.lean](../STLTableauxArchive/Closure/ContextualPotential.lean).
+is in [ContextualPotential.lean](../old/STLTableauxArchive/Closure/ContextualPotential.lean).
 
 [ClockCapture.lean](../STLTableaux/Closure/Counterexamples/ClockCapture.lean)
 proves that a free next clock in one operand and a reset of that same clock in

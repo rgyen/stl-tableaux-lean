@@ -44,8 +44,9 @@ A successful run reports `full: PASS`.
 
 ## Find and use the proofs
 
-The formalization is in `STLTableaux/`. The tests and axiom checks are in
-`STLTableauxTest/`. [Repository layout](docs/layout.md)
+The formalization is in `STLTableaux/`. The default tests and axiom checks are in
+`STLTableauxTest/`. Earlier proofs and their dedicated checks are in
+`old/STLTableauxArchive/`. [Repository layout](docs/layout.md)
 
 The following example uses the finite tableau construction in Theorem 4.37
 to show that the tableau has finitely many states. Use `STLTableaux` in
