@@ -16,6 +16,8 @@ finite clock allocation, while historical closure proofs require an archive impo
 #check STLTableau.Section3.TransitionForm.exists_fresh_next
 #check STLTableau.Section3.TransitionForm.tnf_exists_of_compatible
 #check STLTableau.Section3.ConcreteContextual.mixed_raw
+#check STLTableau.Section3.BranchwiseExpansion.FreshProvenance
+#check STLTableau.Section3.ConcreteMixed.literal_freshProvenance
 #check STLTableau.Section3.ConcreteMixed.literal_rank_decrease
 #check STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero
 #check STLTableau.Section3.RawClosure.satisfied_closure_exists_via_rank_zero
@@ -37,6 +39,11 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.Section3.BranchwiseExpansion.labels_succ_mono,
+      `STLTableau.Section3.BranchwiseExpansion.labels_mono,
+      `STLTableau.Section3.BranchwiseExpansion.freshProvenance_of_children,
+      `STLTableau.Section3.BranchwiseExpansion.freshProvenance_of_recurrence,
+      `STLTableau.Section3.BranchwiseExpansion.rank_attained,
       `STLTableau.StateForm.nonPredicateSatisfies_of_extension,
       `STLTableau.transitionForm_nonPredicate_subsumption_sound,
       `STLTableau.ClockResetSet.apply_agree_of_fresh_extension,

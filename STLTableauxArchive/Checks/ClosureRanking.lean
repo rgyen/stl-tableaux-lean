@@ -7,6 +7,7 @@ import STLTableauxArchive.Closure.ContextualFreshBranch
 import STLTableauxArchive.Closure.ContextualPotential
 import STLTableauxArchive.Closure.ClosureCompletenessViaLevels
 import STLTableauxArchive.Closure.BranchwiseClosureTermination
+import STLTableauxArchive.Closure.BranchwiseRankLemmas
 import STLTableauxArchive.Closure.BranchwiseRounds
 import STLTableaux.Compatibility
 import STLTableauxArchive.Closure.BranchwiseClosureOrbitBound
@@ -34,7 +35,13 @@ run_elab do
     for bad in forbidden do
       if deps.contains bad then
         throwError "{name} depends on the alternative proof: {bad}"
-  for name in oneStep ++ #[c15, commonExpansionLevel, ``rootClockOrbit,
+  let auxiliary := #[
+    ``STLTableau.Section3.BranchwiseExpansion.labels_succ_mono,
+    ``STLTableau.Section3.BranchwiseExpansion.labels_mono,
+    ``STLTableau.Section3.BranchwiseExpansion.freshProvenance_of_children,
+    ``STLTableau.Section3.BranchwiseExpansion.freshProvenance_of_recurrence,
+    ``STLTableau.Section3.BranchwiseExpansion.rank_attained]
+  for name in auxiliary ++ oneStep ++ #[c15, commonExpansionLevel, ``rootClockOrbit,
       ``orbitBranchwiseLevelRank, ``orbitBranchwiseLevelRank_eq] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
