@@ -5,6 +5,7 @@ Authors: Geunyeol Yu
 -/
 import STLTableaux.Closure.Catalogue.FaithfulContextualFreshBranch
 import STLTableauxArchive.Closure.AlphaInvariantTransport
+import STLTableauxArchive.Closure.AlphaRepresentatives
 
 namespace STLTableau.Section3.TransitionForm
 variable {Clock Var : Type*}

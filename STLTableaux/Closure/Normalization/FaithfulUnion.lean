@@ -88,15 +88,5 @@ theorem unionCompatible_of_boundFresh (Φ Ψ : TransitionForm Clock Var)
             (nextLocalClocks_subset_all hm hf.1)
         · exact hf.2 hu
 
-theorem exists_alpha_compatible_representatives [Infinite Clock] (Φ Ψ : TransitionForm Clock Var) :
-    ∃ Φa Ψa, AlphaEquivalent Φa Φ ∧ AlphaEquivalent Ψa Ψ ∧ Φa.UnionCompatible Ψa := by
-  obtain ⟨Φa,hΦ,hfreshΦ⟩ := Φ.exists_fresh_alpha Ψ.freeClocks Ψ.freeClocks_finite
-  obtain ⟨Ψa,hΨ,hfreshΨ⟩ := Ψ.exists_fresh_alpha Φa.allClocks Φa.allClocks_finite
-  refine ⟨Φa,Ψa,hΦ,hΨ,unionCompatible_of_boundFresh Φa Ψa ?_ hfreshΨ⟩
-  apply Set.disjoint_left.2
-  intro c hc hf
-  rcases hf with hf | hf
-  · exact Set.disjoint_left.1 hfreshΦ hc (by rwa [hΨ.freeClocks] at hf)
-  · exact Set.disjoint_left.1 hfreshΨ hf (Or.inr hc)
 end TransitionForm
 end STLTableau.Section3

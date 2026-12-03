@@ -9,6 +9,9 @@ import STLTableaux
 finite clock allocation, while historical closure proofs require an archive import. -/
 #check STLTableau.Section3.Predicate.complexity_rename
 #check STLTableau.Section3.TransitionForm.AlphaEquivalent.current_property
+#check STLTableau.TransitionForm.exists_fresh_alpha
+#check STLTableau.TransitionForm.exists_alpha_compatible_representatives
+#check STLTableau.Section3.TransitionForm.unionCompatible_of_boundFresh
 #check STLTableau.Section3.TransitionForm.exists_fresh_next
 #check STLTableau.Section3.TransitionForm.tnf_exists_of_compatible
 #check STLTableau.Section3.ConcreteContextual.mixed_raw
@@ -33,6 +36,8 @@ run_elab do
       `STLTableau.Section4.Generated.trace_equivalence,
       `STLTableau.Section4.Generated.form_generator_of_fullTrace,
       `STLTableau.Section4.Generated.trace_ftrace_implication,
+      `STLTableau.Section3.TransitionForm.exists_fresh_alpha,
+      `STLTableau.Section3.TransitionForm.exists_alpha_compatible_representatives,
       `STLTableau.Section3.StateForm.alphaReset_evaluatedInvariant,
       `STLTableau.Section3.TransitionForm.alphaNext_evaluatedInvariant,
       `STLTableau.Section3.TransitionForm.alphaOuter_evaluatedInvariant,
