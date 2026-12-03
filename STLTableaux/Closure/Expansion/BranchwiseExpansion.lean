@@ -1,4 +1,3 @@
-import STLTableaux.Closure.Expansion.FaithfulPExpansion
 import STLTableaux.Closure.Subsumption.FaithfulClosureRestriction
 import STLTableaux.Closure.Expansion.BranchwiseRankCore
 

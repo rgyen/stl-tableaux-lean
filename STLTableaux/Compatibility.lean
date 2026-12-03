@@ -33,7 +33,6 @@ import STLTableaux.Tableau.Construction.GeneratorPath
 import STLTableaux.Closure.Normalization.FaithfulTNFExistence
 import STLTableaux.Closure.Subsumption.SubsumptionAppendix
 import STLTableaux.Tableau.Traces.TraceSubsumption
-import STLTableaux.Closure.Expansion.FaithfulPExpansion
 import STLTableaux.Closure.Expansion.BranchwiseClosure
 import STLTableaux.Closure.Expansion.BranchwisePotential
 import STLTableaux.Closure.Expansion.BranchwiseRuleShape

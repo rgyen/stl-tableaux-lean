@@ -63,9 +63,6 @@ through tableau completeness (Theorem 4.34). -/
 #check STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path
 #check STLTableau.Section3.ConcreteContextual.minimal_closure_numeric_of_guardTypes
 
--- Minimal expansion of one predicate.
-#check STLTableau.Section3.ClosureCatalogue.PExpansion
-
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[
@@ -75,7 +72,6 @@ run_elab do
     ``STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path,
     ``STLTableau.Section3.ConcreteContextual.minimal_closure_numeric_of_guardTypes,
-    ``STLTableau.Section3.ClosureCatalogue.pExpansion_exists_below,
     ``STLTableau.Section3.TransitionForm.tnf_exists_of_compatible,
     ``STLTableau.Section3.SyntacticallySubsumed.type_subsumption,
     ``STLTableau.Section3.SyntacticallySubsumed.bodyFreeClocks_mono,

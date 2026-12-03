@@ -109,11 +109,15 @@ run_elab do
     if invariantDeps.contains bad then
       throwError "Proposition 4.16 uses the auxiliary expansion relation: {bad}"
 
+-- Minimal expansion of one predicate.
+#check STLTableau.Section3.ClosureCatalogue.PExpansion
+
 #check STLTableau.Section3.ConcreteContextual.branchwise_of_pExpansion
 #check STLTableau.Section3.ConcreteContextual.union_rank_decrease
 
 run_elab do
   for name in #[
+      ``STLTableau.Section3.ClosureCatalogue.pExpansion_exists_below,
       ``STLTableau.Section3.FaithfulClosure.predicate_rename_injective,
       ``STLTableau.Section3.FaithfulClosure.statePredicates_rename,
       ``STLTableau.Section3.FaithfulClosure.alpha_current_card,
