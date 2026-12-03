@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.Step1AcceptingEquivalence
+import STLTableauxArchive.Finiteness.SatisfiedDerivesRun
 
 /-! Soundness of satisfied runs in the auxiliary derivation tableau. -/
 open STLTableau.Section4.Finiteness

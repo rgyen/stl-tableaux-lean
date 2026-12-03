@@ -4,7 +4,6 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import STLTableaux.Finiteness.Correctness.Step1AcceptingEquivalence
-import STLTableaux.Finiteness.Correctness.UniformRootPath
 import STLTableaux.Finiteness.ClockAllocation.AllocatedRootPath
 import STLTableaux.Finiteness.ClockAllocation.TypedRootPath
 import STLTableaux.Finiteness.Correctness.FiniteRootTableauEdges
@@ -16,15 +15,9 @@ import STLTableaux.Finiteness.Correctness.RawFiniteTableau
 bounds and clock assignments. -/
 open STLTableau.Section4 STLTableau.Section4.Finiteness
 
-#check origin_certified_path_of_formula
-#check uniform_root_accepting_path
-#check uniform_root_path_of_formula
-#check allocated_root_accepting_path
-#check allocated_root_path_of_formula
 #check SelectedTree.exists_root_typed_extension
 #check typed_root_accepting_path
 #check finiteRootTableau_accepting_path_of_formula
-#check finiteRootTableau_accepting_path_of_revised_run
 #check finiteRootTableau_complete
 #check finiteRootTableau_sound
 #check finiteRootTableau_recognizes_iff
@@ -47,8 +40,6 @@ open STLTableau.Section4 STLTableau.Section4.Finiteness
 #check RawFiniteness.finiteTableau_state_card_le
 #check RawFiniteness.finiteTableau_clock_card_le
 
-#print axioms uniform_root_path_of_formula
-#print axioms allocated_root_path_of_formula
 #print axioms typed_root_accepting_path
 #print axioms finiteRootTableau_recognizes_iff
 #print axioms finiteRootTableau_state_card_le
@@ -59,15 +50,9 @@ open STLTableau.Section4 STLTableau.Section4.Finiteness
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[
-    ``origin_certified_path_of_formula,
-    ``uniform_root_accepting_path,
-    ``uniform_root_path_of_formula,
-    ``allocated_root_accepting_path,
-    ``allocated_root_path_of_formula,
     ``SelectedTree.exists_root_typed_extension,
     ``typed_root_accepting_path,
     ``finiteRootTableau_accepting_path_of_formula,
-    ``finiteRootTableau_accepting_path_of_revised_run,
     ``finiteRootTableau_complete,
     ``finiteRootTableau_sound,
     ``finiteRootTableau_recognizes_iff,

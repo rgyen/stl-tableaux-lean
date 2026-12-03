@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.SelectedOriginPath
+import STLTableauxArchive.Finiteness.SelectedOriginPath
 open STLTableau.Section4.Finiteness
 #print axioms origin_certified_accepting_path
 #print axioms origin_certified_path_of_formula

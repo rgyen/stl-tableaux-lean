@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.UniformSelectedPath
+import STLTableauxArchive.Finiteness.UniformSelectedPath
 import STLTableaux.Finiteness.Bounds.SelectedRetainedCount
 
 /-! Constructs bounded accepting paths on a fixed signal, fully stable

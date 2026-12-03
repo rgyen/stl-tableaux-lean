@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.RootTraceClockIndependence
+import STLTableauxArchive.Finiteness.RootTraceClockIndependence
 
 open STLTableau.Section4.Finiteness
 

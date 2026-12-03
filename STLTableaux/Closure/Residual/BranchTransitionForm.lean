@@ -316,92 +316,6 @@ theorem branchFreeClocks
     (try split) <;> simp_all [Judgement.freeClocks,
       Set.subset_def] <;> aesop
 
-/-- Every branch of every registered expansion rule has a transition
-form, as asserted after the successive-expansion construction in the manuscript. -/
-theorem branch_has_transitionForm
-    {p : IntervalPredicate Clock Var} {R : ExpansionRule Clock Var}
-    (hrule : ConcreteRule p R) {B : Judgement Clock Var}
-    (hB : B ∈ R.branches) : ∃ Φ, TransitionForm.toTransitionForm? B = some Φ := by
-  cases hrule with
-  | plainAnd => simp_all [ExpansionRule.plainAnd, TransitionForm.toTransitionForm?]
-  | plainOr =>
-      simp only [ExpansionRule.plainOr, List.mem_cons, List.not_mem_nil,
-        or_false] at hB
-      rcases hB with rfl | rfl <;> simp [TransitionForm.toTransitionForm?]
-  | plainUntil =>
-      simp only [ExpansionRule.plainUntil, List.mem_cons, List.not_mem_nil,
-        or_false] at hB
-      rcases hB with rfl | rfl <;> simp [TransitionForm.toTransitionForm?, TransitionForm.ofState]
-  | plainRelease =>
-      simp only [ExpansionRule.plainRelease, List.mem_cons, List.not_mem_nil,
-        or_false] at hB
-      rcases hB with rfl | rfl | rfl <;>
-        simp [TransitionForm.toTransitionForm?, TransitionForm.ofState]
-  | openEventually =>
-      simp only [ExpansionRule.openEventually, List.mem_cons, List.not_mem_nil,
-        or_false] at hB
-      rcases hB with rfl | rfl <;> simp [TransitionForm.toTransitionForm?]
-  | openAlways =>
-      simp only [ExpansionRule.openAlways, List.mem_cons, List.not_mem_nil,
-        or_false] at hB
-      rcases hB with rfl | rfl <;> simp [TransitionForm.toTransitionForm?]
-  | upperAlways c d b I φ hcd =>
-      simp only [ExpansionRule.upperAlways, List.mem_cons, List.not_mem_nil,
-        or_false] at hB
-      rcases hB with rfl | rfl | rfl | rfl | rfl | rfl <;>
-        cases b <;>
-        simp [ExpansionRule.upperAlways_defer, ExpansionRule.upperAlways_check,
-          Judgement.markedLT, Judgement.markedGT, TransitionForm.toTransitionForm?,
-          Marker.imp, Marker.conj, Marker.complement,
-          TransitionForm.unionNext, TransitionForm.ofState]
-  | boundedAlways c d b q I φ hcd =>
-      simp only [ExpansionRule.boundedAlways, List.mem_cons, List.not_mem_nil,
-        or_false] at hB
-      rcases hB with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-        cases b <;> cases q <;>
-        simp [ExpansionRule.boundedAlways_defer, ExpansionRule.boundedAlways_check,
-          ExpansionRule.boundedAlways_finish, TransitionForm.toTransitionForm?,
-          Judgement.markedLT, Judgement.markedGT, TransitionForm.unionNext,
-          Marker.imp, Marker.conj, Marker.notConj, Marker.complement,
-          TransitionForm.ofState]
-  | upperEventually c d b I φ hcd =>
-      classical
-      by_cases hz : I.lower = 0
-      · simp only [ExpansionRule.upperEventually, hz, if_pos, List.mem_append,
-          List.mem_cons, List.not_mem_nil, or_false] at hB
-        rcases hB with hdefer | hplain
-        · rcases hdefer with rfl | rfl <;> cases b <;>
-            simp [ExpansionRule.upperEventually_defer, Judgement.markedLT,
-              Marker.imp, Marker.complement, TransitionForm.toTransitionForm?,
-              TransitionForm.unionNext, TransitionForm.ofState]
-        · subst B
-          simp [TransitionForm.toTransitionForm?]
-      · simp only [ExpansionRule.upperEventually, hz, List.mem_append,
-          List.mem_cons, List.not_mem_nil, or_false] at hB
-        rcases hB with hdefer | hcheck
-        · rcases hdefer with rfl | rfl <;> cases b <;>
-            simp [ExpansionRule.upperEventually_defer, Judgement.markedLT,
-              Marker.imp, Marker.complement, TransitionForm.toTransitionForm?,
-              TransitionForm.unionNext, TransitionForm.ofState]
-        · have hcheck' : B = ExpansionRule.upperEventually_check c d b ○ I φ ∨
-              B = ExpansionRule.upperEventually_check c d b ● I φ := by
-            simpa only [if_false, List.mem_cons, List.not_mem_nil, or_false] using hcheck
-          rcases hcheck' with rfl | rfl <;> cases b <;>
-            simp [ExpansionRule.upperEventually_check, Judgement.markedGT,
-              Marker.conj, Marker.complement, TransitionForm.toTransitionForm?,
-              TransitionForm.unionNext, TransitionForm.ofState]
-  | boundedEventually c d b q I φ hcd =>
-      simp only [ExpansionRule.boundedEventually, List.mem_cons, List.not_mem_nil,
-        or_false] at hB
-      rcases hB with rfl | rfl | rfl | rfl | rfl | rfl <;>
-        cases b <;> cases q <;>
-        simp [ExpansionRule.boundedEventually_defer,
-          ExpansionRule.boundedEventually_check,
-          ExpansionRule.boundedEventually_finish, TransitionForm.toTransitionForm?,
-          Judgement.markedLT, Judgement.markedGT, TransitionForm.unionNext,
-          Marker.imp, Marker.conj, Marker.notConj, Marker.complement,
-          TransitionForm.ofState]
-
 /-- Every registered rule strictly reduces the complexity of current
 predicates occurring in its branches. -/
 theorem complexityReduced
@@ -468,16 +382,6 @@ theorem preservesEvaluatedInvariant
       exact ExpansionRule.boundedEventually_preserves_evaluatedInvariant
         c d b q I φ hcd σ P β k hinv B hB hsat
 
-/-- Any expansion-rule family whose rule field is exactly `ConcreteRule`
-discharges the uniform rule-invariant obligation used by closure expansion. -/
-theorem expansionRules_preservesEvaluatedInvariant
-    (E : ExpansionRules Clock Var)
-    (hrule : ∀ p R, E.rule p R ↔ ConcreteRule p R) :
-    E.PreservesEvaluatedInvariant := by
-  intro p R B hR hB σ P β k hinv hsat
-  exact preservesEvaluatedInvariant (hrule p R |>.1 hR) hB
-    σ P β k hinv hsat
-
 end ConcreteRule
 
 namespace BranchTransitionForms
@@ -506,38 +410,6 @@ def expansionRules (A : BranchTransitionForms Clock Var) : ExpansionRules Clock 
 @[simp] theorem expansionRules_rule_iff (A : BranchTransitionForms Clock Var)
     (p : IntervalPredicate Clock Var) (R : ExpansionRule Clock Var) :
     (A.expansionRules.rule p R ↔ ConcreteRule p R) := Iff.rfl
-
-/-- The assembled expansion rules satisfies the uniform rule-invariant
-property required by `PExpansion.preservesInvariantAt_of_ruleInvariant`. -/
-theorem expansionRules_preservesEvaluatedInvariant (A : BranchTransitionForms Clock Var) :
-    A.expansionRules.PreservesEvaluatedInvariant :=
-  ConcreteRule.expansionRules_preservesEvaluatedInvariant A.expansionRules
-    (fun _ _ => Iff.rfl)
-
-/-- One-step form of Proposition 4.16. Once branch
-transition-form representatives are supplied, no rule-by-rule or branch-preservation
-hypotheses remain at the call site. -/
-theorem expansion_preservesInvariantAt
-    (A : BranchTransitionForms Clock Var)
-    {p : IntervalPredicate Clock Var} {σ : FiniteSignal Var}
-    {Φ Φ' : TransitionForm Clock Var} (hexp : A.expansionRules.PExpansion p Φ Φ')
-    (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : Judgement.Position P) (hk : k.1 < P.size)
-    (hΦ' : Φ'.NonPredicateSatisfies σ P α k) (hinv : Φ.InvariantAt P α k hk) :
-    Φ'.InvariantAt P α k hk :=
-  hexp.preservesInvariantAt_of_ruleInvariant
-    A.expansionRules_preservesEvaluatedInvariant P α k hk hΦ' hinv
-
-/-- The closure invariant from guard, marker, and terminal satisfaction alone. -/
-theorem closure_preservesInvariantAt
-    (A : BranchTransitionForms Clock Var)
-    {σ : FiniteSignal Var} {Φ Φc : TransitionForm Clock Var}
-    (hclosure : A.expansionRules.IsClosure Φ Φc) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Judgement.Position P) (hk : k.1 < P.size)
-    (hΦc : Φc.NonPredicateSatisfies σ P α k) (hinv : Φ.InvariantAt P α k hk) :
-    Φc.InvariantAt P α k hk :=
-  hclosure.preservesInvariantAt_of_ruleInvariant
-    A.expansionRules_preservesEvaluatedInvariant P α k hk hΦc hinv
 
 end BranchTransitionForms
 

@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.RootTraceClockIndependence
+import STLTableauxArchive.Finiteness.RootTraceClockIndependence
 import STLTableaux.Automata.Recognition.IndexedPath
 import STLTableaux.Automata.Recognition.TableauRealClockSchedule
 

@@ -74,8 +74,4 @@ theorem falseForm_nonPredicate_satisfied (σ : FiniteSignal Unit)
 #print axioms falsity_has_no_rule
 #print axioms falseForm_is_own_closure
 #print axioms falseForm_unsatisfied
-#print axioms ConcreteRule.branch_normalization_properties
-#print axioms ConcreteRule.branch_representation_exists
-#print axioms ConcreteRule.branch_normalization_in_context
-#print axioms BranchTransitionForms.concrete_closure_preservesInvariantAt
 end STLTableau.SupplementalLemmaChecks

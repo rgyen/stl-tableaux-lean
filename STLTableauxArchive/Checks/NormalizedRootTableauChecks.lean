@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.NormalizedRootTableau
+import STLTableauxArchive.Finiteness.NormalizedRootTableau
 
 open STLTableau STLTableau.Section4.Finiteness
 

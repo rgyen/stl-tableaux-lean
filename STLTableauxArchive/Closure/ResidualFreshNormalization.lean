@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableauxArchive.Closure.ResidualAlphaSatisfaction
+import STLTableauxArchive.Closure.ResidualBranchRepresentation
 
 /-! Semantic normalization of conjunctions and rule branches via fresh representatives. -/
 namespace STLTableau

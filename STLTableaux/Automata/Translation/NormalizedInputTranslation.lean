@@ -1,4 +1,5 @@
 import STLTableaux.Syntax.InputSyntax
+import STLTableaux.Finiteness.ClockAllocation.TypedRootPath
 import STLTableaux.Automata.Translation.RootAutomata
 import STLTableaux.Finiteness.Correctness.LiteralRootTableau
 import STLTableaux.Automata.Execution.TerminalPruning

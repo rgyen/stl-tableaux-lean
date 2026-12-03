@@ -1,4 +1,5 @@
 import STLTableauxArchive.Closure.ClosureAlphaNext
+import STLTableauxArchive.Closure.ResidualAtomicProjection
 import STLTableauxArchive.Closure.ClosureStability
 
 /-! Iteration of genuine minimal expansions with capture-free source
