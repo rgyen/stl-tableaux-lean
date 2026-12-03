@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionObservedPath
+import STLTableauxArchive.Automata.Recognition.ExecutionObservedPath
 
 /-! Prepend an actual finite zero-time jump block. A step whose full semantic
 state is unchanged may be omitted; all other intermediate frames are retained.

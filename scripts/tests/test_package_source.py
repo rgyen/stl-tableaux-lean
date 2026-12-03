@@ -21,7 +21,7 @@ class SourcePackageTests(unittest.TestCase):
             for name in ['STLTableaux/Example.lean', 'docs/correspondence.md',
                          'STLTableauxTest/Interfaces/ExampleChecks.lean',
                          'old/STLTableauxArchive/Closure/Example.lean',
-                         'old/STLTableauxArchive/Checks/ExampleChecks.lean',
+                         'old/STLTableauxTest/ExampleChecks.lean',
                          'docs/draft.txt', 'docs/history/old.md',
                          'scripts/example.py', '.lake/build/cache', '.git/config',
                          'scripts/__pycache__/example.pyc']:
@@ -36,7 +36,7 @@ class SourcePackageTests(unittest.TestCase):
                 for name in ['STLTableaux/Example.lean', 'docs/correspondence.md',
                              'STLTableauxTest/Interfaces/ExampleChecks.lean',
                              'old/STLTableauxArchive/Closure/Example.lean',
-                             'old/STLTableauxArchive/Checks/ExampleChecks.lean']:
+                             'old/STLTableauxTest/ExampleChecks.lean']:
                     self.assertIn('stl-tableaux-lean-source/' + name, names)
                 self.assertNotIn('stl-tableaux-lean-source/docs/draft.txt', names)
                 self.assertNotIn('stl-tableaux-lean-source/docs/history/old.md', names)

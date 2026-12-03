@@ -1,3 +1,4 @@
+import STLTableauxArchive.Automata.Recognition.ExecutionPathTiming
 import STLTableauxArchive.Automata.Recognition.EndPositionPrefix
 import STLTableauxArchive.Automata.Translation.LocalClosureGraph
 

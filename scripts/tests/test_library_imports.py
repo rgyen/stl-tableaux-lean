@@ -35,9 +35,11 @@ class LibraryImportsTests(unittest.TestCase):
                 with self.subTest(source=source.name):
                     entry.write_text('import Mathlib\n')
                     test.write_text('import STLTableaux\n')
-                    source.write_text('import STLTableauxArchive.Closure.BranchwiseRank\n')
-                    with self.assertRaisesRegex(ValueError, 'imports archived module'):
-                        check_imports(root)
+                    for archived in ('STLTableauxArchive.Closure.BranchwiseRank',
+                                     'old.STLTableauxTest.ClosureRanking'):
+                        source.write_text(f'import {archived}\n')
+                        with self.assertRaisesRegex(ValueError, 'imports archived module'):
+                            check_imports(root)
 
     def test_comments_strings_and_similar_names_are_allowed(self):
         with tempfile.TemporaryDirectory() as directory:

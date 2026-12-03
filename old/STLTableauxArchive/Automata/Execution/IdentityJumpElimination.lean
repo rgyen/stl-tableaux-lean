@@ -1,4 +1,3 @@
-import STLTableaux.Automata.Recognition.TableauDiscreteCorrespondence
 import STLTableauxArchive.Automata.Recognition.TableauJumpPath
 
 /-! Safe elimination of a repeated mode with an identity reset. This is not

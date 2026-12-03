@@ -1,6 +1,7 @@
 import STLTableaux.Automata.Recognition.SingletonLabelPartition
 import STLTableauxArchive.Automata.Recognition.DirectFlowRecognition
-import STLTableaux.Automata.Recognition.TableauDwellSchedule
+import STLTableauxArchive.Automata.Recognition.TableauDwellSchedule
+import STLTableauxArchive.Automata.Recognition.SingletonLabelPartition
 
 /-! Recognition for an execution-observed singleton/flow path at the horizon.
 This assembles one supplied graph path, observations and real clock equations;

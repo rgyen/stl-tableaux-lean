@@ -20,8 +20,7 @@ run_elab do
       ``IntervalPartition.markedBoundaryPiece_last_subset_halfOpen,
       ``HybridAutomaton.Execution.markedFlowPartition,
       ``HybridAutomaton.Execution.markedFlowPartition_leftMarker,
-      ``HybridAutomaton.Execution.markedFlowPartition_duration,
-      ``Section4.Tableau.markedFlowPartition_projected_atom] do
+      ``HybridAutomaton.Execution.markedFlowPartition_duration] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do
         throwError "{name} uses unapproved axiom {ax}"

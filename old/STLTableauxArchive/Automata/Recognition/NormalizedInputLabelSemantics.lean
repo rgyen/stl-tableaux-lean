@@ -1,6 +1,7 @@
 import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
 import STLTableauxArchive.Automata.Translation.NormalizedInputReachability
 import STLTableauxArchive.Automata.Translation.InitialTerminalSupport
+import STLTableauxArchive.Automata.Recognition.LegacyNormalizedInputLabelSemantics
 
 namespace STLTableau.Section4.Finiteness
 open Section3

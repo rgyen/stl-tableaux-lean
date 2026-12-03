@@ -63,8 +63,7 @@ run_elab do
       ``executionInterval_nonempty_iff, ``assignedExecutionInterval_duration,
       ``executionInterval_eq_singletonBoundaryPiece, ``exists_executionInterval_partition,
       ``residenceBoundary_eq_next_iff, ``exists_assignedExecutionInterval_partition,
-      ``singletonMarkers_residence_succ, ``singletonMarkers_residence_open_iff,
-      ``ObservedPath.atom_on_executionInterval] do
+      ``singletonMarkers_residence_succ, ``singletonMarkers_residence_open_iff] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do
         throwError "{name} uses unapproved axiom {ax}"

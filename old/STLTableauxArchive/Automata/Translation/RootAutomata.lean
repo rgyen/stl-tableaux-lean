@@ -1,6 +1,7 @@
 import STLTableauxArchive.Finiteness.Correctness.FiniteRootTableauEdges
 import STLTableaux.ModelChecking.Preprocessing.NormalizedInput
 import STLTableaux.Automata.Translation.TableauAutomata
+import STLTableauxArchive.Automata.Translation.TableauAutomata
 
 /-! Discharge the translation interface for the concrete finite root tableau.
 This constructs the automaton, not the run/trajectory equivalence. -/

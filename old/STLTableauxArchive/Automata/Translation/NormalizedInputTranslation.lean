@@ -3,6 +3,7 @@ import STLTableauxArchive.Finiteness.ClockAllocation.TypedRootPath
 import STLTableauxArchive.Automata.Translation.RootAutomata
 import STLTableauxArchive.Finiteness.Correctness.LiteralRootTableau
 import STLTableaux.Automata.Execution.TerminalPruning
+import STLTableauxArchive.Automata.Execution.TerminalPruning
 
 /-! Translations for inputs in the normalized grammar. The derivation
 admission relation supplies the tableau states. The minimal-closure variants

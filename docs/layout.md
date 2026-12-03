@@ -24,9 +24,14 @@ correspondence guide when theorem numbers or Lean declarations change.
 
 ## Archived proof modules
 
-`old/` is the Lake source directory for the optional `STLTableauxArchive` library.
-Its dedicated tests live in `old/STLTableauxArchive/Checks/` and use the
-`STLTableauxArchive.Checks` module prefix.
+Archived proof modules live in `old/STLTableauxArchive/`.
+The archive includes the earlier `Tableau.toAutomaton` translation, its execution and
+observation lemmas, and the disjoint-variable product. The paper uses
+`Tableau.canonicalAutomaton` and the shared-variable product for the hat monitor.
+The earlier pending-child lemmas choose clock names existentially. The finite
+allocation proof uses the branches at the prescribed names.
+Dedicated archive tests live in `old/STLTableauxTest/` and use the
+`old.STLTableauxTest` module prefix.
 
 `old/STLTableauxArchive/Closure/AlphaSaturatedCatalogue.lean` defines the alpha-saturated
 catalogue. Its companion `FreshBranchUnion.lean` contains the compatible-branch and
@@ -76,14 +81,14 @@ branch-local triple lemmas (`BranchTripleDescendants`), and the earlier ordinary
 pending-completion
 assembly (`PendingBackwardStep`, `PendingGeneralOuterAssembly`,
 `PendingOrdinaryBase`, and `PendingResetProjection`). Their checks are in
-`old/STLTableauxArchive/Checks/`. The selected-tree construction uses
+`old/STLTableauxTest/`. The selected-tree construction uses
 `SelectedBranchHistory` and `CombinedSelection`.
 
 The earlier bound restricted to always-formula truth blocks is in
 `old/STLTableauxArchive/Finiteness/AlwaysTruthBlocks.lean`. The finite construction
 uses the bound for both temporal operators in `Finiteness/Bounds/TruthIntervalCount`.
 The partition-prefix congruence lemmas and their checks are in
-`old/STLTableauxArchive/Tableau/TracePrefixTransport.lean` and `old/STLTableauxArchive/Checks/`.
+`old/STLTableauxArchive/Tableau/TracePrefixTransport.lean` and `old/STLTableauxTest/`.
 
 `BranchwiseRounds` contains the path weakening and level-membership lemmas
 for contextual rounds. The residual satisfied-extension induction and the
@@ -99,7 +104,7 @@ The contextual tableau soundness and trace proofs are in
 `TableauTraceLemmas` retains the shared `Path` declarations for scoped suffixes.
 The contextual recognition equivalence and the free-clock bound for full traces
 of `freeSafeTableau` are in `old/STLTableauxArchive/Tableau/`. Their interface and
-axiom checks are in `old/STLTableauxArchive/Checks/ContextualTableauChecks.lean`.
+axiom checks are in `old/STLTableauxTest/ContextualTableauChecks.lean`.
 
 The contextual `SimplifiedTableauCorrectness` and `FiniteTableau` modules are in
 `old/STLTableauxArchive/Finiteness/`, with `FiniteTableauTranslationSupport` in
@@ -113,22 +118,22 @@ The empty-local derivation is in `old/STLTableauxArchive/Finiteness/EmptyNextTer
 The initial and edge closure lemmas for the literal tableau, together with
 the minimal-state and successor lemmas for `LiteralDerives`, are in
 `old/STLTableauxArchive/Finiteness/LiteralSuccessor.lean`, with their axiom checks
-in `old/STLTableauxArchive/Checks/LiteralSuccessorChecks.lean`. The target-guided contextual closure proof and its numeric invariants are in
+in `old/STLTableauxTest/LiteralSuccessorChecks.lean`. The target-guided contextual closure proof and its numeric invariants are in
 `old/STLTableauxArchive/Closure/`. The auxiliary
 `Derives` relation, its finite and literal root tableaux, and their normalized-input
 automata are also archived. The concrete until paths are checked in
-`old/STLTableauxArchive/Checks/UntilInitialPathAdmissionChecks.lean`. Their general
+`old/STLTableauxTest/UntilInitialPathAdmissionChecks.lean`. Their general
 zero-duration partition lemmas remain in `STLTableauxTest/Regression/ZeroDurationPartitionChecks.lean`.
 
 The optional `STLTableauxArchive` library contains the alpha-conversion
 versions of closure completeness and Lemma 4.13, the complete-round and
 orbit rankings, and the orbit proof of C.15 in `Closure/`. Their interface,
-dependency and fixed-order checks are in `Checks/`. The earlier final-jump
+dependency and fixed-order checks are in `old/STLTableauxTest/`. The earlier final-jump
 reachability predicate is in `Automata/`. The earlier canonical translation
 correctness proof, final-closure and initial-state lemmas, and preliminary
 forward and state-goal proofs are in `Automata/Translation/`. The nine system–tableau
 composition modules are in `Automata/Composition/`. Their regression tests
-and the initial post-guard audit are in `Checks/`. The empty-continuation and
+and the initial post-guard audit are in `old/STLTableauxTest/`. The empty-continuation and
 local-closure constructions and their end-position proofs are in `Automata/Translation/`,
 with their recognition and forward-execution proofs in `Automata/Recognition/`
 and `Automata/Execution/`. The earlier typed-automaton visit and cut proofs,
@@ -149,7 +154,7 @@ The observed-index selection and curve reconstruction proofs are in
 pruned executions are in `Automata/Recognition/PrunedExecutionAcceptingPath`.
 The general `ProjectedFlowAssembly` remains in the
 production library. The seven earlier Section 5 model checking modules are in `ModelChecking/`, with their regression tests in
-`Checks/`. Build the archive with
+`old/STLTableauxTest/`. Build the archive with
 `lake build STLTableauxArchive`.
 
 The default `import STLTableaux` exports `tnf_exists_of_compatible`, literal

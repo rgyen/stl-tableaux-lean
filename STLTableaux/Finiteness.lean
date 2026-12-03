@@ -126,8 +126,6 @@ import STLTableaux.Finiteness.Derivation.Pending.PendingFold
 import STLTableaux.Finiteness.Derivation.Pending.PendingInputSemantics
 import STLTableaux.Finiteness.Derivation.Pending.PendingMaximalSelection
 import STLTableaux.Finiteness.Derivation.Pending.PendingNextPrivacy
-import STLTableaux.Finiteness.Derivation.Pending.PendingOrdinaryChild
-import STLTableaux.Finiteness.Derivation.Pending.PendingOrdinarySolo
 import STLTableaux.Finiteness.Derivation.Pending.PendingOwnership
 import STLTableaux.Finiteness.Derivation.Pending.PendingResetAgreement
 import STLTableaux.Finiteness.Derivation.Pending.PendingSelectedBoundary

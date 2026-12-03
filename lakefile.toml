@@ -25,6 +25,13 @@ name = "STLTableauxTest"
 globs = ["STLTableauxTest.+"]
 
 [[lean_lib]]
-name = "STLTableauxArchive"
+name = "STLTableauxArchiveProofs"
+roots = ["STLTableauxArchive"]
 srcDir = "old"
 globs = ["STLTableauxArchive.+"]
+
+[[lean_lib]]
+name = "STLTableauxArchive"
+roots = ["old.STLTableauxTest"]
+globs = ["old.STLTableauxTest.+"]
+needs = ["STLTableauxArchiveProofs"]

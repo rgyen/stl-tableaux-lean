@@ -1,5 +1,4 @@
 import STLTableaux.Automata.Translation.InitialClockSupport
-import STLTableaux.Automata.Recognition.TableauExecutionTime
 
 /-! Current terminal propositions are inherited, not introduced by expansion.
 Terminal propositions under next are deliberately allowed. -/

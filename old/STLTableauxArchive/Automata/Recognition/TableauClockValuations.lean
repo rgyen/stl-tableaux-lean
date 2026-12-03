@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.TableauDiscreteCorrespondence
+import STLTableauxArchive.Automata.Recognition.TableauDiscreteCorrespondence
 
 /-! Real automaton coordinates versus nonnegative tableau clock valuations.
 Compatibility is explicit: unrestricted initial real coordinates are not

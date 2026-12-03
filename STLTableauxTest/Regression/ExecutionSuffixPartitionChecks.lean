@@ -19,7 +19,6 @@ run_elab do
   for name in #[``extendedBoundary_strictMono, ``completedFlowPartition,
       ``completedFlowPartition_old_piece, ``completedFlowPartition_suffix,
       ``exists_completed_raw_flow_partition,
-      ``STLTableau.Section4.Tableau.exists_projected_flow_partition,
       ``completedFlowPartition_mem_old_piece, ``completedMarkedFlowPartition,
       ``completedMarkedFlowPartition_old_piece, ``completedMarkedFlowPartition_duration,
       ``completedMarkedFlowPartition_suffix, ``completedPointOpenFlowPartition,

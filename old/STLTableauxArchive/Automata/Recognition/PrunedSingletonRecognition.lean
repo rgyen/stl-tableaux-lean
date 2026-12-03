@@ -1,6 +1,7 @@
 import STLTableauxArchive.Automata.Recognition.SingletonRecognition
 import STLTableaux.Automata.Execution.TerminalPruning
 import STLTableaux.Automata.Recognition.PrunedDwellGeometry
+import STLTableauxArchive.Automata.Recognition.PrunedDwellGeometry
 
 /-! Horizon recognition for the pruned translation. Terminal compatibility and
 nonterminal intermediate labels follow from graph membership, not assumptions.

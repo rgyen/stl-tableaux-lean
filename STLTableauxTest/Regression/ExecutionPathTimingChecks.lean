@@ -7,18 +7,14 @@ example : (fun i : Fin 4 => Tableau.residenceBoundary [1, 0, 1] i.val) = ![0, 1,
   funext i
   fin_cases i <;> norm_num [Tableau.residenceBoundary]
 
--- The middle singleton changes no clock by elapse, but its incoming reset
--- is still present in TimedPath.step and is not erased.
+-- The middle singleton contributes zero elapsed time.
 example : Tableau.residenceBoundary [1, 0, 1] 2 -
     Tableau.residenceBoundary [1, 0, 1] 1 = 0 := by
   norm_num [Tableau.residenceBoundary]
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``Tableau.ExecutionPathWitness.timing,
-      ``Tableau.TimedPath.total_duration, ``Tableau.TimedPath.frame_count,
-      ``Tableau.residenceBoundary_step, ``Tableau.residenceBoundary_monotone,
-      ``Tableau.execution_accepting_timed_path] do
+  for name in #[``Tableau.residenceBoundary_step, ``Tableau.residenceBoundary_monotone] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do
         throwError "{name} uses unapproved axiom {ax}"

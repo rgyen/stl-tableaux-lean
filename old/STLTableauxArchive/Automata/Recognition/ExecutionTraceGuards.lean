@@ -1,3 +1,4 @@
+import STLTableauxArchive.Automata.Recognition.ExecutionPathTiming
 import STLTableaux.Automata.Recognition.ExecutionPathTiming
 import STLTableaux.Automata.Recognition.RealClockTrace
 

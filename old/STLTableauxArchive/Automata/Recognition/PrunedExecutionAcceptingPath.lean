@@ -1,6 +1,7 @@
 import STLTableauxArchive.Automata.Translation.NormalizedInputReachability
 import STLTableaux.Automata.Execution.TerminalPruning
 import STLTableaux.Automata.Recognition.ExecutionPathTiming
+import STLTableauxArchive.Automata.Recognition.ExecutionPathTiming
 
 namespace STLTableau.Section4.Finiteness
 open Section3

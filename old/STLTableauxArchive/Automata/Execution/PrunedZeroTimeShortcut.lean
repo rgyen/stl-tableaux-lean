@@ -1,5 +1,6 @@
 import STLTableauxArchive.Automata.Execution.ZeroTimeShortcut
 import STLTableaux.Automata.Recognition.PrunedDwellGeometry
+import STLTableauxArchive.Automata.Recognition.PrunedDwellGeometry
 
 /-! Existing-edge zero-time bypass for the pruned translation. This does not
 assert arbitrary path selection: next-generator equality and guard/reset

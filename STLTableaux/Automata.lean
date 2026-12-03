@@ -29,15 +29,10 @@ import STLTableaux.Automata.Execution.PrelimFlowRefinement
 import STLTableaux.Automata.Execution.TerminalPruning
 import STLTableaux.Automata.Execution.WellBehaved
 import STLTableaux.Automata.Recognition.ClosedFlowAtoms
-import STLTableaux.Automata.Recognition.ExecutionBoundaryObservations
-import STLTableaux.Automata.Recognition.ExecutionBoundarySingletonAtoms
 import STLTableaux.Automata.Recognition.ExecutionFlowPartition
 import STLTableaux.Automata.Recognition.ExecutionInducedPartitionReview
 import STLTableaux.Automata.Recognition.ExecutionIntervalAssignment
 import STLTableaux.Automata.Recognition.ExecutionObservation
-import STLTableaux.Automata.Recognition.ExecutionObservedAtoms
-import STLTableaux.Automata.Recognition.ExecutionObservedPath
-import STLTableaux.Automata.Recognition.ExecutionObservedPiece
 import STLTableaux.Automata.Recognition.ExecutionPathTiming
 import STLTableaux.Automata.Recognition.ExecutionSuffixPartition
 import STLTableaux.Automata.Recognition.ForwardHorizon
@@ -52,12 +47,7 @@ import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
 import STLTableaux.Automata.Recognition.PrunedDwellGeometry
 import STLTableaux.Automata.Recognition.RealClockTrace
 import STLTableaux.Automata.Recognition.SingletonLabelPartition
-import STLTableaux.Automata.Recognition.TableauDiscreteCorrespondence
-import STLTableaux.Automata.Recognition.TableauDwellSchedule
-import STLTableaux.Automata.Recognition.TableauExecutionPath
-import STLTableaux.Automata.Recognition.TableauExecutionTime
 import STLTableaux.Automata.Recognition.TableauRealClockSchedule
-import STLTableaux.Automata.Recognition.TableauSignalProjection
 import STLTableaux.Automata.Recognition.TraceClockSchedule
 import STLTableaux.Automata.Recognition.VisitCutSuffix
 import STLTableaux.Automata.Translation.CanonicalTableauCut
@@ -71,7 +61,6 @@ import STLTableaux.Automata.Translation.PrelimEntryTimes
 import STLTableaux.Automata.Translation.PrelimStateGoal
 import STLTableaux.Automata.Translation.PrelimTableauAutomata
 import STLTableaux.Automata.Translation.TableauAutomata
-import STLTableaux.Automata.Translation.TableauExecutionWitness
 import STLTableaux.Automata.Translation.TypedTableauAutomata
 
 /-! Hybrid automaton executions, the tableau translation (Definition 5.3),

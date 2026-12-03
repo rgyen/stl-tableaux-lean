@@ -2,8 +2,8 @@ import STLTableauxArchive.Automata.Translation.NormalizedInputReachability
 import STLTableaux.Tableau.Traces.TerminalPosition
 import STLTableauxArchive.Automata.Translation.InitialTerminalSupport
 import STLTableaux.Automata.Recognition.PrunedDwellGeometry
-import STLTableaux.Automata.Recognition.ExecutionObservedPiece
-import STLTableaux.Automata.Recognition.TableauExecutionTime
+import STLTableauxArchive.Automata.Recognition.ExecutionObservedPiece
+import STLTableauxArchive.Automata.Recognition.PrunedDwellGeometry
 
 /-! Actual execution endpoints of the pruned normalized input translation. A final
 flow endpoint and a terminal tableau position are kept distinct. No value of

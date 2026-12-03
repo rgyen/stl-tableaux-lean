@@ -93,10 +93,8 @@ run_elab do
       ``exists_markers_of_singleton_requirements,
       ``LabelDrivenMarkerRegression.chooses_label_markers,
       ``LabelDrivenMarkerRegression.not_canonical,
-      ``STLTableau.Section4.Finiteness.execution_labels_hold_on_required_partition,
       ``SingletonMarkerRegression.computed_markers,
-      ``SingletonMarkerRegression.label_driven_singleton,
-      ``STLTableau.Section4.Finiteness.execution_labels_hold_on_isolated_singleton_partition] do
+      ``SingletonMarkerRegression.label_driven_singleton] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do
         throwError "{name} uses unapproved axiom {ax}"

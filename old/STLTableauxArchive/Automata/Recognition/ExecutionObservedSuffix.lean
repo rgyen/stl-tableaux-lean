@@ -1,6 +1,6 @@
-import STLTableaux.Automata.Recognition.ExecutionObservedPath
 import STLTableauxArchive.Automata.Recognition.ExecutionObservedJumpBlock
 import STLTableaux.Automata.Recognition.PrunedDwellGeometry
+import STLTableauxArchive.Automata.Recognition.PrunedDwellGeometry
 
 /-! Observe the actual final discrete tail when stopping inside the signal
 domain. Full-semantic-state reflexive jumps may be omitted, as in the other

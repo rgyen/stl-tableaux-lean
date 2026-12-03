@@ -145,11 +145,6 @@ theorem pruneTerminal_recognizes_iff (T : Tableau Clock Var State)
     exact ⟨p, ⟨hv, hr.2, hi⟩,
       ⟨hv, ha.2, p.terminalCompatible_last_of_valid_pruned T hv⟩, hs⟩
 
-/-- Explicit translation entry point for the language-preserving restriction. -/
-def toPrunedAutomaton (T : Tableau Clock Var State) (h : T.TranslationReady)
-    (τ : ℝ) (hτ : 0 < τ) :=
-  T.pruneTerminal.toAutomaton (T.pruneTerminal_translationReady h) τ hτ
-
 theorem pruned_terminal_labels (T : Tableau Clock Var State)
     (s : T.pruneTerminal.states) (ht : Local.terminal ∈ T.label s.val) :
     ∀ l ∈ T.label s.val, l = .terminal ∨ l = .marker ● :=

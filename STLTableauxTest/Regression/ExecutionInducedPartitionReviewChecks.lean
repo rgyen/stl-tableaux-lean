@@ -54,8 +54,7 @@ run_elab do
       ``reviewInducedPartition_lty,
       ``reviewInducedPartition_old_piece,
       ``completedPointOpenFlowPartition_stop_carrier,
-      ``completedPointOpenFlowPartition_suffix,
-      ``Section4.Tableau.reviewInducedPartition_projected_atom] do
+      ``completedPointOpenFlowPartition_suffix] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do
         throwError "{name} uses unapproved axiom {ax}"

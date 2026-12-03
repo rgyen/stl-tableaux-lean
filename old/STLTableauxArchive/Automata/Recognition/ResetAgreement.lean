@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.TableauSignalProjection
+import STLTableauxArchive.Automata.Recognition.TableauSignalProjection
 
 /-! A final reset can erase earlier clock differences, but never excuses a
 guard mismatch: guards are evaluated BEFORE that reset. -/

@@ -58,10 +58,6 @@ import STLTableaux.Closure.Counterexamples.Section4Counterexamples
 import STLTableaux.Rules.Invariants.Section4RuleInvariants
 import STLTableaux.Automata.Execution.HybridAutomata
 import STLTableaux.Automata.Translation.TableauAutomata
-import STLTableaux.Automata.Recognition.TableauExecutionTime
-import STLTableaux.Automata.Recognition.TableauDiscreteCorrespondence
-import STLTableaux.Automata.Recognition.TableauExecutionPath
-import STLTableaux.Automata.Recognition.TableauSignalProjection
 import STLTableaux.Automata.Recognition.IndexedPath
 import STLTableaux.Automata.Recognition.ExecutionFlowPartition
 import STLTableaux.Automata.Recognition.ExecutionObservation
@@ -94,7 +90,6 @@ import STLTableaux.Rules.Merging.ConnectedMergeTransport
 import STLTableaux.Rules.Merging.ConnectedDeferMerge
 import STLTableaux.Automata.Execution.TerminalPruning
 import STLTableaux.Automata.Recognition.ExecutionInducedPartitionReview
-import STLTableaux.Automata.Recognition.ExecutionBoundarySingletonAtoms
 -- Re-export the specialized outside-guard theorem.
 
 /-! Compatibility import for interval semantics, tableau construction, and

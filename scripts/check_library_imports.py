@@ -100,7 +100,7 @@ def check_imports(root):
         production = source.relative_to(root).parts[0] != 'STLTableauxTest'
         for dependency in parse_imports(source.read_text()):
             module_root = dependency.split('.', 1)[0]
-            if module_root == 'STLTableauxArchive':
+            if module_root == 'STLTableauxArchive' or dependency.split('.')[:2] == ['old', 'STLTableauxTest']:
                 raise ValueError(f'{source.relative_to(root)} imports archived module {dependency}')
             if production and module_root == 'STLTableauxTest':
                 raise ValueError(f'{source.relative_to(root)} imports test module {dependency}')

@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionObservedPath
+import STLTableauxArchive.Automata.Recognition.ExecutionObservedPath
 import STLTableaux.Automata.Recognition.TraceClockSchedule
 import STLTableaux.Automata.Execution.TerminalPruning
 
