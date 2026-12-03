@@ -723,34 +723,9 @@ theorem SyntacticallySubsumed.eq_of_componentCount_eq
       cases Φ₂
       simp_all
 
-/-- Existing current predicate invariants survive a syntactically fresh reset
-extension. -/
-theorem SyntacticallySubsumed.currentInvariant_of_source
-    {Y : Set Clock} {Φ₁ Φ₂ : TransitionForm Clock Var}
-    (hsub : Φ₁ ⊑[Y] Φ₂) (J : MarkedInterval) (α : ClockValuation Clock)
-    (hinv : Judgement.SetInvariant J (Φ₁.current.resets.apply α)
-      Φ₁.current.locals)
-    {p : IntervalPredicate Clock Var}
-    (hp : Judgement.predicate p ∈ Φ₁.current.locals) :
-    IntervalPredicate.Invariant J (Φ₂.current.resets.apply α) p := by
-  apply (IntervalPredicate.invariant_congr J
-    (Φ₁.current.resets.apply α) (Φ₂.current.resets.apply α) p ?_).mp
-    (hinv p hp)
-  intro c hc
-  symm
-  apply ClockResetSet.apply_eq_of_subset_of_not_extra hsub.currentResets α
-  intro hextra
-  apply Set.disjoint_left.1 hsub.outerFresh hextra
-  refine ⟨?_, hextra.2⟩
-  apply Or.inl
-  apply Set.mem_iUnion.2
-  refine ⟨Judgement.predicate p, Set.mem_iUnion.2 ⟨hp, ?_⟩⟩
-  change c ∈ Judgement.predicateClocks p
-  simpa [Judgement.predicateClocks] using hc
-
 /-- Extending the outer reset preserves the next state's incoming valuation
 on its free clocks after the same amount of time elapses. -/
-private theorem SyntacticallySubsumed.next_incoming_agree
+protected theorem SyntacticallySubsumed.next_incoming_agree
     {Y : Set Clock} {Φ Ψ : TransitionForm Clock Var}
     (h : Φ ⊑[Y] Ψ) {N : StateForm Clock Var} (hn : Φ.nextPart = some N)
     (α : ClockValuation Clock) (δ : NNReal) :
@@ -762,56 +737,6 @@ private theorem SyntacticallySubsumed.next_incoming_agree
   intro hextra
   exact Set.disjoint_left.1 h.outerFresh hextra
     ⟨Or.inr (by simpa only [hn] using hc), hextra.2⟩
-
-/-- Existing next predicate invariants survive both the fresh outer-reset
-extension and the fresh extension of the next component's reset set. -/
-theorem SyntacticallySubsumed.nextInvariant_of_source
-    {Y : Set Clock} {σ : FiniteSignal Var} {Φ₁ Φ₂ : TransitionForm Clock Var}
-    (hsub : Φ₁ ⊑[Y] Φ₂) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Judgement.Position P)
-    (hnext : k.1 + 1 < P.size)
-    {N₁ N₂ : StateForm Clock Var} (hN₁ : Φ₁.nextPart = some N₁)
-    (hN₂ : Φ₂.nextPart = some N₂)
-    (hinv : Judgement.SetInvariant (P.interval ⟨k.1 + 1, by omega⟩)
-      (N₁.resets.apply (ClockResetSet.elapse (Φ₁.current.resets.apply α)
-        (Judgement.duration P ⟨k.1, by omega⟩))) N₁.locals)
-    {p : IntervalPredicate Clock Var}
-    (hp : Judgement.predicate p ∈ N₁.locals) :
-    IntervalPredicate.Invariant (P.interval ⟨k.1 + 1, by omega⟩)
-      (N₂.resets.apply (ClockResetSet.elapse (Φ₂.current.resets.apply α)
-        (Judgement.duration P ⟨k.1, by omega⟩))) p := by
-  have hk : k.1 < P.size := by omega
-  let β₁ := ClockResetSet.elapse (Φ₁.current.resets.apply α)
-    (Judgement.duration P ⟨k.1, hk⟩)
-  let β₂ := ClockResetSet.elapse (Φ₂.current.resets.apply α)
-    (Judgement.duration P ⟨k.1, hk⟩)
-  apply (IntervalPredicate.invariant_congr (P.interval ⟨k.1 + 1, by omega⟩)
-    (N₁.resets.apply β₁) (N₂.resets.apply β₂) p ?_).mp
-  · simpa [β₁] using hinv p hp
-  · intro c hc
-    calc
-      N₁.resets.apply β₁ c = N₁.resets.apply β₂ c := by
-        apply ClockResetSet.apply_eq_apply_of_agree_outside
-        intro hcN₁
-        symm
-        apply hsub.next_incoming_agree hN₁ α (Judgement.duration P ⟨k.1, hk⟩)
-        apply Or.inr
-        apply Set.mem_iUnion.2
-        refine ⟨Judgement.predicate p, Set.mem_iUnion.2 ⟨hp, ?_⟩⟩
-        refine ⟨?_, hcN₁⟩
-        change c ∈ Judgement.predicateClocks p
-        simpa [Judgement.predicateClocks] using hc
-      _ = N₂.resets.apply β₂ c := by
-        symm
-        apply ClockResetSet.apply_eq_of_subset_of_not_extra
-          (hsub.nextResets N₁ N₂ hN₁ hN₂) β₂
-        intro hextra
-        apply Set.disjoint_left.1 (hsub.nextFresh N₁ N₂ hN₁ hN₂) hextra
-        apply Set.mem_iUnion.2
-        refine ⟨Judgement.predicate p, Set.mem_iUnion.2 ⟨hp, ?_⟩⟩
-        refine ⟨?_, hextra.2⟩
-        change c ∈ Judgement.predicateClocks p
-        simpa [Judgement.predicateClocks] using hc
 
 /-- Free clocks are monotone under a fresh state-form extension. -/
 theorem StateForm.freeClocks_mono
@@ -1660,23 +1585,6 @@ theorem PExpansion.target_ruleClosed {E : ExpansionRules Clock Var}
   rcases h.2 with ⟨hc, rfl⟩ | h
   · exact hc
   · exact h.2.2.1
-
-/-- A rule-closed satisfied form supplies a satisfied branch transition form whenever
-the selected predicate has a rule. This is the semantic bridge needed by the
-rule-specific evaluated-invariant theorems. -/
-theorem RuleClosedFor.exists_satisfied_witness
-    {E : ExpansionRules Clock Var} {p : IntervalPredicate Clock Var}
-    {Φ : TransitionForm Clock Var} (hclosed : E.RuleClosedFor Φ p)
-    (hhas : E.HasRule p) {σ : FiniteSignal Var}
-    {P : IntervalPartition σ.domain} {α : ClockValuation Clock}
-    {k : Judgement.Position P} (hΦ : Φ.Satisfies σ P α k) :
-    ∃ R, E.rule p R ∧ ∃ Ψ ∈ R.branches, ∃ B,
-      E.branchTransitionForm Φ.current.resets Ψ B ∧ (B ⊑ Φ) ∧
-        B.Satisfies σ P α k := by
-  rcases hclosed.2 with hnone | ⟨R, hR, Ψ, hΨ, B, hB, hBsub⟩
-  · exact (hnone hhas).elim
-  · exact ⟨R, hR, Ψ, hΨ, B, hB, hBsub,
-      transitionForm_subsumption_sound hBsub hΦ⟩
 
 theorem PExpansion.eq_of_source_ruleClosed {E : ExpansionRules Clock Var}
     {p : IntervalPredicate Clock Var} {Φ Φ' : TransitionForm Clock Var}

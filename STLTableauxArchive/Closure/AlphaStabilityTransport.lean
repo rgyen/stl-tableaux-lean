@@ -8,6 +8,14 @@ import STLTableaux.Closure.Normalization.FaithfulAlphaStability
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
 
+theorem TransitionForm.UnderlyingStable.union {F G : TransitionForm Clock Var}
+    {σ : FiniteSignal Var} {P : IntervalPartition σ.domain}
+    (hF : F.UnderlyingStable σ P) (hG : G.UnderlyingStable σ P) :
+    (F.union G).UnderlyingStable σ P := by
+  intro φ hφ
+  rw [TransitionForm.underlyingFormulas_union] at hφ
+  exact hφ.elim (hF φ) (hG φ)
+
 theorem TransitionForm.AlphaEquivalent.underlyingStable
     {F G : TransitionForm Clock Var} (h : AlphaEquivalent F G)
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) :

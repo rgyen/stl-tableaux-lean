@@ -9,6 +9,7 @@ open STLTableau.Section4.Finiteness
 #print axioms original_run_forward
 #print axioms original_accepting_run_forward
 #print axioms original_recognizes_forward
+#check JudgementTableau.original_recognizes_forward
 #check JudgementTableau.concrete_original_recognizes_forward
 #print axioms JudgementTableau.concrete_original_recognizes_forward
 

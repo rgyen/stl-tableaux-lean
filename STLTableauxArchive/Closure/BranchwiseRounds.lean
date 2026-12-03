@@ -4,6 +4,35 @@ import STLTableauxArchive.Closure.AlphaBranchwiseExpansion
 
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
+
+namespace ExpansionFamily.CurrentExpansionPath
+variable {Step Step' : Predicate Clock Var → TransitionForm Clock Var →
+    TransitionForm Clock Var → Prop}
+
+theorem mono {F G : TransitionForm Clock Var} (h : CurrentExpansionPath Step F G)
+    (hs : ∀ {p F G}, Local.predicate p ∈ F.current.locals → Step p F G → Step' p F G) :
+    CurrentExpansionPath Step' F G := by
+  induction h with
+  | nil F => exact .nil F
+  | cons hp hstep ht ih => exact .cons hp (hs hp hstep) ih
+
+theorem mem_some_level {F G : TransitionForm Clock Var} (h : CurrentExpansionPath Step F G) :
+    ∃ i, G ∈ BranchwiseExpansion.level Step
+      (fun A => {p | Local.predicate p ∈ A.current.locals}) F i := by
+  let current := fun A : TransitionForm Clock Var => {p | Local.predicate p ∈ A.current.locals}
+  have aux : ∀ {A B : TransitionForm Clock Var}, CurrentExpansionPath Step A B →
+      ∀ i, A ∈ BranchwiseExpansion.level Step current F i →
+      ∃ j, B ∈ BranchwiseExpansion.level Step current F j := by
+    intro A B hAB
+    induction hAB with
+    | nil => exact fun i hi => ⟨i, hi⟩
+    | cons hp hs ht ih =>
+        intro i hi
+        exact ih (i + 1) ⟨_, hi, _, hp, hs⟩
+  exact aux h 0 rfl
+
+end ExpansionFamily.CurrentExpansionPath
+
 namespace ConcreteContextual
 
 /-- Global minimality among all rule-closed targets implies minimality for

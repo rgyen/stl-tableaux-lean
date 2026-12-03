@@ -26,6 +26,7 @@ finite clock allocation, while historical closure proofs require an archive impo
 #check STLTableau.Section4.Generated.generator_path_exists_of_closure_selection
 #check STLTableau.ExpansionRules.PExpansion.preservesAllCurrentPredicates
 #check STLTableau.TransitionForm.InvariantAt
+#check STLTableau.SyntacticallySubsumed.next_incoming_agree
 #check STLTableau.Section3.TransitionForm.underReset
 #check STLTableau.Section3.TransitionForm.EvaluatedInvariant
 
@@ -33,6 +34,22 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.Section4.Finiteness.SelectedTree.normalized_clock_card,
+      `STLTableau.Section4.Finiteness.SelectedTree.normalized_clock_card_of_input,
+      `STLTableau.SyntacticallySubsumed.currentInvariant_of_source,
+      `STLTableau.SyntacticallySubsumed.nextInvariant_of_source,
+      `STLTableau.ExpansionRules.RuleClosedFor.exists_satisfied_witness,
+      `STLTableau.ExpansionRules.satisfied_pExpansion_of_extension,
+      `STLTableau.ExpansionRules.satisfied_closure_exists_of_extensions,
+      `STLTableau.Section3.TransitionForm.UnderlyingStable.union,
+      `STLTableau.Section3.ExpansionFamily.CurrentExpansionPath.mono,
+      `STLTableau.Section3.ExpansionFamily.CurrentExpansionPath.mem_some_level,
+      `STLTableau.Section4.Finiteness.JudgementTableau.edge_forward,
+      `STLTableau.Section4.Finiteness.JudgementTableau.valid_forward,
+      `STLTableau.Section4.Finiteness.JudgementTableau.run_forward,
+      `STLTableau.Section4.Finiteness.JudgementTableau.accepting_forward,
+      `STLTableau.Section4.Finiteness.JudgementTableau.recognizes_forward,
+      `STLTableau.Section4.Finiteness.JudgementTableau.original_recognizes_forward,
       `STLTableau.TransitionForm.underReset,
       `STLTableau.TransitionForm.evaluatedInvariant,
       `STLTableau.StateForm.nonPredicateSatisfies_of_satisfies,
