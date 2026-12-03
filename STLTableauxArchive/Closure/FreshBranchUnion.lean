@@ -1,5 +1,6 @@
 import STLTableaux.Closure.Catalogue.FaithfulFreshBranch
 import STLTableauxArchive.Closure.AlphaInvariantTransport
+import STLTableauxArchive.Closure.AlphaRepresentatives
 
 namespace STLTableau.Section3
 variable {Clock Var : Type*}

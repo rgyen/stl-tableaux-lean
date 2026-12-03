@@ -295,31 +295,5 @@ theorem AlphaEquivalent.freeClocks {Φ Ψ : TransitionForm Clock Var} (h : Alpha
   | symm h ih => exact ih.symm
   | trans h g ih ig => exact ih.trans ig
 
-theorem exists_fresh_alpha [Infinite Clock] (Φ : TransitionForm Clock Var)
-    (U : Set Clock) (hU : U.Finite) :
-    ∃ Φa, AlphaEquivalent Φa Φ ∧ Disjoint Φa.boundClocks U := by
-  obtain ⟨e,he,hd⟩ := STLTableau.exists_fresh_clock_permutation Φ.current.resets.clocks
-    (Φ.bodyFreeClocks \ Φ.current.resets.clocks) U Φ.current.resets.finite_domain
-    Φ.bodyFreeClocks_finite.sdiff hU (Set.disjoint_left.2 (fun c hc hf => hf.2 hc))
-  let F := Φ.alphaOuter e
-  have hF : AlphaEquivalent F Φ := .outer Φ e he
-  have hcurrent : Disjoint F.current.resets.clocks U := by
-    simpa [F,alphaOuter,StateForm.alphaReset,StateForm.rename] using hd
-  cases hn : F.nextPart with
-  | none => exact ⟨F,hF,by simpa [boundClocks,hn] using hcurrent⟩
-  | some N =>
-      obtain ⟨d,hfix,hfresh⟩ := STLTableau.exists_fresh_clock_permutation N.resets.clocks
-        (N.localClocks \ N.resets.clocks) U N.resets.finite_domain
-        N.localClocks_finite.sdiff hU (Set.disjoint_left.2 (fun c hc hf => hf.2 hc))
-      have hf : ∀ M, F.nextPart = some M →
-          ∀ c ∈ M.localClocks \ M.resets.clocks, d c = c := by
-        intro M hm
-        have heq : M = N := Option.some.inj (hm.symm.trans hn)
-        subst M
-        exact hfix
-      exact ⟨F.alphaNext d,(AlphaEquivalent.next F d hf).trans hF,
-        by simpa [alphaNext,boundClocks,hn,StateForm.alphaReset,StateForm.rename]
-          using hcurrent.union_left hfresh⟩
-
 end TransitionForm
 end STLTableau.Section3
