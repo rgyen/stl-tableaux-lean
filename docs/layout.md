@@ -44,7 +44,9 @@ induction `Generated.generator_path_exists_of_closure_selection`.
 
 The residual one-hole judgement contexts, concrete branch representatives, and
 their invariant and atomic-projection proofs are in `STLTableauxArchive/Closure/`.
-The same archive contains the free-clock bound for contextual closures. The
+The same archive contains the free-clock bound for contextual closures and
+`ResidualExpansionInvariant`, which transports branch invariants through
+residual expansions, paths, and closures. The
 raw closure free-clock bound remains in `Closure/Support/RawClosureFreeSupport`.
 
 `STLTableauxArchive/Finiteness/` contains the contextual origin-certified,
@@ -66,7 +68,10 @@ The contextual `SimplifiedTableauCorrectness` and `FiniteTableau` modules are in
 in `RootTableauInventory` and the tree lemmas in `CompletedTreeTranslationSupport`
 support both translations.
 
-The contextual successor lemmas for `LiteralDerives` are in
+The specialization of generator path selection to invariant-preserving contextual
+closures is in `STLTableauxArchive/Tableau/ContextualGeneratorPath.lean`.
+The empty-local derivation is in `STLTableauxArchive/Finiteness/EmptyNextTerminal.lean`.
+The minimal-state and successor lemmas for `LiteralDerives` are in
 `STLTableauxArchive/Finiteness/LiteralSuccessor.lean`, with their axiom checks
 in `STLTableauxArchive/Checks/LiteralSuccessorChecks.lean`. The production
 library still exports `LiteralRootTableau`.

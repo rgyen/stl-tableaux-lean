@@ -1,8 +1,6 @@
 import STLTableaux.Finiteness.Derivation.Pending.PendingCompletionBase
-import STLTableaux.Finiteness.Derivation.DerivationRelation
 
-/-! A safely presented state with no locals needs no pending ownership:
-its actual raw input has zero current potential and closes to the same state. -/
+/-! Current predicates in a safe normalization and zero pending weight for empty locals. -/
 namespace STLTableau.Section4.Finiteness
 open Section3
 variable {Clock Var : Type*}
@@ -28,12 +26,5 @@ theorem SafeNormalization.weight_zero_of_locals_empty {J : MixedJ Clock Var}
   change Local.predicate p ∈ N.locals at hm
   rw [he] at hm
   exact hm
-
-theorem Derives.empty_locals_terminal [DecidableEq Clock] {J : MixedJ Clock Var}
-    {N : Section3.StateForm Clock Var} (h : SafeNormalization J (.ofState N)) (he : N.locals = ∅) :
-    Derives N (.ofState N) := by
-  have hz := h.weight_zero_of_locals_empty he
-  exact .resolved (PendingCompletionBase.resolve_zero J hz) h h
-    (PendingCompletionBase.erased_safe J hz h)
 
 end STLTableau.Section4.Finiteness

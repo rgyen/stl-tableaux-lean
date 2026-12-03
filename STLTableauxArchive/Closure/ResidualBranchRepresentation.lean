@@ -10,6 +10,23 @@ import STLTableauxArchive.Closure.ResidualRuleInvariant
 namespace STLTableau
 open scoped STL
 
+variable {Clock Var : Type*} in
+/-- The branch and its non-predicate part both retain their meaning under
+an irrelevant extension of the enclosing reset set. -/
+theorem Judgement.equivalent_of_fresh_reset_extension
+    {Λ₁ Λ₂ : ClockResetSet Clock} {Ψ : Judgement Clock Var}
+    (hsub : Λ₁.Subset Λ₂)
+    (hfresh : Disjoint (Λ₂.clocks \ Λ₁.clocks) (Ψ.freeClocks \ Λ₁.clocks))
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
+    (α : ClockValuation Clock) (k : Judgement.Position P) :
+    (Judgement.Satisfies σ P (Λ₁.apply α) k Ψ ↔
+      Judgement.Satisfies σ P (Λ₂.apply α) k Ψ) ∧
+    (Judgement.NonPredicateSatisfies σ P (Λ₁.apply α) k Ψ ↔
+      Judgement.NonPredicateSatisfies σ P (Λ₂.apply α) k Ψ) := by
+  have h := ClockResetSet.apply_agree_of_fresh_extension hsub hfresh α
+  exact ⟨Judgement.satisfies_congr_of_agree h σ P k,
+    Judgement.nonPredicateSatisfies_congr_of_agree h σ P k⟩
+
 namespace TransitionForm
 
 /-- Normalization only rearranges current predicate occurrences. -/
