@@ -11,11 +11,6 @@ namespace STLTableau.Section4.Finiteness.BoundaryGuardScope
 open Section3
 variable {Clock Var : Type*}
 
-/-- Any literal copy whose reset domain is a subset preserves clock absence. -/
-theorem absent_of_subset (R S : ClockResetSet Clock) (c : Clock)
-    (hsub : S.clocks ⊆ R.clocks) (hc : c ∉ R.clocks) : c ∉ S.clocks :=
-  fun hs => hc (hsub hs)
-
 theorem absent_restrict (R : ClockResetSet Clock) (A : Set Clock) (c : Clock)
     (hc : c ∉ R.clocks) : c ∉ (Finiteness.LocalResetSupport.restrictResets R A).clocks := by
   rw [Finiteness.LocalResetSupport.restrictResets_clocks]

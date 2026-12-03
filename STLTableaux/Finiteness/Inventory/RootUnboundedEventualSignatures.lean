@@ -27,11 +27,4 @@ theorem mem_rootUnboundedEventualSignatures_iff
     apply Finset.mem_biUnion.mpr
     exact ⟨(.eventually,.unbounded a,φ),hm,by simp⟩
 
-theorem mem_rootUnboundedEventualSignatures_formula_iff
-    (root : Formula Var) (a : NNReal) (φ : Formula Var) :
-    (a,φ) ∈ rootUnboundedEventualSignatures root ↔
-      Formula.eventually (.unbounded a) φ ≼ root := by
-  rw [mem_rootUnboundedEventualSignatures_iff,mem_rootTemporalSignatures_iff]
-  rfl
-
 end STLTableau.Section4.Finiteness

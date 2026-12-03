@@ -21,9 +21,6 @@ namespace Judgement
 theorem isLocal_rename {Clock Var : Type*} (e : Equiv.Perm Clock)
     (Ψ : Judgement Clock Var) : (Ψ.rename e).IsLocal ↔ Ψ.IsLocal := by
   cases Ψ <;> rfl
-theorem clocks_eq_freeClocks_of_local {Clock Var : Type*}
-    {Ψ : Judgement Clock Var} (h : Ψ.IsLocal) : Ψ.clocks = Ψ.freeClocks := by
-  cases Ψ <;> simp_all [IsLocal, clocks, freeClocks]
 end Judgement
 
 namespace ClockResetSet

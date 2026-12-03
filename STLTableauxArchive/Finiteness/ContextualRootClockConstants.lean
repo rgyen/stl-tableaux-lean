@@ -11,6 +11,15 @@ open Section3
 open scoped STL
 variable {Clock Var : Type*}
 
+/-- Every root inventory contains zero. -/
+theorem zero_mem_rootClockConstants (root : Formula Var) : 0 ∈ rootClockConstants root := by
+  classical
+  induction root with
+  | truth | atom => simp [rootClockConstants]
+  | neg φ ih => exact ih
+  | and φ ψ ihφ ihψ => exact Finset.mem_union_left _ ihφ
+  | «until» I φ ψ ihφ ihψ => exact Finset.mem_union_right _ ihψ
+
 private theorem state_alphaReset_iff (C : Finset NNReal) (S : Section3.StateForm Clock Var)
     (e : Equiv.Perm Clock) : StateConstantsWithin C (S.alphaReset e) ↔ StateConstantsWithin C S := by
   exact and_congr Iff.rfl (reset_rename_iff C S.resets e)

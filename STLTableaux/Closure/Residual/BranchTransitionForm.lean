@@ -71,22 +71,6 @@ def ofClock {Clock Var : Type*} (c : Clock) (r : ClockRelation) (a : NNReal) :
   simp [ofClock, StateForm.Satisfies, ClockConstraint.Satisfies,
     Judgement.Satisfies]
 
-/-- Recursive invariant evaluation of one local atom yields the direct-member
-state invariant used by the closure layer. -/
-theorem invariant_ofLocal {Clock Var : Type*}
-    (J : Judgement Clock Var) (hJ : J.IsLocal)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Judgement.Position P)
-    (hk : k.1 < P.size)
-    (h : Judgement.EvaluatedInvariant σ P α k J) :
-    Judgement.SetInvariant (P.interval ⟨k.1, hk⟩) α
-      (ofLocal J hJ).locals := by
-  apply Judgement.setInvariant_of_evaluated σ P α k hk
-  intro Ψ hΨ
-  have hEq : Ψ = J := by simpa [ofLocal] using hΨ
-  subst Ψ
-  exact h
-
 end StateForm
 
 namespace TransitionForm
@@ -156,43 +140,6 @@ def toTransitionForm? {Clock Var : Type*} :
     (p : IntervalPredicate Clock Var) :
     toTransitionForm? (.predicate p) =
       some (ofState (StateForm.ofLocal (.predicate p) trivial)) := rfl
-
-/-- Semantic correctness of normalization for every atomic local judgement. -/
-theorem toTransitionForm_local_satisfies_iff {Clock Var : Type*}
-    (J : Judgement Clock Var) (hJ : J.IsLocal)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Judgement.Position P) :
-    (ofState (StateForm.ofLocal J hJ)).Satisfies σ P α k ↔
-      Judgement.Satisfies σ P α k J := by
-  rw [satisfies_ofState]
-  exact StateForm.satisfies_ofLocal J hJ σ P α k
-
-/-- Semantic correctness of normalization for a clock constraint. -/
-theorem toTransitionForm_clock_satisfies_iff {Clock Var : Type*}
-    (c : Clock) (r : ClockRelation) (a : NNReal)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Judgement.Position P) :
-    (ofState (StateForm.ofClock c r a)).Satisfies σ P α k ↔
-      Judgement.Satisfies σ P α k (.clock c r a) := by
-  rw [satisfies_ofState]
-  exact StateForm.satisfies_ofClock c r a σ P α k
-
-/-- A normalized state under `next` has exactly the judgement-level next
-semantics, including rejection at the terminal position. -/
-theorem satisfies_ofNextState_iff {Clock Var : Type*}
-    (S : StateForm Clock Var) (Ψ : Judgement Clock Var)
-    (σ : FiniteSignal Var)
-    (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : Judgement.Position P)
-    (hS : ∀ (β : ClockValuation Clock) (j : Judgement.Position P),
-      S.Satisfies σ P β j ↔ Judgement.Satisfies σ P β j Ψ) :
-    (ofNextState S).Satisfies σ P α k ↔
-      Judgement.Satisfies σ P α k (.next Ψ) := by
-  by_cases hk : k.1 < P.size
-  · simp [ofNextState, TransitionForm.Satisfies, StateForm.empty,
-      Judgement.Satisfies, hk, hS]
-  · simp [ofNextState, TransitionForm.Satisfies, StateForm.empty,
-      Judgement.Satisfies, hk]
 
 @[simp] theorem toTransitionForm_reset {Clock Var : Type*} (Λ : ClockResetSet Clock)
     (Ψ : Judgement Clock Var) :

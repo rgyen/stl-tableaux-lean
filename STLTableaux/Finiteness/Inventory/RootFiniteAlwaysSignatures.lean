@@ -77,24 +77,4 @@ theorem mem_rootFiniteAlwaysSignatures_iff
   apply rootFiniteAlwaysSignatures_mono h
   simp [Formula.always,Formula.eventually,rootFiniteAlwaysSignatures,finiteAlwaysAtRoot]
 
-theorem mem_rootFiniteAlwaysSignatures_operand_subformula
-    (root : Formula Var) (I : BoundedTimeInterval) (φ : Formula Var)
-    (hm : (I,φ) ∈ rootFiniteAlwaysSignatures root) : φ ≼ root :=
-  (Formula.IsSubformula.neg (.until_right (.neg (.refl φ)))).trans
-    (mem_rootFiniteAlwaysSignatures_formula_subformula root I φ hm)
-
-theorem rootFiniteAlwaysSignatures_operand_stable
-    (root : Formula Var) (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (hst : σ.StablePartition root P) :
-    ∀ s ∈ rootFiniteAlwaysSignatures root, ∀ j, σ.Stable (P.interval j) s.2 := by
-  rintro ⟨I,φ⟩ hm j
-  exact hst j φ (mem_rootFiniteAlwaysSignatures_operand_subformula root I φ hm)
-
-theorem rootFiniteAlwaysSignatures_operand_stablePartition
-    (root : Formula Var) (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (hst : σ.StablePartition root P) (I : BoundedTimeInterval) (φ : Formula Var)
-    (hm : (I,φ) ∈ rootFiniteAlwaysSignatures root) : σ.StablePartition φ P := by
-  intro j ψ hψ
-  exact hst j ψ (hψ.trans (mem_rootFiniteAlwaysSignatures_operand_subformula root I φ hm))
-
 end STLTableau.Section4.Finiteness

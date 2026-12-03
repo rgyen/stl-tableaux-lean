@@ -20,21 +20,9 @@ def boundedEventualParents (S : Section3.StateForm Clock Var)
     (I : BoundedTimeInterval) (φ : Formula Var) : Set (Predicate Clock Var) :=
   {p | Local.predicate p ∈ S.locals ∧ FiniteEventualChild I φ p}
 
-theorem boundedEventualParents_finite (S : Section3.StateForm Clock Var)
-    (I : BoundedTimeInterval) (φ : Formula Var) : (boundedEventualParents S I φ).Finite := by
-  have hinj : Function.Injective (Local.predicate : Predicate Clock Var → Local Clock Var) :=
-    fun _ _ h => Local.predicate.inj h
-  exact (S.locals_finite.preimage hinj.injOn).subset (fun _ h => h.1)
-
 def boundedAlwaysParents (S : Section3.StateForm Clock Var)
     (I : TimeInterval) (φ : Formula Var) : Set (Predicate Clock Var) :=
   {p | Local.predicate p ∈ S.locals ∧ ∃ c d b q, p = .bounded c d b q .always I φ}
-
-theorem boundedAlwaysParents_finite (S : Section3.StateForm Clock Var)
-    (I : TimeInterval) (φ : Formula Var) : (boundedAlwaysParents S I φ).Finite := by
-  have hinj : Function.Injective (Local.predicate (Clock := Clock) (Var := Var)) :=
-    fun _ _ h => Local.predicate.inj h
-  exact (S.locals_finite.preimage hinj.injOn).subset (fun _ h => h.1)
 
 def upperLocals (S : Section3.StateForm Clock Var) (kind : TemporalKind)
     (I : TimeInterval) (φ : Formula Var) : Set (Local Clock Var) :=

@@ -29,14 +29,6 @@ inductive ScopedSuffix {D : Set ℝ} (P : IntervalPartition D) :
         (STLTableau.Judgement.duration P ⟨k.1,hk⟩)) ⟨k.1+1,by omega⟩ q β j) :
       ScopedSuffix P (.step e s t) α k q β j
 
-theorem NumericAlong.at_suffix (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    {p q : Path Clock (ClosureState Clock Var)} {α β : ClockValuation Clock}
-    {k j : STLTableau.Judgement.Position P} (h : ScopedSuffix P p α k q β j) :
-    p.NumericAlong σ P α k → q.firstState.form.EvaluatedNumeric σ P β j := by
-  induction h with
-  | here p α k => cases p <;> exact fun h => by first | exact h | exact h.1
-  | next e s t α k hk h ih => exact fun hn => ih (hn.2 hk)
-
 theorem fullTrace_at_suffix (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
     {p q : Path Clock (ClosureState Clock Var)} {α β : ClockValuation Clock}
     {k j : STLTableau.Judgement.Position P} (h : ScopedSuffix P p α k q β j) :

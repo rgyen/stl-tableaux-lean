@@ -6,6 +6,18 @@ import STLTableaux.Tableau.Traces.TableauTraceLemmas
 namespace STLTableau.Section4
 open Section3
 variable {Clock Var : Type*}
+namespace Path
+
+theorem NumericAlong.at_suffix (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
+    {p q : Path Clock (ClosureState Clock Var)} {α β : ClockValuation Clock}
+    {k j : STLTableau.Judgement.Position P} (h : ScopedSuffix P p α k q β j) :
+    p.NumericAlong σ P α k → q.firstState.form.EvaluatedNumeric σ P β j := by
+  induction h with
+  | here p α k => cases p <;> exact fun h => by first | exact h | exact h.1
+  | next e s t α k hk h ih => exact fun hn => ih (hn.2 hk)
+
+end Path
+
 namespace Generated
 variable [DecidableEq Clock]
 

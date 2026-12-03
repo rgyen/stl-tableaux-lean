@@ -43,6 +43,14 @@ The alpha subsumption and contextual closure completeness proofs are in
 production library retains `ConcreteContextual.catalogue` and the generic
 induction `Generated.generator_path_exists_of_closure_selection`.
 
+The residual satisfaction proofs for subsumption and union are in
+`Closure/ResidualSubsumptionSemantics`. The associated transition-form
+lemmas are in `Closure/ResidualTransitionFormLemmas`. Lemma 4.5 on the
+paper path remains `Section3.SyntacticallySubsumed.sound`.
+`Finiteness/TemporalInventoryLemmas` collects the auxiliary operand-stability
+and parent-set finiteness results. The root signature inventories remain in
+the production library.
+
 The residual one-hole judgement contexts, concrete branch representatives, and
 their invariant and atomic-projection proofs are in `STLTableauxArchive/Closure/`.
 The same archive contains the free-clock bound for contextual closures and

@@ -179,15 +179,6 @@ theorem underReset_numeric_constants (C : Finset NNReal)
     FormConstantsWithin C (F.underReset Γ) :=
   ⟨⟨hF.1.1,reset_union C F.current.resets Γ hF.1.2 hΓ⟩,hF.2⟩
 
-/-- Every root inventory contains zero. -/
-theorem zero_mem_rootClockConstants (root : Formula Var) : 0 ∈ rootClockConstants root := by
-  classical
-  induction root with
-  | truth | atom => simp [rootClockConstants]
-  | neg φ ih => exact ih
-  | and φ ψ ihφ ihψ => exact Finset.mem_union_left _ ihφ
-  | «until» I φ ψ ihφ ihψ => exact Finset.mem_union_right _ ihψ
-
 /-- Literal syntactic subformula confinement entails numeric confinement. -/
 theorem rootClockConstants_mono {φ root : Formula Var} (h : φ ≼ root) :
     rootClockConstants φ ⊆ rootClockConstants root := by

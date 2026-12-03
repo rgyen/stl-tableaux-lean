@@ -80,27 +80,4 @@ theorem mem_rootFiniteEventualSignatures_iff
   apply rootFiniteEventualSignatures_mono h
   simp [Formula.eventually,rootFiniteEventualSignatures,finiteEventualAtRoot]
 
-theorem mem_rootFiniteEventualSignatures_operand_subformula
-    (root : Formula Var) (I : BoundedTimeInterval) (φ : Formula Var)
-    (hm : (I,φ) ∈ rootFiniteEventualSignatures root) : φ ≼ root :=
-  (Formula.IsSubformula.until_right (.refl φ)).trans
-    (mem_rootFiniteEventualSignatures_formula_subformula root I φ hm)
-
-/-- The root's fully stable partition supplies every inventory operand's stability. -/
-theorem rootFiniteEventualSignatures_operand_stable
-    (root : Formula Var) (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (hst : σ.StablePartition root P) :
-    ∀ s ∈ rootFiniteEventualSignatures root, ∀ j, σ.Stable (P.interval j) s.2 := by
-  rintro ⟨I,φ⟩ hm j
-  exact hst j φ (mem_rootFiniteEventualSignatures_operand_subformula root I φ hm)
-
-/-- Full subformula stability is inherited as well as operand truth stability. -/
-theorem rootFiniteEventualSignatures_operand_stablePartition
-    (root : Formula Var) (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (hst : σ.StablePartition root P) (I : BoundedTimeInterval) (φ : Formula Var)
-    (hm : (I,φ) ∈ rootFiniteEventualSignatures root) : σ.StablePartition φ P := by
-  intro j ψ hψ
-  exact hst j ψ (hψ.trans
-    (mem_rootFiniteEventualSignatures_operand_subformula root I φ hm))
-
 end STLTableau.Section4.Finiteness

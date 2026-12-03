@@ -48,13 +48,6 @@ theorem SyntacticallySubsumed.evaluatedInvariant {Φ Ψ : TransitionForm Clock V
     exact StateForm.evaluatedInvariant_of_included hinc hfresh σ P _ _ _
       (fun c hc => by simp only [ClockResetSet.elapse, he c (hn hc)]) (hi.2 M hM hk)
 
-theorem StateForm.underlyingStable_of_included
-    {S T : StateForm Clock Var} (h : ComponentsIncluded S T)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (hst : T.UnderlyingStable σ P) : S.UnderlyingStable σ P := by
-  rintro φ ⟨p, hp, rfl⟩
-  exact hst _ ⟨p, h.locals hp, rfl⟩
-
 theorem SyntacticallySubsumed.underlyingStable {Φ Ψ : TransitionForm Clock Var}
     (h : SyntacticallySubsumed Φ Ψ) (σ : FiniteSignal Var)
     (P : IntervalPartition σ.domain) (hst : Ψ.UnderlyingStable σ P) :

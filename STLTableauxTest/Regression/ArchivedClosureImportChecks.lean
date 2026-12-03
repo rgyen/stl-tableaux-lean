@@ -15,6 +15,9 @@ finite clock allocation, while historical closure proofs require an archive impo
 #check STLTableau.Section3.TransitionForm.unionCompatible_of_boundFresh
 #check STLTableau.Section3.TransitionForm.exists_fresh_next
 #check STLTableau.Section3.TransitionForm.tnf_exists_of_compatible
+#check STLTableau.Section3.SyntacticallySubsumed.sound
+#check STLTableau.StateForm.satisfies_ofLocal
+#check STLTableau.TransitionForm.toTransitionForm?
 #check STLTableau.Section3.ConcreteContextual.mixed_raw
 #check STLTableau.Section3.BranchwiseExpansion.FreshProvenance
 #check STLTableau.Section3.ConcreteMixed.literal_freshProvenance
@@ -39,6 +42,42 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.StateForm.satisfies_of_extension,
+      `STLTableau.StateForm.satisfies_union_of,
+      `STLTableau.transitionForm_subsumption_sound,
+      `STLTableau.TransitionForm.satisfies_left_and_right_of_union,
+      `STLTableau.TransitionForm.satisfies_union_of,
+      `STLTableau.TransitionForm.satisfies_union_iff,
+      `STLTableau.StateForm.invariant_ofLocal,
+      `STLTableau.TransitionForm.toTransitionForm_local_satisfies_iff,
+      `STLTableau.TransitionForm.toTransitionForm_clock_satisfies_iff,
+      `STLTableau.TransitionForm.satisfies_ofNextState_iff,
+      `STLTableau.transitionForm_subsumption_implies,
+      `STLTableau.TransitionForm.ConjoinedSatisfies,
+      `STLTableau.TransitionForm.normalization_exists,
+      `STLTableau.TransitionForm.normalization_subsumptions,
+      `STLTableau.ExpansionRules.RuleClosedFor.branch_predicate_reduced,
+      `STLTableau.ExpansionRules.IsClosure.ruleClosedFor,
+      `STLTableau.Judgement.clocks_eq_freeClocks_of_local,
+      `STLTableau.Section3.FaithfulClosure.mixed_branch_enclosingClocks,
+      `STLTableau.Section3.FaithfulClosure.mixed_branch_free_enclosing_disjoint,
+      `STLTableau.Section3.StateForm.underlyingStable_of_included,
+      `STLTableau.Section4.Path.NumericAlong.at_suffix,
+      `STLTableau.Section4.Finiteness.mem_rootFiniteAlwaysSignatures_operand_subformula,
+      `STLTableau.Section4.Finiteness.rootFiniteAlwaysSignatures_operand_stable,
+      `STLTableau.Section4.Finiteness.rootFiniteAlwaysSignatures_operand_stablePartition,
+      `STLTableau.Section4.Finiteness.mem_rootFiniteEventualSignatures_operand_subformula,
+      `STLTableau.Section4.Finiteness.rootFiniteEventualSignatures_operand_stable,
+      `STLTableau.Section4.Finiteness.rootFiniteEventualSignatures_operand_stablePartition,
+      `STLTableau.Section4.Finiteness.mem_rootTemporalSignatures_operand_subformula,
+      `STLTableau.Section4.Finiteness.rootTemporalSignatures_operand_stablePartition,
+      `STLTableau.Section4.Finiteness.mem_rootUnboundedEventualSignatures_formula_iff,
+      `STLTableau.Section4.Finiteness.boundedEventualParents_finite,
+      `STLTableau.Section4.Finiteness.boundedAlwaysParents_finite,
+      `STLTableau.Section4.Finiteness.zero_mem_rootClockConstants,
+      `STLTableau.Section4.Finiteness.BoundaryGuardScope.absent_of_subset,
+      `STLTableau.Section4.Finiteness.SafeNormalization.next_local_of_safe_payload,
+      `STLTableau.Section4.Finiteness.LocalResetSupport.resets_supported,
       `STLTableau.Section3.BranchwiseExpansion.labels_succ_mono,
       `STLTableau.Section3.BranchwiseExpansion.labels_mono,
       `STLTableau.Section3.BranchwiseExpansion.freshProvenance_of_children,
