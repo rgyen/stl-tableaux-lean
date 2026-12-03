@@ -2,6 +2,4 @@ import STLTableaux.Finiteness.Derivation.EmptyStateCompletion
 open STLTableau.Section4.Finiteness
 #check SafeNormalization.current_predicate_mem
 #check SafeNormalization.weight_zero_of_locals_empty
-#check Derives.empty_locals_terminal
 #print axioms SafeNormalization.weight_zero_of_locals_empty
-#print axioms Derives.empty_locals_terminal

@@ -7,6 +7,34 @@ namespace STLTableau.Section4.Generated
 open Section3
 variable {Clock Var : Type*}
 
+/-- In the induction for Lemma 4.33, a satisfied closure that preserves
+stability and the evaluated invariant supplies both conditions for its
+successor generator. -/
+theorem generator_path_exists_of_preserving_closures
+    (E : ClosureCatalogue Clock Var) (X : Set Var) (Xc : Set Clock)
+    (initialGenerator : Section3.StateForm Clock Var)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
+    (select : ∀ (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P)
+      (S : Section3.StateForm Clock Var),
+      S.UnderlyingStable σ P → S.EvaluatedInvariant σ P α k → S.holds σ P α k →
+      ∃ Φ : Section3.TransitionForm Clock Var,
+        E.IsClosure (Section3.TransitionForm.ofState S) Φ ∧ Φ.holds σ P α k ∧
+        Φ.EvaluatedInvariant σ P α k ∧ Φ.UnderlyingStable σ P)
+    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P)
+    (S : Section3.StateForm Clock Var) (hst : S.UnderlyingStable σ P)
+    (hi : S.EvaluatedInvariant σ P α k) (hs : S.holds σ P α k) :
+    ∃ p : Path Clock (ClosureState Clock Var),
+      p.firstState.generator = S ∧ p.firstIncoming = p.firstState.incoming ∧
+      p.accepting (closureTableau E X Xc initialGenerator) ∧ p.fullTrace.holds σ P α k := by
+  apply generator_path_exists_of_closure_selection X Xc initialGenerator
+    (fun S Φ => E.IsClosure (Section3.TransitionForm.ofState S) Φ) σ P
+    (fun α k S => S.UnderlyingStable σ P ∧ S.EvaluatedInvariant σ P α k) ?_ α k S ⟨hst,hi⟩ hs
+  intro β j G hgood hG
+  obtain ⟨Φ, hc, hΦ, hiΦ, hstΦ⟩ := select β j G hgood.1 hgood.2 hG
+  refine ⟨Φ, hc, hΦ, ?_⟩
+  intro N hN hj
+  exact ⟨hstΦ.next N hN, hiΦ.2 N hN hj⟩
+
 /-- Lemma 4.33 (generator path existence). A satisfied state-form judgement
 with stable underlying formulas and evaluated invariants has an accepting
 path whose full trace is satisfied. -/

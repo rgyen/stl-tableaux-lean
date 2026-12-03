@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableaux.Closure.Residual.BranchTransitionForm
+import STLTableauxArchive.Closure.ResidualExpansionInvariant
 
 /-! Invariant preservation for expansion and closure with residual branch representatives. -/
 namespace STLTableau

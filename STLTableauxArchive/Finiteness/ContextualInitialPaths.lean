@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableaux.Finiteness.Correctness.SelectedAcceptingPath
+import STLTableauxArchive.Finiteness.EmptyNextTerminal
 
 namespace STLTableau.Section4.Finiteness
 open Section3

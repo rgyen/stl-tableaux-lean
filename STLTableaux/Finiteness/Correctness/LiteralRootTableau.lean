@@ -33,25 +33,6 @@ theorem finiteLiteralRootTableau_states_subset (X : Set Var) (root : Formula Var
   rintro F ⟨⟨N, hN⟩, hF⟩
   exact ⟨⟨N, hN.toDerives⟩, hF⟩
 
-/-- A satisfied closed extension inside the finite inventory contains a satisfied
-minimal closure of the same generator. -/
-theorem finiteLiteralRootTableau_exists_minimal_state
-    (X : Set Var) (root : Formula Var) {N : Section3.StateForm Clock Var}
-    {U : Section3.TransitionForm Clock Var} (hn : N.Ready)
-    (hu : Section3.SyntacticallySubsumed (.ofState N) U)
-    (hc : Section3.ConcreteContextual.catalogue.IsClosed U)
-    (hi : FiniteInventory.TransitionWithin
-      (FiniteInventory.locals (Finiteness.rootPlainFormulas root) (rootSlotTriples root))
-      (FiniteInventory.guards (rootSlotTriples root))
-      (FiniteInventory.resets (rootSlotTriples root)) U)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : STLTableau.Judgement.Position P) (hs : U.holds σ P α k) :
-    ∃ V, V ∈ (finiteLiteralRootTableau X root).states ∧
-      LiteralDerives N V ∧ Section3.SyntacticallySubsumed V U ∧ V.holds σ P α k := by
-  obtain ⟨V, hv, hVU, hiV, hsV⟩ :=
-    FiniteInventory.exists_satisfied_minimal_within _ hu hc hi σ P α k hs
-  exact ⟨V, ⟨⟨N, hv, hn⟩, hiV⟩, ⟨hv, hn⟩, hVU, hsV⟩
-
 /-- Edge admission uses the predecessor's actual next generator, not merely
 the fact that the target is a closure of some unrelated generator. -/
 theorem finiteLiteralRootTableau_edge_closure (X : Set Var) (root : Formula Var)
