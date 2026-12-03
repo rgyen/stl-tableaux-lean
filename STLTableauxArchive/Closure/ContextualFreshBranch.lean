@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableaux.Closure.Catalogue.FaithfulContextualFreshBranch
+import STLTableauxArchive.Closure.AlphaInvariantTransport
 
 namespace STLTableau.Section3.TransitionForm
 variable {Clock Var : Type*}
