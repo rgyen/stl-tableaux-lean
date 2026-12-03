@@ -1,4 +1,4 @@
-import STLTableaux.Tableau.Traces.TracePrefixTransport
+import STLTableauxArchive.Tableau.TracePrefixTransport
 
 open STLTableau.Section4
 

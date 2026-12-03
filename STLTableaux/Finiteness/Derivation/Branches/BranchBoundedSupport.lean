@@ -1,4 +1,5 @@
-import STLTableaux.Finiteness.Derivation.Branches.BranchTripleDescendants
+import STLTableaux.Finiteness.Derivation.Branches.BranchPlainOpening
+import STLTableaux.Finiteness.Derivation.Branches.RawBranchNextOrigin
 
 /-! Bounded branches introduce no new clock name at all. Consequently their
  whole literal next support, including guard-only payloads and resets, uses at

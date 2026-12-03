@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Derivation.Pending.PendingResetProjection
+import STLTableauxArchive.Finiteness.PendingResetProjection
 open STLTableau.Section4.Finiteness
 #check SafeNormalization.currentResetClocks_eq
 #check canonical_currentResetClocks_subset

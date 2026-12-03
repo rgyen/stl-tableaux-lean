@@ -15,6 +15,17 @@ run_elab do
   for mod in env.header.moduleNames do
     if (`STLTableauxArchive).isPrefixOf mod then
       throwError "Production imports an archived module: {mod}"
+  for name in #[
+      `STLTableau.Section4.Finiteness.OrdinaryChoice.exists_annotation_triple,
+      `STLTableau.Section4.Finiteness.exists_selected_branch,
+      `STLTableau.Section4.Finiteness.assemble_inherited_ordinary,
+      `STLTableau.Section4.Finiteness.assemble_owned_outside_guards_general,
+      `STLTableau.Section4.Finiteness.OrdinaryCompletion,
+      `STLTableau.Section4.Finiteness.canonical_safe_reset_protection,
+      `STLTableau.Section4.Finiteness.Alternation.OriginalScopeRepresentative,
+      `STLTableau.Section4.Trace.holds_prefix_congr] do
+    if env.contains name then
+      throwError "Production exports an archived Section 4 declaration: {name}"
   let composition := `STLTableaux.Automata.Composition
   let translation := `STLTableaux.Automata.Translation
   let recognition := `STLTableaux.Automata.Recognition

@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Derivation.Pending.PendingOrdinaryBase
+import STLTableauxArchive.Finiteness.PendingOrdinaryBase
 open STLTableau.Section4.Finiteness
 #check OrdinaryCompletion
 #check ordinary_completion_zero

@@ -1,4 +1,5 @@
-import STLTableaux.Finiteness.Derivation.Pending.PendingBackwardStep
+import STLTableaux.Finiteness.Derivation.Pending.PendingStep
+import STLTableaux.Finiteness.Derivation.RetainedSourceNormalization
 
 /-! Semantic and scope promises preserved when an ordinary tail is assembled
 under its inherited reset. No tail-existence premise is used as a conclusion. -/
