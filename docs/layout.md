@@ -109,8 +109,12 @@ The empty-local derivation is in `STLTableauxArchive/Finiteness/EmptyNextTermina
 The initial and edge closure lemmas for the literal tableau, together with
 the minimal-state and successor lemmas for `LiteralDerives`, are in
 `STLTableauxArchive/Finiteness/LiteralSuccessor.lean`, with their axiom checks
-in `STLTableauxArchive/Checks/LiteralSuccessorChecks.lean`. The production
-library still exports `LiteralRootTableau`.
+in `STLTableauxArchive/Checks/LiteralSuccessorChecks.lean`. The target-guided contextual closure proof and its numeric invariants are in
+`STLTableauxArchive/Closure/`. The auxiliary
+`Derives` relation, its finite and literal root tableaux, and their normalized-input
+automata are also archived. The concrete until paths are checked in
+`STLTableauxArchive/Checks/UntilInitialPathAdmissionChecks.lean`. Their general
+zero-duration partition lemmas remain in `STLTableauxTest/Regression/ZeroDurationPartitionChecks.lean`.
 
 The optional `STLTableauxArchive` library contains the alpha-conversion
 versions of closure completeness and Lemma 4.13, the complete-round and

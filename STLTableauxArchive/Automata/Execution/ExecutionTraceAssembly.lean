@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
+import STLTableauxArchive.Automata.Recognition.PrunedExecutionEndpoint
 import STLTableauxArchive.Finiteness.RootTraceClockIndependence
 import STLTableauxArchive.Automata.Recognition.ExecutionTraceGuards
 import STLTableauxArchive.Automata.Recognition.ExecutionObservedExtraction

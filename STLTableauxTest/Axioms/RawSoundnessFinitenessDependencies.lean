@@ -45,7 +45,7 @@ run_elab do
         ``TransitionForm.AlphaEquivalent, ``TransitionForm.alphaNext,
         ``TransitionForm.alphaOuter, ``STLTableau.exists_fresh_clock_permutation,
         `STLTableau.Section3.FaithfulClosure.satisfied_closure_exists,
-        ``ConcreteContextual.minimal_closure_numeric,
+        `STLTableau.Section3.ConcreteContextual.minimal_closure_numeric,
         `STLTableau.Section4.Generated.formula_of_recognizes] do
       if deps.contains bad then
         throwError "Raw soundness/finiteness uses legacy alpha reasoning: {name}: {bad}"

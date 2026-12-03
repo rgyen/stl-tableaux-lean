@@ -116,7 +116,7 @@
 - **Literal finite graph.** The separate `LiteralDerives` relation uses
   `ConcreteContextual.catalogue.IsClosure` as well. Its name does not assert
   equivalence with the raw `ConcreteMixed.catalogue`.
-  [Literal graph](../STLTableaux/Finiteness/Correctness/LiteralRootTableau.lean)
+  [Literal graph](../STLTableauxArchive/Finiteness/Correctness/LiteralRootTableau.lean)
 - **Lemma 5.5.** The translation assumes finite variable support
   covering the input and a `NormalizedReady` formula with non-strict atoms.
   Forward correctness uses atomic right continuity. An execution may stop

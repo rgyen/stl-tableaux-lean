@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.NormalizedInputTranslation
+import STLTableauxArchive.Automata.Translation.NormalizedInputTranslation
 import STLTableauxArchive.Finiteness.LiteralSuccessor
 
 open STLTableau STLTableau.Section4 STLTableau.Section4.Finiteness

@@ -1,9 +1,9 @@
-import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
+import STLTableauxArchive.Automata.Recognition.NormalizedInputLabelSemantics
 import STLTableaux.Automata.Recognition.ExecutionObservedAtoms
 import STLTableauxArchive.Automata.Recognition.PathFrameLabels
 import STLTableauxArchive.Automata.Recognition.ExecutionObservedEndpoint
 import STLTableaux.Semantics.Partitions.PartitionDurationAlignment
-import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
+import STLTableauxArchive.Automata.Recognition.PrunedExecutionEndpoint
 import STLTableaux.Automata.Recognition.ExecutionIntervalAssignment
 
 /-! For ordinary positions of an observed trace, numerical atoms are derived

@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.LiteralRootTableau
+import STLTableauxArchive.Finiteness.Correctness.LiteralRootTableau
 import STLTableaux.Closure.Subsumption.InvariantTransport
 import STLTableauxArchive.Closure.FaithfulFreeClosure
 

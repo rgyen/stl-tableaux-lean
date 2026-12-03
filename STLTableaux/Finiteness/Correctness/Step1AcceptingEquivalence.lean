@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Derivation.DerivationRelation
+import STLTableaux.Finiteness.Derivation.AtomicProjectionSemantics
 
 /-! Projection of a full judgement trace to its atomic trace. -/
 namespace STLTableau.Section4.Finiteness

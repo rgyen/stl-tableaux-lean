@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.RootAutomata
+import STLTableaux.Automata.Translation.TableauAutomata
 import STLTableaux.Finiteness.ClockAllocation.AllocatedSelectedPath
 
 /-! Closed initial judgements do not inspect pre-reset clock values.
@@ -48,14 +48,5 @@ theorem closed_initial_body_nonnegative (T : Tableau Clock Var State)
     0 ≤ T.initialReset F.current.resets v (.inr (.inl c)) := by
   rw [closed_initial_body_clock_agreement T F hf v (fun _ => 0) c hc]
   exact (F.current.resets.apply (fun _ => 0) c.val).coe_nonneg
-
-variable [DecidableEq Clock]
-
-/-- The selected free-safe construction supplies the closure premise.
-This does not claim that every edge of the larger `Derives` graph is free-safe. -/
-theorem freeDerives_closed_initial {N : Section3.StateForm Clock Var}
-    {F : Section3.TransitionForm Clock Var} (h : FreeDerives N F)
-    (hn : N.freeClocks = ∅) : F.freeClocks = ∅ :=
-  Set.eq_empty_of_subset_empty (hn ▸ h.2)
 
 end STLTableau.Section4.Finiteness

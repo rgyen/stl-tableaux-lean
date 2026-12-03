@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.LiteralRootTableau
+import STLTableaux.Finiteness.Correctness.LiteralMinimization
 
 open STLTableau.Section4.Finiteness
 

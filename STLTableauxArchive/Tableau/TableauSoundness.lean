@@ -1,5 +1,5 @@
 import STLTableaux.Tableau.Correctness.GeneratorPathCompleteness
-import STLTableaux.Closure.Correctness.FaithfulClosureSoundness
+import STLTableauxArchive.Closure.Correctness.FaithfulClosureSoundness
 import STLTableaux.Closure.Correctness.NumericFromInvariant
 import STLTableaux.Syntax.FaithfulNormalizedSyntax
 

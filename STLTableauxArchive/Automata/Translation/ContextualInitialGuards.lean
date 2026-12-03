@@ -3,7 +3,8 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
-import STLTableaux.Automata.Translation.InitialClockSupport
+import STLTableauxArchive.Automata.Translation.RootAutomata
+import STLTableauxArchive.Automata.Translation.InitialClockSupport
 import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableaux.Closure.Support.ClosureGuardSupport
 

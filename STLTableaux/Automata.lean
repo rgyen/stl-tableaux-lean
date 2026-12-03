@@ -50,7 +50,6 @@ import STLTableaux.Automata.Recognition.PrelimBoundedPartition
 import STLTableaux.Automata.Recognition.PrelimPartitionConnection
 import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
 import STLTableaux.Automata.Recognition.PrunedDwellGeometry
-import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
 import STLTableaux.Automata.Recognition.RealClockTrace
 import STLTableaux.Automata.Recognition.SingletonLabelPartition
 import STLTableaux.Automata.Recognition.TableauDiscreteCorrespondence
@@ -68,12 +67,9 @@ import STLTableaux.Automata.Translation.EndPositionTranslation
 import STLTableaux.Automata.Translation.InitialClockSupport
 import STLTableaux.Automata.Translation.InitialTerminalSupport
 import STLTableaux.Automata.Translation.CompletedTreeTranslationSupport
-import STLTableaux.Automata.Translation.NormalizedInputTranslation
-import STLTableaux.Automata.Translation.NormalizedInputReachability
 import STLTableaux.Automata.Translation.PrelimEntryTimes
 import STLTableaux.Automata.Translation.PrelimStateGoal
 import STLTableaux.Automata.Translation.PrelimTableauAutomata
-import STLTableaux.Automata.Translation.RootAutomata
 import STLTableaux.Automata.Translation.TableauAutomata
 import STLTableaux.Automata.Translation.TableauExecutionWitness
 import STLTableaux.Automata.Translation.TypedTableauAutomata

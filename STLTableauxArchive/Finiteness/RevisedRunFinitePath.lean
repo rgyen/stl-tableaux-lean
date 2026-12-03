@@ -3,7 +3,7 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
-import STLTableaux.Finiteness.ClockAllocation.TypedRootPath
+import STLTableauxArchive.Finiteness.ClockAllocation.TypedRootPath
 import STLTableauxArchive.Finiteness.SatisfiedDerivesRun
 
 namespace STLTableau.Section4.Finiteness

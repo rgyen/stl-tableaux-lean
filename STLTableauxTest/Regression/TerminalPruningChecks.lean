@@ -1,5 +1,4 @@
 import STLTableaux.Automata.Execution.TerminalPruning
-import STLTableaux.Automata.Translation.NormalizedInputTranslation
 
 open STLTableau STLTableau.Section4
 
@@ -36,9 +35,9 @@ example {Clock Var State : Type*} (T : Tableau Clock Var State)
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[``Tableau.pruneTerminal_recognizes_iff,
-      ``Tableau.pruneTerminal_translationReady, ``Tableau.pruned_terminal_labels,
+      ``Tableau.pruneTerminal_translationReady,
+      ``Tableau.pruned_terminal_labels,
       ``Tableau.terminal_predicate_not_mem_pruned,
-      ``Finiteness.inputTableau_pruned_recognizes_iff,
       ``Path.valid_pruneTerminal_iff_of_trace] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do

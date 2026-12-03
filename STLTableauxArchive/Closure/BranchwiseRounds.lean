@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Expansion.BranchwiseClosure
+import STLTableauxArchive.Closure.Expansion.BranchwiseClosure
 import STLTableauxArchive.Closure.FixedExpansionOrder
 import STLTableauxArchive.Closure.AlphaBranchwiseExpansion
 

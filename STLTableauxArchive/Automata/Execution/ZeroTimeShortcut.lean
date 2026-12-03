@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.FiniteRootTableau
+import STLTableauxArchive.Finiteness.Correctness.FiniteRootTableau
 import STLTableauxArchive.Automata.Execution.IdentityJumpElimination
 import STLTableauxArchive.Automata.Recognition.ResetAgreement
 

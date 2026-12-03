@@ -45,8 +45,6 @@ through tableau completeness (Theorem 4.34). -/
 #check STLTableau.Section3.ConcreteMixed.branch_freeClocks
 #check STLTableau.Section3.NumericBranch.contextual_preserves
 #check STLTableau.Section3.NumericBranch.contextual_sound
-#check STLTableau.Section3.ConcreteContextual.minimal_closure_numeric
-#check STLTableau.Section3.ConcreteContextual.minimal_closure_holds_of_atomicProjection
 #check STLTableau.Section3.ConcreteContextual.closure_ready
 #check STLTableau.Section4.RawGenerated.recognizes_iff_formula
 #check STLTableau.Section3.TransitionForm.tnf_exists_of_compatible
@@ -55,13 +53,10 @@ through tableau completeness (Theorem 4.34). -/
 
 -- Single-predicate expansion levels and rank (Definitions 4.15, 4.17 and 4.18).
 #check STLTableau.Section3.ClosureCatalogue.BranchwisePExpansion
-#check STLTableau.Section3.ConcreteContextual.branchwiseExpansionLevel
 #check STLTableau.Section3.ConcreteMixed.literal_freshProvenance
 #check STLTableau.Section3.ConcreteMixed.literal_rank_decrease
 #check STLTableau.Section3.ConcreteMixed.literal_rank_eventually_zero
 #check STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero
-#check STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path
-#check STLTableau.Section3.ConcreteContextual.minimal_closure_numeric_of_guardTypes
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
@@ -70,8 +65,6 @@ run_elab do
     ``STLTableau.Section3.ConcreteMixed.literal_rank_decrease,
     ``STLTableau.Section3.ConcreteMixed.literal_rank_eventually_zero,
     ``STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero,
-    ``STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path,
-    ``STLTableau.Section3.ConcreteContextual.minimal_closure_numeric_of_guardTypes,
     ``STLTableau.Section3.TransitionForm.tnf_exists_of_compatible,
     ``STLTableau.Section3.SyntacticallySubsumed.type_subsumption,
     ``STLTableau.Section3.SyntacticallySubsumed.bodyFreeClocks_mono,
@@ -80,8 +73,6 @@ run_elab do
     ``STLTableau.Section3.finite_numeric_iff_positional,
     ``STLTableau.Section4.RawGenerated.recognizes_iff_formula,
     ``STLTableau.Section3.ConcreteContextual.closure_ready,
-    ``STLTableau.Section3.ConcreteContextual.minimal_closure_numeric,
-    ``STLTableau.Section3.ConcreteContextual.minimal_closure_holds_of_atomicProjection,
     ``STLTableau.Section3.NumericBranch.contextual_preserves,
     ``STLTableau.Section3.NumericBranch.contextual_sound,
     ``STLTableau.Section3.TransitionForm.numeric_of_invariant,

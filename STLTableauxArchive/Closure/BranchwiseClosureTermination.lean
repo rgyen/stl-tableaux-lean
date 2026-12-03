@@ -4,7 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import STLTableauxArchive.Closure.BranchwiseRounds
-import STLTableaux.Closure.Expansion.BranchwiseClosure
+import STLTableauxArchive.Closure.Expansion.BranchwiseClosure
 import STLTableauxArchive.Closure.ContextualPotential
 import STLTableauxArchive.Closure.BranchwiseRankOrbit
 import STLTableauxArchive.Closure.FaithfulLevelRankBounds

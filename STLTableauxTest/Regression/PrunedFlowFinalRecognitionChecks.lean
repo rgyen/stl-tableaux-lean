@@ -1,11 +1,10 @@
-import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
+import STLTableaux.Automata.Recognition.ExecutionObservedPiece
 
-open STLTableau.Section4 STLTableau.Section4.Finiteness
+open STLTableau.Section4
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``pruned_execution_observed_nonterminal,
-      ``Tableau.ExecutionObservedPiece.left_lt_horizon,
+  for name in #[``Tableau.ExecutionObservedPiece.left_lt_horizon,
       ``Tableau.ExecutionObservedPiece.left_le_right] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do

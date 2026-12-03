@@ -3,7 +3,7 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
-import STLTableaux.Closure.Correctness.FaithfulClosureSoundness
+import STLTableauxArchive.Closure.Correctness.FaithfulClosureSoundness
 import STLTableauxArchive.Closure.ContextualClosureFreeSupport
 import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
 import STLTableaux.Finiteness.Derivation.CompletedFreeClocks

@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
+import STLTableauxArchive.Automata.Recognition.NormalizedInputLabelSemantics
 import STLTableaux.Automata.Recognition.ExecutionSuffixPartition
 import STLTableauxArchive.Automata.Recognition.TableauClockValuations
 import STLTableaux.Semantics.Partitions.BoundaryMarkerAssignment

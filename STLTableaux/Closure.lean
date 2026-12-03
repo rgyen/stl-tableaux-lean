@@ -32,7 +32,6 @@ import STLTableaux.Closure.Expansion.BranchwiseRuleShape
 import STLTableaux.Closure.Expansion.BranchwiseUnion
 import STLTableaux.Closure.Expansion.ExpansionRankTermination
 import STLTableaux.Closure.Expansion.RuleSourceComplexity
-import STLTableaux.Closure.Expansion.FaithfulPExpansionProvenance
 import STLTableaux.Closure.Normalization.ConcreteNormalization
 import STLTableaux.Closure.Normalization.FaithfulAlphaInvariant
 import STLTableaux.Closure.Normalization.FaithfulAlphaNormalization

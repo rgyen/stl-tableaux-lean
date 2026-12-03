@@ -3,7 +3,7 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
-import STLTableaux.Finiteness.Derivation.DerivationRelation
+import STLTableauxArchive.Finiteness.Derivation.DerivationRelation
 import STLTableaux.Finiteness.Derivation.EmptyStateCompletion
 import STLTableaux.Finiteness.Derivation.NextInputNormalization
 

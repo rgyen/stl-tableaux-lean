@@ -1,5 +1,5 @@
 import STLTableauxArchive.Closure.AlphaBranchwiseExpansion
-import STLTableaux.Closure.Expansion.BranchwiseExpansion
+import STLTableauxArchive.Closure.Expansion.BranchwiseExpansion
 import STLTableaux.Finiteness.ClockAllocation.SupportedClockPermutations
 
 /-! Uniform clock permutations act on concrete contextual one-step expansions.

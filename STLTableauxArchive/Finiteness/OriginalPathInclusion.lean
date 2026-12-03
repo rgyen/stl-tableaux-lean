@@ -1,5 +1,5 @@
 import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
-import STLTableaux.Finiteness.Derivation.DerivationRelation
+import STLTableauxArchive.Finiteness.Derivation.DerivationRelation
 import STLTableauxArchive.Finiteness.JudgementPathLifting
 
 /-! Original path inclusion from a ready root. Readiness is propagated along

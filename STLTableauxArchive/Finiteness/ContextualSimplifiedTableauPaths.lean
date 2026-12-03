@@ -1,5 +1,5 @@
 import STLTableauxArchive.Finiteness.SimplifiedTableau
-import STLTableaux.Finiteness.ClockAllocation.AllocatedSelectedPath
+import STLTableauxArchive.Finiteness.ClockAllocation.AllocatedSelectedPath
 import STLTableaux.Closure.Normalization.FaithfulAlphaInvariant
 import STLTableaux.Closure.Normalization.FaithfulAlphaStability
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths

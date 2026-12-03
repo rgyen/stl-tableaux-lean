@@ -5,8 +5,8 @@ import STLTableauxArchive.Automata.Translation.LocalClosureGraph
 import STLTableaux.Automata.Recognition.ForwardWellBehaved
 import STLTableaux.Tableau.Construction.Tableau
 import STLTableaux.Semantics.Partitions.BoundaryPartition
-import STLTableaux.Automata.Translation.RootAutomata
-import STLTableaux.Finiteness.Derivation.DerivationRelation
+import STLTableauxArchive.Automata.Translation.RootAutomata
+import STLTableauxArchive.Finiteness.Derivation.DerivationRelation
 import STLTableaux.Automata.Translation.TypedTableauAutomata
 
 /-! A horizon-guard example where changing an earlier reset time allows

@@ -388,7 +388,7 @@ run_elab do
 set_option maxHeartbeats 0 in
 run_elab do
   let env := (← Lean.getEnv).checked.get
-  let old : Lean.Name := ``STLTableau.Section4.Finiteness.Derives
+  let old : Lean.Name := `STLTableau.Section4.Finiteness.Derives
   for root in #[``canonical_translation_correctness, ``canonical_model_checking,
       ``canonical_robust_model_checking] do
     let mut seen : Lean.NameSet := {}

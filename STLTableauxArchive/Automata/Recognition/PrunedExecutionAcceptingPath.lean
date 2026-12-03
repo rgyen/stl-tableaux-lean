@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.NormalizedInputReachability
+import STLTableauxArchive.Automata.Translation.NormalizedInputReachability
 import STLTableaux.Automata.Execution.TerminalPruning
 import STLTableaux.Automata.Recognition.ExecutionPathTiming
 

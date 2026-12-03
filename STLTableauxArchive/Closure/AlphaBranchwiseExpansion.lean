@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Expansion.BranchwiseExpansion
+import STLTableauxArchive.Closure.Expansion.BranchwiseExpansion
 import STLTableauxArchive.Closure.GeneralClosureCompleteness
 
 namespace STLTableau.Section3

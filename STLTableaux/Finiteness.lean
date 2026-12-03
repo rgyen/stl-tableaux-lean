@@ -21,7 +21,6 @@ import STLTableaux.Finiteness.Bounds.SelectedSuccessorSlotCount
 import STLTableaux.Finiteness.Bounds.TemporalLocalClockBudget
 import STLTableaux.Finiteness.Bounds.TruthIntervalCount
 import STLTableaux.Finiteness.Bounds.TruthPartitionIntervals
-import STLTableaux.Finiteness.ClockAllocation.AllocatedRootPath
 import STLTableaux.Finiteness.ClockAllocation.AllocatedSelectedPath
 import STLTableaux.Finiteness.ClockAllocation.CompatibleClockNames
 import STLTableaux.Finiteness.ClockAllocation.InitialSlotFrame
@@ -53,19 +52,13 @@ import STLTableaux.Finiteness.ClockAllocation.SelectedUpperLeftOrigin
 import STLTableaux.Finiteness.ClockAllocation.SelectedUsedNames
 import STLTableaux.Finiteness.ClockAllocation.SlotFrame
 import STLTableaux.Finiteness.ClockAllocation.SupportedClockPermutations
-import STLTableaux.Finiteness.ClockAllocation.TypedRootPath
-import STLTableaux.Finiteness.ClockAllocation.TypedSelectedPath
-import STLTableaux.Finiteness.Correctness.FiniteRootTableau
-import STLTableaux.Finiteness.Correctness.FiniteRootTableauEdges
+import STLTableaux.Finiteness.Correctness.JudgementRestrictionFiniteness
 import STLTableaux.Finiteness.Correctness.JudgementTableau
 import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
 import STLTableaux.Finiteness.Correctness.JudgementTraceFreeSupport
 import STLTableaux.Finiteness.Correctness.LiteralMinimization
-import STLTableaux.Finiteness.Correctness.LiteralRootTableau
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths
-import STLTableaux.Finiteness.Correctness.RootIntervalNecessity
 import STLTableaux.Finiteness.Correctness.SelectedAcceptingPath
-import STLTableaux.Finiteness.Correctness.SparseDerivesTableau
 import STLTableaux.Finiteness.Correctness.Step1AcceptingEquivalence
 import STLTableaux.Finiteness.Derivation.BoundaryExtension
 import STLTableaux.Finiteness.Derivation.BoundaryGuardScope
@@ -98,7 +91,7 @@ import STLTableaux.Finiteness.Derivation.DerivationNormalization
 import STLTableaux.Finiteness.Derivation.DerivationNormalizationSoundness
 import STLTableaux.Finiteness.Derivation.DerivationNumeric
 import STLTableaux.Finiteness.Derivation.DerivationReady
-import STLTableaux.Finiteness.Derivation.DerivationRelation
+import STLTableaux.Finiteness.Derivation.AtomicProjectionSemantics
 import STLTableaux.Finiteness.Derivation.DerivationRenaming
 import STLTableaux.Finiteness.Derivation.EmptyStateCompletion
 import STLTableaux.Finiteness.Derivation.InheritedResetExposure

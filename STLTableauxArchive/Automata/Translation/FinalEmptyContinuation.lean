@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.NormalizedInputTranslation
+import STLTableauxArchive.Automata.Translation.NormalizedInputTranslation
 import STLTableauxArchive.Automata.Recognition.TypedTerminalPartition
 
 namespace STLTableau.Section4.Finiteness

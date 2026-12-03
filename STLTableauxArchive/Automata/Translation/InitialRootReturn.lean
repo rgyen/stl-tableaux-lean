@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Correctness.FiniteRootTableau
+import STLTableauxArchive.Finiteness.Correctness.FiniteRootTableau
 import STLTableaux.Automata.Recognition.TableauDiscreteCorrespondence
 import STLTableaux.Automata.Recognition.TableauExecutionTime
 import STLTableaux.Automata.Execution.TerminalPruning

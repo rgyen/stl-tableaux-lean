@@ -2,16 +2,16 @@ import STLTableauxArchive.Automata.Translation.EndPositionCorrectness
 import STLTableaux.Automata.Recognition.ForwardWellBehaved
 import STLTableaux.Finiteness.Inventory.RootFormulaInventory
 import Mathlib.Topology.Order.OrderClosed
-import STLTableaux.Automata.Translation.NormalizedInputTranslation
+import STLTableauxArchive.Automata.Translation.NormalizedInputTranslation
 import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
 import STLTableaux.Finiteness.Inventory.RootSlotPalette
-import STLTableaux.Automata.Translation.InitialTerminalSupport
+import STLTableauxArchive.Automata.Translation.InitialTerminalSupport
 import STLTableaux.Finiteness.ClockAllocation.SelectedNextAnnotations
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchNormalization
 import STLTableauxArchive.Automata.Translation.LocalClosureGraph
 import STLTableauxArchive.Automata.Translation.FinalClosureSupport
 import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
-import STLTableaux.Finiteness.Derivation.DerivationRelation
+import STLTableauxArchive.Finiteness.Derivation.DerivationRelation
 import STLTableauxArchive.Automata.Recognition.EarlyGoalPrefix
 import STLTableauxArchive.Automata.Execution.AppendObservedFlow
 

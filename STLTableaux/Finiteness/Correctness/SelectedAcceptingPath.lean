@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Derivation.DerivationRelation
+import STLTableaux.Finiteness.Derivation.AtomicProjectionSemantics
 import STLTableaux.Finiteness.Derivation.EmptyStateCompletion
 import STLTableaux.Finiteness.Derivation.NextInputNormalization
 import STLTableaux.Finiteness.Inventory.Subgraph

@@ -31,9 +31,6 @@ run_elab do
     -- Theorems 4.14 and 4.22
     ``STLTableau.Section3.ConcreteMixed.minimal_closure_holds_of_atomicProjection,
     ``STLTableau.Section3.RawClosure.satisfied_closure_exists_via_rank_zero,
-    ``STLTableau.Section3.ConcreteContextual.minimal_closure_holds_of_atomicProjection,
-    ``STLTableau.Section3.ConcreteContextual.minimal_closure_numeric,
-    ``STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path,
     -- Theorems 4.32 and 4.34
     ``STLTableau.Section4.RawGenerated.recognizes_iff_formula,
 

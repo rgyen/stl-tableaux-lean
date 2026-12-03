@@ -1,4 +1,4 @@
-import STLTableauxTest.Regression.UntilInitialPathAdmissionChecks
+import STLTableauxArchive.Checks.UntilInitialPathAdmissionChecks
 import STLTableauxArchive.Automata.Translation.InitialRootReturn
 
 namespace STLTableau.Section4.Finiteness.UntilAdmissionAudit.PrunedExecution

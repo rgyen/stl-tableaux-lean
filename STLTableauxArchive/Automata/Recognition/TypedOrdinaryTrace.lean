@@ -1,7 +1,7 @@
 import STLTableauxArchive.Automata.Recognition.TypedGuardTiming
 import STLTableauxArchive.Automata.Recognition.TypedVisitAtoms
 import STLTableaux.Automata.Recognition.VisitCutSuffix
-import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
+import STLTableauxArchive.Automata.Recognition.NormalizedInputLabelSemantics
 
 namespace STLTableau.Section4.Tableau
 open Section3

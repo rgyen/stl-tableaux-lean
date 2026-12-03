@@ -1,4 +1,5 @@
-import STLTableaux.Automata.Translation.InitialClockSupport
+import STLTableauxArchive.Automata.Translation.RootAutomata
+import STLTableauxArchive.Automata.Translation.InitialClockSupport
 import STLTableaux.Finiteness.Correctness.JudgementTraceFreeSupport
 import STLTableauxArchive.Closure.ContextualClosureFreeSupport
 import STLTableaux.Automata.Recognition.TraceClockSchedule

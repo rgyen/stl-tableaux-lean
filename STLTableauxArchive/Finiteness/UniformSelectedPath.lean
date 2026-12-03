@@ -1,6 +1,6 @@
 import STLTableauxArchive.Finiteness.SelectedOriginPath
 import STLTableaux.Finiteness.Derivation.Selection.SelectedClockSupport
-import STLTableaux.Finiteness.Derivation.ResolveSubformula
+import STLTableauxArchive.Finiteness.Derivation.ResolveSubformula
 import STLTableaux.Finiteness.Bounds.SelectedRootBudget
 import STLTableaux.Finiteness.ClockAllocation.SelectedNextClockSupport
 

@@ -1,6 +1,6 @@
 import STLTableaux.ModelChecking.Preprocessing.NormalizedInput
-import STLTableaux.Finiteness.ClockAllocation.TypedRootPath
-import STLTableaux.Finiteness.Correctness.FiniteRootTableauEdges
+import STLTableauxArchive.Finiteness.ClockAllocation.TypedRootPath
+import STLTableauxArchive.Finiteness.Correctness.FiniteRootTableauEdges
 
 /-! Recognition of arbitrary raw STL formulas via semantic preprocessing.
 Stability is required for the normalized formula, not inferred from stability

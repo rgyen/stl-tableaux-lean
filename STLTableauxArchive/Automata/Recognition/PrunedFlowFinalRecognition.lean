@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Recognition.PrunedSingletonRecognition
-import STLTableaux.Automata.Recognition.PrunedExecutionEndpoint
+import STLTableauxArchive.Automata.Recognition.PrunedExecutionEndpoint
 
 /-! Acceptance in the last observed interval itself, including atomic final
 states. No terminal frame or final jump is added. Actual observations supply

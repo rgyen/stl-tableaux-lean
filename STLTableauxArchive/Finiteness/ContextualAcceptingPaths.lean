@@ -3,7 +3,7 @@ import STLTableauxArchive.Finiteness.SatisfiedDerivesRun
 import STLTableauxArchive.Finiteness.RevisedRunFinitePath
 import STLTableauxArchive.Finiteness.AllocatedRootPaths
 import STLTableauxArchive.Tableau.ContextualGeneratorPath
-import STLTableaux.Finiteness.ClockAllocation.TypedRootPath
+import STLTableauxArchive.Finiteness.ClockAllocation.TypedRootPath
 import STLTableauxArchive.Finiteness.UniformRootPath
 
 /-! Path and palette results starting from the contextual closure tableau. -/

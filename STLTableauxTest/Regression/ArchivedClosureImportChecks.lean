@@ -42,6 +42,16 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path,
+      `STLTableau.Section3.ConcreteContextual.minimal_closure_numeric,
+      `STLTableau.Section4.Finiteness.Derives,
+      `STLTableau.Section4.Finiteness.sparseDerivesTableau,
+      `STLTableau.Section4.Finiteness.finiteRootTableau,
+      `STLTableau.Section4.Finiteness.finiteRootTableau_recognizes_iff,
+      `STLTableau.Section4.Finiteness.finiteLiteralRootTableau,
+      `STLTableau.Section4.Finiteness.inputTableau,
+      `STLTableau.Section4.Finiteness.rootAutomaton,
+      `STLTableau.Section4.Finiteness.inputAutomaton,
       `STLTableau.StateForm.satisfies_of_extension,
       `STLTableau.StateForm.satisfies_union_of,
       `STLTableau.transitionForm_subsumption_sound,
