@@ -16,6 +16,16 @@ theorem TransitionForm.UnderlyingStable.union {F G : TransitionForm Clock Var}
   rw [TransitionForm.underlyingFormulas_union] at hφ
   exact hφ.elim (hF φ) (hG φ)
 
+theorem TransitionForm.AlphaEquivalent.underlyingFormulas
+    {F G : TransitionForm Clock Var} (h : AlphaEquivalent F G) :
+    F.underlyingFormulas = G.underlyingFormulas := by
+  induction h with
+  | refl => rfl
+  | outer F e hf => exact F.underlyingFormulas_alphaOuter e
+  | next F e hf => exact F.underlyingFormulas_alphaNext e
+  | symm h ih => exact ih.symm
+  | trans h g ih ig => exact ih.trans ig
+
 theorem TransitionForm.AlphaEquivalent.underlyingStable
     {F G : TransitionForm Clock Var} (h : AlphaEquivalent F G)
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) :

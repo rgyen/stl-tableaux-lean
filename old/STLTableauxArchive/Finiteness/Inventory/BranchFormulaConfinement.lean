@@ -1,5 +1,5 @@
 import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
-import STLTableaux.Closure.Normalization.FaithfulAlphaStability
+import STLTableauxArchive.Closure.AlphaStabilityTransport
 
 /-! Actual branch formulas are syntactic subformulas of the source formula,
 including predicates below next/reset and scoped alpha representatives. -/

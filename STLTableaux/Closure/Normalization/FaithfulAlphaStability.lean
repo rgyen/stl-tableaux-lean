@@ -35,14 +35,4 @@ variable {Clock Var : Type*}
   cases hN : F.nextPart <;>
     simp [underlyingFormulas, alphaNext, hN]
 
-theorem TransitionForm.AlphaEquivalent.underlyingFormulas
-    {F G : TransitionForm Clock Var} (h : AlphaEquivalent F G) :
-    F.underlyingFormulas = G.underlyingFormulas := by
-  induction h with
-  | refl => rfl
-  | outer F e hf => exact F.underlyingFormulas_alphaOuter e
-  | next F e hf => exact F.underlyingFormulas_alphaNext e
-  | symm h ih => exact ih.symm
-  | trans h g ih ig => exact ih.trans ig
-
 end STLTableau.Section3

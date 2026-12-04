@@ -9,7 +9,6 @@ import STLTableaux
 finite clock allocation, while historical closure proofs require an archive import. -/
 #check STLTableau.Section3.Predicate.complexity_rename
 #check STLTableau.Section3.TransitionForm.AlphaEquivalent.current_property
-#check STLTableau.Section3.TransitionForm.AlphaEquivalent.underlyingFormulas
 #check STLTableau.TransitionForm.exists_fresh_alpha
 #check STLTableau.TransitionForm.exists_alpha_compatible_representatives
 #check STLTableau.Section3.TransitionForm.unionCompatible_of_boundFresh
@@ -38,6 +37,7 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.Section3.TransitionForm.AlphaEquivalent.underlyingFormulas,
       `STLTableau.Section3.ConcreteContextual.branch_rebase,
       `STLTableau.Section4.Finiteness.branch_underlying_subformula,
       `STLTableau.Section4.Finiteness.branch_current_formula_subformula,
