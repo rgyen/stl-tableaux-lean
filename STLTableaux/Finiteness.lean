@@ -160,7 +160,6 @@ import STLTableaux.Finiteness.Derivation.Selection.SelectedUpperConsumption
 import STLTableaux.Finiteness.Derivation.Selection.SelectedUpperTruth
 import STLTableaux.Finiteness.Derivation.StateInputLocals
 import STLTableaux.Finiteness.Derivation.StateInputOwnership
-import STLTableaux.Finiteness.Inventory.BranchFormulaConfinement
 import STLTableaux.Finiteness.Inventory.ClockSupport
 import STLTableaux.Finiteness.Inventory.ClosureFormulaConfinement
 import STLTableaux.Finiteness.Inventory.FiniteInventory

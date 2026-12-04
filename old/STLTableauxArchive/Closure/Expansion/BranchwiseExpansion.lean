@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.ContextualBranchRebase
 import STLTableaux.Closure.Expansion.BranchwiseExpansion
 
 namespace STLTableau.Section3

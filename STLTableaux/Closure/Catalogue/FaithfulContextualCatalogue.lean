@@ -37,14 +37,6 @@ noncomputable def catalogue [DecidableEq Clock] : ClosureCatalogue Clock Var whe
       (by simpa only [ClockResetSet.apply_empty] using hi) hsR
     simpa only [ClockResetSet.apply_empty] using hp
 
-theorem branch_rebase [DecidableEq Clock]
-    {p : Predicate Clock Var} {Λ : ClockResetSet Clock} {B Ψ : TransitionForm Clock Var}
-    (hb : catalogue.Branch p Λ B) (hs : SyntacticallySubsumed B Ψ) :
-    ∃ C, catalogue.Branch p Ψ.current.resets C ∧ SyntacticallySubsumed C Ψ := by
-  obtain ⟨R, A, hR, ha, rfl⟩ := hb
-  exact ⟨A.underReset Ψ.current.resets, ⟨R, A, hR, ha, rfl⟩,
-    FaithfulClosure.underReset_target_subsumed A Ψ Λ hs⟩
-
 theorem branch_change_reset [DecidableEq Clock]
     {p : Predicate Clock Var} {Λ : ClockResetSet Clock} {B : TransitionForm Clock Var}
     (hb : catalogue.Branch p Λ B) (Μ : ClockResetSet Clock) :

@@ -6,7 +6,7 @@ import STLTableauxArchive.Closure.FiniteClockFormInventory
 import STLTableaux.Finiteness.ClockAllocation.SupportedClockPermutations
 import STLTableaux.Finiteness.Derivation.NormalizationSupport
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchNormalization
-import STLTableaux.Finiteness.Inventory.BranchFormulaConfinement
+import STLTableauxArchive.Finiteness.Inventory.BranchFormulaConfinement
 import STLTableauxArchive.Finiteness.ContextualRootClockConstants
 import STLTableaux.Finiteness.Inventory.RootFormulaInventory
 

@@ -1,3 +1,4 @@
+import STLTableauxArchive.Finiteness.Inventory.ContextualClosureFormulaConfinement
 import STLTableaux.Finiteness.Derivation.ResolveSubformula
 import STLTableauxArchive.Finiteness.Derivation.DerivationRelation
 

@@ -3,7 +3,7 @@ Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
+import STLTableauxArchive.Closure.ContextualBranchRebase
 import STLTableauxArchive.Closure.Expansion.BranchwiseClosure
 import STLTableaux.Closure.Expansion.BranchwiseUnion
 

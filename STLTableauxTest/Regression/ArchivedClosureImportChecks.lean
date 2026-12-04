@@ -38,6 +38,11 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.Section3.ConcreteContextual.branch_rebase,
+      `STLTableau.Section4.Finiteness.branch_underlying_subformula,
+      `STLTableau.Section4.Finiteness.branch_current_formula_subformula,
+      `STLTableau.Section4.Finiteness.branch_next_formula_subformula,
+      `STLTableau.Section4.Finiteness.closure_formulas_below,
       `STLTableau.ExpansionRules.ExpansionPath.preserve,
       `STLTableau.ExpansionRules.PExpansion.preservesAllCurrentPredicates,
       `STLTableau.ExpansionRules.PExpansion.rankDecrease,
