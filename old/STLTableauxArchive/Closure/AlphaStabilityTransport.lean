@@ -16,6 +16,20 @@ theorem TransitionForm.UnderlyingStable.union {F G : TransitionForm Clock Var}
   rw [TransitionForm.underlyingFormulas_union] at hφ
   exact hφ.elim (hF φ) (hG φ)
 
+@[simp] theorem StateForm.underlyingFormulas_alphaReset (S : StateForm Clock Var)
+    (e : Equiv.Perm Clock) : (S.alphaReset e).underlyingFormulas = S.underlyingFormulas := by
+  exact S.underlyingFormulas_rename e
+
+@[simp] theorem TransitionForm.underlyingFormulas_alphaOuter (F : TransitionForm Clock Var)
+    (e : Equiv.Perm Clock) : (F.alphaOuter e).underlyingFormulas = F.underlyingFormulas := by
+  cases hN : F.nextPart <;>
+    simp [underlyingFormulas, alphaOuter, hN]
+
+@[simp] theorem TransitionForm.underlyingFormulas_alphaNext (F : TransitionForm Clock Var)
+    (e : Equiv.Perm Clock) : (F.alphaNext e).underlyingFormulas = F.underlyingFormulas := by
+  cases hN : F.nextPart <;>
+    simp [underlyingFormulas, alphaNext, hN]
+
 theorem TransitionForm.AlphaEquivalent.underlyingFormulas
     {F G : TransitionForm Clock Var} (h : AlphaEquivalent F G) :
     F.underlyingFormulas = G.underlyingFormulas := by

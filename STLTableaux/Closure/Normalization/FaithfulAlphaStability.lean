@@ -1,8 +1,7 @@
 import STLTableaux.Closure.Normalization.FaithfulAlphaNormalization
 import STLTableaux.Closure.Normalization.NormalizedStability
 
-/-! Capture-avoiding clock permutations leave every underlying STL formula
-unchanged, including formulas in the successor part. -/
+/-! Renaming clocks preserves the underlying STL formulas of a state form. -/
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
 
@@ -20,19 +19,5 @@ variable {Clock Var : Type*}
         exact ⟨q, hl, Predicate.formula_rename e q⟩
   · rintro ⟨p, hp, rfl⟩
     exact ⟨p.rename e, ⟨.predicate p, hp, rfl⟩, (Predicate.formula_rename e p).symm⟩
-
-@[simp] theorem StateForm.underlyingFormulas_alphaReset (S : StateForm Clock Var)
-    (e : Equiv.Perm Clock) : (S.alphaReset e).underlyingFormulas = S.underlyingFormulas := by
-  exact S.underlyingFormulas_rename e
-
-@[simp] theorem TransitionForm.underlyingFormulas_alphaOuter (F : TransitionForm Clock Var)
-    (e : Equiv.Perm Clock) : (F.alphaOuter e).underlyingFormulas = F.underlyingFormulas := by
-  cases hN : F.nextPart <;>
-    simp [underlyingFormulas, alphaOuter, hN]
-
-@[simp] theorem TransitionForm.underlyingFormulas_alphaNext (F : TransitionForm Clock Var)
-    (e : Equiv.Perm Clock) : (F.alphaNext e).underlyingFormulas = F.underlyingFormulas := by
-  cases hN : F.nextPart <;>
-    simp [underlyingFormulas, alphaNext, hN]
 
 end STLTableau.Section3
