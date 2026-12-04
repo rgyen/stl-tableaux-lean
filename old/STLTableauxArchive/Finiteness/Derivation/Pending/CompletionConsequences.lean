@@ -8,6 +8,7 @@ import STLTableaux.Finiteness.Derivation.Pending.PendingCompletionBase
 import STLTableaux.Finiteness.Derivation.Pending.PendingComplexityBarrier
 import STLTableaux.Finiteness.Derivation.Pending.PendingFixedGuardSupport
 import STLTableaux.Finiteness.Derivation.Pending.PendingMaximalSelection
+import STLTableauxArchive.Finiteness.Derivation.Pending.CompletionBounds
 
 /-! Derived guards, weights and ownership certificates for pending completion steps. -/
 

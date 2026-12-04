@@ -5,6 +5,7 @@ Authors: Geunyeol Yu
 -/
 import STLTableaux.Semantics.Partitions.MarkedBoundaryPartition
 import STLTableaux.Semantics.Partitions.PointOpenPartition
+import STLTableauxArchive.Semantics.Partitions.StrictBoundaryDisjointness
 
 /-! Auxiliary constructions with marked boundaries and point-open refinements. -/
 

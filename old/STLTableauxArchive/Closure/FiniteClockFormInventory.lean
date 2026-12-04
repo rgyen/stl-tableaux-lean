@@ -2,6 +2,7 @@ import STLTableaux.Closure.Normalization.FaithfulUnion
 import STLTableaux.Finiteness.Inventory.FiniteInventory
 import STLTableaux.Finiteness.Inventory.RootClockConstants
 import STLTableaux.Closure.Normalization.NormalizedStability
+import STLTableauxArchive.Finiteness.Inventory.NormalizedFormConstants
 
 /-! A finite cover of transition forms over fixed clock, formula, and
 guard/reset constant inventories. -/

@@ -1,4 +1,5 @@
 import STLTableaux.Finiteness.ClockAllocation.SelectedNextClockSupport
+import STLTableauxArchive.Finiteness.Derivation.Selection.SelectedFreshClockSupport
 
 namespace STLTableau.Section4.Finiteness
 open Section3

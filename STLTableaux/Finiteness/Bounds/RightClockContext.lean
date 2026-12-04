@@ -2,56 +2,11 @@ import STLTableaux.Finiteness.Derivation.Derivation
 import STLTableaux.Finiteness.Bounds.RightClockAge
 import STLTableaux.Semantics.Invariants.NumericInvariant
 
-/-! Local preservation of an unrelated pending requirement's right clock and
-the numeric age window for `↑↓` predicates. These facts do not assign
-predicates to source truth intervals or prove a global ownership invariant. -/
+/-! Right-clock preservation by bounded branches and the numeric endpoint window. -/
 namespace STLTableau.Section4.Finiteness.RightClockContext
 open Section3
 open scoped STL
 variable {Clock Var : Type*}
-
-/-- A right clock used by the pending context and absent from the expanded
-source cannot be reset anywhere in that actual fresh raw branch. -/
-theorem freshFor_excludes_context_reset (p : Predicate Clock Var) (B Γ : MixedJ Clock Var)
-    (h : FreshFor p B Γ) (d : Clock) (hdΓ : d ∈ syntaxClocks Γ)
-    (hdp : d ∉ syntaxClocks (.predicate p)) : d ∉ resetNames B := by
-  intro hdB
-  exact Set.disjoint_left.1 h ⟨hdB,hdp⟩ (Or.inl hdΓ)
-
-theorem value_none_of_not_reset (R : ClockResetSet Clock) (d : Clock)
-    (h : d ∉ R.clocks) : R.value d = none := by
-  cases hr : R.value d with
-  | none => rfl
-  | some a => exact False.elim (h ⟨a,hr⟩)
-
-theorem not_reset_of_value_none (R : ClockResetSet Clock) (d : Clock)
-    (h : R.value d = none) : d ∉ R.clocks := by
-  rintro ⟨a,ha⟩
-  rw [h] at ha
-  cases ha
-
-/-- Absence of a right clock from `resetNames J` is equivalent to
-`NoRightReset`, including under nested next and reset scopes. -/
-theorem noRightReset_iff_not_resetNames (J : MixedJ Clock Var) (d : Clock) :
-    RightClockAge.NoRightReset d J ↔ d ∉ resetNames J := by
-  induction J with
-  | terminal => simp [resetNames,RightClockAge.NoRightReset]
-  | clock => simp [resetNames,RightClockAge.NoRightReset]
-  | marker => simp [resetNames,RightClockAge.NoRightReset]
-  | predicate => simp [resetNames,RightClockAge.NoRightReset]
-  | next J ih => exact ih
-  | conj J K ih ig =>
-    simpa only [resetNames,RightClockAge.NoRightReset,Set.mem_union,not_or] using and_congr ih ig
-  | reset R J ih =>
-    change (R.value d = none ∧ RightClockAge.NoRightReset d J) ↔
-      ¬ (d ∈ R.clocks ∨ d ∈ resetNames J)
-    rw [not_or,← ih]
-    exact and_congr ⟨not_reset_of_value_none R d,value_none_of_not_reset R d⟩ Iff.rfl
-
-theorem freshFor_context_noRightReset (p : Predicate Clock Var) (B Γ : MixedJ Clock Var)
-    (h : FreshFor p B Γ) (d : Clock) (hdΓ : d ∈ syntaxClocks Γ)
-    (hdp : d ∉ syntaxClocks (.predicate p)) : RightClockAge.NoRightReset d B :=
-  (noRightReset_iff_not_resetNames B d).2 (freshFor_excludes_context_reset p B Γ h d hdΓ hdp)
 
 /-- A `↑↓` source's own right clock is not reset by any of its actual
 finite or unbounded propagation branches. This complements context freshness:

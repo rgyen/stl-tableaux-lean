@@ -7,6 +7,7 @@ import STLTableauxArchive.Closure.ResidualSubsumptionSemantics
 import STLTableauxArchive.Closure.Residual.BranchTransitionForm
 import STLTableauxArchive.Closure.Residual.Closure
 import STLTableauxArchive.Closure.Residual.FreshNormalization
+import STLTableauxArchive.Rules.Invariants.SetInvariantProjection
 
 /-! Satisfaction and normalization lemmas for residual branch transition forms. -/
 

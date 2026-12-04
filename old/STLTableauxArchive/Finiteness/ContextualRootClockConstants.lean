@@ -6,6 +6,7 @@ Authors: Geunyeol Yu
 import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableaux.Finiteness.Inventory.RootClockConstants
 import STLTableauxArchive.Finiteness.Inventory.ClockInventoryConsequences
+import STLTableauxArchive.Finiteness.Inventory.NormalizedFormConstants
 
 namespace STLTableau.Section4.Finiteness
 open Section3

@@ -8,6 +8,7 @@ import STLTableaux.Finiteness.Derivation.DerivationNumeric
 import STLTableaux.Finiteness.Derivation.InheritedResetExposure
 import STLTableaux.Finiteness.Derivation.ResolveFreeSupport
 import STLTableaux.Finiteness.Derivation.RetainedSourceNormalization
+import STLTableauxArchive.Finiteness.Derivation.ResolutionNumericSupport
 
 /-! Derived resolution steps, their normalized presentations and their semantic consequences. -/
 

@@ -5,6 +5,7 @@ Authors: Geunyeol Yu
 -/
 import STLTableaux.Finiteness.Bounds.RightClockContext
 import STLTableaux.Finiteness.Bounds.TruthIntervalCount
+import STLTableauxArchive.Finiteness.Bounds.TraceEndpointSupport
 
 /-! Endpoint tracking along historical traces and a conservative truth-interval count. -/
 

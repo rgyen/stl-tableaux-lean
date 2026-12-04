@@ -7,6 +7,7 @@ import STLTableauxArchive.Closure.ResidualSubsumptionSemantics
 import STLTableauxArchive.Closure.ResidualBranchEvaluation
 import STLTableauxArchive.Closure.ResidualRuleInvariant
 import STLTableauxArchive.Rules.Invariants.ReplacementConsequences
+import STLTableauxArchive.Rules.Invariants.SetInvariantProjection
 
 /-! Structural representatives of residual catalogue branches and their invariant laws. -/
 namespace STLTableau

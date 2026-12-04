@@ -11,9 +11,7 @@ open STLTableau.Section4.Finiteness
 #print axioms RawBranch.sound
 #print axioms ACIdem.holds_iff
 #print axioms Resolve.recover
-#check Resolve.nonPredicate_recover
 #check withBoundaryGuard
-#print axioms Resolve.nonPredicate_recover
 #print axioms withBoundaryGuard_holds
 
 #check Resolve.expandSolo

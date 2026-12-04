@@ -6,6 +6,7 @@ Authors: Geunyeol Yu
 import STLTableaux.Finiteness.Derivation.BoundaryInvariant
 import STLTableaux.Finiteness.Derivation.BoundaryReplacementSupport
 import STLTableaux.Finiteness.Derivation.BoundaryRuleConditions
+import STLTableauxArchive.Finiteness.Derivation.BoundaryBranchConditions
 
 /-! Specializations of boundary replacement to individual check and defer branches. -/
 

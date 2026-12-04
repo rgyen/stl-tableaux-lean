@@ -370,41 +370,6 @@ theorem nonPredicate {J : MixedJ Clock Var} {F : Section3.TransitionForm Clock V
     · simpa only [Section3.TransitionForm.nonPredicateHolds,Section3.StateForm.nonPredicateHolds,hn,and_true] using ih _ _
     · rfl
 
-private theorem reset_ext {R S : ClockResetSet Clock} (h : R.value = S.value) : R = S := by
-  cases R
-  cases S
-  cases h
-  rfl
-
-/-- Splitting the actual paired check reset into two singleton scopes leaves
-its normalized transition form identical when the two clock names differ. -/
-theorem underReset_pair [DecidableEq Clock] (F : Section3.TransitionForm Clock Var)
-    (c d : Clock) (a : NNReal) (hcd : c ≠ d) :
-    (F.underReset (ClockResetSet.singleton d 0)).underReset (ClockResetSet.singleton c a) =
-      F.underReset ((ClockResetSet.singleton c a).union (ClockResetSet.singleton d 0)) := by
-  apply congrArg₂ Section3.TransitionForm.mk
-  · apply Section3.StateForm.ext_components
-    · rfl
-    · apply reset_ext
-      funext x
-      change ((F.current.resets.union (ClockResetSet.singleton d 0)).union
-        (ClockResetSet.singleton c a)).value x =
-        (F.current.resets.union ((ClockResetSet.singleton c a).union
-          (ClockResetSet.singleton d 0))).value x
-      cases hx : F.current.resets.value x with
-      | some v => simp only [ClockResetSet.union,hx]
-      | none =>
-        simp only [ClockResetSet.union,hx]
-        by_cases hxc : x = c
-        · subst x
-          simp only [ClockResetSet.singleton,if_true,if_neg hcd]
-        · by_cases hxd : x = d
-          · subst x
-            simp only [ClockResetSet.singleton,if_true,if_neg hcd.symm]
-          · simp only [ClockResetSet.singleton,if_neg hxc,if_neg hxd]
-    · rfl
-  · rfl
-
 end SafeNormalization
 
 /-- A lawful resolution witness can still be unsafe to normalize: the raw

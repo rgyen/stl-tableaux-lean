@@ -88,17 +88,6 @@ def EvaluatedInvariant {Clock Var : Type*} (σ : FiniteSignal Var)
     EvaluatedInvariant σ P α k (Λ ·ⱼ Ψ) ↔
       EvaluatedInvariant σ P (Λ.apply α) k Ψ := Iff.rfl
 
-/-- Recursive checking of every set member implies the invariant
-for direct predicate members at a valid declaring interval. -/
-theorem setInvariant_of_evaluated {Clock Var : Type*}
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Position P) (hk : k.1 < P.size)
-    (L : Set (Judgement Clock Var))
-    (h : ∀ Ψ ∈ L, EvaluatedInvariant σ P α k Ψ) :
-    SetInvariant (P.interval ⟨k.1, hk⟩) α L := by
-  intro p hp
-  simpa only [EvaluatedInvariant, dif_pos hk] using h (.predicate p) hp
-
 /-- Flatten only the outer conjunctions of a branch. Next/reset bodies
 remain intact so their time and clock evaluation contexts are preserved.
 The result is a set of judgement conjuncts. -/

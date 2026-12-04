@@ -6,6 +6,7 @@ Authors: Geunyeol Yu
 import STLTableaux.Finiteness.Inventory.ClockSupport
 import STLTableaux.Finiteness.Inventory.RootClockConstants
 import STLTableaux.Finiteness.Inventory.RootTemporalSignatures
+import STLTableauxArchive.Finiteness.Inventory.NormalizedFormConstants
 
 /-! Monotonicity and support estimates for the earlier clock inventories. -/
 

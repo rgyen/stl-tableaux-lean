@@ -1,5 +1,6 @@
 import STLTableaux.Finiteness.Derivation.Branches.BranchPlainOpening
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchNextOrigin
+import STLTableauxArchive.Finiteness.Derivation.Branches.RawBranchTripleSupport
 
 /-! Actual local temporal-family/left-right role preservation. These triples
  are branch-local and may reuse unused names; no global allocation is asserted. -/

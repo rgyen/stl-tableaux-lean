@@ -77,27 +77,6 @@ theorem boundary_merge_under_reset (σ : FiniteSignal Var)
     Judgement.holds σ P α k (.reset R (.predicate (.upper c m kind I φ))) :=
   boundary_merge_at σ P (R.apply α) k c d m ℓ kind I φ hd hm hc
 
-/-- On the fixed signal where the current unclocked predicate is true, optional
-extension preserves satisfaction in both directions. No path equivalence on
-all signals is asserted. -/
-theorem boundary_extension_iff_of_plain (σ : FiniteSignal Var)
-    (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : STLTableau.Judgement.Position P) (R : ClockResetSet Clock)
-    (c d : Clock) (m ℓ : Marker) (kind : TemporalKind) (I : TimeInterval)
-    (φ : Formula Var) (hd : (R.apply α d : ℝ) = 0)
-    (hm : ∀ hk : k.1 < P.size, ℓ = (P.interval ⟨k.1,hk⟩).leftBoundary)
-    (hc : (0 : ℝ) <[Marker.imp ℓ m] (R.apply α c : ℝ))
-    (hplain : Judgement.holds σ P α k (.predicate (.plain (timedFormula kind I φ)))) :
-    Judgement.holds σ P α k
-      (.reset R (.predicate (.bounded c d m (¬ₘ ℓ) kind I φ))) ↔
-    Judgement.holds σ P α k (.reset R (.predicate (.upper c m kind I φ))) := by
-  have hp : Judgement.holds σ P (R.apply α) k
-      (.predicate (.plain (timedFormula kind I φ))) := by
-    exact (Judgement.holds_congr_of_agree (Ψ := .predicate (.plain (timedFormula kind I φ)))
-      (by intro c hc; exact False.elim hc) σ P k).1 hplain
-  exact (and_iff_left hp).symm.trans
-    (boundary_merge_under_reset σ P α k R c d m ℓ kind I φ hd hm hc)
-
 /-- The required merger preserves an arbitrary remaining body in its original
 reset scope. In particular this body may contain next judgements, guards and
 additional resets; none is moved or discarded. -/

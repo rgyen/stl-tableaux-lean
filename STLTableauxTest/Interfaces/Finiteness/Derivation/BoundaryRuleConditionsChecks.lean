@@ -4,9 +4,3 @@ open STLTableau.Section4.Finiteness
 
 #check boundary_comparison_after_elapse
 #print axioms boundary_comparison_after_elapse
-#check defer_successor_numeric
-#print axioms defer_successor_numeric
-#check check_successor_numeric
-#print axioms check_successor_numeric
-#check defer_next_body_conditions
-#print axioms defer_next_body_conditions

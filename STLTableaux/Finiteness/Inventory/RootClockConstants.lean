@@ -1,8 +1,7 @@
 import STLTableaux.Closure.Correctness.MixedConcreteClosure
 import STLTableaux.Closure.Normalization.ClockRenaming
 
-/-! Actual guard thresholds and reset values are interval endpoints or zero.
-No elapsed value, difference of endpoints, or expansion count is included. -/
+/-! Interval constants and reset maps supported by a fixed set of constants. -/
 namespace STLTableau.Section4.Finiteness
 open Section3
 open STLTableau.ExpansionRule
@@ -16,16 +15,6 @@ noncomputable def intervalClockConstants : TimeInterval → Finset NNReal
   | .unbounded a => by
     classical
     exact {0,a}
-
-noncomputable def rootClockConstants : Formula Var → Finset NNReal
-  | .truth | .atom _ => {0}
-  | .neg φ => rootClockConstants φ
-  | .and φ ψ => by
-    classical
-    exact rootClockConstants φ ∪ rootClockConstants ψ
-  | .until I φ ψ => by
-    classical
-    exact intervalClockConstants I ∪ rootClockConstants φ ∪ rootClockConstants ψ
 
 def ResetConstantsWithin (C : Finset NNReal) (Λ : ClockResetSet Clock) : Prop :=
   ∀ c a, Λ.value c = some a → a ∈ C
@@ -54,109 +43,5 @@ theorem reset_union (C : Finset NNReal) (Λ Γ : ClockResetSet Clock)
   | some b =>
     have hb : b = a := by simpa only [ClockResetSet.union,he,Option.some.injEq] using h
     exact hb ▸ hΛ c b he
-
-def StateConstantsWithin (C : Finset NNReal) (S : Section3.StateForm Clock Var) : Prop :=
-  (∀ g ∈ S.guards, g.bound ∈ C) ∧ ResetConstantsWithin C S.resets
-
-def FormConstantsWithin (C : Finset NNReal) (F : Section3.TransitionForm Clock Var) : Prop :=
-  StateConstantsWithin C F.current ∧ ∀ N,F.nextPart = some N → StateConstantsWithin C N
-
-set_option maxHeartbeats 12000000 in
-set_option linter.unusedSimpArgs false in
-theorem finite_raw_branch_numeric_constants [DecidableEq Clock]
-    {p : IntervalPredicate Clock Var} {R : ExpansionRule Clock Var}
-    (hr : STLTableau.ConcreteRule p R) {Ψ : STLTableau.Judgement Clock Var}
-    (hΨ : Ψ ∈ R.branches) {F : Section3.TransitionForm Clock Var}
-    (hnorm : TransitionForm.normalize? (Judgement.ofFinite Ψ) = some F) :
-    FormConstantsWithin (rootClockConstants (Predicate.ofFinite p).formula) F := by
-  (cases hr <;>
-    simp only [plainAnd,plainOr,plainUntil,plainRelease,openEventually,openAlways,
-      upperAlways,boundedAlways,upperEventually,boundedEventually,
-      List.mem_cons,List.not_mem_nil,or_false,List.mem_append] at hΨ <;>
-    (try split_ifs at hΨ) <;>
-    (try simp only [List.mem_cons,List.not_mem_nil,or_false,or_assoc] at hΨ) <;>
-    rcases hΨ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl) <;>
-    (try simp only [upperAlways_defer,upperAlways_check,boundedAlways_defer,boundedAlways_check,
-      boundedAlways_finish,upperEventually_defer,upperEventually_check,
-      boundedEventually_defer,boundedEventually_check,boundedEventually_finish,
-      STLTableau.Judgement.markedLT_eq_clock,STLTableau.Judgement.markedGT_eq_clock] at hnorm) <;>
-    simp [Judgement.ofFinite,TransitionForm.normalize?,Option.bind_some,Option.map_some,
-      Section3.TransitionForm.ofState,Section3.TransitionForm.ofNextState,
-      Section3.TransitionForm.union,Section3.TransitionForm.unionNext,
-      Section3.TransitionForm.underReset,Section3.StateForm.union,Section3.StateForm.empty,
-      Section3.StateForm.ofGuard,Section3.StateForm.ofLocal,Option.some.injEq] at hnorm <;>
-    subst F <;>
-    simp [FormConstantsWithin,StateConstantsWithin,rootClockConstants,intervalClockConstants,
-      Section3.Predicate.formula,Section3.Predicate.ofFinite,IntervalPredicate.formula,Formula.eventually,Formula.always,
-      Section3.StateForm.union,Section3.StateForm.empty,Section3.StateForm.ofLocal,
-      Section3.StateForm.ofGuard]
-  all_goals repeat' first | apply And.intro | apply reset_union | apply reset_empty
-  all_goals (apply reset_singleton; simp [rootClockConstants,intervalClockConstants,
-    Section3.Predicate.formula,Section3.Predicate.ofFinite,IntervalPredicate.formula,Formula.eventually,Formula.always])
-
-set_option maxHeartbeats 12000000 in
-set_option linter.unusedSimpArgs false in
-/-- Infinite clocked raw branches have the same direct label support. -/
-theorem infinite_raw_branch_numeric_constants [DecidableEq Clock]
-    {p : UnboundedClocked.Predicate Clock Var} {Bs : List (UnboundedClocked.Node Clock Var)}
-    (hr : UnboundedClocked.ConcreteRule p Bs) {Ψ : UnboundedClocked.Node Clock Var}
-    (hΨ : Ψ ∈ Bs) {F : Section3.TransitionForm Clock Var}
-    (hnorm : TransitionForm.normalize? (Judgement.ofUnbounded Ψ) = some F) :
-    FormConstantsWithin (rootClockConstants (Predicate.ofUnbounded p).formula) F := by
-  open UnboundedClocked in
-    (cases hr <;>
-      simp only [upperAlwaysBranches, boundedAlwaysBranches, upperEventuallyBranches,
-        boundedEventuallyBranches, List.mem_cons, List.not_mem_nil, or_false,
-        List.mem_append] at hΨ <;>
-      (try split_ifs at hΨ) <;>
-      (try simp only [List.mem_cons, List.not_mem_nil, or_false, or_assoc] at hΨ) <;>
-      rcases hΨ with rfl | rfl | rfl | rfl | rfl | rfl) <;>
-      (try simp only [upperAlwaysDefer, upperAlwaysCheck, boundedAlwaysDefer, boundedAlwaysCheck,
-        alwaysWait, alwaysLast, upperEventuallyDefer, upperEventuallyCheck,
-        boundedEventuallyDefer, boundedEventuallyCheck, boundedEventuallyFinish,
-        UnboundedClocked.Node.lt, UnboundedClocked.Node.gt] at hnorm) <;>
-    simp [Judgement.ofUnbounded,TransitionForm.normalize?,Option.bind_some,Option.map_some,
-      Section3.TransitionForm.ofState,Section3.TransitionForm.ofNextState,
-      Section3.TransitionForm.union,Section3.TransitionForm.unionNext,
-      Section3.TransitionForm.underReset,Section3.StateForm.union,Section3.StateForm.empty,
-      Section3.StateForm.ofGuard,Section3.StateForm.ofLocal,Option.some.injEq] at hnorm <;>
-    subst F <;>
-    simp [FormConstantsWithin,StateConstantsWithin,rootClockConstants,intervalClockConstants,
-      Section3.Predicate.formula,Section3.Predicate.ofUnbounded,UnboundedClocked.formula,Formula.eventually,Formula.always,
-      Section3.StateForm.union,Section3.StateForm.empty,Section3.StateForm.ofLocal,
-      Section3.StateForm.ofGuard]
-  all_goals repeat' first | apply And.intro | apply reset_union | apply reset_empty
-  all_goals (apply reset_singleton; simp [rootClockConstants,intervalClockConstants,
-    Section3.Predicate.formula,Section3.Predicate.ofUnbounded,UnboundedClocked.formula,Formula.eventually,Formula.always])
-
-set_option linter.unusedSimpArgs false in
-/-- Opening clocks occur in the emitted current upper label. -/
-theorem opening_raw_branch_numeric_constants [DecidableEq Clock]
-    (c : Clock) (m : Marker) (kind : TemporalKind) (a : NNReal) (φ : Formula Var)
-    {F : Section3.TransitionForm Clock Var}
-    (hnorm : TransitionForm.normalize?
-      (Judgement.ofUnbounded (UnboundedClocked.opening c m kind a φ)) = some F) :
-    FormConstantsWithin (rootClockConstants (Formula.eventually (.unbounded a) φ)) F := by
-  cases kind <;>
-    simp only [UnboundedClocked.opening] at hnorm <;>
-    simp [Judgement.ofUnbounded,TransitionForm.normalize?,Option.bind_some,Option.map_some,
-      Section3.TransitionForm.ofState,Section3.TransitionForm.ofNextState,
-      Section3.TransitionForm.union,Section3.TransitionForm.unionNext,
-      Section3.TransitionForm.underReset,Section3.StateForm.union,Section3.StateForm.empty,
-      Section3.StateForm.ofGuard,Section3.StateForm.ofLocal,Option.some.injEq] at hnorm <;>
-    subst F <;>
-    simp [FormConstantsWithin,StateConstantsWithin,rootClockConstants,intervalClockConstants,
-      Formula.eventually,Section3.StateForm.union,Section3.StateForm.empty,
-      Section3.StateForm.ofLocal,Section3.StateForm.ofGuard]
-  all_goals repeat' first | apply And.intro | apply reset_union | apply reset_empty
-  all_goals (apply reset_singleton; simp [rootClockConstants,intervalClockConstants,Formula.eventually])
-
-/-- Enclosing assignments must themselves be confined; they are not silently
-classified as raw rule constants. -/
-theorem underReset_numeric_constants (C : Finset NNReal)
-    (F : Section3.TransitionForm Clock Var) (Γ : ClockResetSet Clock)
-    (hF : FormConstantsWithin C F) (hΓ : ResetConstantsWithin C Γ) :
-    FormConstantsWithin C (F.underReset Γ) :=
-  ⟨⟨hF.1.1,reset_union C F.current.resets Γ hF.1.2 hΓ⟩,hF.2⟩
 
 end STLTableau.Section4.Finiteness

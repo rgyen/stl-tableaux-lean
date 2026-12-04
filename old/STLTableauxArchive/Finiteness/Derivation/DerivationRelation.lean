@@ -3,6 +3,7 @@ import STLTableauxArchive.Finiteness.Correctness.JudgementRecognition
 import STLTableauxArchive.Syntax.ContextualReadiness
 import STLTableaux.Finiteness.Derivation.AtomicProjectionSemantics
 import STLTableauxArchive.Finiteness.Derivation.JudgementResolutionConsequences
+import STLTableauxArchive.Finiteness.Derivation.ResolutionNumericSupport
 
 namespace STLTableau.Section4.Finiteness
 open Section3

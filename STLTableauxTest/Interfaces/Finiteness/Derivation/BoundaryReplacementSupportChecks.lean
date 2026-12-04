@@ -1,5 +1,0 @@
-import STLTableaux.Finiteness.Derivation.BoundaryReplacementSupport
-open STLTableau.Section4.Finiteness
-#check boundaryReplacement_nextPrivate
-#check boundaryReplacement_nextSyntaxClocks
-#print axioms boundaryReplacement_nextPrivate

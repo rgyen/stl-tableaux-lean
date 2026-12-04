@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableaux.Closure.Correctness.FaithfulClosureSoundness
+import STLTableauxArchive.Closure.NumericProjection
 
 /-! Existence and numeric consequences for an abstract closure catalogue. -/
 

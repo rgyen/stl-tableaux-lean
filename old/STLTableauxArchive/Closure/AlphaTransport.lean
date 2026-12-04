@@ -2,6 +2,7 @@ import STLTableauxArchive.Closure.Residual.FreshNormalization
 import STLTableauxArchive.ModelChecking.Preprocessing.ResidualPreprocessing
 import STLTableauxArchive.Closure.ResidualBranchEvaluation
 import STLTableauxArchive.Rules.Invariants.ReplacementConsequences
+import STLTableauxArchive.Rules.Invariants.SetInvariantProjection
 
 /-! # Transport through syntactic clock alpha-equivalence -/
 namespace STLTableau

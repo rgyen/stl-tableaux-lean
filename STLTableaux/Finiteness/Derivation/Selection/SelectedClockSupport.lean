@@ -161,44 +161,6 @@ private theorem reset_support (J : MixedJ Clock Var) : (currentResetMap J).clock
 
 variable [DecidableEq Clock]
 
-private theorem ordinary_input_support
-    {E : Set (Predicate Clock Var)} {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
-    {owned : OwnedPending J R W} (choice : OrdinaryChoice E owned) :
-    inputClockSupport (ordinarySelectedInput R (choice.left++choice.right) choice.B
-      (foldCurrent ((choice.left++choice.right).map Local.toJudgement ++ owned.nextInputs.map Section3.Judgement.next)))
-      choice.childR ⊆ inputClockSupport J R ∪ {choice.x} := by
-  have hp : Local.predicate choice.p∈owned.locals := by rw [choice.split]; simp
-  have hsource := owned_local_support owned hp
-  have hB := choice.branch.syntaxClocks_subset_source_union_singleton choice.x choice.reset_support
-  have hrest : ∀l∈choice.left++choice.right,l∈owned.locals := by
-    intro l hl
-    rw [choice.split]
-    simp only [List.mem_append,List.mem_cons] at hl ⊢
-    tauto
-  have hRaw : syntaxClocks (ordinarySelectedInput R (choice.left++choice.right) choice.B
-      (foldCurrent ((choice.left++choice.right).map Local.toJudgement ++ owned.nextInputs.map Section3.Judgement.next))) ⊆
-      inputClockSupport J R ∪ {choice.x} := by
-    cases hf : foldCurrent ((choice.left++choice.right).map Local.toJudgement ++ owned.nextInputs.map Section3.Judgement.next) with
-    | none =>
-        intro c hc
-        rcases hB hc with hc | hc
-        · exact Or.inl (Or.inl (hsource hc))
-        · exact Or.inr hc
-    | some Γ =>
-        have hΓ := residual_support owned hrest hf
-        intro c hc
-        change c∈syntaxClocks choice.B ∪ ((copyActiveResets R (choice.left++choice.right)).clocks ∪ syntaxClocks Γ) at hc
-        rcases hc with hc | hc | hc
-        · rcases hB hc with hc | hc
-          · exact Or.inl (Or.inl (hsource hc))
-          · exact Or.inr hc
-        · rw [copyActiveResets_clocks] at hc
-          exact Or.inl (Or.inr hc.1)
-        · exact Or.inl (Or.inl (hΓ hc))
-  apply Set.union_subset hRaw
-  rw [choice.reset_origin]
-  exact (reset_support _).trans hRaw
-
 private theorem boundary_input_support
     {E : Set (Predicate Clock Var)} {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
     {owned : OwnedPending J R W} {required : Bool} (choice : BoundaryChoice E owned required) :
@@ -239,29 +201,6 @@ private theorem boundary_input_support
       · exact Or.inl (hΓ h)
   · exact Or.inr (hS h)
 
-/-- One name is budgeted for each actual raw expansion, even when its chosen
-branch does not use that name. Boundary replacement itself adds no name. -/
-noncomputable def SelectedTree.freshClocks
-    {E : Set (Predicate Clock Var)} {U : Set Clock}
-    {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
-    {owned : OwnedPending J R W} {H Er : MixedJ Clock Var}
-    (T : SelectedTree E U owned H Er) : List Clock :=
-  match T with
-  | .zero _ _ => []
-  | .ordinary _ choice tail => choice.x :: tail.freshClocks
-  | .required _ _ tail => tail.freshClocks
-  | .optional _ _ upper _ tail => upper.x :: tail.freshClocks
-
-omit [DecidableEq Clock] in
-private theorem cons_lift {A B : Set Clock} {x : Clock} {xs : List Clock}
-    (h : B⊆A∪{x}) : B∪{c | c∈xs} ⊆ A∪{c | c∈x::xs} := by
-  intro c hc
-  rcases hc with hc | hc
-  · rcases h hc with hc | hc
-    · exact Or.inl hc
-    · exact Or.inr (List.mem_cons.2 (Or.inl hc))
-  · exact Or.inr (List.mem_cons_of_mem _ hc)
-
 omit [DecidableEq Clock] in
 private theorem outside_bound
     {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
@@ -269,50 +208,6 @@ private theorem outside_bound
     (hInput : inputClockSupport J R⊆A) (hK : syntaxClocks K⊆A) :
     syntaxClocks (outsidePending owned.guards R K)⊆A :=
   (owned_outside_support owned K).trans (Set.union_subset hInput hK)
-
-/-- Both literal outputs of THIS tree have bounded full syntax support,
-including current/next guards, reset bindings and retained annotations. -/
-theorem SelectedTree.syntax_clock_support
-    {E : Set (Predicate Clock Var)} {U : Set Clock}
-    {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
-    {owned : OwnedPending J R W} {H Er : MixedJ Clock Var}
-    (T : SelectedTree E U owned H Er) :
-    syntaxClocks H ⊆ inputClockSupport J R ∪ {c | c∈T.freshClocks} ∧
-      syntaxClocks Er ⊆ inputClockSupport J R ∪ {c | c∈T.freshClocks} := by
-  induction T with
-  | zero owned hz =>
-      simp only [SelectedTree.freshClocks,List.not_mem_nil,Set.setOf_false,Set.union_empty]
-      exact ⟨owned.canonical_clock_support,owned.canonical_clock_support⟩
-  | ordinary owned choice tail ih =>
-      simp only [SelectedTree.freshClocks]
-      have hLift := cons_lift (xs:=tail.freshClocks) (ordinary_input_support choice)
-      have hp : Local.predicate choice.p∈owned.locals := by rw [choice.split]; simp
-      constructor
-      · apply outside_bound owned _ Set.subset_union_left
-        exact Set.union_subset ((owned_local_support owned hp).trans (fun c hc => Or.inl (Or.inl hc))) (ih.1.trans hLift)
-      · exact outside_bound owned _ Set.subset_union_left (ih.2.trans hLift)
-  | required owned choice tail ih =>
-      simp only [SelectedTree.freshClocks]
-      have hLift := Set.union_subset_union (boundary_input_support choice)
-        (Set.Subset.rfl (s:={c | c∈tail.freshClocks}))
-      exact ⟨outside_bound owned _ Set.subset_union_left (ih.1.trans hLift),
-        outside_bound owned _ Set.subset_union_left (ih.2.trans hLift)⟩
-  | optional owned choice upper forced tail ih =>
-      simp only [SelectedTree.freshClocks]
-      have hb := boundary_input_support choice
-      have hu := (ordinary_input_support upper).trans
-        (Set.union_subset_union hb (Set.Subset.rfl (s:={upper.x})))
-      have hLift := cons_lift (xs:=tail.freshClocks) hu
-      have hInput := hb.trans (Set.subset_union_left (t:={c | c∈upper.x::tail.freshClocks}))
-      have hp : Local.predicate upper.p∈choice.child.locals := by rw [upper.split]; simp
-      have hSource := (owned_local_support choice.child hp).trans
-        (Set.subset_union_left.trans hInput)
-      constructor
-      · apply outside_bound owned _ Set.subset_union_left
-        apply outside_bound choice.child _ hInput
-        exact Set.union_subset hSource (ih.1.trans hLift)
-      · apply outside_bound owned _ Set.subset_union_left
-        exact outside_bound choice.child _ hInput (ih.2.trans hLift)
 
 omit [DecidableEq Clock] in
 theorem SafeNormalization.allClocks_eq_syntax

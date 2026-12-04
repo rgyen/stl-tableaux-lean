@@ -5,6 +5,7 @@ Authors: Geunyeol Yu
 -/
 import STLTableaux.Finiteness.Derivation.Branches.BranchTripleAnnotations
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchUpperShape
+import STLTableauxArchive.Finiteness.Derivation.Branches.RawBranchTripleSupport
 
 /-! Projection lemmas for normalized branch origins, reset support and triple indices. -/
 

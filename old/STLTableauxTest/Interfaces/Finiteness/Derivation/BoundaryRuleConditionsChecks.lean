@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableauxArchive.Finiteness.Derivation.BoundaryRuleConsequences
+import STLTableauxArchive.Finiteness.Derivation.BoundaryBranchConditions
 
 open STLTableau.Section4.Finiteness
 
@@ -28,3 +29,10 @@ open STLTableau.Section4.Finiteness
 
 #check check_successor_boundary_merge
 #print axioms check_successor_boundary_merge
+
+#check defer_successor_numeric
+#print axioms defer_successor_numeric
+#check check_successor_numeric
+#print axioms check_successor_numeric
+#check defer_next_body_conditions
+#print axioms defer_next_body_conditions

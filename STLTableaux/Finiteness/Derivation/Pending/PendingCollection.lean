@@ -21,10 +21,6 @@ theorem collect_nodup {α : Type*} (L : List α) : (collect L).Nodup := by
   classical
   exact List.nodup_dedup _
 
-@[simp] theorem collect_eq_nil {α : Type*} (L : List α) : collect L = [] ↔ L = [] := by
-  classical
-  exact List.dedup_eq_nil _
-
 /-- A selected occurrence can absorb one duplicated prefix through actual
 AC-idempotence. This statement makes no claim about arbitrary rewrites' weight. -/
 theorem absorb_existing (L : List (MixedJ Clock Var)) (J K : MixedJ Clock Var)

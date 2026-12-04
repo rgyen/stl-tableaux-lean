@@ -111,18 +111,6 @@ theorem RawBranch.current_child_subset_singleton
   · exact False.elim (hnew.2 hs)
   · exact hx
 
-/-- History exclusion for introduced resets therefore excludes every new
-syntactic occurrence, including names occurring only in a future guard. -/
-theorem RawBranch.new_support_disjoint_history
-    {p : Predicate Clock Var} {B : MixedJ Clock Var} (h : RawBranch p B)
-    (W : Set Clock) (hr : Disjoint (resetNames B \ syntaxClocks (.predicate p)) W) :
-    Disjoint (syntaxClocks B \ syntaxClocks (.predicate p)) W := by
-  apply Set.disjoint_left.2
-  intro d hd hdW
-  rcases h.syntaxClocks_subset_source_union_resets hd.1 with hs | hb
-  · exact hd.2 hs
-  · exact Set.disjoint_left.1 hr ⟨hb,hd.2⟩ hdW
-
 theorem RawBranch.current_child_disjoint_history
     {p : Predicate Clock Var} {B : MixedJ Clock Var} (h : RawBranch p B)
     (W : Set Clock) (hr : Disjoint (resetNames B \ syntaxClocks (.predicate p)) W)

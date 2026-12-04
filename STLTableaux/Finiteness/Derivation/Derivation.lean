@@ -404,43 +404,4 @@ theorem withBoundaryGuard_nonPredicate (σ : FiniteSignal Var)
       simp only [withBoundaryGuard,markedLT_closed]
       exact (and_iff_right (α c).coe_nonneg).symm
 
-/-- Unconditional backward recovery of guards, resets, markers and next
-non-predicate requirements. It needs no rule invariant, temporal truth or
-assumed boundary comparison. This is the first independent ingredient for
-future initial-path numeric propagation. -/
-theorem Resolve.nonPredicate_recover [DecidableEq Clock] {J H A : MixedJ Clock Var}
-    (D : Resolve J H A) (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P)
-    (hs : Judgement.nonPredicateHolds σ P α k A) :
-    Judgement.nonPredicateHolds σ P α k J ∧ Judgement.nonPredicateHolds σ P α k H := by
-  induction D generalizing α with
-  | leaf h => exact ⟨hs,hs⟩
-  | conj D E ih ig =>
-      obtain ⟨hJ,hH⟩ := ih α hs.1
-      obtain ⟨hK,hG⟩ := ig α hs.2
-      exact ⟨⟨hJ,hK⟩,⟨hH,hG⟩⟩
-  | reset R D ih => exact ih (R.apply α) hs
-  | structural h D ih =>
-      obtain ⟨hK,hH⟩ := ih α hs
-      exact ⟨(h.nonPredicate_iff σ P α k).2 hK,hH⟩
-  | expandCtx hb hn hf D ih =>
-      obtain ⟨hBG,hH⟩ := ih α hs
-      exact ⟨⟨trivial,hBG.2⟩,⟨trivial,hH⟩⟩
-  | expandSolo hb hn hf D ih =>
-      obtain ⟨_,hH⟩ := ih α hs
-      exact ⟨trivial,⟨trivial,hH⟩⟩
-  | @boundaryRequired c d m ℓ kind I φ Γ H A frozen hdΓ D ih =>
-      obtain ⟨hU,hH⟩ := ih α hs
-      obtain ⟨_,hΓ⟩ := (withBoundaryGuard_nonPredicate σ P α k _ _ _).1 hU.2.2
-      have hreset := (nonPredicate_unused_singleton_reset σ P α k d 0 Γ hdΓ).2 hΓ
-      exact ⟨⟨⟨trivial,trivial⟩,hU.2.1,hreset⟩,hH⟩
-  | @boundaryOptional c d m ℓ kind I φ Γ H A frozen hdΓ D ih =>
-      obtain ⟨hU,hH⟩ := ih α hs
-      obtain ⟨_,hΓ⟩ := (withBoundaryGuard_nonPredicate σ P α k _ _ _).1 hU.2.2
-      have hreset := (nonPredicate_unused_singleton_reset σ P α k d 0 Γ hdΓ).2 hΓ
-      exact ⟨⟨trivial,hU.2.1,hreset⟩,hH⟩
-  | unusedReset d v hdJ hdH D ih =>
-      obtain ⟨hJ,hH⟩ := ih α hs
-      exact ⟨(nonPredicate_unused_singleton_reset σ P α k d v _ hdJ).2 hJ,hH⟩
-
 end STLTableau.Section4.Finiteness

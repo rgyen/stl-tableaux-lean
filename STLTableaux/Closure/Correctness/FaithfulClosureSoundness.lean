@@ -37,23 +37,6 @@ def nextNumericFilter (F : TransitionForm Clock Var) (σ : FiniteSignal Var)
     l.Numeric σ P (M.resets.apply (ClockResetSet.elapse (F.current.resets.apply α)
       (STLTableau.Judgement.duration P ⟨k.1,hk⟩))) ⟨k.1+1,by omega⟩
 
-def numericProjection (F : TransitionForm Clock Var) (σ : FiniteSignal Var)
-    (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : STLTableau.Judgement.Position P) : TransitionForm Clock Var :=
-  F.restrictLocals (F.currentNumericFilter σ P α k) (F.nextNumericFilter σ P α k)
-
-theorem numericProjection_numeric (F : TransitionForm Clock Var) (σ : FiniteSignal Var)
-    (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : STLTableau.Judgement.Position P) :
-    (F.numericProjection σ P α k).EvaluatedNumeric σ P α k := by
-  constructor
-  · intro l hl
-    exact hl.2
-  · intro N hn hk
-    obtain ⟨M, hm, rfl⟩ := Option.map_eq_some_iff.mp hn
-    intro l hl
-    exact hl.2 M hm hk
-
 end TransitionForm
 
 private theorem current_numeric_of_subsumed
@@ -91,20 +74,6 @@ private theorem next_numeric_of_subsumed
     (fun c hc => by simp only [ClockResetSet.elapse, he c (hn (Or.inr hc))])
   exact (l.numeric_congr_of_agree σ P _ _ _ (fun c hc => heN c ⟨l, hl, hc⟩)).1
     (hi.2 N hN hk l hl)
-
-/-- A numeric branch remains subsumed after all target predicates violating
-numeric clauses are removed, including predicates in the next part. -/
-theorem SyntacticallySubsumed.numericProjectionTarget
-    {B F : TransitionForm Clock Var} (h : SyntacticallySubsumed B F)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P)
-    (hi : B.EvaluatedNumeric σ P α k) :
-    SyntacticallySubsumed B (F.numericProjection σ P α k) := by
-  apply h.restrictLocalsTarget
-  · intro l hl
-    exact current_numeric_of_subsumed h σ P α k hi hl
-  · intro N M hN hM l hl
-    exact next_numeric_of_subsumed h σ P α k hi hN hl
 
 theorem evaluatedNumeric_union
     {F B : TransitionForm Clock Var} (h : F.UnionCompatible B)

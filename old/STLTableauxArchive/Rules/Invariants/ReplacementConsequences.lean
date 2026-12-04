@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableaux.Rules.Invariants.NumericBranchPreservation
+import STLTableauxArchive.Rules.Invariants.SetInvariantProjection
 
 /-! Replacement and agreement lemmas for the judgement-level invariants. -/
 

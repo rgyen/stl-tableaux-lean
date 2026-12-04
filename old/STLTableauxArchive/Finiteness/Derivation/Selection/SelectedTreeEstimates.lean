@@ -6,6 +6,10 @@ Authors: Geunyeol Yu
 import STLTableaux.Finiteness.Bounds.SelectedRetainedCount
 import STLTableaux.Finiteness.Derivation.Selection.SelectedClockSupport
 import STLTableaux.Finiteness.Derivation.Selection.SelectedConstantProvenance
+import STLTableauxArchive.Finiteness.Bounds.SelectedLedgerCounts
+import STLTableauxArchive.Finiteness.Derivation.Selection.NormalizedBranchConstants
+import STLTableauxArchive.Finiteness.Derivation.Selection.SelectedFreshClockSupport
+import STLTableauxArchive.Finiteness.Inventory.NormalizedFormConstants
 
 /-! Clock support, recorded branch counts and bounds on the locals of a selected tree. -/
 

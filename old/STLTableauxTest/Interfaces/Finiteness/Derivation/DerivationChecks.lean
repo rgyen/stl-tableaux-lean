@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableauxArchive.Finiteness.Derivation.JudgementResolutionConsequences
+import STLTableauxArchive.Finiteness.Derivation.ResolutionNumericSupport
 
 open STLTableau.Section4.Finiteness
 
@@ -20,3 +21,6 @@ open STLTableau.Section4.Finiteness
 #check ACIdem.split_consistent_resets
 #print axioms ACIdem.gather_reset_right
 #print axioms ACIdem.split_consistent_resets
+
+#check Resolve.nonPredicate_recover
+#print axioms Resolve.nonPredicate_recover
