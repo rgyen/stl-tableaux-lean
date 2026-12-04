@@ -46,12 +46,11 @@ import STLTableaux.Closure.Normalization.NumericFiniteNormalization
 import STLTableaux.Closure.Normalization.NumericInfiniteNormalization
 import STLTableaux.Closure.Normalization.ResetCompatibility
 import STLTableaux.Closure.Normalization.UnboundedConcreteNormalization
-import STLTableaux.Closure.Residual.AlphaConversion
+import STLTableaux.Syntax.ClockRenaming
 import STLTableaux.Closure.Residual.BranchNormalization
-import STLTableaux.Closure.Residual.BranchTransitionForm
-import STLTableaux.Closure.Residual.Closure
+import STLTableaux.Rules.Catalogue.ConcreteRule
+import STLTableaux.Syntax.ClockResetInclusion
 import STLTableaux.Closure.Residual.ClosureSemantics
-import STLTableaux.Closure.Residual.FreshNormalization
 import STLTableaux.Closure.Residual.SatisfiedClosure
 import STLTableaux.Closure.Subsumption.FaithfulClosureOrder
 import STLTableaux.Closure.Subsumption.FaithfulClosureRestriction

@@ -3,7 +3,7 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
-import STLTableaux.Closure.Residual.Closure
+import STLTableauxArchive.Closure.Residual.Closure
 import STLTableauxArchive.Closure.Residual.ResidualExpansionRanking
 
 /-! Auxiliary rank and rule-closed step lemmas for the residual expansion relation. -/

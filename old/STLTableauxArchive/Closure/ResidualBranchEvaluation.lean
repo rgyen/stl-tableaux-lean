@@ -3,7 +3,7 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
-import STLTableaux.Closure.Residual.BranchNormalization
+import STLTableauxArchive.Closure.Residual.BranchNormalization
 
 /-! Enclosing resets and invariant evaluation for residual branch representatives. -/
 namespace STLTableau

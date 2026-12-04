@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableaux.Closure.Residual.ClosureSemantics
+import STLTableauxArchive.Closure.Residual.Closure
 
 /-! Current-local restriction and projection for residual closure witnesses. -/
 namespace STLTableau

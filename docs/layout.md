@@ -39,6 +39,14 @@ satisfied-union lemmas. The archived `Catalogue/FaithfulFreshBranch.lean` define
 `Section3.TransitionForm.exists_fresh_next`, `Section3.TransitionForm.alphaNext`, and
 `Section3.StateForm.alphaReset`. The common renaming lemmas remain in the production library.
 
+The residual `STLTableau.StateForm`, `STLTableau.TransitionForm`, their expansion
+rules and fresh-representative proofs live in `old/STLTableauxArchive/Closure/Residual/`.
+Their input preparation and readiness proofs are in the archive’s
+`ModelChecking/Preprocessing/` directory. The paper proofs use the
+`STLTableau.Section3` forms. The concrete bounded rules
+and their complexity proofs are in `STLTableaux/Rules/Catalogue/`. Shared clock
+permutations and reset inclusion are in `STLTableaux/Syntax/`.
+
 `old/STLTableauxArchive/Closure/` contains the residual `AlphaTransport`, `AlphaClosure`,
 and `BranchExtension` modules. Their projection and satisfied-expansion theorems
 are in `AlphaClosureSemantics` and `AlphaSatisfiedClosure`. The general residual

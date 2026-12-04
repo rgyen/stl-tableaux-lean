@@ -6,6 +6,8 @@ Authors: Kyungmin Bae
 import STLTableauxArchive.Closure.Catalogue.FaithfulFreshBranch
 import STLTableauxArchive.Closure.AlphaStabilityTransport
 import STLTableauxArchive.Closure.Residual.ResidualExpansionRanking
+import STLTableauxArchive.Closure.Residual.FreshNormalization
+import STLTableauxArchive.Closure.Residual.BranchTransitionForm
 
 #check STLTableau.ExpansionRules.ExpansionPath.preserve
 #check STLTableau.ExpansionRules.PExpansion.rankDecrease
@@ -15,3 +17,8 @@ import STLTableauxArchive.Closure.Residual.ResidualExpansionRanking
 #check STLTableau.Section3.TransitionForm.exists_fresh_next
 #check STLTableau.Section3.TransitionForm.alphaNext
 #check STLTableau.Section3.StateForm.alphaReset
+#check STLTableau.TransitionForm.exists_fresh_alpha
+#check STLTableau.TransitionForm.exists_alpha_compatible_representatives
+#check STLTableau.StateForm.satisfies_ofLocal
+#check STLTableau.TransitionForm.toTransitionForm?
+#check STLTableau.TransitionForm.InvariantAt

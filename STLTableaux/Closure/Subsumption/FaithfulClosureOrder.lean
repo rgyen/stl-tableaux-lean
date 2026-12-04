@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Residual.Closure
+import STLTableaux.Syntax.ClockResetInclusion
 import STLTableaux.Closure.Normalization.ConcreteNormalization
 
 /-! Minimal rule-closed extensions under syntactic subsumption.

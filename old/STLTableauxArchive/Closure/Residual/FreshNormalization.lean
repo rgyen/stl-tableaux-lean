@@ -3,7 +3,8 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
-import STLTableaux.Closure.Residual.AlphaConversion
+import STLTableauxArchive.Closure.Residual.AlphaConversion
+import STLTableauxArchive.Closure.Residual.Closure
 
 /-! # Compatible transition forms up to alpha-conversion -/
 namespace STLTableau
@@ -38,10 +39,6 @@ theorem apply_pullback_agree {Clock : Type*} (e : Equiv.Perm Clock)
         cases ha
       simp [apply, hv, hfix c ⟨hc, hnot⟩]
 
-theorem consistent_of_disjoint {Clock : Type*} {Λ Γ : ClockResetSet Clock}
-    (h : Disjoint Λ.clocks Γ.clocks) : Λ.Consistent Γ := by
-  intro c a b ha hb
-  exact (Set.disjoint_left.1 h ⟨a, ha⟩ ⟨b, hb⟩).elim
 end ClockResetSet
 
 namespace StateForm

@@ -43,7 +43,7 @@ run_elab do
     let deps := rawDependencies (← Lean.getEnv) name
     for bad in #[`STLTableau.Section3.ConcreteContextual.catalogue, `STLTableau.Section3.NextAlphaPath,
         `STLTableau.Section3.TransitionForm.AlphaEquivalent, `STLTableau.Section3.TransitionForm.alphaNext,
-        `STLTableau.Section3.TransitionForm.alphaOuter, ``STLTableau.exists_fresh_clock_permutation,
+        `STLTableau.Section3.TransitionForm.alphaOuter, `STLTableau.exists_fresh_clock_permutation,
         `STLTableau.Section3.FaithfulClosure.satisfied_closure_exists,
         `STLTableau.Section3.ConcreteContextual.minimal_closure_numeric,
         `STLTableau.Section4.Generated.formula_of_recognizes] do

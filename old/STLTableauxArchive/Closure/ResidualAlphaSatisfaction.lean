@@ -3,7 +3,7 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
-import STLTableaux.Closure.Residual.FreshNormalization
+import STLTableauxArchive.Closure.Residual.FreshNormalization
 
 /-! Satisfaction under alpha-conversion of residual state and transition forms. -/
 namespace STLTableau

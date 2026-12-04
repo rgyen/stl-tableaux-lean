@@ -1,6 +1,6 @@
 import STLTableaux.Closure.Correctness.ClosureSoundness
 import STLTableaux.Tableau.Stability.GeneratorStability
-import STLTableaux.Closure.Residual.FreshNormalization
+import STLTableaux.Syntax.ClockRenaming
 
 /-! Clock renaming and finite clock support for mixed transition forms. -/
 namespace STLTableau.Section3

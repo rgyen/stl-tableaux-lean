@@ -4,7 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableauxArchive.Closure.ResidualSubsumptionSemantics
-import STLTableaux.Closure.Residual.Closure
+import STLTableauxArchive.Closure.Residual.Closure
 
 /-! Invariant transport through expansions and closures with residual branch representatives. -/
 namespace STLTableau

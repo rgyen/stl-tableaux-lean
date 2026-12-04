@@ -1,5 +1,5 @@
-import STLTableaux.Closure.Residual.FreshNormalization
-import STLTableaux.ModelChecking.Preprocessing.Admissibility
+import STLTableauxArchive.Closure.Residual.FreshNormalization
+import STLTableauxArchive.ModelChecking.Preprocessing.ResidualPreprocessing
 import STLTableauxArchive.Closure.ResidualBranchEvaluation
 
 /-! # Transport through syntactic clock alpha-equivalence -/

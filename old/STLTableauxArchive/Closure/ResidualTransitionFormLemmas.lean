@@ -4,9 +4,9 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
 import STLTableauxArchive.Closure.ResidualSubsumptionSemantics
-import STLTableaux.Closure.Residual.BranchTransitionForm
-import STLTableaux.Closure.Residual.Closure
-import STLTableaux.Closure.Residual.FreshNormalization
+import STLTableauxArchive.Closure.Residual.BranchTransitionForm
+import STLTableauxArchive.Closure.Residual.Closure
+import STLTableauxArchive.Closure.Residual.FreshNormalization
 
 /-! Satisfaction and normalization lemmas for residual branch transition forms. -/
 

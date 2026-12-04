@@ -1,4 +1,5 @@
 import STLTableaux.Closure.Normalization.FaithfulUnionSemantics
+import STLTableauxArchive.Closure.Residual.AlphaConversion
 
 namespace STLTableau.Section3
 variable {Clock Var : Type*}

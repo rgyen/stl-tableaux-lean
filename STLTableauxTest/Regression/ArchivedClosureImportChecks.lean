@@ -9,13 +9,9 @@ import STLTableaux
 finite clock allocation, while historical closure proofs require an archive import. -/
 #check STLTableau.Section3.Predicate.complexity_rename
 #check STLTableau.Section3.StateForm.underlyingFormulas_rename
-#check STLTableau.TransitionForm.exists_fresh_alpha
-#check STLTableau.TransitionForm.exists_alpha_compatible_representatives
 #check STLTableau.Section3.TransitionForm.unionCompatible_of_boundFresh
 #check STLTableau.Section3.TransitionForm.tnf_exists_of_compatible
 #check STLTableau.Section3.SyntacticallySubsumed.sound
-#check STLTableau.StateForm.satisfies_ofLocal
-#check STLTableau.TransitionForm.toTransitionForm?
 #check STLTableau.Section3.ConcreteContextual.mixed_raw
 #check STLTableau.Section3.BranchwiseExpansion.FreshProvenance
 #check STLTableau.Section3.ConcreteMixed.literal_freshProvenance
@@ -27,7 +23,6 @@ finite clock allocation, while historical closure proofs require an archive impo
 
 #check STLTableau.Section4.Generated.generator_path_exists_of_closure_selection
 #check STLTableau.ConcreteRule.branch_complete
-#check STLTableau.TransitionForm.InvariantAt
 #check STLTableau.Section3.TransitionForm.underReset
 #check STLTableau.Section3.TransitionForm.EvaluatedInvariant
 
@@ -35,6 +30,23 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.ClockConstraint,
+      `STLTableau.Formula.prepare?,
+      `STLTableau.Formula.TableauInput.initialForm,
+      `STLTableau.StateForm,
+      `STLTableau.TransitionForm,
+      `STLTableau.SyntacticallySubsumed,
+      `STLTableau.ExpansionRules,
+      `STLTableau.BranchTransitionForms,
+      `STLTableau.TransitionForm.AlphaEquivalent,
+      `STLTableau.exists_fresh_clock_permutation,
+      `STLTableau.TransitionForm.alphaNext,
+      `STLTableau.StateForm.alphaReset,
+      `STLTableau.TransitionForm.exists_fresh_alpha,
+      `STLTableau.TransitionForm.exists_alpha_compatible_representatives,
+      `STLTableau.StateForm.satisfies_ofLocal,
+      `STLTableau.TransitionForm.toTransitionForm?,
+      `STLTableau.TransitionForm.InvariantAt,
       `STLTableau.Section3.TransitionForm.exists_fresh_next,
       `STLTableau.Section3.TransitionForm.alphaNext,
       `STLTableau.Section3.StateForm.alphaReset,
