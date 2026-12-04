@@ -104,13 +104,6 @@ theorem atom_origin (h : FalsityElimination φ ψ) (a : AtomicProposition Var)
       | until_right hs => cases hs with
         | neg hs => exact (child hs).imp (fun hs => .neg (.until_right (.neg hs))) id
 
-theorem atoms_ge (h : FalsityElimination φ ψ)
-    (source : ∀ a, IsSubformula (.atom a) φ → a.relation = .ge)
-    (a : AtomicProposition Var) (sub : IsSubformula (.atom a) ψ) : a.relation = .ge := by
-  rcases h.atom_origin a sub with original | rfl
-  · exact source a original
-  · rfl
-
 theorem atoms_continuous (h : FalsityElimination φ ψ)
     (source : ∀ a, IsSubformula (.atom a) φ → Continuous a.function)
     (a : AtomicProposition Var) (sub : IsSubformula (.atom a) ψ) :
@@ -241,11 +234,6 @@ theorem satisfies_eliminateFalsity (φ : Formula Var) (h : φ.MixedReady)
     σ.Satisfies (eliminateFalsity φ h).val t ↔ σ.Satisfies φ t :=
   (eliminateFalsity_spec φ h).satisfies_iff σ t
 
-theorem eliminateFalsity_atoms_ge (φ : Formula Var) (h : φ.MixedReady)
-    (source : ∀ a, IsSubformula (.atom a) φ → a.relation = .ge)
-    (a : AtomicProposition Var) (sub : IsSubformula (.atom a) (eliminateFalsity φ h).val) :
-    a.relation = .ge := (eliminateFalsity_spec φ h).atoms_ge source a sub
-
 theorem eliminateFalsity_atoms_continuous (φ : Formula Var) (h : φ.MixedReady)
     (source : ∀ a, IsSubformula (.atom a) φ → Continuous a.function)
     (a : AtomicProposition Var) (sub : IsSubformula (.atom a) (eliminateFalsity φ h).val) :
@@ -263,12 +251,12 @@ theorem eliminateFalsity_eq_of_normalizedReady (φ : Formula Var) (mixed : φ.Mi
 
 run_elab do
   for name in #[``FalsityElimination.ready, ``FalsityElimination.satisfies_iff,
-      ``FalsityElimination.atom_origin, ``FalsityElimination.atoms_ge,
+      ``FalsityElimination.atom_origin,
       ``FalsityElimination.atoms_continuous, ``MixedReady.exists_falsityElimination,
       ``FalsityElimination.robustness_upper, ``FalsityElimination.robustness_nonneg_reflect,
       ``FalsityElimination.eq_of_normalizedReady,
       ``eliminateFalsity_spec, ``satisfies_eliminateFalsity,
-      ``eliminateFalsity_atoms_ge, ``eliminateFalsity_atoms_continuous,
+      ``eliminateFalsity_atoms_continuous,
       ``robustness_eliminateFalsity_nonneg_reflect,
       ``eliminateFalsity_eq_of_normalizedReady] do
     for ax in ← Lean.collectAxioms name do

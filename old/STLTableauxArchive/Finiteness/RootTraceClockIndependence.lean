@@ -1,3 +1,4 @@
+import STLTableauxArchive.Tableau.Traces.TraceLabelConsequences
 import STLTableauxArchive.Automata.Translation.RootAutomata
 import STLTableauxArchive.Automata.Recognition.TraceClockSchedule
 import STLTableauxArchive.Automata.Translation.InitialClockSupport

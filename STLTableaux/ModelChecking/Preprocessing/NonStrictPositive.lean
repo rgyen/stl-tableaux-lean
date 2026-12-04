@@ -1,9 +1,6 @@
 import STLTableaux.ModelChecking.Preprocessing.NonStrictAtoms
-import STLTableaux.Semantics.Robustness.RobustnessShift
 
-/-! Positive normalized syntax permits one-way Boolean atom closure. Quantitative
-margin implications below apply to arbitrary core formulas, but do not assert
-Boolean equivalence, finite-variability preservation, or a uniform margin. -/
+/-! One-way Boolean atom closure for positive normalized syntax. -/
 namespace STLTableau
 namespace Formula
 variable {Var : Type*}
@@ -47,34 +44,8 @@ theorem NormalizedReady.satisfies_closeNonStrictAtoms {φ : Formula Var}
     exact child u ((σ.satisfies_always_iff _ _ _).1 truth u inside)
 end Formula
 
-namespace FiniteSignal
-variable {Var : Type*} (σ : FiniteSignal Var)
-
-/-- A strictly positive closed-margin strengthening entails the original
-Boolean formula, even for formulas outside positive normalized syntax. -/
-theorem satisfies_of_closed_strengthening (φ : Formula Var) (δ : ℝ)
-    (positive : 0 < δ) (t : σ.Time)
-    (truth : σ.Satisfies (φ.closeNonStrictAtoms.thresholdShift δ) t) :
-    σ.Satisfies φ t := by
-  have lower := σ.robustness_ge_of_satisfies_strengthening φ.closeNonStrictAtoms
-    φ.closeNonStrictAtoms_all_ge δ t truth
-  rw [σ.robustness_closeNonStrictAtoms φ t] at lower
-  exact σ.satisfies_of_robustness_pos φ t ((EReal.coe_pos.mpr positive).trans_le lower)
-
-/-- A quantitative margin above δ gives the Boolean closed strengthening.
-No finite-variability or Boolean-equivalence premise is used. -/
-theorem satisfies_closed_strengthening_of_robustness_gt (φ : Formula Var) (δ : ℝ)
-    (t : σ.Time) (margin : (δ : EReal) < σ.Robustness φ t) :
-    σ.Satisfies (φ.closeNonStrictAtoms.thresholdShift δ) t := by
-  apply σ.satisfies_strengthening_of_robustness_gt φ.closeNonStrictAtoms
-    φ.closeNonStrictAtoms_all_ge δ t
-  simpa only [σ.robustness_closeNonStrictAtoms φ t] using margin
-end FiniteSignal
-
 run_elab do
-  for name in #[``Formula.NormalizedReady.satisfies_closeNonStrictAtoms,
-      ``FiniteSignal.satisfies_of_closed_strengthening,
-      ``FiniteSignal.satisfies_closed_strengthening_of_robustness_gt] do
+  for name in #[``Formula.NormalizedReady.satisfies_closeNonStrictAtoms] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name}: unexpected axiom {ax}"

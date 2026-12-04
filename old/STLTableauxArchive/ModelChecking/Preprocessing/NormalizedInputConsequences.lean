@@ -41,3 +41,25 @@ theorem robustness_eliminateFalsity_upper (φ : Formula Var) (h : φ.MixedReady)
   (eliminateFalsity_spec φ h).robustness_upper σ t
 
 end STLTableau.Formula
+
+namespace STLTableau.Formula
+variable {Var : Type*}
+
+namespace FalsityElimination
+variable {φ ψ : Formula Var}
+
+theorem atoms_ge (h : FalsityElimination φ ψ)
+    (source : ∀ a, IsSubformula (.atom a) φ → a.relation = .ge)
+    (a : AtomicProposition Var) (sub : IsSubformula (.atom a) ψ) : a.relation = .ge := by
+  rcases h.atom_origin a sub with original | rfl
+  · exact source a original
+  · rfl
+
+end FalsityElimination
+
+theorem eliminateFalsity_atoms_ge (φ : Formula Var) (h : φ.MixedReady)
+    (source : ∀ a, IsSubformula (.atom a) φ → a.relation = .ge)
+    (a : AtomicProposition Var) (sub : IsSubformula (.atom a) (eliminateFalsity φ h).val) :
+    a.relation = .ge := (eliminateFalsity_spec φ h).atoms_ge source a sub
+
+end STLTableau.Formula

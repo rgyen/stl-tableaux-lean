@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Subsumption.FaithfulClosureOrder
+import STLTableauxArchive.Closure.CatalogueConsequences
 
 open STLTableau.Section3
 

@@ -58,41 +58,11 @@ theorem finiteTableau_state_clock_support (X : Set Var) (root : Formula Var)
   ⟨FiniteInventory.transition_allClocks_subset _ _ hs.2.1,
     FiniteInventory.transition_allClocks_subset _ _ hs.2.2⟩
 
-/-- The empty requirement paired with its empty closure. -/
-def emptyFinalState : ClosureState Clock Var :=
-  ⟨.ofState .empty, .empty⟩
-
-local notation "qEmpty" => (emptyFinalState (Clock := Clock) (Var := Var))
-
 section
 variable (X : Set Var) (root : Formula Var)
 local notation "FinTab" => finiteTableau (Clock := Clock) X root
 local notation "labs" => Generated.labels (Clock := Clock) (Var := Var)
 local notation "hfin" => Generated.labels_finite (Clock := Clock) (Var := Var)
-
-theorem finiteTableau_empty_final : qEmpty ∈ (FinTab).final := by
-  have closed : ConcreteMixed.catalogue.IsClosed
-      (.ofState (.empty : Section3.StateForm Clock Var)) := by
-    intro p hp
-    exact False.elim hp
-  have hc := ClosureCatalogue.IsClosure.self closed
-  have hReady : (Section3.StateForm.empty : Section3.StateForm Clock Var).Ready := by
-    intro l hl
-    exact False.elim hl
-  have inv : (Section3.TransitionForm.ofState
-      (Section3.StateForm.empty : Section3.StateForm Clock Var)) ∈ finiteRootInventory root := by
-    refine ⟨⟨Set.empty_subset _, Set.empty_subset _, ?_⟩, ?_⟩
-    · intro c a h
-      cases h
-    · intro N h
-      cases h
-  exact ⟨rfl, ⟨⟨_, hc⟩, .original hc hReady⟩, inv, inv⟩
-
-omit [DecidableEq Clock] [Infinite Clock] in
-@[simp] theorem emptyFinalState_labels : Generated.labels qEmpty = ∅ := by
-  ext l
-  change (l ∈ (∅ : Set (Local Clock Var)) ∧ _) ↔ l ∈ (∅ : Set (Local Clock Var))
-  simp
 
 theorem finiteTableau_edge_input
     {e : ClosureState Clock Var × EdgeLabel Clock × ClosureState Clock Var}

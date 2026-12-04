@@ -171,37 +171,6 @@ theorem IsClosure.self {E : ClosureCatalogue Clock Var} {Φ : TransitionForm Clo
     (hc : E.IsClosed Φ) : E.IsClosure Φ Φ :=
   ⟨SyntacticallySubsumed.refl Φ, hc, fun _ hext _ _ => hext⟩
 
-/-- A literal minimal closure of a state form cannot keep a next part when
-its current part is already rule-closed without that next part. -/
-theorem IsClosure.nextPart_eq_none_of_current_closed
-    {E : ClosureCatalogue Clock Var} {N : StateForm Clock Var}
-    {F : TransitionForm Clock Var} (hc : E.IsClosure (.ofState N) F)
-    (hcurrent : E.IsClosed (.ofState F.current)) : F.nextPart = none := by
-  have hlow : SyntacticallySubsumed (.ofState N) (.ofState F.current) :=
-    ⟨hc.extension.current, hc.extension.outerFresh, by intro M hm; cases hm⟩
-  have href := SyntacticallySubsumed.refl (.ofState F.current)
-  have hdrop : SyntacticallySubsumed (.ofState F.current) F :=
-    ⟨href.current, href.outerFresh, by intro M hm; cases hm⟩
-  have hback := hc.minimal _ hlow hcurrent hdrop
-  cases hn : F.nextPart with
-  | none => rfl
-  | some M =>
-      obtain ⟨K, hK, _⟩ := hback.next M hn
-      cases hK
-
-/-- A satisfied terminal state form has no interval predicates, so it is
-its own literal closure. No interval or invariant at the terminal is invented. -/
-theorem terminal_state_is_own_closure (E : ClosureCatalogue Clock Var)
-    (S : StateForm Clock Var) (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P)
-    (hk : k.1 = P.size) (hs : S.holds σ P α k) :
-    E.IsClosure (TransitionForm.ofState S) (TransitionForm.ofState S) := by
-  apply IsClosure.self
-  intro p hp
-  have hf := hs.2 (Local.predicate p) hp
-  have hnot : ¬ k.1 < P.size := by omega
-  simp only [Local.holds, Local.toJudgement, Judgement.holds, dif_neg hnot] at hf
-
 /-- Minimalization can stay below a given closed extension, so its semantic
 truth transfers by syntactic-subsumption soundness. -/
 theorem exists_minimal_closed_extension_below (E : ClosureCatalogue Clock Var)

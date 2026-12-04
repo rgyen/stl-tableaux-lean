@@ -1,3 +1,4 @@
+import STLTableauxArchive.Tableau.Traces.TraceLabelConsequences
 import STLTableaux.Tableau.Correctness.GeneratorPathCompleteness
 import STLTableauxArchive.Closure.FaithfulFreeClosure
 import STLTableauxArchive.Tableau.FreeSafeTableau
