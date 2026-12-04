@@ -9,7 +9,6 @@ import STLTableaux
 finite clock allocation, while historical closure proofs require an archive import. -/
 #check STLTableau.Section3.Predicate.complexity_rename
 #check STLTableau.Section3.StateForm.underlyingFormulas_rename
-#check STLTableau.Section3.TransitionForm.AlphaEquivalent.current_property
 #check STLTableau.TransitionForm.exists_fresh_alpha
 #check STLTableau.TransitionForm.exists_alpha_compatible_representatives
 #check STLTableau.Section3.TransitionForm.unionCompatible_of_boundFresh
@@ -27,7 +26,6 @@ finite clock allocation, while historical closure proofs require an archive impo
 #check STLTableau.Section4.Finiteness.SelectedTree.exists_role_permutation
 #check STLTableau.Section4.RawFiniteness.finiteTableau_complete_with_allocation
 
-#check STLTableau.Section3.ConcreteContextual.catalogue
 #check STLTableau.Section4.Generated.generator_path_exists_of_closure_selection
 #check STLTableau.ConcreteRule.branch_complete
 #check STLTableau.TransitionForm.InvariantAt
@@ -38,6 +36,13 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.Section3.UpperAlwaysClosure.ruleClosed_forced,
+      `STLTableau.Section3.TransitionForm.AlphaEquivalent.current_guards,
+      `STLTableau.Section3.TransitionForm.AlphaEquivalent.current_state_observation,
+      `STLTableau.Section3.TransitionForm.AlphaEquivalent,
+      `STLTableau.Section3.TransitionForm.alphaOuter,
+      `STLTableau.Section3.ConcreteContextual.catalogue,
+      `STLTableau.Section3.TransitionForm.AlphaEquivalent.current_property,
       `STLTableau.Section3.StateForm.localClocks_alphaReset,
       `STLTableau.Section3.StateForm.alphaReset_freeClocks,
       `STLTableau.Section3.TransitionForm.alphaNext_freeClocks,

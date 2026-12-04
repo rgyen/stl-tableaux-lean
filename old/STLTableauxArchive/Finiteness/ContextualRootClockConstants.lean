@@ -3,7 +3,7 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
+import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableaux.Finiteness.Inventory.RootClockConstants
 
 namespace STLTableau.Section4.Finiteness

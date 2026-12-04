@@ -8,7 +8,7 @@ import STLTableaux.Closure.Correctness.FaithfulClosureProgress
 import STLTableaux.Closure.Normalization.NormalizedFiniteInvariant
 import STLTableaux.Closure.Normalization.NormalizedInfiniteInvariant
 import STLTableaux.Closure.Normalization.NormalizedStability
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
+import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableauxArchive.Closure.FaithfulClosureIteration
 import STLTableauxArchive.Closure.AlphaStabilityTransport
 import STLTableaux.Closure.Subsumption.InvariantTransport

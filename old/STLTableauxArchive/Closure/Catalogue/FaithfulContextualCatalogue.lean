@@ -1,5 +1,5 @@
-import STLTableaux.Closure.Catalogue.FaithfulAlphaCatalogue
-import STLTableaux.Closure.Catalogue.FaithfulContextualFreshBranch
+import STLTableauxArchive.Closure.Catalogue.FaithfulAlphaCatalogue
+import STLTableauxArchive.Closure.Catalogue.FaithfulContextualFreshBranch
 import STLTableaux.Closure.Correctness.FaithfulClosureProgress
 import STLTableaux.Closure.Subsumption.FaithfulClosureOrder
 

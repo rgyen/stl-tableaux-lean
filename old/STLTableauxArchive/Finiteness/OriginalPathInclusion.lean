@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
+import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableauxArchive.Finiteness.Derivation.DerivationRelation
 import STLTableauxArchive.Finiteness.JudgementPathLifting
 

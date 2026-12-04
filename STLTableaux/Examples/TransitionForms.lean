@@ -1,10 +1,10 @@
 /-
-Copyright (c) 2026 Geunyeol Yu. All rights reserved.
+Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
-Authors: Geunyeol Yu
+Authors: Geunyeol Yu, Kyungmin Bae
 -/
-import STLTableaux.Closure.Expansion.RuleSourceComplexity
-import STLTableaux.Examples.UpperAlwaysClosure
+import STLTableaux.Closure.Expansion.RawRuleSourceComplexity
+import STLTableaux.Examples.RawUpperAlwaysClosure
 
 /-! Transition form (Example 4.2), syntactic subsumption (Example 4.4),
 rule-closure (Example 4.7), and a minimal closure (Example 4.9). -/
@@ -122,9 +122,9 @@ def atomicForm : Section3.TransitionForm Clock Variable :=
   (Section3.TransitionForm.ofState (.ofGuard ⟨.c, .le, 3⟩)).union
     (Section3.TransitionForm.ofState (.ofLocal (.predicate (.plain (ge .x 0)))))
 /-- Example 4.7. The atomic predicate has no expansion rule. -/
-theorem atom_rule_closed : ConcreteContextual.catalogue.RuleClosedFor atomicForm
+theorem atom_rule_closed : ConcreteMixed.catalogue.RuleClosedFor atomicForm
     (.plain (ge .x 0)) := by
-  apply ConcreteContextual.zero_complexity_ruleClosed
+  apply ConcreteMixed.zero_complexity_ruleClosed
   rfl
 
 def closureInput : Section3.TransitionForm Clock Variable :=
@@ -151,8 +151,8 @@ theorem terminalCheck_normalizes :
       (Section3.Judgement.ofFinite terminalCheckRaw) = some terminalCheck := rfl
 
 theorem terminalCheck_actual_branch :
-    ConcreteContextual.catalogue.Branch upper612 resetC (terminalCheck.underReset resetC) := by
-  refine ⟨terminalCheck, terminalCheck, Or.inl ?_, .refl _, rfl⟩
+    ConcreteMixed.catalogue.Branch upper612 resetC (terminalCheck.underReset resetC) := by
+  apply Or.inl
   refine ⟨.upper .c .closed .always interval612 (ge .u 4),
     STLTableau.ExpansionRule.upperAlways .c .d .closed interval612 (ge .u 4),
     terminalCheckRaw, terminalCheck, rfl, ?_, ?_, terminalCheck_normalizes, ?_⟩
@@ -179,11 +179,11 @@ theorem terminalCheck_subsumed :
     exact hd.2 hc
 
 theorem printedClosure_upper_rule_closed :
-    ConcreteContextual.catalogue.RuleClosedFor printedClosure upper612 :=
+    ConcreteMixed.catalogue.RuleClosedFor printedClosure upper612 :=
   Or.inr ⟨terminalCheck.underReset resetC, terminalCheck_actual_branch,
     terminalCheck_subsumed⟩
 
-theorem printedClosure_closed : ConcreteContextual.catalogue.IsClosed printedClosure := by
+theorem printedClosure_closed : ConcreteMixed.catalogue.IsClosed printedClosure := by
   intro p hp
   have h : p = upper612 ∨ p = .plain (ge .u 4) := by
     simpa [printedClosure, Section3.TransitionForm.underReset,
@@ -193,7 +193,7 @@ theorem printedClosure_closed : ConcreteContextual.catalogue.IsClosed printedClo
       or_comm] using hp
   rcases h with rfl | rfl
   · exact printedClosure_upper_rule_closed
-  · apply ConcreteContextual.zero_complexity_ruleClosed; rfl
+  · apply ConcreteMixed.zero_complexity_ruleClosed; rfl
 
 theorem closureInput_subsumed :
     Section3.SyntacticallySubsumed closureInput printedClosure := by
@@ -271,13 +271,13 @@ theorem printedClosure_subsumed_of_forced
 /-- Example 4.9. The displayed closure is minimal among rule-closed extensions
 of the input. -/
 theorem printedClosure_isClosure :
-    ConcreteContextual.catalogue.IsClosure closureInput printedClosure := by
+    ConcreteMixed.catalogue.IsClosure closureInput printedClosure := by
   refine ⟨closureInput_subsumed, printedClosure_closed, ?_⟩
   intro U hext hclosed hbelow
   have hcurrent : Local.predicate upper612 ∈ U.current.locals :=
     hext.current.locals (Set.mem_singleton _)
   have hc := hclosed upper612 hcurrent
-  have hforced := UpperAlwaysClosure.ruleClosed_forced
+  have hforced := RawUpperAlwaysClosure.ruleClosed_forced
     Clock.c Clock.d (by decide) interval612
     (⟨1, fun _ => Variable.u, fun z => 4 - z 0, .le⟩ : AtomicProposition Variable)
     (C := printedClosure) rfl (Set.union_empty _) (Set.empty_union _)
@@ -315,14 +315,11 @@ private theorem finite_upper_branch_next
 
 private theorem upper23_branch_next {Λ : STLTableau.ClockResetSet Clock}
     {B : Section3.TransitionForm Clock Variable}
-    (hb : ConcreteContextual.catalogue.Branch upper23 Λ B) : B.nextPart ≠ none := by
-  obtain ⟨R, A, hR, ha, rfl⟩ := hb
-  change A.nextPart ≠ none
+    (hb : ConcreteMixed.catalogue.Branch upper23 Λ B) : B.nextPart ≠ none := by
   intro hnone
-  have hnoneR := ha.next_none.mp hnone
-  rcases hR with h | h | h
+  rcases hb with h | h | h
   · obtain ⟨p, E, raw, F, he, hr, hm, hn, rfl⟩ := h
-    exact finite_upper_branch_next hr he.symm hm hn hnoneR
+    exact finite_upper_branch_next hr he.symm hm hn hnone
   · obtain ⟨p, E, raw, F, he, hr, hm, hn, rfl⟩ := h
     cases p <;> simp [Predicate.ofUnbounded, upper23] at he
   · obtain ⟨clock, m, kind, a, φ, F, he, hn, rfl⟩ := h
@@ -333,11 +330,11 @@ def nonclosedUpperForm : Section3.TransitionForm Clock Variable :=
     (.ofState (.ofLocal (.predicate upper23)))
 
 theorem upper_not_rule_closed :
-    ¬ ConcreteContextual.catalogue.RuleClosedFor nonclosedUpperForm upper23 := by
+    ¬ ConcreteMixed.catalogue.RuleClosedFor nonclosedUpperForm upper23 := by
   intro h
   rcases h with h | ⟨B, hb, hs⟩
   · apply h
-    apply ConcreteContextual.catalogue.branch_exists
+    apply ConcreteMixed.catalogue.branch_exists
     · exact Or.inl (Or.inr ⟨.upper .c .closed .always interval23 (ge .x 0),
         STLTableau.ExpansionRule.upperAlways Clock.c Clock.d .closed interval23 (ge .x 0),
         rfl, .upperAlways Clock.c Clock.d .closed interval23 (ge .x 0) (by decide)⟩)

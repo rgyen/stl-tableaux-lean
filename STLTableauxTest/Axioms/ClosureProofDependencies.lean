@@ -18,9 +18,9 @@ run_elab do
       ``STLTableau.Section3.ConcreteMixed.no_infinite_open_expansions,
       ``STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_potential] do
     let deps := collectProjectDependencies (← Lean.getEnv) name
-    for bad in #[``STLTableau.Section3.ConcreteContextual.catalogue,
+    for bad in #[`STLTableau.Section3.ConcreteContextual.catalogue,
         `STLTableau.Section3.NextAlphaPath,
-        ``STLTableau.Section3.TransitionForm.AlphaEquivalent,
+        `STLTableau.Section3.TransitionForm.AlphaEquivalent,
         `STLTableau.PrefixOrbitTermination.common_length_bound] do
       if deps.contains bad then
         throwError "Raw-schema termination depends on clock conversion: {name}: {bad}"

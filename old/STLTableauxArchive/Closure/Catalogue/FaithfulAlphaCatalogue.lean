@@ -1,11 +1,7 @@
-import STLTableaux.Closure.Catalogue.FaithfulFreshBranch
+import STLTableauxArchive.Closure.Normalization.FaithfulAlphaNormalization
 
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
-namespace Predicate
-@[simp] theorem complexity_rename (p : Predicate Clock Var) (e : Equiv.Perm Clock) :
-    (p.rename e).complexity = p.complexity := by cases p <;> rfl
-end Predicate
 namespace TransitionForm
 private theorem current_property_renamed (S : StateForm Clock Var) (e : Equiv.Perm Clock)
     (Q : Predicate Clock Var → Prop)

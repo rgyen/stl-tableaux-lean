@@ -49,8 +49,10 @@ The alpha subsumption and contextual closure completeness proofs are in
 `old/STLTableauxArchive/Closure/`. Their accepting paths are in
 `Tableau/ContextualGeneratorPath`, `Finiteness/ContextualAcceptingPaths` and
 `Finiteness/ContextualSimplifiedTableauPaths` under the same archive. The
-production library retains `ConcreteContextual.catalogue` and the generic
-induction `Generated.generator_path_exists_of_closure_selection`.
+contextual catalogue and its alpha-based example lemmas are also archived.
+Examples 4.7, 4.9 and 4.29 use `ConcreteMixed.catalogue` in the production
+library, which retains the generic induction
+`Generated.generator_path_exists_of_closure_selection`.
 
 The residual satisfaction proofs for subsumption and union are in
 `Closure/ResidualSubsumptionSemantics`. The associated transition-form

@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: STLTableau contributors
 -/
 import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
+import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableaux.Finiteness.Correctness.JudgementTraceFreeSupport
 import STLTableaux.Finiteness.Inventory.Subgraph
 

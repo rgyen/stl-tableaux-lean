@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Expansion.RuleSourceComplexity
+import STLTableauxArchive.Closure.Expansion.RuleSourceComplexity
 
 /-! Global level maxima do not require finitely many clock representatives:
 the natural-valued complexity image is bounded by the source complexity. -/

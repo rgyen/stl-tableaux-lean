@@ -1,5 +1,5 @@
 import STLTableaux.Finiteness.Derivation.Derivation
-import STLTableaux.Closure.Normalization.FaithfulAlphaNormalization
+import STLTableaux.Closure.Normalization.ClockRenaming
 
 /-! Global permutations of the actual raw mixed syntax. These structural
 lemmas do not allocate a finite clock pool or assert a path bound. -/

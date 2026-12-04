@@ -1,5 +1,5 @@
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
-import STLTableaux.Examples.ClosureAlphaFacts
+import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
+import STLTableauxArchive.Examples.ClosureAlphaFacts
 
 namespace STLTableau.Section3.UpperAlwaysClosure
 variable {Clock Var : Type*} [DecidableEq Clock]

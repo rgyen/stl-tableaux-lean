@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
+import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableauxArchive.Closure.FaithfulAlphaSubsumption
 
 namespace STLTableau.Section3.ConcreteContextual

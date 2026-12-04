@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Normalization.FaithfulAlphaNormalization
+import STLTableaux.Closure.Normalization.ClockRenaming
 import STLTableaux.Closure.Normalization.NormalizedStability
 
 /-! Renaming clocks preserves the underlying STL formulas of a state form. -/

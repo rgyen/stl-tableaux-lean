@@ -1,4 +1,5 @@
 import STLTableaux.Syntax.FaithfulNormalizedSyntax
+import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
 
 namespace STLTableau.Section3
 variable {Clock Var : Type*}

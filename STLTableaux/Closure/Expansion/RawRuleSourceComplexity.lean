@@ -1,22 +1,26 @@
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
+/-
+Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Geunyeol Yu, Kyungmin Bae
+-/
+import STLTableaux.Closure.Correctness.MixedConcreteClosure
 
-/-! Predicate complexity for an open rule in the contextual catalogue. -/
+/-! Predicate complexity for an open rule in the raw catalogue. -/
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
-namespace ConcreteContextual
+namespace ConcreteMixed
 
 private theorem finite_branch_source_pos [DecidableEq Clock]
     {p : IntervalPredicate Clock Var} {R : ExpansionRule Clock Var}
     (hr : STLTableau.ConcreteRule p R) : 0 < (Predicate.ofFinite p).complexity := by
   cases hr <;>
     simp [Predicate.ofFinite,Predicate.complexity,Predicate.formulaComplexity,
-      Formula.or,Formula.release,Formula.eventually,Formula.always,Formula.untimedUntil] <;> omega
+      Formula.or,Formula.release,Formula.eventually,Formula.always,Formula.untimedUntil]
 
 theorem branch_source_pos [DecidableEq Clock]
     {p : Predicate Clock Var} {Λ : ClockResetSet Clock} {B : TransitionForm Clock Var}
     (hb : catalogue.Branch p Λ B) : 0 < p.complexity := by
-  obtain ⟨R,A,hR,ha,hB⟩ := hb
-  rcases hR with h | h | h
+  rcases hb with h | h | h
   · obtain ⟨p₀,E,raw,F,rfl,hr,hm,hn,hF⟩ := h
     exact finite_branch_source_pos hr
   · obtain ⟨p₀,Bs,raw,F,rfl,hr,hm,hn,hF⟩ := h
@@ -42,5 +46,5 @@ theorem zero_complexity_ruleClosed [DecidableEq Clock]
   by_contra hn
   have h := unclosed_source_pos F p hn
   omega
-end ConcreteContextual
+end ConcreteMixed
 end STLTableau.Section3

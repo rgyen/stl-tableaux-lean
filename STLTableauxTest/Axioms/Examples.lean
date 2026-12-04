@@ -1,5 +1,5 @@
 import STLTableaux.Examples
-import Lean
+import STLTableauxTest.Axioms.ProjectDependencies
 
 /-! Check the Lean declarations for the twelve examples in Sections 3–4 and Appendix C. -/
 
@@ -59,7 +59,7 @@ run_elab do
     ``STLTableau.Examples.TableauConstruction.release_closure_isClosure,
     ``STLTableau.Examples.TableauConstruction.release_initial_incoming,
     ``STLTableau.Examples.TableauConstruction.release_successor_incoming,
-    ``STLTableau.Examples.TableauConstruction.release_successor_contextual_self_closure,
+    ``STLTableau.Examples.TableauConstruction.release_successor_self_closure,
     ``STLTableau.Examples.TableauConstruction.release_generated_initial,
     ``STLTableau.Examples.TableauConstruction.release_generated_edge,
     ``STLTableau.Examples.TableauConstruction.release_generated_final,
@@ -73,3 +73,18 @@ run_elab do
       unless allowed.contains axiomName do
         throwError "{name} depends on an unapproved axiom: {axiomName}"
   Lean.logInfo m!"Checked {names.size} declarations. They use only standard Lean axioms."
+
+open STLTableau.Examples in
+run_elab do
+  let env ← Lean.getEnv
+  for name in #[``TransitionForms.atom_rule_closed, ``TransitionForms.upper_not_rule_closed,
+      ``TransitionForms.printedClosure_isClosure,
+      ``TableauConstruction.release_generated_accepting_path] do
+    let deps := STLTableauxTest.collectProjectDependencies env name
+    unless deps.contains ``STLTableau.Section3.ConcreteMixed.catalogue do
+      throwError "{name} does not use the raw catalogue"
+    for old in #[`STLTableau.Section3.ConcreteContextual.catalogue,
+        `STLTableau.Section3.TransitionForm.AlphaEquivalent,
+        `STLTableau.Section3.TransitionForm.alphaOuter,
+        `STLTableau.Section3.TransitionForm.alphaNext] do
+      if deps.contains old then throwError "{name} depends on {old}"

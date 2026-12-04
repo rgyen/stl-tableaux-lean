@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Catalogue.FaithfulContextualFreshBranch
+import STLTableaux.Closure.Normalization.ResetCompatibility
 
 /-! Transition form of an expansion branch under the source resets. -/
 namespace STLTableau.Section3.TransitionForm

@@ -8,9 +8,6 @@ Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
-import STLTableaux.Closure.Catalogue.FaithfulAlphaCatalogue
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
-import STLTableaux.Closure.Catalogue.FaithfulContextualFreshBranch
 import STLTableaux.Closure.Catalogue.FaithfulFreshBranch
 import STLTableaux.Closure.Correctness.ClosureSoundness
 import STLTableaux.Closure.Correctness.ConcreteClosure
@@ -31,10 +28,10 @@ import STLTableaux.Closure.Expansion.BranchwiseRankCore
 import STLTableaux.Closure.Expansion.BranchwiseRuleShape
 import STLTableaux.Closure.Expansion.BranchwiseUnion
 import STLTableaux.Closure.Expansion.ExpansionRankTermination
-import STLTableaux.Closure.Expansion.RuleSourceComplexity
+import STLTableaux.Closure.Expansion.RawRuleSourceComplexity
+import STLTableaux.Closure.Normalization.ClockRenaming
 import STLTableaux.Closure.Normalization.ConcreteNormalization
 import STLTableaux.Closure.Normalization.FaithfulAlphaInvariant
-import STLTableaux.Closure.Normalization.FaithfulAlphaNormalization
 import STLTableaux.Closure.Normalization.FaithfulAlphaStability
 import STLTableaux.Closure.Normalization.FaithfulTNFExistence
 import STLTableaux.Closure.Normalization.FaithfulUnion
@@ -48,6 +45,7 @@ import STLTableaux.Closure.Normalization.NormalizedStability
 import STLTableaux.Closure.Normalization.NumericAlphaTransport
 import STLTableaux.Closure.Normalization.NumericFiniteNormalization
 import STLTableaux.Closure.Normalization.NumericInfiniteNormalization
+import STLTableaux.Closure.Normalization.ResetCompatibility
 import STLTableaux.Closure.Normalization.UnboundedConcreteNormalization
 import STLTableaux.Closure.Residual.AlphaConversion
 import STLTableaux.Closure.Residual.BranchNormalization

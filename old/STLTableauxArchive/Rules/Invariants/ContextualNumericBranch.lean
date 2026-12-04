@@ -1,4 +1,5 @@
 import STLTableaux.Rules.Invariants.NumericBranchPreservation
+import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableauxArchive.Closure.Normalization.NonPredicateAlphaTransport
 import STLTableauxArchive.Closure.Normalization.NumericAlphaTransport
 

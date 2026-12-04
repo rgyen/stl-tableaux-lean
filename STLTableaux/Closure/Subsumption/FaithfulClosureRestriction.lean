@@ -1,4 +1,5 @@
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
+import STLTableaux.Closure.Normalization.ResetCompatibility
+import STLTableaux.Closure.Correctness.FaithfulClosureProgress
 
 /-! Predicate filtering and minimality of faithful closures. -/
 namespace STLTableau.Section3

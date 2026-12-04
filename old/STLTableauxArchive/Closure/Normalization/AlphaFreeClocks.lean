@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Normalization.FaithfulAlphaNormalization
+import STLTableauxArchive.Closure.Normalization.FaithfulAlphaNormalization
 
 namespace STLTableau.Section3
 variable {Clock Var : Type*}

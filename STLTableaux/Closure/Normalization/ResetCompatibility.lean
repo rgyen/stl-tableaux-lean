@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Catalogue.FaithfulFreshBranch
+import STLTableaux.Closure.Normalization.FaithfulUnionSemantics
 
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
@@ -19,15 +19,6 @@ theorem underReset_evaluatedInvariant (F : TransitionForm Clock Var) (Λ : Clock
       F.EvaluatedInvariant σ P (Λ.apply α) k := by
   simp only [underReset,EvaluatedInvariant,StateForm.EvaluatedInvariant,
     ClockResetSet.apply_union_eq_comp]
-
-theorem AlphaEquivalent.current_guards {F G : TransitionForm Clock Var}
-    (h : AlphaEquivalent F G) : F.current.guards = G.current.guards := by
-  induction h with
-  | refl => rfl
-  | outer => rfl
-  | next => rfl
-  | symm h ih => exact ih.symm
-  | trans h g ih ig => exact ih.trans ig
 
 /-- Reset compatibility and the two literal no-capture tests suffice for
 normal union. This form allows identical inherited enclosing assignments. -/

@@ -1,7 +1,7 @@
 import STLTableauxArchive.Closure.Normalization.AlphaFreeClocks
 import STLTableaux.Tableau.Support.FreeClockRestriction
 import STLTableaux.Closure.Support.BranchFreeClocks
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
+import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
 
 /-! Free-clock safety of every literal minimal contextual closure. -/
 namespace STLTableau.Section3

@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Normalization.FaithfulAlphaNormalization
+import STLTableaux.Closure.Normalization.ClockRenaming
 import STLTableaux.Semantics.Invariants.EvaluatedInvariant
 
 namespace STLTableau.Section3

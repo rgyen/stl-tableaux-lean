@@ -41,9 +41,9 @@ run_elab do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "Raw soundness/finiteness: unexpected axiom {name}: {ax}"
     let deps := rawDependencies (← Lean.getEnv) name
-    for bad in #[``ConcreteContextual.catalogue, `STLTableau.Section3.NextAlphaPath,
-        ``TransitionForm.AlphaEquivalent, ``TransitionForm.alphaNext,
-        ``TransitionForm.alphaOuter, ``STLTableau.exists_fresh_clock_permutation,
+    for bad in #[`STLTableau.Section3.ConcreteContextual.catalogue, `STLTableau.Section3.NextAlphaPath,
+        `STLTableau.Section3.TransitionForm.AlphaEquivalent, `STLTableau.Section3.TransitionForm.alphaNext,
+        `STLTableau.Section3.TransitionForm.alphaOuter, ``STLTableau.exists_fresh_clock_permutation,
         `STLTableau.Section3.FaithfulClosure.satisfied_closure_exists,
         `STLTableau.Section3.ConcreteContextual.minimal_closure_numeric,
         `STLTableau.Section4.Generated.formula_of_recognizes] do

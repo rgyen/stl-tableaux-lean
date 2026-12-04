@@ -1,5 +1,5 @@
 import STLTableaux.Rules.Invariants.Section4RuleInvariants
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
+import STLTableaux.Closure.Normalization.ResetCompatibility
 
 /-! Derived numeric clauses for forward soundness. The unified
 `Predicate.Invariant` is unchanged; no past-cover fact is asserted here. -/

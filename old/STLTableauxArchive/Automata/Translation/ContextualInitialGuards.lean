@@ -5,7 +5,7 @@ Authors: Geunyeol Yu
 -/
 import STLTableauxArchive.Automata.Translation.RootAutomata
 import STLTableauxArchive.Automata.Translation.InitialClockSupport
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
+import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableaux.Closure.Support.ClosureGuardSupport
 
 namespace STLTableau.Section3

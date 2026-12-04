@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Normalization.FaithfulAlphaNormalization
+import STLTableaux.Closure.Normalization.ClockRenaming
 import STLTableaux.Finiteness.Inventory.FiniteInventory
 import STLTableaux.Finiteness.ClockAllocation.CompatibleClockNames
 

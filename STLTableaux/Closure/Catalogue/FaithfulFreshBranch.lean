@@ -2,7 +2,13 @@ import STLTableaux.Closure.Normalization.FaithfulUnionSemantics
 
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
+def StateForm.alphaReset (e : Equiv.Perm Clock) (S : StateForm Clock Var) : StateForm Clock Var :=
+  { S.rename e with guards := S.guards, guards_finite := S.guards_finite }
+
 namespace TransitionForm
+def alphaNext (e : Equiv.Perm Clock) (Φ : TransitionForm Clock Var) :
+    TransitionForm Clock Var := { Φ with nextPart := Φ.nextPart.map (StateForm.alphaReset e) }
+
 /-- Rename the clocks bound by the next reset while preserving the current
 part and the next locals' free clocks. -/
 theorem exists_fresh_next [Infinite Clock] (Φ : TransitionForm Clock Var)

@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Catalogue.FaithfulAlphaCatalogue
+import STLTableauxArchive.Closure.Catalogue.FaithfulAlphaCatalogue
 
 namespace STLTableau.Section3
 variable {Clock Var : Type*}

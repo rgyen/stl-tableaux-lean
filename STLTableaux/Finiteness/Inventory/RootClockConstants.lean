@@ -1,5 +1,5 @@
 import STLTableaux.Closure.Correctness.MixedConcreteClosure
-import STLTableaux.Closure.Normalization.FaithfulAlphaNormalization
+import STLTableaux.Closure.Normalization.ClockRenaming
 
 /-! Actual guard thresholds and reset values are interval endpoints or zero.
 No elapsed value, difference of endpoints, or expansion count is included. -/

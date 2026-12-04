@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableaux.Closure.Subsumption.FaithfulClosureRestriction
 
 /-! Branch existence for open contextual sources. -/

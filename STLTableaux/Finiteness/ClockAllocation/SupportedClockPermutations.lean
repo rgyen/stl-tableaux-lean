@@ -1,6 +1,6 @@
 import STLTableaux.Finiteness.ClockAllocation.CompatibleClockNames
 import STLTableaux.Finiteness.Derivation.NormalizationRenaming
-import STLTableaux.Closure.Normalization.FaithfulAlphaNormalization
+import STLTableaux.Closure.Normalization.ClockRenaming
 import STLTableaux.Closure.Subsumption.FaithfulClosureOrder
 
 /-! Finite-support clock permutations and syntactic interface compatibility.

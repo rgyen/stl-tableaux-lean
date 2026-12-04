@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
+import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableauxArchive.Closure.AlphaStabilityTransport
 
 /-! Actual branch formulas are syntactic subformulas of the source formula,

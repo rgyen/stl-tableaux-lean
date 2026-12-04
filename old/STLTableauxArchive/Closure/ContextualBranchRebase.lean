@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Catalogue.FaithfulContextualCatalogue
+import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
 
 namespace STLTableau.Section3.ConcreteContextual
 variable {Clock Var : Type*}
