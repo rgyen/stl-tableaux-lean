@@ -8,7 +8,6 @@ Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
-import STLTableaux.Closure.Catalogue.FaithfulFreshBranch
 import STLTableaux.Closure.Correctness.ClosureSoundness
 import STLTableaux.Closure.Correctness.ConcreteClosure
 import STLTableaux.Closure.Correctness.FaithfulClosureProgress

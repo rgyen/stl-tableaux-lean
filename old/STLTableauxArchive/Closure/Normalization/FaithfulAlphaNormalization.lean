@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Catalogue.FaithfulFreshBranch
+import STLTableauxArchive.Closure.Catalogue.FaithfulFreshBranch
 
 /-! Capture-avoiding clock renaming for the faithful mixed transition model.
 Only syntactic reset binders generate alpha equivalence. -/

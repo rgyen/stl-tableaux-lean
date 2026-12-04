@@ -35,8 +35,9 @@ Dedicated archive tests live in `old/STLTableauxTest/` and use the
 
 `old/STLTableauxArchive/Closure/AlphaSaturatedCatalogue.lean` defines the alpha-saturated
 catalogue. Its companion `FreshBranchUnion.lean` contains the compatible-branch and
-satisfied-union lemmas. The production library retains `exists_fresh_next` and the
-common renaming lemmas.
+satisfied-union lemmas. The archived `Catalogue/FaithfulFreshBranch.lean` defines
+`Section3.TransitionForm.exists_fresh_next`, `Section3.TransitionForm.alphaNext`, and
+`Section3.StateForm.alphaReset`. The common renaming lemmas remain in the production library.
 
 `old/STLTableauxArchive/Closure/` contains the residual `AlphaTransport`, `AlphaClosure`,
 and `BranchExtension` modules. Their projection and satisfied-expansion theorems

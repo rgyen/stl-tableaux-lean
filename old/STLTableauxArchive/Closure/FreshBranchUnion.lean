@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Catalogue.FaithfulFreshBranch
+import STLTableauxArchive.Closure.Catalogue.FaithfulFreshBranch
 import STLTableauxArchive.Closure.AlphaInvariantTransport
 import STLTableauxArchive.Closure.AlphaRepresentatives
 

@@ -12,7 +12,6 @@ finite clock allocation, while historical closure proofs require an archive impo
 #check STLTableau.TransitionForm.exists_fresh_alpha
 #check STLTableau.TransitionForm.exists_alpha_compatible_representatives
 #check STLTableau.Section3.TransitionForm.unionCompatible_of_boundFresh
-#check STLTableau.Section3.TransitionForm.exists_fresh_next
 #check STLTableau.Section3.TransitionForm.tnf_exists_of_compatible
 #check STLTableau.Section3.SyntacticallySubsumed.sound
 #check STLTableau.StateForm.satisfies_ofLocal
@@ -36,6 +35,9 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.Section3.TransitionForm.exists_fresh_next,
+      `STLTableau.Section3.TransitionForm.alphaNext,
+      `STLTableau.Section3.StateForm.alphaReset,
       `STLTableau.Section3.UpperAlwaysClosure.ruleClosed_forced,
       `STLTableau.Section3.TransitionForm.AlphaEquivalent.current_guards,
       `STLTableau.Section3.TransitionForm.AlphaEquivalent.current_state_observation,
