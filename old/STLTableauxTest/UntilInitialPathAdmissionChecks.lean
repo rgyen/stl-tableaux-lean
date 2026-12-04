@@ -10,7 +10,7 @@ partition fails recognition and whose refinement at zero is recognized. -/
 
 import STLTableauxArchive.Finiteness.Derivation.DerivationRelation
 import STLTableauxArchive.Automata.Translation.RootAutomata
-import STLTableaux.Automata.Recognition.ExecutionPathTiming
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionPathTiming
 import STLTableaux.Syntax.InputSyntax
 import STLTableauxArchive.Automata.Recognition.Support.ExecutionFlowPartition
 import STLTableauxTest.Regression.ZeroDurationPartitionChecks

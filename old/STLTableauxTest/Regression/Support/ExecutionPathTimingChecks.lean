@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionPathTiming
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionPathTiming
 
 open STLTableau STLTableau.Section4
 

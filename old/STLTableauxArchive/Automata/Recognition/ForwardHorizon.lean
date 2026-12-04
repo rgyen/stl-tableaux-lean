@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.TypedTableauAutomata
+import STLTableauxArchive.Automata.Translation.TypedTableauAutomata
 import STLTableaux.Rules.Catalogue.ClockedExpansion
 
 namespace STLTableau.Section4.Tableau

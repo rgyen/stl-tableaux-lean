@@ -1,7 +1,7 @@
 import STLTableauxArchive.Automata.Recognition.NormalizedInputLabelSemantics
 import STLTableauxArchive.Automata.Recognition.Support.ExecutionSuffixPartition
 import STLTableauxArchive.Automata.Recognition.TableauClockValuations
-import STLTableaux.Semantics.Partitions.BoundaryMarkerAssignment
+import STLTableauxArchive.Semantics.Partitions.BoundaryMarkerAssignment
 
 /-! Observed early endpoints discharge all final atoms for checked inputs.
 A singleton has closed markers, so an open-marker demand is still an explicit

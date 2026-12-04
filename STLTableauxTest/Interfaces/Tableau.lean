@@ -65,7 +65,6 @@ run_elab do
     ``STLTableau.Section3.TransitionForm.tnf_exists_of_compatible,
     ``STLTableau.Section3.SyntacticallySubsumed.type_subsumption,
     ``STLTableau.Section3.SyntacticallySubsumed.bodyFreeClocks_mono,
-    ``STLTableau.Section3.finite_numeric_iff_positional,
     ``STLTableau.Section4.RawGenerated.recognizes_iff_formula,
     ``STLTableau.Section3.TransitionForm.numeric_of_invariant,
     ``STLTableau.Section3.SyntacticallySubsumed.nonPredicateHolds,

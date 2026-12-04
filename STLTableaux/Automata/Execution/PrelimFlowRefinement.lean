@@ -1,7 +1,7 @@
+import STLTableaux.Syntax.Judgements
 import STLTableaux.Automata.Execution.ExecutionTimeRefinement
 import STLTableaux.Semantics.Partitions.PartitionRefinement
 import STLTableaux.Semantics.Stability.Stability
-import STLTableaux.Automata.Recognition.ExecutionPathTiming
 
 /-! Select actual SYSTEM flow owners for every cell of a common refinement,
 including singletons, and restrict their closed curves to positive cells.

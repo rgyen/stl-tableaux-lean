@@ -1,7 +1,6 @@
-import STLTableaux.Automata.Translation.PrelimEntryTimes
+import STLTableaux.Automata.Execution.PrelimExecution
+import STLTableauxArchive.Automata.Translation.PrelimEntryTimes
 
-/-! An alternative goal predicate records an enabled outgoing tableau edge
-at the horizon as a certificate on the final flow state. -/
 namespace STLTableau.HybridAutomaton
 variable {Mode Label Var : Type*} {H : HybridAutomaton Mode Label Var}
 variable {σ : FiniteSignal Var}

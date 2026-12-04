@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Composition.SystemTableauPasting
-import STLTableaux.Automata.Recognition.ForwardVisits
+import STLTableauxArchive.Automata.Recognition.ForwardVisits
 import STLTableaux.Automata.Recognition.ClosedFlowAtoms
 
 /-! Construct a property flow over the actual closed system evolution.

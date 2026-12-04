@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import STLTableauxArchive.Rules.Invariants.ContextualNumericBranch
+import STLTableauxArchive.Semantics.Invariants.NumericFiniteExactness
 import STLTableauxArchive.Syntax.ContextualReadiness
 
 #check STLTableau.Section3.NumericBranch.contextual_preserves
@@ -16,3 +17,8 @@ run_elab do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name}: unexpected axiom {ax}"
+
+run_elab do
+  for ax in ← Lean.collectAxioms ``STLTableau.Section3.finite_numeric_iff_positional do
+    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+      throwError "Unexpected axiom {ax}"

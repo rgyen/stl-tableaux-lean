@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Composition.SystemTableauSingletonWord
-import STLTableaux.Automata.Recognition.PrelimBoundedPartition
+import STLTableauxArchive.Automata.Recognition.PrelimBoundedPartition
 
 /-! Follow the given accepting tableau path over the refined actual SYSTEM
 execution. Clock/reset values are threaded by the trace recursion, not chosen

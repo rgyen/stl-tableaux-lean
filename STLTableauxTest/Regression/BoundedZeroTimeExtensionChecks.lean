@@ -81,14 +81,10 @@ example : originalExecution.curve = shortcutExecution.curve := rfl
 theorem same_signal : H.IsPrelimTrajectory σ :=
   (H.boundedZeroTimeExtension_trajectory_iff 2 σ).mp ⟨shortcutExecution, rfl⟩
 
-theorem goal_preserved : H.PrelimReachesState σ {s 2} := by
-  apply (H.boundedZeroTimeExtension_reachesState_iff 2 σ {s 2}).mp
-  exact ⟨shortcutExecution, s 2, rfl, shortcutExecution.visits_finalState⟩
-
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[``no_original02, ``path02, ``shortcut02, ``no_shortcut02_at_one,
-      ``same_signal, ``goal_preserved] do
+      ``same_signal] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do throwError "{name} uses unexpected axiom {ax}"
 end BoundedZeroTimeExtensionChecks

@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.TypedTableauAutomata
+import STLTableauxArchive.Automata.Translation.TypedTableauAutomata
 
 namespace STLTableau.Section4.Tableau
 open Section3

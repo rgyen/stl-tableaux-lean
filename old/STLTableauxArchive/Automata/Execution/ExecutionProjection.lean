@@ -1,5 +1,5 @@
-import STLTableaux.Automata.Composition.SharedParallelExecution
-import STLTableaux.Automata.Execution.ObservedFlowExecution
+import STLTableauxArchive.Automata.Composition.SharedParallelExecution
+import STLTableauxArchive.Automata.Execution.ObservedFlowExecution
 
 /-! Formula-independent execution projection from local transition maps.
 Discrete steps may project to stutters. Standard trajectory closure removes

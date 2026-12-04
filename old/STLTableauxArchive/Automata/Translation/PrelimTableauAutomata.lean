@@ -1,5 +1,5 @@
 import STLTableaux.Automata.Execution.PrelimExecution
-import STLTableaux.Automata.Translation.EndPositionTranslation
+import STLTableauxArchive.Automata.Translation.EndPositionTranslation
 
 namespace STLTableau.Section4.Tableau
 variable {Clock Var State : Type*} (T : Tableau Clock Var State)

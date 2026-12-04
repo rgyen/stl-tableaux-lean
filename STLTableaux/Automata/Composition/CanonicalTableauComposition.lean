@@ -5,7 +5,6 @@ Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import STLTableaux.Automata.Translation.CanonicalTableauExecution
 import STLTableaux.Automata.Composition.SharedParallelConstruction
-import STLTableaux.Automata.Composition.SharedParallelExecution
 import STLTableaux.Automata.Recognition.PrelimPartitionConnection
 
 /-! Shared-variable product for the translated automaton with only tableau

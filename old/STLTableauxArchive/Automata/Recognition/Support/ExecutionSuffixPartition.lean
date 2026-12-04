@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Recognition.Support.ExecutionFlowPartition
-import STLTableaux.Semantics.Partitions.PointSuffixPartition
+import STLTableauxArchive.Semantics.Partitions.PointSuffixPartition
 
 /-! Complete an early-terminating execution's flow partition with one suffix.
 No flow, state label or invariant is assigned to that unexecuted suffix. -/

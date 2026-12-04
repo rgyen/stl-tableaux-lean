@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.PrelimBoundedPartition
+import STLTableaux.Automata.Recognition.PrelimPartitionConnection
 import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
 
 /-! Two system flows with a jump that resets the physical value from 1 to 2.
@@ -167,32 +167,6 @@ theorem boundary_values_differ :
   rw [first_exit_prejump, singleton_observes_postjump]
   norm_num
 
-theorem bounded : ∀ (k : Fin e.count) (live : k.val + 1 < e.count),
-    H.BoundedZeroTime 1 (e.finish k) (e.start ⟨k.val + 1, live⟩) := by
-  intro k live
-  have index : k = ⟨0, by decide⟩ := Fin.ext (by
-    change k.val = 0
-    change k.val + 1 < 2 at live
-    omega)
-  subst k
-  exact H.boundedZeroTime_single (by decide) jump
-
-theorem bounded_boundary_action : (H.boundedZeroTimeExtension 1).DiscreteStep
-    (e.cellExitState full R fine ⟨0, by decide⟩)
-    (e.cellEntryState full R fine ⟨1, by decide⟩) := by
-  rcases e.cell_action_zeroTimeExtension full R fine 1 bounded
-      ⟨0, by decide⟩ ⟨1, by decide⟩ rfl with idle | action
-  · exact (boundary_values_differ (congrArg (fun s : H.State => s.val.2 ()) idle)).elim
-  · exact action
-
-theorem extended_positive_curve_unchanged :
-    ((e.inZeroTimeExtension H 1).refinedObservedFlow full R fine ⟨0, by decide⟩
-      (by change (0 : ℝ) < 1 - 0; norm_num)).curve =
-      (e.refinedObservedFlow full R fine ⟨0, by decide⟩
-        (by change (0 : ℝ) < 1 - 0; norm_num)).curve :=
-  (e.refinedObservedFlow_inZeroTimeExtension full R fine 1 ⟨0, by decide⟩
-    (by change (0 : ℝ) < 1 - 0; norm_num)).2.2
-
 theorem refined_actual_observation (t : σ.Time)
     (u : Set.Icc (0 : ℝ) (e.refinedObservedFlow full R fine ⟨2, by decide⟩
       (by change (0 : ℝ) < 2 - 1; norm_num)).duration)
@@ -207,7 +181,6 @@ run_elab do
   for name in #[``full, ``fine, ``singleton_next_idle, ``actual_connector,
       ``singleton_observes_postjump, ``first_exit_prejump, ``boundary_values_differ,
       ``signal_at_jump, ``singleton_exit_is_entry,
-      ``bounded_boundary_action, ``extended_positive_curve_unchanged,
       ``refined_actual_observation] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do

@@ -1,4 +1,4 @@
-import STLTableaux.Semantics.Partitions.BoundaryMarkerAssignment
+import STLTableauxArchive.Semantics.Partitions.BoundaryMarkerAssignment
 
 open STLTableau STLTableau.IntervalPartition
 

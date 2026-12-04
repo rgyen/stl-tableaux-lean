@@ -1,4 +1,4 @@
-import STLTableaux.Semantics.Partitions.PointSuffixPartition
+import STLTableauxArchive.Semantics.Partitions.PointSuffixPartition
 
 open STLTableau
 

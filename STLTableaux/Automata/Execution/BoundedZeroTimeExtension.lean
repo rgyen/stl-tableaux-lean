@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.PrelimStateGoal
+import STLTableaux.Automata.Execution.PrelimExecution
 
 /-! Proposition 5.6: bounded zero-time jump extension. A shortcut is exactly
 a nonempty original discrete chain of at most n steps, through valid states.
@@ -195,30 +195,6 @@ theorem boundedZeroTimeExtension_trajectory_iff (n : ℕ) (σ : FiniteSignal Var
   · rintro ⟨e, full⟩
     exact ⟨e.inZeroTimeExtension H n, full⟩
 
-theorem PrelimExecution.extension_visitsState_iff (n : ℕ) {σ : FiniteSignal Var}
-    (e : (H.boundedZeroTimeExtension n).PrelimExecution σ) (s : H.State) :
-    (e.unfoldZeroTimeExtension H n).VisitsState s ↔ e.VisitsState s := by
-  change ((∃ i u, s.val = ((e.start i).val.1, e.curve i u)) ∨
-    (Relation.ReflTransGen H.DiscreteStep e.initialState s ∧
-      Relation.ReflTransGen H.DiscreteStep s (e.start ⟨0, e.nonempty⟩)) ∨
-    ∃ (i : Fin e.count) (hi : i.val + 1 < e.count),
-      Relation.ReflTransGen H.DiscreteStep (e.finish i) s ∧
-      Relation.ReflTransGen H.DiscreteStep s (e.start ⟨i.val + 1, hi⟩)) ↔ _
-  simp only [← H.extension_rtg_iff n]
-  rfl
-
-theorem boundedZeroTimeExtension_reachesState_iff (n : ℕ) (σ : FiniteSignal Var)
-    (goal : Set H.State) :
-    (H.boundedZeroTimeExtension n).PrelimReachesState σ goal ↔
-      H.PrelimReachesState σ goal := by
-  constructor
-  · rintro ⟨e, s, hg, visit⟩
-    exact ⟨e.unfoldZeroTimeExtension H n, s, hg,
-      (e.extension_visitsState_iff H n s).mpr visit⟩
-  · rintro ⟨e, s, hg, visit⟩
-    refine ⟨e.inZeroTimeExtension H n, s, hg, ?_⟩
-    exact ((e.inZeroTimeExtension H n).extension_visitsState_iff H n s).mp visit
-
 /-- Represent initial jump blocks in the initial condition. This operation
 is used on the system, not on the translated property automaton. -/
 def withInitialJumpClosure : HybridAutomaton Mode Label Var :=
@@ -279,7 +255,7 @@ run_elab do
       ``extension_step_iff, ``extension_rtg_iff, ``extension_tg_iff,
       ``PrelimExecution.unfoldZeroTimeExtension, ``PrelimExecution.inZeroTimeExtension,
       ``boundedZeroTimeExtension_prefix_iff, ``boundedZeroTimeExtension_trajectory_iff,
-      ``boundedZeroTimeExtension_reachesState_iff, ``PrelimExecution.startWithFlow,
+      ``PrelimExecution.startWithFlow,
       ``initialJumpClosure_prefix_iff, ``initialJumpClosure_trajectory_iff,
       ``PrelimExecution.exists_bounded_startWithFlow] do
     for ax in ← Lean.collectAxioms name do

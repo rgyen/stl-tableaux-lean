@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Execution.ObservedFlowChain
+import STLTableauxArchive.Automata.Execution.ObservedFlowChain
 
 /-! Construct an execution prefix from observed flows and their discrete
 connectors. The prefix ends at the last flow endpoint. -/

@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Kyungmin Bae
 -/
 import STLTableauxTest.Regression.CanonicalProductObservationCounterexample
+import STLTableauxArchive.Automata.Composition.SharedParallelExecution
 /-!
 # Ordinary finite product reachability does not extract a canonical observation
 

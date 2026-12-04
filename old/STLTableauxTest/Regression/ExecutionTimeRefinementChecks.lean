@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Execution.ExecutionTimeRefinement
+import STLTableauxArchive.Automata.Execution.ExecutionTimeRefinement
 
 namespace ExecutionTimeRefinementChecks
 open STLTableau STLTableau.HybridAutomaton

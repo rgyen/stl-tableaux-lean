@@ -1,6 +1,6 @@
 import STLTableaux.Automata.Composition.SharedParallelConstruction
-import STLTableaux.Automata.Composition.SharedParallelExecution
-import STLTableaux.Automata.Execution.ObservedFlowExecution
+import STLTableauxArchive.Automata.Composition.SharedParallelExecution
+import STLTableauxArchive.Automata.Execution.ObservedFlowExecution
 
 /-! Finite pasting on a common time decomposition. The input contains only
 component flow and jump/idle conditions, not a product execution. A joint

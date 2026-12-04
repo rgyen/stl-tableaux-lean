@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.PrelimStateGoal
+import STLTableauxArchive.Automata.Translation.PrelimStateGoal
 import STLTableauxArchive.Automata.Recognition.TypedOrdinaryTrace
 
 /-! Relate preliminary executions to the visit and partition lemmas. The

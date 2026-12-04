@@ -5,7 +5,7 @@ Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import STLTableaux.Automata.Translation.CanonicalTableauExecution
 import STLTableaux.Automata.Recognition.ForwardVisits
-import STLTableaux.Automata.Recognition.PrelimBoundedPartition
+import STLTableaux.Automata.Recognition.PrelimPartitionConnection
 import STLTableaux.Automata.Recognition.ClosedFlowAtoms
 import STLTableaux.Automata.Composition.CanonicalTableauComposition
 

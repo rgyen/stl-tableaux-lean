@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ForwardVisits
+import STLTableauxArchive.Automata.Recognition.ForwardVisits
 
 namespace STLTableau.Section4.Tableau
 open Section3

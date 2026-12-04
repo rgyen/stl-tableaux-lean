@@ -1,5 +1,5 @@
 import STLTableaux.Automata.Composition.SharedParallelComposition
-import STLTableaux.Automata.Translation.PrelimStateGoal
+import STLTableauxArchive.Automata.Translation.PrelimStateGoal
 
 /-! Execution projection for the shared-variable product. Jump blocks always
 project to reflexive transitive closures. The printed trajectory requires a

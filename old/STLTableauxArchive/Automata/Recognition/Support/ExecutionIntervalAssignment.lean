@@ -1,5 +1,5 @@
-import STLTableaux.Automata.Recognition.ExecutionPathTiming
-import STLTableaux.Semantics.Partitions.SingletonMarkerAssignment
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionPathTiming
+import STLTableauxArchive.Semantics.Partitions.SingletonMarkerAssignment
 
 /-! Interval assignment for the boundary forms of Definition E.1. With a
 closed left marker a positive visit gives `[l,r)` and a zero-time visit

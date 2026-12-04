@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Recognition.ExecutionPathTiming
-import STLTableaux.Automata.Recognition.ExecutionPathTiming
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionPathTiming
 import STLTableaux.Automata.Recognition.RealClockTrace
 
 /-! The incoming-clock calculation on the unchanged execution path.

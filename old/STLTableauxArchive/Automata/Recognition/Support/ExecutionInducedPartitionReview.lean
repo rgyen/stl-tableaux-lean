@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Recognition.Support.ExecutionSuffixPartition
-import STLTableaux.Semantics.Intervals.PartitionMarkerSemantics
+import STLTableauxArchive.Semantics.Intervals.PartitionMarkerSemantics
 
 /-! Endpoint markers and intervals of the induced execution partition. -/
 namespace STLTableau.HybridAutomaton.Execution

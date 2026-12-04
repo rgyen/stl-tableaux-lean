@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.TypedTableauAutomata
+import STLTableauxArchive.Automata.Translation.TypedTableauAutomata
 import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
 
 namespace STLTableau.Section4.Tableau

@@ -9,7 +9,6 @@ import STLTableaux.Automata.Composition.CanonicalTableauComposition
 import STLTableaux.Automata.Composition.ParallelComposition
 import STLTableaux.Automata.Composition.SharedParallelComposition
 import STLTableaux.Automata.Composition.SharedParallelConstruction
-import STLTableaux.Automata.Composition.SharedParallelExecution
 import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
 import STLTableaux.Automata.Execution.ExecutionTimeRefinement
 import STLTableaux.Automata.Execution.FlowConcatenation
@@ -17,21 +16,15 @@ import STLTableaux.Automata.Execution.FlowSignalContinuity
 import STLTableaux.Automata.Execution.HybridAutomata
 import STLTableaux.Automata.Execution.HybridTrajectory
 import STLTableaux.Automata.Execution.ObservedFlowChain
-import STLTableaux.Automata.Execution.ObservedFlowExecution
 import STLTableaux.Automata.Execution.ObservedFlowSubdivision
 import STLTableaux.Automata.Execution.PrelimExecution
-import STLTableaux.Automata.Execution.PrelimFlowComposition
 import STLTableaux.Automata.Execution.PrelimFlowRefinement
 import STLTableaux.Automata.Execution.WellBehaved
 import STLTableaux.Automata.Recognition.ClosedFlowAtoms
-import STLTableaux.Automata.Recognition.ExecutionPathTiming
-import STLTableaux.Automata.Recognition.ForwardHorizon
-import STLTableaux.Automata.Recognition.ForwardTableauEntry
 import STLTableaux.Automata.Recognition.ForwardVisits
 import STLTableaux.Automata.Recognition.ForwardWellBehaved
 import STLTableaux.Automata.Recognition.IndexedPath
 import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
-import STLTableaux.Automata.Recognition.PrelimBoundedPartition
 import STLTableaux.Automata.Recognition.PrelimPartitionConnection
 import STLTableaux.Automata.Recognition.RealClockTrace
 import STLTableaux.Automata.Recognition.TableauRealClockSchedule
@@ -43,11 +36,7 @@ import STLTableaux.Automata.Translation.CanonicalTableauForward
 import STLTableaux.Automata.Translation.EndPositionTranslation
 import STLTableaux.Automata.Translation.InitialTerminalSupport
 import STLTableaux.Automata.Translation.CompletedTreeTranslationSupport
-import STLTableaux.Automata.Translation.PrelimEntryTimes
-import STLTableaux.Automata.Translation.PrelimStateGoal
-import STLTableaux.Automata.Translation.PrelimTableauAutomata
 import STLTableaux.Automata.Translation.TableauAutomata
-import STLTableaux.Automata.Translation.TypedTableauAutomata
 
 /-! Hybrid automaton executions, the tableau translation (Definition 5.3),
 and translation correctness (Lemma 5.5). -/

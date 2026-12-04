@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.PrelimTableauAutomata
+import STLTableauxArchive.Automata.Translation.PrelimTableauAutomata
 
 /-! Continuous transitions of `prelimAutomaton` can be restricted and
 concatenated. Its clocks advance at rate one and its endpoint marker

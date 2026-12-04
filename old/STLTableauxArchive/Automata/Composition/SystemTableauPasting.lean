@@ -1,6 +1,6 @@
 import STLTableauxArchive.Automata.Composition.SystemTableauComposition
 import STLTableauxArchive.Automata.Composition.SharedParallelPasting
-import STLTableaux.Automata.Execution.ExecutionTimeRefinement
+import STLTableauxArchive.Automata.Execution.ExecutionTimeRefinement
 
 /-! Constructs valuations for the composed hybrid automaton. The system
 coordinates retain their values. The clocks and boundary coordinates of the

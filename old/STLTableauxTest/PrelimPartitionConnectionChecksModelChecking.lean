@@ -1,4 +1,4 @@
-import STLTableauxTest.Regression.PrelimPartitionConnectionChecks
+import old.STLTableauxTest.Regression.PrelimPartitionConnectionChecks
 import STLTableauxArchive.ModelChecking.ModelCheckingConverse
 import STLTableauxArchive.ModelChecking.ModelCheckingNegation
 import STLTableauxArchive.ModelChecking.RobustModelChecking

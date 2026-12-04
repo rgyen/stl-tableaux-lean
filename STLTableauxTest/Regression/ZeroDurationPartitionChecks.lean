@@ -1,4 +1,4 @@
-import STLTableaux.Semantics.Partitions.PartitionDurationAlignment
+import STLTableaux.Syntax.Judgements
 
 namespace STLTableau.IntervalPartition
 

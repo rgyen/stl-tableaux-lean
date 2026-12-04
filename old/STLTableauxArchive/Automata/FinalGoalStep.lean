@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.PrelimStateGoal
+import STLTableauxArchive.Automata.Translation.PrelimStateGoal
 
 /-! Goal reachability for the translation in Section 5. The preliminaries'
 execution is unchanged; only the check at its final flow may take a jump. -/

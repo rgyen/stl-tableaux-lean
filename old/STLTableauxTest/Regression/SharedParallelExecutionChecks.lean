@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SharedParallelExecution
+import STLTableauxArchive.Automata.Composition.SharedParallelExecution
 
 /-! Projection regressions only. The identity-only left boundary below
 can be removed for this constant-flow example. This is not a counterexample

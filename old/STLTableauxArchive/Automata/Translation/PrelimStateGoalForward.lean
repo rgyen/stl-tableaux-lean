@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Translation.EmptyContinuationSupport
-import STLTableaux.Automata.Translation.PrelimStateGoal
+import STLTableauxArchive.Automata.Translation.PrelimStateGoal
 
 namespace STLTableau.Section4.Tableau
 open Section3

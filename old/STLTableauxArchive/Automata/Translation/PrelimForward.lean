@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Translation.EndPositionCorrectness
-import STLTableaux.Automata.Translation.PrelimEntryTimes
+import STLTableauxArchive.Automata.Translation.PrelimEntryTimes
 
 namespace STLTableau.Section4.Tableau
 open Section3

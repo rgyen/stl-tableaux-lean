@@ -26,10 +26,15 @@ correspondence guide when theorem numbers or Lean declarations change.
 
 Archived proof modules live in `old/STLTableauxArchive/`.
 The archive includes the earlier `Tableau.toAutomaton` translation, its execution and
-observation lemmas, and the disjoint-variable product. The paper uses
+observation lemmas, and the disjoint-variable product. The typed and preliminary
+translations, their signal-indexed state-visit predicate, and their common-time
+flow refinement are also in the archive. The paper uses
 `Tableau.canonicalAutomaton` and the shared-variable product for the hat monitor.
 The earlier pending-child lemmas choose clock names existentially. The finite
 allocation proof uses the branches at the prescribed names.
+The archive contains the structural laws specialized to unbounded judgements and
+the positional restatement of the finite numeric invariant in its `Semantics/`
+directory. The paper’s structural laws use `Section3.Judgement`.
 The archive also contains the alternative clock-name allocation and trace
 subsumption proofs. The finite tableau uses `SelectedTree.exists_role_permutation`
 and the raw trace projection.

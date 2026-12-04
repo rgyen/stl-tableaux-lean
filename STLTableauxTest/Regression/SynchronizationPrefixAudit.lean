@@ -1,4 +1,3 @@
-import STLTableaux.Automata.Execution.FlowConcatenation
 import STLTableaux.Automata.Recognition.ForwardWellBehaved
 import STLTableaux.Semantics.Partitions.BoundaryPartition
 import STLTableaux.Syntax.InputSyntax
@@ -6,10 +5,9 @@ import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
 import Mathlib.Topology.Algebra.Polynomial
 
 /-! The ramp is realizable on a short system prefix. The system invariant
-rules it out over the full horizon. The zero signal yields a full system
-trajectory and reaches a goal before the horizon. -/
+rules it out over the full horizon. -/
 namespace SynchronizationPrefixAudit
-open STLTableau STLTableau.Section4
+open STLTableau
 
 def H : HybridAutomaton Unit Unit Unit where
   modes_finite := inferInstance
@@ -77,38 +75,6 @@ theorem not_extended_system_trajectory (n : ℕ) :
   intro trajectory
   exact not_system_trajectory ((H.boundedZeroTimeExtension_trajectory_iff n σ).mp trajectory)
 
-noncomputable def zeroSignal : FiniteSignal Unit := ⟨2, by norm_num, fun _ _ => 0⟩
-
-noncomputable def zeroExecution (r : NNReal) (positive : 0 < (r : ℝ))
-    (within : (r : ℝ) ≤ 2) : H.PrelimExecution zeroSignal where
-  count := 1
-  nonempty := by decide
-  initialState := zero
-  initial_mem := rfl
-  start := fun _ => zero
-  finish := fun _ => zero
-  boundary := fun i => if i.val = 0 then 0 else r
-  first_zero := rfl
-  increasing := by
-    intro i j hij
-    fin_cases i <;> fin_cases j <;> simp_all
-  last_le_horizon := within
-  duration := fun _ => r
-  duration_eq := by intro i; fin_cases i; simp
-  curve := fun _ _ _ => 0
-  continuousStep := fun _ => ⟨rfl, rfl, rfl, fun _ => ⟨rfl, rfl⟩⟩
-  initialSteps := .refl
-  discreteSteps := by intro i hi; exact False.elim (by omega)
-  signal_eq := fun _ _ _ => rfl
-
-/-- Full system membership and early goal checking coexist. The goal
-witness stops at 1/4, while the actual system signal is realized through 2. -/
-theorem full_signal_with_early_goal :
-    H.IsPrelimTrajectory zeroSignal ∧ H.PrelimReachesState zeroSignal {zero} := by
-  refine ⟨⟨zeroExecution 2 (by norm_num) le_rfl, rfl⟩, ?_⟩
-  let early := zeroExecution (1 / 4) (by norm_num) (by norm_num)
-  exact ⟨early, zero, rfl, early.visits_finalState⟩
-
 theorem all_flows_continuous {a b : H.State} {r : NNReal}
     {γ : Set.Icc (0 : ℝ) r → Unit → ℝ} (step : H.ContinuousStep a b r γ) :
     Continuous γ := by
@@ -117,10 +83,6 @@ theorem all_flows_continuous {a b : H.State} {r : NNReal}
     exact (step.2.2.2 t).1
   rw [constant]
   exact continuous_const
-
-theorem flows_add : H.FlowAdd := by
-  intro q v v₁ v₂ r s first second
-  exact second.trans first
 
 theorem no_discrete_step (a b : H.State) : ¬ H.DiscreteStep a b := by
   rintro ⟨e, _⟩
@@ -218,8 +180,8 @@ theorem finite_variability : σ.HasFiniteVariability root.val := ⟨P, stable⟩
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[``system_prefix, ``not_system_trajectory, ``prefix_not_trajectory,
-      ``not_extended_system_trajectory, ``full_signal_with_early_goal,
-      ``all_flows_continuous, ``flows_add,
+      ``not_extended_system_trajectory,
+      ``all_flows_continuous,
       ``atomic_function_continuous, ``signal_wellBehaved, ``root_true,
       ``finite_variability] do
     for ax in ← Lean.collectAxioms name do
