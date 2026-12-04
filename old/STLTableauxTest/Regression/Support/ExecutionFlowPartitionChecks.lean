@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionFlowPartition
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionFlowPartition
 
 open STLTableau
 

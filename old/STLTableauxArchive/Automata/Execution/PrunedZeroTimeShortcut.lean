@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Execution.ZeroTimeShortcut
-import STLTableaux.Automata.Recognition.PrunedDwellGeometry
+import STLTableauxArchive.Automata.Recognition.Support.PrunedDwellGeometry
 import STLTableauxArchive.Automata.Recognition.PrunedDwellGeometry
 
 /-! Existing-edge zero-time bypass for the pruned translation. This does not

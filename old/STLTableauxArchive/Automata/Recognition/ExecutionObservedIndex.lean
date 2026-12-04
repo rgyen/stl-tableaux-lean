@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionObservation
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionObservation
 
 namespace STLTableau.HybridAutomaton.Execution
 variable {Mode Label Var : Type*} {H : HybridAutomaton Mode Label Var}

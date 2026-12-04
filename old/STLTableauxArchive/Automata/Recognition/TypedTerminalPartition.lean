@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Recognition.TypedVisitMarkers
-import STLTableaux.Automata.Recognition.ExecutionObservation
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionObservation
 
 namespace STLTableau.Section4.Tableau
 variable {Clock Var State : Type*} (T : Tableau Clock Var State)

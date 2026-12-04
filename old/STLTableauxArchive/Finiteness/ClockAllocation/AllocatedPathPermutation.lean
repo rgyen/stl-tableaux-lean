@@ -1,4 +1,5 @@
 import STLTableaux.Finiteness.ClockAllocation.AllocatedSelectedPath
+import STLTableauxArchive.Finiteness.ClockAllocation.SupportedClockPermutations
 
 namespace STLTableau.Section4.Finiteness
 open Section3

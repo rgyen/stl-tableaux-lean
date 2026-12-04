@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.ClockAllocation.CompatibleClockNames
+import STLTableauxArchive.Finiteness.ClockAllocation.CompatibleClockNames
 
 open STLTableau.Section4.Finiteness
 

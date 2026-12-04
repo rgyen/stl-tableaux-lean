@@ -1,7 +1,7 @@
 import STLTableauxArchive.Automata.Translation.NormalizedInputReachability
 import STLTableaux.Tableau.Traces.TerminalPosition
 import STLTableauxArchive.Automata.Translation.InitialTerminalSupport
-import STLTableaux.Automata.Recognition.PrunedDwellGeometry
+import STLTableauxArchive.Automata.Recognition.Support.PrunedDwellGeometry
 import STLTableauxArchive.Automata.Recognition.ExecutionObservedPiece
 import STLTableauxArchive.Automata.Recognition.PrunedDwellGeometry
 

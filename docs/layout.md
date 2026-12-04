@@ -30,6 +30,9 @@ observation lemmas, and the disjoint-variable product. The paper uses
 `Tableau.canonicalAutomaton` and the shared-variable product for the hat monitor.
 The earlier pending-child lemmas choose clock names existentially. The finite
 allocation proof uses the branches at the prescribed names.
+The archive also contains the alternative clock-name allocation and trace
+subsumption proofs. The finite tableau uses `SelectedTree.exists_role_permutation`
+and the raw trace projection.
 Dedicated archive tests live in `old/STLTableauxTest/` and use the
 `old.STLTableauxTest` module prefix.
 
@@ -163,16 +166,15 @@ and the system–tableau jump lift uses `Automata/Recognition/PartitionJumpBound
 The observed-index selection and curve reconstruction proofs are in
 `Automata/Recognition/ExecutionObservedIndex`. The accepting path extraction proofs for
 pruned executions are in `Automata/Recognition/PrunedExecutionAcceptingPath`.
-The general `ProjectedFlowAssembly` remains in the
-production library. The seven earlier Section 5 model checking modules are in `ModelChecking/`, with their regression tests in
+`Automata/Recognition/Support/` contains the projected flow assembly,
+observation, and alternative partition proofs used by these translations. The seven earlier Section 5 model checking modules are in `ModelChecking/`, with their regression tests in
 `old/STLTableauxTest/`. Build the archive with
 `lake build STLTableauxArchive`.
 
 The default `import STLTableaux` exports `tnf_exists_of_compatible`, literal
 ranking and closure completeness, and the permutation extending the incoming
 clock assignment in the finite tableau construction.
-[Default import regression](../STLTableauxTest/Regression/ArchivedClosureImportChecks.lean)
 
 Section 5 exports the canonical raw reduction and the composed-monitor results
 `RawFiniteness.hat_model_checking` and `RawFiniteness.hat_robust_model_checking`.
-[Section 5 default import regression](../STLTableauxTest/Regression/LibraryImportChecks.lean)
+[Section 5 theorem checks](../STLTableauxTest/Regression/LibraryImportChecks.lean)

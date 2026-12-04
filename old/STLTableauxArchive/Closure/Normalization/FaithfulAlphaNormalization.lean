@@ -6,6 +6,11 @@ Only syntactic reset binders generate alpha equivalence. -/
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
 
+namespace Predicate
+@[simp] theorem complexity_rename (p : Predicate Clock Var) (e : Equiv.Perm Clock) :
+    (p.rename e).complexity = p.complexity := by cases p <;> rfl
+end Predicate
+
 namespace StateForm
 theorem alphaReset_holds (S : StateForm Clock Var) (e : Equiv.Perm Clock)
     (hfix : ∀ c ∈ S.localClocks \ S.resets.clocks, e c = c)

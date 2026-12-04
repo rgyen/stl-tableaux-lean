@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SharedParallelPasting
+import STLTableauxArchive.Automata.Composition.SharedParallelPasting
 
 namespace SharedParallelPastingChecks
 open STLTableau STLTableau.HybridAutomaton

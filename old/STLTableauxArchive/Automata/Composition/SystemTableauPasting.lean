@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Composition.SystemTableauComposition
-import STLTableaux.Automata.Composition.SharedParallelPasting
+import STLTableauxArchive.Automata.Composition.SharedParallelPasting
 import STLTableaux.Automata.Execution.ExecutionTimeRefinement
 
 /-! Constructs valuations for the composed hybrid automaton. The system

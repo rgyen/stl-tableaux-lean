@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionObservation
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionObservation
 
 open STLTableau.HybridAutomaton.Execution
 

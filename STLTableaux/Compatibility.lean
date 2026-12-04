@@ -18,21 +18,17 @@ import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
 import STLTableaux.Automata.Composition.ParallelComposition
 import STLTableaux.Automata.Composition.SharedParallelComposition
 import STLTableaux.Automata.Composition.SharedParallelExecution
-import STLTableaux.Automata.Composition.SharedParallelPasting
 import STLTableaux.Automata.Execution.ExecutionTimeRefinement
 import STLTableaux.Automata.Execution.PrelimFlowComposition
 import STLTableaux.Automata.Execution.FlowConcatenation
 import STLTableaux.Automata.Execution.ObservedFlowChain
 import STLTableaux.Automata.Execution.ObservedFlowExecution
-import STLTableaux.Automata.Composition.SharedParallelGoalProjection
 import STLTableaux.Automata.Execution.PrelimFlowRefinement
 import STLTableaux.Automata.Recognition.PrelimPartitionConnection
 import STLTableaux.Automata.Recognition.PrelimBoundedPartition
-import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
 import STLTableaux.Tableau.Construction.GeneratorPath
 import STLTableaux.Closure.Normalization.FaithfulTNFExistence
 import STLTableaux.Closure.Subsumption.SubsumptionAppendix
-import STLTableaux.Tableau.Traces.TraceSubsumption
 import STLTableaux.Closure.Expansion.BranchwiseClosure
 import STLTableaux.Closure.Expansion.BranchwisePotential
 import STLTableaux.Closure.Expansion.BranchwiseRuleShape
@@ -59,9 +55,6 @@ import STLTableaux.Rules.Invariants.Section4RuleInvariants
 import STLTableaux.Automata.Execution.HybridAutomata
 import STLTableaux.Automata.Translation.TableauAutomata
 import STLTableaux.Automata.Recognition.IndexedPath
-import STLTableaux.Automata.Recognition.ExecutionFlowPartition
-import STLTableaux.Automata.Recognition.ExecutionObservation
-import STLTableaux.Automata.Recognition.ExecutionSuffixPartition
 import STLTableaux.Automata.Recognition.TraceClockSchedule
 import STLTableaux.Automata.Recognition.RealClockTrace
 import STLTableaux.Automata.Recognition.TableauRealClockSchedule
@@ -87,7 +80,6 @@ import STLTableaux.Semantics.Counterexamples.Counterexamples
 import STLTableaux.Rules.Merging.ConnectedMergeStability
 import STLTableaux.Rules.Merging.ConnectedMergeTransport
 import STLTableaux.Rules.Merging.ConnectedDeferMerge
-import STLTableaux.Automata.Recognition.ExecutionInducedPartitionReview
 -- Re-export the specialized outside-guard theorem.
 
 /-! Compatibility import for interval semantics, tableau construction, and

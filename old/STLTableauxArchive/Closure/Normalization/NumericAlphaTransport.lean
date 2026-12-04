@@ -4,6 +4,37 @@ import STLTableauxArchive.Closure.Normalization.FaithfulAlphaNormalization
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
 
+namespace Predicate
+@[simp] theorem numeric_rename (p : Predicate Clock Var) (e : Equiv.Perm Clock)
+    (J : MarkedInterval) (α : ClockValuation Clock) :
+    (p.rename e).Numeric J α ↔ p.Numeric J (α ∘ e) := by
+  cases p with
+  | plain => rfl
+  | upper c b kind I φ => cases I <;> cases kind <;> rfl
+  | bounded c d b q kind I φ => cases I <;> cases kind <;> rfl
+
+end Predicate
+
+namespace Local
+@[simp] theorem evaluatedNumeric_rename (l : Local Clock Var) (e : Equiv.Perm Clock)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
+    (k : STLTableau.Judgement.Position P) :
+    (l.rename e).Numeric σ P α k ↔ l.Numeric σ P (α ∘ e) k := by
+  cases l with
+  | terminal => rfl
+  | marker => rfl
+  | predicate p => exact forall_congr' (fun hk => p.numeric_rename e (P.interval ⟨k.1,hk⟩) α)
+end Local
+
+namespace StateForm
+@[simp] theorem evaluatedNumeric_rename (S : StateForm Clock Var) (e : Equiv.Perm Clock)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
+    (k : STLTableau.Judgement.Position P) :
+    (S.rename e).EvaluatedNumeric σ P α k ↔ S.EvaluatedNumeric σ P (α ∘ e) k := by
+  simp only [rename, EvaluatedNumeric, Set.forall_mem_image,
+    Local.evaluatedNumeric_rename, ClockResetSet.apply_rename]
+end StateForm
+
 namespace StateForm
 
 theorem alphaReset_evaluatedNumeric (S : StateForm Clock Var) (e : Equiv.Perm Clock)

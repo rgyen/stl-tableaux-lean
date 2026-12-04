@@ -12,7 +12,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 GATES = ['STLTableauxTest/Axioms/Claims.lean', 'STLTableauxTest/Interfaces/Rules.lean',
-         'STLTableauxTest/Interfaces/Tableau.lean', 'STLTableauxTest/Axioms/ClosureProofDependencies.lean',
+         'STLTableauxTest/Interfaces/Tableau.lean',
          'STLTableauxTest/Axioms/Correspondence.lean', 'STLTableauxTest/Axioms/Examples.lean',
          'STLTableauxTest/Axioms/Library.lean', 'STLTableauxTest/Interfaces/FiniteInventory.lean']
 

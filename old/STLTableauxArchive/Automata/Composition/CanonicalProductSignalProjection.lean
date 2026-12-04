@@ -4,7 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Kyungmin Bae
 -/
 import STLTableaux.Automata.Composition.CanonicalTableauComposition
-import STLTableaux.Automata.Composition.SharedParallelGoalProjection
+import STLTableauxArchive.Automata.Composition.SharedParallelGoalProjection
 import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
 
 /-! Section 2 signal projection for the printed canonical product. The

@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionInducedPartitionReview
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionInducedPartitionReview
 import STLTableauxArchive.Automata.Recognition.ExecutionFlowPartition
 
 namespace STLTableau.Section4.Tableau

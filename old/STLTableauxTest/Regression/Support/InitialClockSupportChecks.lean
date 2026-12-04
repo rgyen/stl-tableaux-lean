@@ -1,5 +1,5 @@
-import STLTableaux.Automata.Translation.InitialClockSupport
-import STLTableaux.Closure.Support.ClosureGuardSupport
+import STLTableauxArchive.Automata.Translation.Support.InitialClockSupport
+import STLTableauxArchive.Closure.Support.ClosureGuardSupport
 
 open STLTableau.Section4.Finiteness
 

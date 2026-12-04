@@ -37,8 +37,6 @@ def rename (e : Equiv.Perm Clock) : Predicate Clock Var → Predicate Clock Var
   | upper c b kind I φ => cases kind <;> rfl
   | bounded c d b q kind I φ => cases kind <;> rfl
 
-@[simp] theorem complexity_rename (p : Predicate Clock Var) (e : Equiv.Perm Clock) :
-    (p.rename e).complexity = p.complexity := by cases p <;> rfl
 end Predicate
 namespace Local
 

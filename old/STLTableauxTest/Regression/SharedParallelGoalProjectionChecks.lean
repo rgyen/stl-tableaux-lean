@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SharedParallelGoalProjection
+import STLTableauxArchive.Automata.Composition.SharedParallelGoalProjection
 
 namespace SharedParallelGoalProjectionChecks
 open STLTableau STLTableau.HybridAutomaton

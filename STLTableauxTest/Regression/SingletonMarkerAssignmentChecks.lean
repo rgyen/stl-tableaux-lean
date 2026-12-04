@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.SingletonLabelPartition
+import STLTableaux.Semantics.Partitions.SingletonMarkerAssignment
 
 open STLTableau STLTableau.IntervalPartition
 

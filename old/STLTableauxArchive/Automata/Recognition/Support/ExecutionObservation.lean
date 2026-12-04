@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionFlowPartition
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionFlowPartition
 
 /-! Observation lemmas for endpoint-aware executions.
 The initial state owns zero. Positive-time boundaries are observed at their

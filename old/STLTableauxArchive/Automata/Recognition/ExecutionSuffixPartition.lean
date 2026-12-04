@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionSuffixPartition
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionSuffixPartition
 import STLTableauxArchive.Automata.Recognition.ExecutionFlowPartition
 
 namespace STLTableau.Section4.Tableau

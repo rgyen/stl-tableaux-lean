@@ -31,7 +31,7 @@
   works for every initial valuation, by a literal free-clock-support proof.
   [Raw accepting construction](../STLTableaux/Tableau/Construction/RawGeneratorPath.lean) ·
   [Free support](../STLTableaux/Closure/Support/RawClosureFreeSupport.lean) ·
-  [Axiom and no-renaming checks](../STLTableauxTest/Axioms/RawClosureProofDependencies.lean)
+  [Axiom and no-renaming checks](../old/STLTableauxTest/Axioms/RawClosureProofDependencies.lean)
 - **Archived contextual APIs.** `STLTableauxArchive` contains
   `ConcreteContextual.catalogue`, which permits alpha-conversion of a normalized
   raw branch, and the completeness and accepting-path proofs that use it.
@@ -88,7 +88,7 @@
   can contain infinitely many exact upper labels: finite rank alone does not
   make the original syntactic catalogue finite.
   [Raw finite palette](../STLTableaux/Closure/Correctness/RawFiniteClockAllocation.lean) ·
-  [Dependency checks](../STLTableauxTest/Axioms/RawRankingAllocationDependencies.lean)
+  [Dependency checks](../old/STLTableauxTest/Axioms/RawRankingAllocationDependencies.lean)
 - **Lemma C.15.** A literal target-guided search in the existing contextual
   catalogue now has an explicit bound: the sum of `3 ^ complexity` over the
   source's non-rule-closed current predicates. Every minimal contextual closure
@@ -195,7 +195,7 @@ they cannot supply the refuted global uniform bound.
 [Concrete signals and stable partitions](../STLTableaux/Closure/Counterexamples/RawDelayedSignal.lean) ·
 [Actual raw accepting runs and counterexample](../STLTableaux/Closure/Counterexamples/RawAcceptingGrowth.lean) ·
 [Atomic-trace counterexample](../STLTableaux/Closure/Counterexamples/RawAtomicGrowth.lean) ·
-[Dependency audit](../STLTableauxTest/Axioms/RawGeneratorGrowthDependencies.lean)
+[Dependency audit](../old/STLTableauxTest/Axioms/RawGeneratorGrowthDependencies.lean)
 
 ### Correction of the finiteness target
 
@@ -249,7 +249,7 @@ The paper sources are unchanged.
 
 [Raw C.16 and closure soundness](../STLTableaux/Closure/Correctness/RawClosureSoundness.lean) ·
 [Raw finite theorem](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean) ·
-[Dependency checks](../STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean)
+[Dependency checks](../old/STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean)
 
 ## Canonical Section 5 endpoints on the raw graph
 
@@ -277,5 +277,5 @@ reachability. [Composed-monitor reductions](../STLTableaux/ModelChecking/Reducti
 
 [Raw translation](../STLTableaux/Automata/Translation/RawCanonicalTranslationCorrectness.lean) ·
 [Raw model checking](../STLTableaux/ModelChecking/Reduction/RawCanonicalModelChecking.lean) ·
-[Type/proof dependency checks](../STLTableauxTest/Axioms/RawSection5Dependencies.lean) ·
+[Type/proof dependency checks](../old/STLTableauxTest/Axioms/RawSection5Dependencies.lean) ·
 [Concrete executions and robustness checks](../STLTableauxTest/Regression/RawCanonicalModelCheckingChecks.lean)

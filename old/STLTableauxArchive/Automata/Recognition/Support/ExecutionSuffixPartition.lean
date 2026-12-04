@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionFlowPartition
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionFlowPartition
 import STLTableaux.Semantics.Partitions.PointSuffixPartition
 
 /-! Complete an early-terminating execution's flow partition with one suffix.

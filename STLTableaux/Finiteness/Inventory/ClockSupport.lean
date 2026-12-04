@@ -1,6 +1,5 @@
 import STLTableaux.Closure.Normalization.ClockRenaming
 import STLTableaux.Finiteness.Inventory.FiniteInventory
-import STLTableaux.Finiteness.ClockAllocation.CompatibleClockNames
 
 /-! Clock support of actual mixed transition forms in the sparse inventory.
 This does not establish representative-path membership in that inventory. -/

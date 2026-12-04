@@ -12,16 +12,16 @@ Import the library with `import STLTableaux`.
 | Theorem 4.14 (raw closure soundness) | `ConcreteMixed.minimal_closure_holds_of_atomicProjection` in [RawClosureSoundness](../STLTableaux/Closure/Correctness/RawClosureSoundness.lean) | [Raw soundness](../STLTableauxTest/Regression/RawSoundnessChecks.lean) |
 | Definition 4.15 ($p$-expansion) | [`BranchwisePExpansion`](../STLTableaux/Closure/Expansion/BranchwiseExpansion.lean#L14), instantiated with `ConcreteMixed.catalogue` | [Raw construction](../STLTableauxTest/Regression/RawConstructionChecks.lean) |
 | Definition 4.17 (expansion levels) | `ConcreteMixed.literalExpansionLevel` in [BranchwisePotential](../STLTableaux/Closure/Expansion/BranchwisePotential.lean) | [Rank-zero closure](../STLTableauxTest/Regression/RawRankZeroClosureChecks.lean) |
-| Definition 4.18 and Lemmas 4.19–4.20 (raw syntactic rank, decrease, eventual zero) | [`literalLevelRank`](../STLTableaux/Closure/Expansion/RawBranchwiseRank.lean) · [`literal_rank_decrease`](../STLTableaux/Closure/Expansion/RawBranchwiseRank.lean#L235) · [`literal_rank_eventually_zero`](../STLTableaux/Closure/Expansion/RawBranchwiseRank.lean#L243) | [Raw ranking and allocation checks](../STLTableauxTest/Axioms/RawRankingAllocationDependencies.lean) |
-| Theorem 4.22 (closure completeness, with construction invariants explicit) | `RawClosure.satisfied_closure_exists_via_rank_zero` in [RawRankZeroClosure](../STLTableaux/Closure/Correctness/RawRankZeroClosure.lean) | [Raw construction](../STLTableauxTest/Regression/RawConstructionChecks.lean) · [Raw dependencies](../STLTableauxTest/Axioms/RawClosureProofDependencies.lean) |
-| Definition 4.28 and Lemma 4.33 (raw tableau and accepting path) | `Generated.closureTableau ConcreteMixed.catalogue` · `RawGenerated.generator_path_exists` in [RawGeneratorPath](../STLTableaux/Tableau/Construction/RawGeneratorPath.lean) | [Raw dependencies](../STLTableauxTest/Axioms/RawClosureProofDependencies.lean) |
-| Lemmas D.1, D.2, and 4.31 (raw trace invariants and equivalence) | `RawGenerated.trace_invariant`, `trace_equivalence`, `trace_ftrace_implication` in [RawTableauTraceLemmas](../STLTableaux/Tableau/Traces/RawTableauTraceLemmas.lean) | [Raw pipeline dependencies](../STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean) |
+| Definition 4.18 and Lemmas 4.19–4.20 (raw syntactic rank, decrease, eventual zero) | [`literalLevelRank`](../STLTableaux/Closure/Expansion/RawBranchwiseRank.lean) · [`literal_rank_decrease`](../STLTableaux/Closure/Expansion/RawBranchwiseRank.lean#L235) · [`literal_rank_eventually_zero`](../STLTableaux/Closure/Expansion/RawBranchwiseRank.lean#L243) | [Raw ranking and allocation checks](../old/STLTableauxTest/Axioms/RawRankingAllocationDependencies.lean) |
+| Theorem 4.22 (closure completeness, with construction invariants explicit) | `RawClosure.satisfied_closure_exists_via_rank_zero` in [RawRankZeroClosure](../STLTableaux/Closure/Correctness/RawRankZeroClosure.lean) | [Raw construction](../STLTableauxTest/Regression/RawConstructionChecks.lean) · [Raw dependencies](../old/STLTableauxTest/Axioms/RawClosureProofDependencies.lean) |
+| Definition 4.28 and Lemma 4.33 (raw tableau and accepting path) | `Generated.closureTableau ConcreteMixed.catalogue` · `RawGenerated.generator_path_exists` in [RawGeneratorPath](../STLTableaux/Tableau/Construction/RawGeneratorPath.lean) | [Raw dependencies](../old/STLTableauxTest/Axioms/RawClosureProofDependencies.lean) |
+| Lemmas D.1, D.2, and 4.31 (raw trace invariants and equivalence) | `RawGenerated.trace_invariant`, `trace_equivalence`, `trace_ftrace_implication` in [RawTableauTraceLemmas](../STLTableaux/Tableau/Traces/RawTableauTraceLemmas.lean) | [Raw pipeline dependencies](../old/STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean) |
 | Theorems 4.32 and 4.34 (raw soundness and completeness) | `RawGenerated.recognizes_iff_formula` in [RawTableauCorrectness](../STLTableaux/Tableau/Correctness/RawTableauCorrectness.lean) | [Raw soundness](../STLTableauxTest/Regression/RawSoundnessChecks.lean) |
-| Lemma 4.35 (raw original and simplified tableau) | `RawFiniteness.simplified_satisfied_accepting_iff` in [RawSimplifiedTableauCorrectness](../STLTableaux/Finiteness/Correctness/RawSimplifiedTableauCorrectness.lean) | [Raw pipeline dependencies](../STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean) |
+| Lemma 4.35 (raw original and simplified tableau) | `RawFiniteness.simplified_satisfied_accepting_iff` in [RawSimplifiedTableauCorrectness](../STLTableaux/Finiteness/Correctness/RawSimplifiedTableauCorrectness.lean) | [Raw pipeline dependencies](../old/STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean) |
 | Lemma 4.36 (selected reduced accepting runs) | The same selected reduction trees, origin counts and persistent slot extension supply `RawFiniteness.finiteTableau_bounded_accepting_path` in [RawFiniteTableau](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean) | [Raw reduced finiteness](../STLTableauxTest/Regression/RawReducedFinitenessChecks.lean) |
 | Theorem 4.37 (raw-admission finite tableau) | `RawFiniteness.finiteTableau_recognizes_iff`, `finiteTableau_states_finite`, `finiteTableau_clock_card_le`, `finiteTableau_complete_with_allocation` in [RawFiniteTableau](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean) | [Raw soundness/allocation](../STLTableauxTest/Regression/RawSoundnessChecks.lean) · [Whole library](../STLTableauxTest/Axioms/Library.lean) |
-| Lemma C.15 (common expansion level) | `ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero` in [RawRankZeroClosure](../STLTableaux/Closure/Correctness/RawRankZeroClosure.lean) · [Explicit potential bound](../STLTableaux/Closure/Expansion/BranchwisePotential.lean) | [Rank-zero closure](../STLTableauxTest/Regression/RawRankZeroClosureChecks.lean) · [Raw dependencies](../STLTableauxTest/Axioms/RawClosureProofDependencies.lean) |
-| Numeric conditions of Corollary C.16 (raw catalogue) | `ConcreteMixed.minimal_closure_numeric_of_guardTypes`, `minimal_closure_numeric` in [RawClosureSoundness](../STLTableaux/Closure/Correctness/RawClosureSoundness.lean) | [Raw pipeline dependencies](../STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean) |
+| Lemma C.15 (common expansion level) | `ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero` in [RawRankZeroClosure](../STLTableaux/Closure/Correctness/RawRankZeroClosure.lean) · [Explicit potential bound](../STLTableaux/Closure/Expansion/BranchwisePotential.lean) | [Rank-zero closure](../STLTableauxTest/Regression/RawRankZeroClosureChecks.lean) · [Raw dependencies](../old/STLTableauxTest/Axioms/RawClosureProofDependencies.lean) |
+| Numeric conditions of Corollary C.16 (raw catalogue) | `ConcreteMixed.minimal_closure_numeric_of_guardTypes`, `minimal_closure_numeric` in [RawClosureSoundness](../STLTableaux/Closure/Correctness/RawClosureSoundness.lean) | [Raw pipeline dependencies](../old/STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean) |
 | Definition 5.1 and Lemma 5.2 (well-behaved signals) | [`SignalAtomRightContinuous`](../STLTableaux/Automata/Recognition/ForwardWellBehaved.lean#L15) · [`IsPrelimTrajectory.exists_wellBehaved_execution`](../STLTableaux/Automata/Execution/WellBehaved.lean#L86) and [`WellBehaved.signalAtomRightContinuous`](../STLTableaux/Automata/Execution/FlowSignalContinuity.lean#L72) | [Flow-to-signal regularity checks](../STLTableauxTest/Regression/DirectInitialFlowChecks.lean#L96) |
 | Definition 5.3 (translation of the raw finite tableau) | [`Tableau.canonicalAutomaton`](../STLTableaux/Automata/Translation/CanonicalTableauExecution.lean#L26) and [`Tableau.canonicalGoal`](../STLTableaux/Automata/Translation/CanonicalTableauExecution.lean#L40) · [`RawFiniteness.finiteTableau_translationReady`](../STLTableaux/Automata/Translation/RawFiniteTableauTranslationSupport.lean) | [Horizon guard and goal jumps](../STLTableauxTest/Regression/CanonicalGoalJumpChecks.lean) |
 | Lemma 5.5 (goal witness and induced partition) | [`RawFiniteness.ordinary_translation_correctness`](../STLTableaux/Automata/Translation/RawCanonicalTranslationCorrectness.lean#L92), proved from [`canonical_translation_correctness`](../STLTableaux/Automata/Translation/RawCanonicalTranslationCorrectness.lean#L64) | [Translation theorem axiom checks](../STLTableaux/Automata/Translation/RawCanonicalTranslationCorrectness.lean#L133) |
@@ -81,7 +81,7 @@ does not need satisfaction or finiteness of the levels. The empty-current
 case is handled without assuming a stuttering predicate exists.
 
 [Regression checks](../STLTableauxTest/Regression/RawRankZeroClosureChecks.lean) ·
-[Transitive no-alpha and axiom checks](../STLTableauxTest/Axioms/RawClosureProofDependencies.lean)
+[Transitive no-alpha and axiom checks](../old/STLTableauxTest/Axioms/RawClosureProofDependencies.lean)
 
 `ConcreteMixed.branchwise_open_potential_decrease`,
 `ConcreteMixed.open_expansion_length_le_potential`, and
@@ -116,7 +116,7 @@ The literal construction is now proved independently of the legacy alpha APIs.
 
 [Closure construction](../STLTableaux/Closure/Correctness/RawClosureCompleteness.lean) ·
 [Accepting construction](../STLTableaux/Tableau/Construction/RawGeneratorPath.lean) ·
-[No-renaming dependency checks](../STLTableauxTest/Axioms/RawClosureProofDependencies.lean) ·
+[No-renaming dependency checks](../old/STLTableauxTest/Axioms/RawClosureProofDependencies.lean) ·
 [Integration checks](../STLTableauxTest/Regression/RawConstructionChecks.lean)
 
 The transition-form completeness premise is `RawClosure.Good`. Its state-form
@@ -141,7 +141,7 @@ The raw syntactic ranking claims are now proved separately:
 
 [Raw ranking](../STLTableaux/Closure/Expansion/RawBranchwiseRank.lean) ·
 [Finite palette](../STLTableaux/Closure/Correctness/RawFiniteClockAllocation.lean) ·
-[Rank/allocation checks](../STLTableauxTest/Axioms/RawRankingAllocationDependencies.lean)
+[Rank/allocation checks](../old/STLTableauxTest/Axioms/RawRankingAllocationDependencies.lean)
 
 The new rank statements have the original raw catalogue, ordinary syntactic
 predicate equality, an arbitrary initial transition, and an infinite alphabet.
@@ -176,7 +176,7 @@ expansion/semantic definitions were changed.
 
 [Atomic counterexample](../STLTableaux/Closure/Counterexamples/RawAtomicGrowth.lean) ·
 [Assumptions and precise scope](assumptions.md#successive-raw-generators-verified-non-uniformity) ·
-[No-renaming/no-separation audit](../STLTableauxTest/Axioms/RawGeneratorGrowthDependencies.lean)
+[No-renaming/no-separation audit](../old/STLTableauxTest/Axioms/RawGeneratorGrowthDependencies.lean)
 
 The raw-only bound above is not an intermediate claim required by the paper.
 The paper's finiteness argument already uses its reduction/merging construction.
@@ -247,7 +247,7 @@ The palette is definitionally the same `rootSlotTriples` palette as before.
 Raw reduced recognition is also tested on the exact delayed-signal family
 used by the unreduced accumulation counterexample, on the same partition.
 
-[Transitive axiom/no-alpha audit](../STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean) ·
+[Transitive axiom/no-alpha audit](../old/STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean) ·
 [Raw soundness/allocation tests](../STLTableauxTest/Regression/RawSoundnessChecks.lean) ·
 [Reduced/unreduced distinction](../STLTableauxTest/Regression/RawReducedFinitenessChecks.lean)
 
@@ -289,6 +289,6 @@ synchronized product prefix. Robust checks construct a goal at threshold 2
 and prove absence of a goal at threshold 0 on the same signal of robustness 1,
 then derive both robustness bounds through the raw APIs.
 
-The [canonical construction audit](../STLTableauxTest/Axioms/RawSection5Dependencies.lean) checks 13 declarations for standard axioms,
+The [canonical construction audit](../old/STLTableauxTest/Axioms/RawSection5Dependencies.lean) checks 13 declarations for standard axioms,
 absence of alpha APIs/contextual catalogues, and positive dependencies on the
 raw finite results and actual synchronization construction. The [final theorem audit](../STLTableaux/ModelChecking/Reduction/HatModelChecking.lean#L142) checks the axiom dependencies of both ordinary-reachability theorems, the two path directions and the system extension lemma.

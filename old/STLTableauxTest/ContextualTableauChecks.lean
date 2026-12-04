@@ -4,7 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import STLTableauxArchive.Tableau.ContextualTraceLemmas
-import STLTableauxTest.Axioms.ProjectDependencies
+import old.STLTableauxTest.Axioms.ProjectDependencies
 import STLTableauxArchive.Tableau.TableauCorrectness
 import STLTableauxArchive.Tableau.FullTraceFreeClocks
 

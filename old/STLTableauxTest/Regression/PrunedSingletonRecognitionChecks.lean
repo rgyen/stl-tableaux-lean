@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.PrunedDwellGeometry
+import STLTableauxArchive.Automata.Recognition.Support.PrunedDwellGeometry
 
 open STLTableau STLTableau.Section4
 

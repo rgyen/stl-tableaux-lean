@@ -6,7 +6,7 @@ Authors: Geunyeol Yu
 import STLTableauxArchive.Automata.Translation.RootAutomata
 import STLTableauxArchive.Automata.Translation.InitialClockSupport
 import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
-import STLTableaux.Closure.Support.ClosureGuardSupport
+import STLTableauxArchive.Closure.Support.ClosureGuardSupport
 
 namespace STLTableau.Section3
 variable {Clock Var : Type*}

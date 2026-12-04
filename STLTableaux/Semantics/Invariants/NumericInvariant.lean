@@ -37,14 +37,6 @@ theorem numeric_congr (p : Predicate Clock Var) (J : MarkedInterval) (α β : Cl
       have hd := h d (by simp [Judgement.freeClocks])
       cases I <;> cases kind <;> simp only [Numeric,IntervalPredicate.Invariant,STLTableau.AlwaysSafe,hc,hd]
 
-@[simp] theorem numeric_rename (p : Predicate Clock Var) (e : Equiv.Perm Clock)
-    (J : MarkedInterval) (α : ClockValuation Clock) :
-    (p.rename e).Numeric J α ↔ p.Numeric J (α ∘ e) := by
-  cases p with
-  | plain => rfl
-  | upper c b kind I φ => cases I <;> cases kind <;> rfl
-  | bounded c d b q kind I φ => cases I <;> cases kind <;> rfl
-
 theorem numeric_of_invariant (p : Predicate Clock Var) (σ : FiniteSignal Var)
     (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
     (k : STLTableau.Judgement.Position P) (hk : k.1 < P.size)

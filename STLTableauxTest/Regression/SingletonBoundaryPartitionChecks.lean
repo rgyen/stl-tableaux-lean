@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.SingletonLabelPartition
+import STLTableaux.Semantics.Partitions.SingletonMarkerAssignment
 
 open STLTableau STLTableau.IntervalPartition
 
@@ -80,7 +80,6 @@ run_elab do
   for name in #[``markedBoundaryPiece_nonempty_of_monotone,
       ``markedBoundaryPiece_disjoint_of_monotone, ``ofSingletonBoundaries,
       ``markedBoundaryPiece_subset_raw, ``markedBoundaryPiece_preserves_predicate,
-      ``STLTableau.Section4.Finiteness.labels_hold_on_singleton_partition,
       ``SingletonBoundaryRegression.no_points_lost,
       ``SingletonBoundaryRegression.raw_predicates_preserved,
       ``RightClosedBoundaryRegression.no_points_lost] do

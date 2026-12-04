@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.SingletonLabelPartition
+import STLTableauxArchive.Automata.Recognition.Support.SingletonLabelPartition
 import STLTableauxArchive.Automata.Recognition.DirectFlowRecognition
 import STLTableauxArchive.Automata.Recognition.TableauDwellSchedule
 import STLTableauxArchive.Automata.Recognition.SingletonLabelPartition

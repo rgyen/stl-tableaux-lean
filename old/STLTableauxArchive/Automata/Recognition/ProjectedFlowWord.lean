@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
+import STLTableauxArchive.Automata.Recognition.Support.ProjectedFlowAssembly
 import STLTableaux.Automata.Composition.SharedParallelExecution
 import STLTableauxArchive.Automata.Recognition.ForwardGoalCut
 import STLTableauxArchive.Automata.Recognition.TypedOrdinaryTrace

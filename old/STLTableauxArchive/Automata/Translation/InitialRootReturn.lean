@@ -1,6 +1,6 @@
 import STLTableauxArchive.Finiteness.Correctness.FiniteRootTableau
 import STLTableauxArchive.Automata.Recognition.ExecutionObservedExtraction
-import STLTableaux.Automata.Recognition.ExecutionInducedPartitionReview
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionInducedPartitionReview
 
 /-! Eliminate an initial zero-time prefix by selecting an already admissible
 initial closure. No intermediate trace positions are equated or erased. -/

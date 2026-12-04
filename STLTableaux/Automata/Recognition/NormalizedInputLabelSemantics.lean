@@ -1,6 +1,5 @@
 import STLTableaux.ModelChecking.Preprocessing.NormalizedInputPreservation
 import STLTableaux.Automata.Translation.InitialTerminalSupport
-import STLTableaux.Automata.Recognition.ExecutionFlowPartition
 
 /-! Exact local-label obligations after checking the normalized input grammar.
 These results isolate marker/terminal alignment; they do not assume that such

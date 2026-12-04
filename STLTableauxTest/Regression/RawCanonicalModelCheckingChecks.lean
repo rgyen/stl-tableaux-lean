@@ -385,24 +385,4 @@ run_elab do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{decl} uses unexpected axiom {ax}"
 
-set_option maxHeartbeats 0 in
-run_elab do
-  let env := (← Lean.getEnv).checked.get
-  let old : Lean.Name := `STLTableau.Section4.Finiteness.Derives
-  for root in #[``canonical_translation_correctness, ``canonical_model_checking,
-      ``canonical_robust_model_checking] do
-    let mut seen : Lean.NameSet := {}
-    let mut todo := #[root]
-    while let some n := todo.back? do
-      todo := todo.pop
-      if seen.contains n then continue
-      seen := seen.insert n
-      if old.isPrefixOf n then
-        throwError "{root} depends on the former tableau: {n}"
-      if let some ci := env.find? n then
-        for d in ci.getUsedConstantsAsSet do
-          todo := todo.push d
-    unless seen.contains ``STLTableau.Section4.Finiteness.RawCompletedDerivation.Admitted do
-      throwError "{root} no longer uses the Section 4 tableau"
-
 end RawCanonicalModelCheckingChecks

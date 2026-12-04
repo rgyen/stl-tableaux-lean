@@ -1,6 +1,6 @@
 import STLTableauxArchive.Automata.Recognition.NormalizedInputLabelSemantics
 import STLTableaux.Semantics.Partitions.BoundaryMarkerAssignment
-import STLTableaux.Automata.Recognition.ExecutionSuffixPartition
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionSuffixPartition
 
 /-! Construct a full-domain partition for positive-flow labels with compatible
 marker requirements, appending an unlabelled suffix for early termination.

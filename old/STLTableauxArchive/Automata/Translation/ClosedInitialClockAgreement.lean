@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.InitialClockSupport
+import STLTableauxArchive.Automata.Translation.Support.InitialClockSupport
 
 namespace STLTableau.Section4.Finiteness
 open Section3

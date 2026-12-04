@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Recognition.SingletonRecognition
-import STLTableaux.Automata.Recognition.PrunedDwellGeometry
+import STLTableauxArchive.Automata.Recognition.Support.PrunedDwellGeometry
 import STLTableauxArchive.Automata.Recognition.PrunedDwellGeometry
 
 /-! Horizon recognition for the pruned translation. Terminal compatibility and

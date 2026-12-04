@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
+import STLTableauxArchive.Automata.Recognition.Support.ProjectedFlowAssembly
 
 /-! Assemble two nonconstant flows with a two-jump connector. The leading
 jump block visits a goal. Auxiliary coordinates can reset while the

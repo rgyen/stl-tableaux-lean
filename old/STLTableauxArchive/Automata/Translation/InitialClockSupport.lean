@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.InitialClockSupport
+import STLTableauxArchive.Automata.Translation.Support.InitialClockSupport
 import STLTableauxArchive.Finiteness.ClockAllocation.AllocatedSelectedPath
 
 namespace STLTableau.Section4.Finiteness

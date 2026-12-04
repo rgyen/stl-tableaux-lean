@@ -12,11 +12,11 @@ import STLTableauxArchive.Finiteness.Derivation.DerivationRelation
 import STLTableauxArchive.Automata.Translation.RootAutomata
 import STLTableaux.Automata.Recognition.ExecutionPathTiming
 import STLTableaux.Syntax.InputSyntax
-import STLTableaux.Automata.Recognition.ExecutionFlowPartition
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionFlowPartition
 import STLTableauxTest.Regression.ZeroDurationPartitionChecks
 import STLTableauxArchive.Automata.Translation.NormalizedInputTranslation
 import STLTableauxArchive.Finiteness.Correctness.RootIntervalNecessity
-import STLTableaux.Automata.Recognition.ExecutionInducedPartitionReview
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionInducedPartitionReview
 import STLTableauxArchive.Automata.Recognition.ExecutionPathTiming
 
 namespace STLTableau.Section4.Finiteness

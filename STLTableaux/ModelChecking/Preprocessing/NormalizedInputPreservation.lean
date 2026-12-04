@@ -90,15 +90,6 @@ end STLTableau.Section3
 
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
-@[simp] theorem Predicate.normalizedReady_rename (e : Equiv.Perm Clock) (p : Predicate Clock Var) :
-    (p.rename e).NormalizedReady ↔ p.NormalizedReady := by
-  cases p <;> rfl
-@[simp] theorem Local.normalizedReady_rename (e : Equiv.Perm Clock) (l : Local Clock Var) :
-    (l.rename e).NormalizedReady ↔ l.NormalizedReady := by
-  cases l <;> simp [Local.NormalizedReady,Local.rename]
-@[simp] theorem StateForm.normalizedReady_rename (e : Equiv.Perm Clock) (S : StateForm Clock Var) :
-    (S.rename e).NormalizedReady ↔ S.NormalizedReady := by
-  simp [StateForm.NormalizedReady,StateForm.rename]
 namespace ConcreteMixed
 
 theorem branch_normalizedReady [DecidableEq Clock]

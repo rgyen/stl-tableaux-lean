@@ -3,7 +3,7 @@ import STLTableaux.Closure.Expansion.BranchwiseUnion
 import STLTableaux.Closure.Expansion.BranchwiseRuleShape
 import STLTableauxArchive.Closure.FiniteClockPalette
 import STLTableauxArchive.Closure.FiniteClockFormInventory
-import STLTableaux.Finiteness.ClockAllocation.SupportedClockPermutations
+import STLTableauxArchive.Finiteness.ClockAllocation.SupportedClockPermutations
 import STLTableaux.Finiteness.Derivation.NormalizationSupport
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchNormalization
 import STLTableauxArchive.Finiteness.Inventory.BranchFormulaConfinement

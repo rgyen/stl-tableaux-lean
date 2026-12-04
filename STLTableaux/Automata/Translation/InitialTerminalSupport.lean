@@ -1,4 +1,5 @@
-import STLTableaux.Automata.Translation.InitialClockSupport
+import STLTableaux.Automata.Translation.TableauAutomata
+import STLTableaux.Finiteness.ClockAllocation.AllocatedSelectedPath
 
 /-! Current terminal propositions are inherited, not introduced by expansion.
 Terminal propositions under next are deliberately allowed. -/

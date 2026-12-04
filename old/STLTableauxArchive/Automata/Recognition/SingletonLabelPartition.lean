@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.SingletonLabelPartition
+import STLTableauxArchive.Automata.Recognition.Support.SingletonLabelPartition
 import STLTableauxArchive.Automata.Recognition.ExecutionObservedPiece
 
 namespace STLTableau.Section4.Finiteness

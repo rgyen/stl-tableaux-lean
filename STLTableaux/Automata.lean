@@ -10,10 +10,7 @@ import STLTableaux.Automata.Composition.ParallelComposition
 import STLTableaux.Automata.Composition.SharedParallelComposition
 import STLTableaux.Automata.Composition.SharedParallelConstruction
 import STLTableaux.Automata.Composition.SharedParallelExecution
-import STLTableaux.Automata.Composition.SharedParallelGoalProjection
-import STLTableaux.Automata.Composition.SharedParallelPasting
 import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
-import STLTableaux.Automata.Execution.ExecutionProjection
 import STLTableaux.Automata.Execution.ExecutionTimeRefinement
 import STLTableaux.Automata.Execution.FlowConcatenation
 import STLTableaux.Automata.Execution.FlowSignalContinuity
@@ -27,12 +24,7 @@ import STLTableaux.Automata.Execution.PrelimFlowComposition
 import STLTableaux.Automata.Execution.PrelimFlowRefinement
 import STLTableaux.Automata.Execution.WellBehaved
 import STLTableaux.Automata.Recognition.ClosedFlowAtoms
-import STLTableaux.Automata.Recognition.ExecutionFlowPartition
-import STLTableaux.Automata.Recognition.ExecutionInducedPartitionReview
-import STLTableaux.Automata.Recognition.ExecutionIntervalAssignment
-import STLTableaux.Automata.Recognition.ExecutionObservation
 import STLTableaux.Automata.Recognition.ExecutionPathTiming
-import STLTableaux.Automata.Recognition.ExecutionSuffixPartition
 import STLTableaux.Automata.Recognition.ForwardHorizon
 import STLTableaux.Automata.Recognition.ForwardTableauEntry
 import STLTableaux.Automata.Recognition.ForwardVisits
@@ -41,10 +33,7 @@ import STLTableaux.Automata.Recognition.IndexedPath
 import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
 import STLTableaux.Automata.Recognition.PrelimBoundedPartition
 import STLTableaux.Automata.Recognition.PrelimPartitionConnection
-import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
-import STLTableaux.Automata.Recognition.PrunedDwellGeometry
 import STLTableaux.Automata.Recognition.RealClockTrace
-import STLTableaux.Automata.Recognition.SingletonLabelPartition
 import STLTableaux.Automata.Recognition.TableauRealClockSchedule
 import STLTableaux.Automata.Recognition.TraceClockSchedule
 import STLTableaux.Automata.Recognition.VisitCutSuffix
@@ -52,7 +41,6 @@ import STLTableaux.Automata.Translation.CanonicalTableauCut
 import STLTableaux.Automata.Translation.CanonicalTableauExecution
 import STLTableaux.Automata.Translation.CanonicalTableauForward
 import STLTableaux.Automata.Translation.EndPositionTranslation
-import STLTableaux.Automata.Translation.InitialClockSupport
 import STLTableaux.Automata.Translation.InitialTerminalSupport
 import STLTableaux.Automata.Translation.CompletedTreeTranslationSupport
 import STLTableaux.Automata.Translation.PrelimEntryTimes

@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Execution.ExecutionProjection
+import STLTableauxArchive.Automata.Execution.ExecutionProjection
 
 /-! Both component projections preserve the whole observed prefix, exact stop
 and every state visit. Standard trajectory closure handles component idles.

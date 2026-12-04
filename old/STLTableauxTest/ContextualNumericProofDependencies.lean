@@ -3,7 +3,7 @@ Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
-import STLTableauxTest.Axioms.ProjectDependencies
+import old.STLTableauxTest.Axioms.ProjectDependencies
 import STLTableauxArchive.Closure.Correctness.FaithfulClosureSoundness
 
 open STLTableau.Section3.ConcreteContextual STLTableauxTest

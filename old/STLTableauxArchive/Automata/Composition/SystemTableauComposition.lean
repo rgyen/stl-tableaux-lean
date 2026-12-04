@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Composition.SharedParallelGoalProjection
+import STLTableauxArchive.Automata.Composition.SharedParallelGoalProjection
 import STLTableauxArchive.Automata.Recognition.TypedOrdinaryTrace
 import STLTableaux.Automata.Composition.SharedParallelConstruction
 

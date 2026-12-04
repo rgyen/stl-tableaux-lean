@@ -1,6 +1,6 @@
 import STLTableauxArchive.Automata.Composition.SystemTableauJumpLift
 import STLTableaux.Automata.Recognition.PrelimPartitionConnection
-import STLTableaux.Automata.Recognition.ProjectedFlowAssembly
+import STLTableauxArchive.Automata.Recognition.Support.ProjectedFlowAssembly
 
 namespace STLTableau.Section4.Tableau
 open Section3 HybridAutomaton

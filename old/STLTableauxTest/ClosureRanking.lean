@@ -11,7 +11,7 @@ import STLTableauxArchive.Closure.BranchwiseRankLemmas
 import STLTableauxArchive.Closure.BranchwiseRounds
 import STLTableaux.Compatibility
 import STLTableauxArchive.Closure.BranchwiseClosureOrbitBound
-import STLTableauxTest.Axioms.ProjectDependencies
+import old.STLTableauxTest.Axioms.ProjectDependencies
 
 open STLTableau.Section3.ConcreteContextual STLTableauxTest
 

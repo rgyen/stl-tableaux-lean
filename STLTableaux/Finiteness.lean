@@ -22,7 +22,6 @@ import STLTableaux.Finiteness.Bounds.TemporalLocalClockBudget
 import STLTableaux.Finiteness.Bounds.TruthIntervalCount
 import STLTableaux.Finiteness.Bounds.TruthPartitionIntervals
 import STLTableaux.Finiteness.ClockAllocation.AllocatedSelectedPath
-import STLTableaux.Finiteness.ClockAllocation.CompatibleClockNames
 import STLTableaux.Finiteness.ClockAllocation.InitialSlotFrame
 import STLTableaux.Finiteness.ClockAllocation.OpeningSlotAssignment
 import STLTableaux.Finiteness.ClockAllocation.RoleAllocationPermutation

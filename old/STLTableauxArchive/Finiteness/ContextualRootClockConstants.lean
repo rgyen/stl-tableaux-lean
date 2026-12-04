@@ -11,6 +11,27 @@ open Section3
 open scoped STL
 variable {Clock Var : Type*}
 
+theorem reset_rename_iff (C : Finset NNReal) (Λ : ClockResetSet Clock)
+    (e : Equiv.Perm Clock) : ResetConstantsWithin C (Λ.rename e) ↔ ResetConstantsWithin C Λ := by
+  constructor
+  · intro h c a ha
+    apply h (e c) a
+    simpa only [ClockResetSet.rename,Equiv.symm_apply_apply] using ha
+  · intro h c a ha
+    exact h (e.symm c) a ha
+
+theorem state_rename_iff (C : Finset NNReal) (S : Section3.StateForm Clock Var)
+    (e : Equiv.Perm Clock) : StateConstantsWithin C (S.rename e) ↔ StateConstantsWithin C S := by
+  constructor
+  · intro h
+    refine ⟨fun g hg => h.1 (Guard.rename e g) ⟨g,hg,rfl⟩,
+      (reset_rename_iff C S.resets e).mp h.2⟩
+  · intro h
+    refine ⟨?_,(reset_rename_iff C S.resets e).mpr h.2⟩
+    rintro g ⟨g,hg,rfl⟩
+    exact h.1 g hg
+
+
 /-- Every root inventory contains zero. -/
 theorem zero_mem_rootClockConstants (root : Formula Var) : 0 ∈ rootClockConstants root := by
   classical

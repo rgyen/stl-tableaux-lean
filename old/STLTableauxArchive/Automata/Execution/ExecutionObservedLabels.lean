@@ -4,7 +4,7 @@ import STLTableauxArchive.Automata.Recognition.PathFrameLabels
 import STLTableauxArchive.Automata.Recognition.ExecutionObservedEndpoint
 import STLTableaux.Semantics.Partitions.PartitionDurationAlignment
 import STLTableauxArchive.Automata.Recognition.PrunedExecutionEndpoint
-import STLTableaux.Automata.Recognition.ExecutionIntervalAssignment
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionIntervalAssignment
 
 /-! For ordinary positions of an observed trace, numerical atoms are derived
 from the execution. Only positional label compatibility remains to be checked.

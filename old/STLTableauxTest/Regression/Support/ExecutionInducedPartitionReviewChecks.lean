@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionInducedPartitionReview
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionInducedPartitionReview
 
 open STLTableau
 open HybridAutomaton.Execution

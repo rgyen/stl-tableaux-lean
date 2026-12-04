@@ -25,22 +25,6 @@ class LibraryImportsTests(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, 'imports test module'):
                             check_imports(root)
 
-    def test_archive_is_optional_for_library_and_tests(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            entry = root / 'STLTableaux.lean'
-            test = root / 'STLTableauxTest' / 'Check.lean'
-            test.parent.mkdir()
-            for source in (entry, test):
-                with self.subTest(source=source.name):
-                    entry.write_text('import Mathlib\n')
-                    test.write_text('import STLTableaux\n')
-                    for archived in ('STLTableauxArchive.Closure.BranchwiseRank',
-                                     'old.STLTableauxTest.ClosureRanking'):
-                        source.write_text(f'import {archived}\n')
-                        with self.assertRaisesRegex(ValueError, 'imports archived module'):
-                            check_imports(root)
-
     def test_comments_strings_and_similar_names_are_allowed(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

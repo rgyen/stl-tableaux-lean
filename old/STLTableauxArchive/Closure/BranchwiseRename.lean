@@ -1,6 +1,6 @@
 import STLTableauxArchive.Closure.AlphaBranchwiseExpansion
 import STLTableauxArchive.Closure.Expansion.BranchwiseExpansion
-import STLTableaux.Finiteness.ClockAllocation.SupportedClockPermutations
+import STLTableauxArchive.Finiteness.ClockAllocation.SupportedClockPermutations
 
 /-! Uniform clock permutations act on concrete contextual one-step expansions.
 Unlike the scoped alpha conversions internal to a step, this operation

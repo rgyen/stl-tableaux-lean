@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionFlowPartition
+import STLTableaux.Semantics.Partitions.MarkedBoundaryPartition
 
 open STLTableau
 
@@ -17,10 +17,7 @@ run_elab do
       ``IntervalPartition.markedBoundaryPiece_subset_closed,
       ``IntervalPartition.markedBoundaryPiece_disjoint,
       ``IntervalPartition.ofMarkedBoundaries,
-      ``IntervalPartition.markedBoundaryPiece_last_subset_halfOpen,
-      ``HybridAutomaton.Execution.markedFlowPartition,
-      ``HybridAutomaton.Execution.markedFlowPartition_leftMarker,
-      ``HybridAutomaton.Execution.markedFlowPartition_duration] do
+      ``IntervalPartition.markedBoundaryPiece_last_subset_halfOpen] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do
         throwError "{name} uses unapproved axiom {ax}"

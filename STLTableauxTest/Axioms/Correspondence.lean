@@ -139,8 +139,6 @@ run_elab do
     ``STLTableau.Section3.SyntacticallySubsumed.refl,
     ``STLTableau.Section3.SyntacticallySubsumed.antisymm,
     ``STLTableau.Section3.SyntacticallySubsumed.trans,
-    ``STLTableau.Section4.Trace.ScopePreservingSubsumed.sound,
-    ``STLTableau.Section4.Generated.atomic_trace_subsumed_fullTrace,
   ]
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in names do

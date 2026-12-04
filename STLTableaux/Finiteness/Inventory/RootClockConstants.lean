@@ -151,26 +151,6 @@ theorem opening_raw_branch_numeric_constants [DecidableEq Clock]
   all_goals repeat' first | apply And.intro | apply reset_union | apply reset_empty
   all_goals (apply reset_singleton; simp [rootClockConstants,intervalClockConstants,Formula.eventually])
 
-theorem reset_rename_iff (C : Finset NNReal) (Λ : ClockResetSet Clock)
-    (e : Equiv.Perm Clock) : ResetConstantsWithin C (Λ.rename e) ↔ ResetConstantsWithin C Λ := by
-  constructor
-  · intro h c a ha
-    apply h (e c) a
-    simpa only [ClockResetSet.rename,Equiv.symm_apply_apply] using ha
-  · intro h c a ha
-    exact h (e.symm c) a ha
-
-theorem state_rename_iff (C : Finset NNReal) (S : Section3.StateForm Clock Var)
-    (e : Equiv.Perm Clock) : StateConstantsWithin C (S.rename e) ↔ StateConstantsWithin C S := by
-  constructor
-  · intro h
-    refine ⟨fun g hg => h.1 (Guard.rename e g) ⟨g,hg,rfl⟩,
-      (reset_rename_iff C S.resets e).mp h.2⟩
-  · intro h
-    refine ⟨?_,(reset_rename_iff C S.resets e).mpr h.2⟩
-    rintro g ⟨g,hg,rfl⟩
-    exact h.1 g hg
-
 /-- Enclosing assignments must themselves be confined; they are not silently
 classified as raw rule constants. -/
 theorem underReset_numeric_constants (C : Finset NNReal)

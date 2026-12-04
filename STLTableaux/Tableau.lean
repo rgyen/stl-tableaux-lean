@@ -15,7 +15,6 @@ import STLTableaux.Tableau.Stability.GeneratorStability
 import STLTableaux.Tableau.Support.FreeClockRestriction
 import STLTableaux.Tableau.Traces.TableauTraceLemmas
 import STLTableaux.Tableau.Traces.TerminalPosition
-import STLTableaux.Tableau.Traces.TraceSubsumption
 
 /-! Tableau construction (Definition 4.28), trace equivalence (Lemma 4.31),
 and tableau soundness and completeness (Theorems 4.32 and 4.34). -/

@@ -3,12 +3,6 @@ import STLTableaux.Semantics.Invariants.NumericInvariant
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
 namespace Local
-@[simp] theorem nonPredicate_rename (e : Equiv.Perm Clock) (l : Local Clock Var)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : STLTableau.Judgement.Position P) :
-    (l.rename e).nonPredicateHolds σ P α k ↔ l.nonPredicateHolds σ P (α ∘ e) k := by
-  cases l <;> rfl
-
 theorem nonPredicate_congr_of_agree (l : Local Clock Var)
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α β : ClockValuation Clock)
     (k : STLTableau.Judgement.Position P)
@@ -30,12 +24,5 @@ theorem nonPredicate_congr_of_agree (S : StateForm Clock Var)
   · apply forall_congr'; intro l
     apply forall_congr'; intro hl
     cases l <;> rfl
-theorem nonPredicate_rename (S : StateForm Clock Var) (e : Equiv.Perm Clock)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : STLTableau.Judgement.Position P) :
-    (S.rename e).nonPredicateHolds σ P α k ↔ S.nonPredicateHolds σ P (α ∘ e) k := by
-  simp only [rename, nonPredicateHolds, Set.forall_mem_image, Guard.holds_rename, Local.nonPredicate_rename,
-    ClockResetSet.apply_rename]
-
 end StateForm
 end STLTableau.Section3

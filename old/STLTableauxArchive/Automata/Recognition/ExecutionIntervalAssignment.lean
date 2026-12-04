@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionIntervalAssignment
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionIntervalAssignment
 import STLTableauxArchive.Automata.Recognition.ExecutionObservedAtoms
 
 namespace STLTableau.Section4.Tableau

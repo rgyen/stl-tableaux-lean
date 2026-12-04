@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.ExecutionInducedPartitionReview
+import STLTableauxArchive.Automata.Recognition.Support.ExecutionInducedPartitionReview
 import STLTableauxArchive.Automata.Recognition.ExecutionObservedPiece
 
 /-! All atomic obligations in a zero-time block are observed on one boundary

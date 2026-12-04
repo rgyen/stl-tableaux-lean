@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.PrunedDwellGeometry
+import STLTableauxArchive.Automata.Recognition.Support.PrunedDwellGeometry
 import STLTableauxArchive.Automata.Execution.TerminalPruning
 import STLTableauxArchive.Automata.Recognition.TableauDwellSchedule
 
