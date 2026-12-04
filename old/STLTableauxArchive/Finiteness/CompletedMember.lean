@@ -6,7 +6,7 @@ Authors: Geunyeol Yu
 import STLTableauxArchive.Closure.Correctness.FaithfulClosureSoundness
 import STLTableauxArchive.Syntax.ContextualReadiness
 import STLTableauxArchive.Closure.ContextualClosureFreeSupport
-import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
+import STLTableaux.Finiteness.Derivation.AtomicProjectionSemantics
 import STLTableaux.Finiteness.Derivation.CompletedFreeClocks
 
 /-! Contextual closure membership for completed derivation trees. -/
@@ -25,21 +25,6 @@ inductive Member [DecidableEq Clock] :
       {J H A} : Tree J H A →
       SafeNormalization J (.ofState N) → SafeNormalization H F →
       SafeNormalization A F.atomicProjection → Member N F
-
-private theorem atomicProjection_nonPredicate_iff (F : Section3.TransitionForm Clock Var)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : STLTableau.Judgement.Position P) :
-    F.atomicProjection.nonPredicateHolds σ P α k ↔ F.nonPredicateHolds σ P α k := by
-  constructor
-  · intro h
-    refine ⟨⟨h.1.1, ?_⟩, h.2⟩
-    intro l hl
-    cases l with
-    | terminal => exact h.1.2 .terminal ⟨hl,trivial⟩
-    | marker m => exact h.1.2 (.marker m) ⟨hl,trivial⟩
-    | predicate p => trivial
-  · intro h
-    exact ⟨⟨h.1.1, fun l hl => h.1.2 l hl.1⟩, h.2⟩
 
 theorem member_localLaws [DecidableEq Clock] [Nontrivial Clock] :
     JudgementTableau.LocalLaws (Member (Clock := Clock) (Var := Var)) := by

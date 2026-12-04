@@ -67,7 +67,6 @@ import STLTableaux.Automata.Recognition.RealClockTrace
 import STLTableaux.Automata.Recognition.TableauRealClockSchedule
 import STLTableaux.Semantics.IntervalSemantics
 import STLTableaux.Semantics.Intervals.IntervalLemmas
-import STLTableaux.Rules.Unbounded.Unbounded
 import STLTableaux.Rules.Unbounded.UnboundedCorrectness
 import STLTableaux.Semantics.Predicates.UnboundedJudgements
 import STLTableaux.Syntax.Section3Judgements

@@ -1,7 +1,7 @@
 import STLTableauxArchive.Finiteness.Derivation.ResolveSubformula
 import STLTableauxArchive.Finiteness.ClockAllocation.TypedSelectedPath
 import STLTableauxArchive.Finiteness.Derivation.Selection.SelectedSuccessorOrigins
-import STLTableaux.Finiteness.Correctness.Step1AcceptingEquivalence
+import STLTableauxArchive.Finiteness.Correctness.Step1AcceptingEquivalence
 import STLTableaux.Finiteness.ClockAllocation.SelectedTypedExtension
 import STLTableaux.Finiteness.ClockAllocation.InitialSlotFrame
 import STLTableauxArchive.Finiteness.Correctness.FiniteRootTableau

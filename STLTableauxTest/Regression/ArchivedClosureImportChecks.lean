@@ -30,6 +30,8 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.HorizonInput,
+      `STLTableau.Section4.Finiteness.judgement_atomic_trace_of_fullTrace,
       `STLTableau.ClockConstraint,
       `STLTableau.Formula.prepare?,
       `STLTableau.Formula.TableauInput.initialForm,

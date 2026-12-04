@@ -22,7 +22,6 @@ import STLTableaux.Rules.Merging.ConnectedGeneratorMerge
 import STLTableaux.Rules.Merging.ConnectedMergeInvariant
 import STLTableaux.Rules.Merging.ConnectedMergeStability
 import STLTableaux.Rules.Merging.ConnectedMergeTransport
-import STLTableaux.Rules.Unbounded.Unbounded
 import STLTableaux.Rules.Unbounded.UnboundedAlwaysCompleteness
 import STLTableaux.Rules.Unbounded.UnboundedClockedRules
 import STLTableaux.Rules.Unbounded.UnboundedCorrectness

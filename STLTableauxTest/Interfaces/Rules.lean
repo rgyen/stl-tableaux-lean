@@ -15,8 +15,6 @@ including Theorem 3.13 and Proposition 3.14. -/
 #check STLTableau.interval_eventually_stable
 #check STLTableau.Section3.Predicate.predicate_merge_connected
 #check STLTableau.Section3.Judgement.predicate_merge_connected
-#check STLTableau.HorizonInput.compile_correct
-#check STLTableau.HorizonInput.compile_ready
 #check STLTableau.Claims.PrintedSplitFixedMarker
 #check STLTableau.Claims.PrintedSplitChosenMarker
 #check STLTableau.Counterexamples.not_printed_opening_fixed_marker
@@ -39,8 +37,6 @@ including Theorem 3.13 and Proposition 3.14. -/
 #print axioms STLTableau.always_interval_vacuous
 #print axioms STLTableau.interval_eventually
 #print axioms STLTableau.interval_eventually_stable
-#print axioms STLTableau.HorizonInput.compile_correct
-#print axioms STLTableau.HorizonInput.compile_ready
 #print axioms STLTableau.predicate_iff_residual
 #print axioms STLTableau.rule_sound
 #print axioms STLTableau.rule_sound_without_past
@@ -95,8 +91,6 @@ run_elab do
       ``STLTableau.always_interval_vacuous,
       ``STLTableau.interval_eventually,
       ``STLTableau.interval_eventually_stable,
-      ``STLTableau.HorizonInput.compile_correct,
-      ``STLTableau.HorizonInput.compile_ready,
       ``STLTableau.Counterexamples.printed_upper_split_judgement_fails,
       ``STLTableau.Counterexamples.next_reset_same_clock_fails,
       ``STLTableau.Counterexamples.not_printed_opening_fixed_marker,

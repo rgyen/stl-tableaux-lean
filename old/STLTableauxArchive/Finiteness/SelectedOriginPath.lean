@@ -2,7 +2,7 @@ import STLTableauxArchive.Finiteness.Derivation.Selection.SelectedSuccessorOrigi
 import STLTableauxArchive.Finiteness.SatisfiedDerivesRun
 import STLTableauxArchive.Finiteness.ContextualInitialPaths
 import STLTableaux.Finiteness.Derivation.Selection.SelectedInitialCompletion
-import STLTableaux.Finiteness.Correctness.Step1AcceptingEquivalence
+import STLTableauxArchive.Finiteness.Correctness.Step1AcceptingEquivalence
 
 /-! Actual initial accepting paths constructed from origin-preserving selected
 steps. Per-state origin/ledger evidence is retained for the subsequent uniform

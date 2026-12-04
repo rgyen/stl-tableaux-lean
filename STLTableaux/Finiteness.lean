@@ -56,7 +56,6 @@ import STLTableaux.Finiteness.Correctness.JudgementTableau
 import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
 import STLTableaux.Finiteness.Correctness.JudgementTraceFreeSupport
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths
-import STLTableaux.Finiteness.Correctness.Step1AcceptingEquivalence
 import STLTableaux.Finiteness.Derivation.BoundaryExtension
 import STLTableaux.Finiteness.Derivation.BoundaryGuardScope
 import STLTableaux.Finiteness.Derivation.BoundaryInvariant
