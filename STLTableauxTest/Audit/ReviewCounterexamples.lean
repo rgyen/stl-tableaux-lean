@@ -29,7 +29,4 @@ theorem terminal_wait_is_registered :
 #print axioms terminal_wait_reset_is_not_fresh
 #print axioms Judgement.plain_eventually_fixed_marker_equiv
 #print axioms Judgement.plain_always_fixed_marker_equiv
-#print axioms Judgement.upper_split_equiv
-#print axioms Judgement.upper_eventually_split_equiv
-#print axioms Judgement.upper_always_split_equiv
 end STLTableau.Review

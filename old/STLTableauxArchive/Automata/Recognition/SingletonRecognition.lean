@@ -1,3 +1,4 @@
+import STLTableauxArchive.Semantics.Partitions.RawBoundaryObservation
 import STLTableauxArchive.Automata.Recognition.Support.SingletonLabelPartition
 import STLTableauxArchive.Automata.Recognition.DirectFlowRecognition
 import STLTableauxArchive.Automata.Recognition.TableauDwellSchedule

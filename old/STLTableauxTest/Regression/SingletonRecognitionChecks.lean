@@ -1,7 +1,6 @@
-import STLTableaux.Automata.Recognition.TableauRealClockSchedule
-import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
+import STLTableauxArchive.Semantics.Partitions.RawBoundaryObservation
 
-open STLTableau STLTableau.Section4
+open STLTableau
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]

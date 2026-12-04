@@ -1,3 +1,4 @@
+import STLTableauxArchive.Semantics.Predicates.MatchingMarkerSplit
 import STLTableauxArchive.Closure.Residual.BranchTransitionForm
 import STLTableauxArchive.Closure.Residual.ResidualExpansionRanking
 
@@ -31,5 +32,9 @@ theorem invariantAt_last_interval
 
 #print axioms toTransitionForm_reset_guard_changes_meaning
 #print axioms ConcreteRule.branchFreeClocks
+
+#print axioms Judgement.upper_split_equiv
+#print axioms Judgement.upper_eventually_split_equiv
+#print axioms Judgement.upper_always_split_equiv
 
 end STLTableau.Review

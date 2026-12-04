@@ -145,25 +145,4 @@ def ofSingletonBoundaries {n : ℕ} (b : Fin (n + 1) → ℝ) (hb : Monotone b)
     (markedBoundaryPiece b m i).right - (markedBoundaryPiece b m i).left =
       b ⟨i.val + 1, by omega⟩ - b ⟨i.val, by omega⟩ := rfl
 
-/-- Every ordinary piece starts before the excluded final boundary, including
-singleton pieces. This follows from nonemptiness at the last boundary. -/
-theorem singletonCompatible_boundary_lt_last {n : ℕ}
-    (b : Fin (n + 1) → ℝ) (hb : Monotone b)
-    (m : Fin (n + 1) → Marker) (hz : SingletonCompatible b m)
-    (hlast : m ⟨n, by omega⟩ = ●) (i : Fin n) :
-    b ⟨i.val, by omega⟩ < b ⟨n, by omega⟩ := by
-  have hn : 0 < n := by have := i.isLt; omega
-  let j : Fin n := ⟨n - 1, by omega⟩
-  have hidx : (⟨j.val + 1, by omega⟩ : Fin (n + 1)) = ⟨n, by omega⟩ :=
-    Fin.ext (by change n - 1 + 1 = n; omega)
-  have hne : b ⟨j.val, by omega⟩ ≠ b ⟨n, by omega⟩ := by
-    intro he
-    have hm := (hz j (he.trans (congrArg b hidx.symm))).2
-    rw [hidx, hlast] at hm
-    cases hm
-  have hjlt : b ⟨j.val, by omega⟩ < b ⟨n, by omega⟩ :=
-    lt_of_le_of_ne (hb (by change n - 1 ≤ n; omega)) hne
-  exact (hb (show (⟨i.val, by omega⟩ : Fin (n + 1)) ≤ ⟨j.val, by omega⟩
-    by change i.val ≤ n - 1; have := i.isLt; omega)).trans_lt hjlt
-
 end STLTableau.IntervalPartition

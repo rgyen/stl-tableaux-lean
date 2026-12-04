@@ -73,7 +73,6 @@ theorem unbounded_until_prefix_horizon_counterexample
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let names := #[
-    ``Formula.eliminateTimedUntil_eventually,
     ``Formula.satisfies_normalizeMixedNegation,
     ``Formula.TimedUntilFree.mixedReady_normalizeMixedNegation,
     ``Formula.mixedReady_normalizeForTableau,
@@ -86,7 +85,6 @@ run_elab do
     ``FiniteSignal.satisfies_unbounded_until_iff_prefix_untimedUntil,
     ``FiniteSignal.satisfies_bounded_until_iff_eventually_and_prefix_untimedUntil,
     ``FiniteSignal.satisfies_bounded_until_iff_eventually_and_always_untimedUntil,
-    ``FiniteSignal.satisfies_unbounded_until_iff_always_of_bounded_eventually,
     ``FiniteSignal.satisfies_bounded_until_zero_iff_eventually_and_untimedUntil,
     ``FiniteSignal.satisfies_unbounded_eventually_truth_iff,
     ``FiniteSignal.satisfies_unbounded_until_iff_eventually_truth_and_prefix_untimedUntil,

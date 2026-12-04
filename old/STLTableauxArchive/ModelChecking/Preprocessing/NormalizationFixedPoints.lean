@@ -3,6 +3,10 @@ import STLTableaux.ModelChecking.Preprocessing.NormalizedViolation
 namespace STLTableau.Formula
 variable {Var : Type*}
 
+/-- Already-admitted eventuality syntax is preserved exactly. -/
+theorem eliminateTimedUntil_eventually (I : TimeInterval) (φ : Formula Var) :
+    (eventually I φ).eliminateTimedUntil = eventually I φ.eliminateTimedUntil := rfl
+
 private theorem eliminateTimedUntil_until_zero (φ ψ : Formula Var) :
     (untimedUntil φ ψ).eliminateTimedUntil =
       untimedUntil φ.eliminateTimedUntil ψ.eliminateTimedUntil := by
@@ -61,3 +65,22 @@ run_elab do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name}: unexpected axiom {ax}"
 end STLTableau.Formula
+
+namespace STLTableau.FiniteSignal
+open scoped STL
+variable {Var : Type*}
+
+/-- The equivalence for the unbounded until assumes satisfaction of
+`◇[I] ψ` with bounded `I`. -/
+theorem satisfies_unbounded_until_iff_always_of_bounded_eventually
+    (σ : FiniteSignal Var) (I : BoundedTimeInterval) (ha : 0 < I.lower)
+    (φ ψ : Formula Var) (t : σ.Time)
+    (he : (σ,t)⊨(◇[TimeInterval.bounded I] ψ)) :
+    ((σ,t)⊨(φ U[TimeInterval.unbounded ⟨I.lower, I.lower_nonnegative⟩] ψ)) ↔
+      ((σ,t)⊨(□[TimeInterval.bounded ⟨0, I.lower, le_rfl, ha⟩]
+        (Formula.untimedUntil φ ψ))) := by
+  have h := (σ.satisfies_bounded_until_iff_eventually_and_unbounded I φ ψ t).symm.trans
+    (σ.satisfies_bounded_until_iff_eventually_and_always_untimedUntil I ha φ ψ t)
+  simpa only [satisfies_and, he, true_and] using h
+
+end STLTableau.FiniteSignal
