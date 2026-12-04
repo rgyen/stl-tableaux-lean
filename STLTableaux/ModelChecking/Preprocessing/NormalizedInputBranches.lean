@@ -96,11 +96,4 @@ theorem withBoundaryGuard_normalizedReady (c : Clock) (b : Marker) (J : MixedJ C
     judgementNormalizedReady (withBoundaryGuard c b J) ↔ judgementNormalizedReady J := by
   cases b <;> simp [withBoundaryGuard, judgementNormalizedReady]
 
-theorem normalizedReady_plain_not_false {φ : Formula Var}
-    (h : predicateNormalizedReady (Predicate.plain φ : Predicate Clock Var)) :
-    φ ≠ Formula.falsity := by
-  intro he
-  subst φ
-  exact Formula.not_normalizedReady_falsity h
-
 end STLTableau.Section4.Finiteness

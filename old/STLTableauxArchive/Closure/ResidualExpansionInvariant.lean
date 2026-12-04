@@ -5,6 +5,7 @@ Authors: Geunyeol Yu
 -/
 import STLTableauxArchive.Closure.ResidualSubsumptionSemantics
 import STLTableauxArchive.Closure.Residual.Closure
+import STLTableauxArchive.Rules.Invariants.ReplacementConsequences
 
 /-! Invariant transport through expansions and closures with residual branch representatives. -/
 namespace STLTableau

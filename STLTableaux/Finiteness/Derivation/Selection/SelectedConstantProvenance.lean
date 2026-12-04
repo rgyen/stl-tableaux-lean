@@ -83,8 +83,6 @@ theorem infinite_raw_constants [DecidableEq Clock]
   all_goals (apply reset_singleton; simp [branchConstants,rootClockConstants,intervalClockConstants,
     Section3.Predicate.formula,Section3.Predicate.ofUnbounded,UnboundedClocked.formula,Formula.eventually,Formula.always])
 
-
-
 set_option linter.unusedSimpArgs false in
 theorem opening_zero_constants [DecidableEq Clock]
     (c : Clock) (m : Marker) (kind : TemporalKind) (a : NNReal) (φ : Formula Var)
@@ -105,7 +103,6 @@ theorem opening_zero_constants [DecidableEq Clock]
       Section3.StateForm.ofLocal,Section3.StateForm.ofGuard]
   all_goals repeat' first | apply And.intro | apply reset_union | apply reset_empty
   all_goals (apply reset_singleton; simp [rootClockConstants,intervalClockConstants,Formula.eventually])
-
 
 /-- All literal numeric annotations, retaining their clock names and including
  next payloads and reset binders even when a later union overwrites them. -/
@@ -173,14 +170,5 @@ theorem RawBranch.raw_constants [DecidableEq Clock]
       cases kind <;> simp [UnboundedClocked.opening,Judgement.ofUnbounded,
         RawConstantsWithin,branchConstants]
       all_goals apply reset_singleton; simp
-
-theorem RawBranch.normalized_constants [DecidableEq Clock]
-    {p : Predicate Clock Var} {B : MixedJ Clock Var} (h : RawBranch p B)
-    {F : Section3.TransitionForm Clock Var} (hSafe : SafeNormalization B F) :
-    FormConstantsWithin (branchConstants p) F := by
-  cases h with
-  | finite hr hm => exact finite_raw_constants hr hm hSafe.normalizes
-  | infinite hr hm => exact infinite_raw_constants hr hm hSafe.normalizes
-  | opening c m kind a φ => exact opening_zero_constants c m kind a φ hSafe.normalizes
 
 end STLTableau.Section4.Finiteness

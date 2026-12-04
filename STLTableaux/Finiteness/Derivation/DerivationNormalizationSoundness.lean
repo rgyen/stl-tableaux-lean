@@ -405,33 +405,6 @@ theorem underReset_pair [DecidableEq Clock] (F : Section3.TransitionForm Clock V
     · rfl
   · rfl
 
-theorem paired_reset [DecidableEq Clock]
-    {J : MixedJ Clock Var} {F : Section3.TransitionForm Clock Var} (h : SafeNormalization J F)
-    (c d : Clock) (a : NNReal)
-    (hc : Disjoint (ClockResetSet.singleton c a).clocks F.current.guardClocks)
-    (hd : Disjoint (ClockResetSet.singleton d 0).clocks F.current.guardClocks) :
-    SafeNormalization (.reset ((ClockResetSet.singleton c a).union (ClockResetSet.singleton d 0)) J)
-      (F.underReset ((ClockResetSet.singleton c a).union (ClockResetSet.singleton d 0))) := by
-  apply SafeNormalization.reset _ h
-  rw [ClockResetSet.clocks_union]
-  exact hc.union_left hd
-
-/-- A nested singleton check-reset certificate can target exactly the same
-normal form as the literal paired-reset branch. All three semantic laws above
-then apply to both presentations, with no assumed semantic equivalence. -/
-theorem nested_pair_reset [DecidableEq Clock]
-    {J : MixedJ Clock Var} {F : Section3.TransitionForm Clock Var} (h : SafeNormalization J F)
-    (c d : Clock) (a : NNReal) (hcd : c ≠ d)
-    (hc : Disjoint (ClockResetSet.singleton c a).clocks F.current.guardClocks)
-    (hd : Disjoint (ClockResetSet.singleton d 0).clocks F.current.guardClocks) :
-    SafeNormalization (.reset (ClockResetSet.singleton c a)
-      (.reset (ClockResetSet.singleton d 0) J))
-      (F.underReset ((ClockResetSet.singleton c a).union (ClockResetSet.singleton d 0))) := by
-  have hn := SafeNormalization.reset (ClockResetSet.singleton c a)
-    (SafeNormalization.reset (ClockResetSet.singleton d 0) h hd) hc
-  rw [underReset_pair F c d a hcd] at hn
-  exact hn
-
 end SafeNormalization
 
 /-- A lawful resolution witness can still be unsafe to normalize: the raw

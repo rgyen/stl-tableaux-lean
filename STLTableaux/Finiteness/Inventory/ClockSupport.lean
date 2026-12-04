@@ -86,13 +86,4 @@ variable {Clock Var Slot : Type*} [Fintype Slot]
     · exact hc (Or.inr h)
     · exact hN (Or.inr h)
 
- theorem transition_allClocks_card_le (P : Finset (Formula Var))
-    (t : Slot → Triple Clock Var) {S : Section3.TransitionForm Clock Var}
-    (hS : TransitionWithin (locals P t) (guards t) (resets t) S) :
-    S.allClocks_finite.toFinset.card ≤ 3 * Fintype.card Slot := by
-  classical
-  exact (Finset.card_le_card (by
-    intro c hc
-    exact transition_allClocks_subset P t hS (by simpa using hc))).trans (clocks_card_le t)
-
 end STLTableau.Section4.Finiteness.FiniteInventory

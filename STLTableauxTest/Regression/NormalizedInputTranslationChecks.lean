@@ -33,8 +33,7 @@ run_elab do
       ``infinite_branch_normalizedReady,
       ``RawBranch.normalizedReady,
       ``ACIdem.normalizedReady_iff,
-      ``withBoundaryGuard_normalizedReady,
-      ``normalizedReady_plain_not_false] do
+      ``withBoundaryGuard_normalizedReady] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do
         throwError "{name} uses unapproved axiom {ax}"

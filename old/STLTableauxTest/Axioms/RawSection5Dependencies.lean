@@ -5,6 +5,7 @@ Authors: Kyungmin Bae
 -/
 import STLTableaux.ModelChecking.Reduction.RawCanonicalModelChecking
 import STLTableauxArchive.Automata.Translation.RawInitialFlowRecognition
+import STLTableauxArchive.ModelChecking.CanonicalRobustGoalBound
 
 /-! Kernel axioms and negative dependency checks for the raw completeness
 construction. Merely importing alpha-based modules does not justify using

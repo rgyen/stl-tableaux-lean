@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Kyungmin Bae
 -/
 import STLTableauxArchive.Automata.Composition.CanonicalProductSignalProjection
+import STLTableauxArchive.Automata.Execution.PrefixExecutionConsequences
 
 /-! The ordinary product projections must not assume canonical admissibility
 or replace a whole signal by its first positive flow. -/

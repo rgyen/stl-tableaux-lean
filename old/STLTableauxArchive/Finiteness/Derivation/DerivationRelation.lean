@@ -2,6 +2,7 @@ import STLTableauxArchive.Closure.Correctness.FaithfulClosureSoundness
 import STLTableauxArchive.Finiteness.Correctness.JudgementRecognition
 import STLTableauxArchive.Syntax.ContextualReadiness
 import STLTableaux.Finiteness.Derivation.AtomicProjectionSemantics
+import STLTableauxArchive.Finiteness.Derivation.JudgementResolutionConsequences
 
 namespace STLTableau.Section4.Finiteness
 open Section3

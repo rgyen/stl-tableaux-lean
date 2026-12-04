@@ -2,6 +2,7 @@ import STLTableaux.Rules.Invariants.NumericBranchPreservation
 import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue
 import STLTableauxArchive.Closure.Normalization.NonPredicateAlphaTransport
 import STLTableauxArchive.Closure.Normalization.NumericAlphaTransport
+import STLTableauxArchive.Rules.Invariants.ReplacementConsequences
 
 namespace STLTableau.Section3.NumericBranch
 open scoped STL

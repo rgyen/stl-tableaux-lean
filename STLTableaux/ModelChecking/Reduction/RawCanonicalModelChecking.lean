@@ -181,17 +181,6 @@ local notation "Q" => Formula.robustCounterInput φ ε
 local notation "U" =>
   finiteTableau (Clock := Clock) X (Subtype.val (Formula.robustCounterInput φ ε))
 
-theorem canonical_robust_goal_upper_bound (H : HybridAutomaton Mode Label Var)
-    (hX : X.Finite) (vars : ∀ x ∈ rootVariables (Q).val, x ∈ X)
-    (nonStrict : ∀ a, Formula.IsSubformula (.atom a) φ → a.relation = .ge)
-    (σ : FiniteSignal Var) :
-    (U).CanonicalReaches H (canonicalReady X Q hX vars) σ →
-      H.IsPrelimTrajectory σ ∧ σ.Robustness φ ⟨0,le_rfl,σ.horizon_pos⟩ ≤ (ε : EReal) := by
-  intro goal
-  obtain ⟨trajectory,truth⟩ := canonical_goal_formula (Clock := Clock) X Q H hX vars
-    (Formula.closedTableauInput_atoms_ge _) σ goal
-  exact ⟨trajectory,Formula.robustness_le_of_satisfies_robustCounterInput φ ε nonStrict σ _ truth⟩
-
 theorem canonical_robust_bounded_goal_upper_bound (H : HybridAutomaton Mode Label Var) (n : ℕ)
     (hX : X.Finite) (vars : ∀ x ∈ rootVariables (Q).val, x ∈ X)
     (nonStrict : ∀ a, Formula.IsSubformula (.atom a) φ → a.relation = .ge)
@@ -259,7 +248,7 @@ run_elab do
   for decl in #[``canonical_goal_formula, ``canonical_goal_of_formula,
       ``canonical_bounded_goal_formula, ``canonical_no_goal_excludes_formula,
       ``canonical_negation_goal, ``canonical_negation_no_goal, ``canonical_model_checking,
-      ``canonical_robust_goal_upper_bound, ``canonical_robust_bounded_goal_upper_bound,
+      ``canonical_robust_bounded_goal_upper_bound,
       ``canonical_robust_no_goal_lower_bound, ``canonical_robust_model_checking] do
     for ax in ← Lean.collectAxioms decl do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do

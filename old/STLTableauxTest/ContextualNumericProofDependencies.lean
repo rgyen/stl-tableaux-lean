@@ -5,6 +5,7 @@ Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import old.STLTableauxTest.Axioms.ProjectDependencies
 import STLTableauxArchive.Closure.Correctness.FaithfulClosureSoundness
+import STLTableauxArchive.Closure.CatalogueConsequences
 
 open STLTableau.Section3.ConcreteContextual STLTableauxTest
 

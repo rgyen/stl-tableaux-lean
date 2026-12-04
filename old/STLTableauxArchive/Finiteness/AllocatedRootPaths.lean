@@ -17,6 +17,7 @@ import STLTableauxArchive.Finiteness.AllocatedResolvedPath
 import STLTableauxArchive.Finiteness.Derivation.Selection.SelectedSuccessorOrigins
 import STLTableaux.Finiteness.Derivation.Selection.SelectedInitialCompletion
 import STLTableauxArchive.Finiteness.SatisfiedDerivesRun
+import STLTableauxArchive.Finiteness.Derivation.Selection.SelectedTreeEstimates
 
 namespace STLTableau.Section4.Finiteness
 open Section3

@@ -132,25 +132,6 @@ theorem endpointAlong_of_noRightReset {D : Set ℝ} (P : IntervalPartition D)
     exact ⟨he,fun hk => ih h _ _ _ ((endpoint_elapse d t α _).trans he)⟩
   | conj Φ Ψ ihΦ ihΨ => exact ⟨he,ihΦ h.1 _ _ _ he,ihΨ h.2 _ _ _ he⟩
 
-/-- Concrete mixed-semantics endpoint invariant for a literal finite branch. -/
-theorem finite_bounded_endpointAlong [DecidableEq Clock] {D : Set ℝ}
-    (P : IntervalPartition D) (kind : TemporalKind) (c d : Clock) (hcd : c ≠ d)
-    (b q : Marker) (I : BoundedTimeInterval) (φ : Formula Var)
-    (B : STLTableau.Judgement Clock Var) (hB : B ∈ (finiteRule kind c d b q I φ).branches)
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P) (t : ℝ) :
-    EndpointAlong P d (endpoint d t α) α k t (Section3.Judgement.ofFinite B) :=
-  endpointAlong_of_noRightReset P d _ _
-    (finite_bounded_no_right_reset kind c d hcd b q I φ B hB) α k t rfl
-
-theorem unbounded_bounded_endpointAlong [DecidableEq Clock] {D : Set ℝ}
-    (P : IntervalPartition D) (kind : TemporalKind) (c d : Clock) (hcd : c ≠ d)
-    (b q : Marker) (a : NNReal) (φ : Formula Var)
-    (B : UnboundedClocked.Node Clock Var) (hB : B ∈ unboundedBranches kind c d b q a φ)
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P) (t : ℝ) :
-    EndpointAlong P d (endpoint d t α) α k t (Section3.Judgement.ofUnbounded B) :=
-  endpointAlong_of_noRightReset P d _ _
-    (unbounded_bounded_no_right_reset kind c d hcd b q a φ B hB) α k t rfl
-
 /-- Explicit multi-step side condition on the reset fields of an actual trace.
 A local bounded branch does not establish this for unrelated branches sharing d. -/
 def TraceUnreset (d : Clock) : Trace Clock Var → Prop
@@ -166,16 +147,5 @@ def TraceEndpointAlong {D : Set ℝ} (P : IntervalPartition D) (d : Clock) (E : 
       ∀ hk : k.1 < P.size, TraceEndpointAlong P d E
         (ClockResetSet.elapse (S.resets.apply α) (STLTableau.Judgement.duration P ⟨k.1,hk⟩))
         ⟨k.1+1,by omega⟩ (t + STLTableau.Judgement.duration P ⟨k.1,hk⟩) tail
-
-theorem trace_endpoint_preserved {D : Set ℝ} (P : IntervalPartition D)
-    (d : Clock) (E : ℝ) (trace : Trace Clock Var) (h : TraceUnreset d trace)
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P) (t : ℝ)
-    (he : endpoint d t α = E) : TraceEndpointAlong P d E α k t trace := by
-  induction trace generalizing α k t with
-  | last S => exact ⟨he,(endpoint_reset d t α S.resets h).trans he⟩
-  | step S tail ih =>
-    have hr := (endpoint_reset d t α S.resets h.1).trans he
-    exact ⟨⟨he,hr⟩,fun hk => ih h.2 _ _ _
-      ((endpoint_elapse d t (S.resets.apply α) _).trans hr)⟩
 
 end STLTableau.Section4.Finiteness.RightClockAge

@@ -2,6 +2,7 @@ import STLTableaux.ModelChecking.Preprocessing.NormalizedInputPreservation
 import STLTableauxArchive.Automata.Translation.NormalizedInputTranslation
 import STLTableauxArchive.ModelChecking.Preprocessing.NormalizedInputPreservation
 import STLTableauxArchive.Automata.Recognition.TableauExecutionPath
+import STLTableauxArchive.ModelChecking.Preprocessing.NormalizedInputConsequences
 
 /-! States reachable from normalized inputs preserve the normalized grammar.
 The invariant covers initial states and each successive transition. -/

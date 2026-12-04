@@ -158,17 +158,4 @@ theorem optional_boundary_weight_eq (R : ClockResetSet Clock) (c d : Clock)
       (.conj (.marker ℓ) Γ))) := by
   simp [pendingWeight,pendingWeight_boundaryGuard,Predicate.IsAtomic,Predicate.complexity]
 
-/-- Optional bounded-to-upper alone has equal potential. Its immediately
-selected actual upper expansion gives strict descent, so it is one induction
-step rather than an unjustified standalone decreasing rewrite. -/
-theorem optional_upper_expansion_weight_lt [DecidableEq Clock]
-    (R : ClockResetSet Clock) (c d : Clock) (m ℓ : Marker) (kind : TemporalKind)
-    (I : TimeInterval) (φ : Formula Var) (Γ B : MixedJ Clock Var)
-    (h : RawBranch (.upper c m kind I φ) B) :
-    pendingWeight (.conj B (.conj (.marker ℓ) (withBoundaryGuard c (Marker.imp ℓ m) Γ))) <
-    pendingWeight (.reset R (.conj (.predicate (.bounded c d m (¬ₘ ℓ) kind I φ))
-      (.conj (.marker ℓ) Γ))) := by
-  have hlt := Nat.add_lt_add_right h.pendingWeight_lt_source (pendingWeight Γ)
-  simpa [pendingWeight,pendingWeight_boundaryGuard,Predicate.IsAtomic,Predicate.complexity] using hlt
-
 end STLTableau.Section4.Finiteness

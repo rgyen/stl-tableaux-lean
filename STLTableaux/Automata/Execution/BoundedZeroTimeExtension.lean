@@ -179,12 +179,6 @@ def PrelimExecution.inZeroTimeExtension (n : ℕ) {σ : FiniteSignal Var}
   discreteSteps := fun i hi => (H.extension_tg_iff n).mpr (e.discreteSteps i hi)
   signal_eq := e.signal_eq
 
-/-- Prefix-language preservation, including early goal witnesses. -/
-theorem boundedZeroTimeExtension_prefix_iff (n : ℕ) (σ : FiniteSignal Var) :
-    (H.boundedZeroTimeExtension n).IsPrelimPrefix σ ↔ H.IsPrelimPrefix σ :=
-  ⟨fun ⟨e⟩ => ⟨e.unfoldZeroTimeExtension H n⟩,
-    fun ⟨e⟩ => ⟨e.inZeroTimeExtension H n⟩⟩
-
 /-- Proposition 5.6 for full-horizon system trajectories. The execution
 transfers preserve the final boundary as well as the observed signal. -/
 theorem boundedZeroTimeExtension_trajectory_iff (n : ℕ) (σ : FiniteSignal Var) :
@@ -232,32 +226,14 @@ theorem initialJumpClosure_trajectory_iff (σ : FiniteSignal Var) :
   ⟨fun ⟨e, full⟩ => let ⟨out, same⟩ := e.unfoldInitialJumpClosure H; ⟨out, same.mpr full⟩,
     fun ⟨e, full⟩ => ⟨e.startWithFlow H, full⟩⟩
 
-/-- A bounded system witness starts with its first flow and each subsequent
-block is realized by one shortcut. The full projected signal is unchanged. -/
-theorem PrelimExecution.exists_bounded_startWithFlow {σ : FiniteSignal Var}
-    (e : H.PrelimExecution σ) (n : ℕ)
-    (bound : ∀ (i : Fin e.count) (hi : i.val + 1 < e.count),
-      H.BoundedZeroTime n (e.finish i) (e.start ⟨i.val + 1, hi⟩)) :
-    let K := H.withInitialJumpClosure.boundedZeroTimeExtension n
-    ∃ w : K.PrelimExecution σ,
-      (w.ReachesHorizon ↔ e.ReachesHorizon) ∧
-      w.initialState = w.start ⟨0, w.nonempty⟩ ∧
-      ∀ (i : Fin w.count) (hi : i.val + 1 < w.count),
-        K.DiscreteStep (w.finish i) (w.start ⟨i.val + 1, hi⟩) := by
-  refine ⟨(e.startWithFlow H).inZeroTimeExtension H.withInitialJumpClosure n,
-    Iff.rfl, rfl, ?_⟩
-  intro i hi
-  exact (H.withInitialJumpClosure.extension_step_iff n).mpr (Or.inr (bound i hi))
-
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[``BoundedZeroTime.transGen, ``boundedZeroTime_zero, ``boundedZeroTime_single,
       ``extension_step_iff, ``extension_rtg_iff, ``extension_tg_iff,
       ``PrelimExecution.unfoldZeroTimeExtension, ``PrelimExecution.inZeroTimeExtension,
-      ``boundedZeroTimeExtension_prefix_iff, ``boundedZeroTimeExtension_trajectory_iff,
+      ``boundedZeroTimeExtension_trajectory_iff,
       ``PrelimExecution.startWithFlow,
-      ``initialJumpClosure_prefix_iff, ``initialJumpClosure_trajectory_iff,
-      ``PrelimExecution.exists_bounded_startWithFlow] do
+      ``initialJumpClosure_prefix_iff, ``initialJumpClosure_trajectory_iff] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do throwError "{name} uses unexpected axiom {ax}"
 end STLTableau.HybridAutomaton

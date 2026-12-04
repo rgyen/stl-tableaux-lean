@@ -1,4 +1,5 @@
 import STLTableaux.Finiteness.ClockAllocation.SelectedAlphaStep
+import STLTableauxArchive.Finiteness.Derivation.Selection.SelectedTreeEstimates
 
 namespace STLTableau.Section4.Finiteness
 open Section3

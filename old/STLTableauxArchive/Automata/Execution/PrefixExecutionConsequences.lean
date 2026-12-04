@@ -1,0 +1,49 @@
+/-
+Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Geunyeol Yu, Kyungmin Bae
+-/
+import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
+import STLTableaux.Automata.Translation.CanonicalTableauExecution
+
+/-! Prefix and first-flow variants of the execution correspondence. -/
+
+namespace STLTableau.HybridAutomaton
+variable {Mode Label Var : Type*} (H : HybridAutomaton Mode Label Var)
+
+/-- Prefix-language preservation, including early goal witnesses. -/
+theorem boundedZeroTimeExtension_prefix_iff (n : ℕ) (σ : FiniteSignal Var) :
+    (H.boundedZeroTimeExtension n).IsPrelimPrefix σ ↔ H.IsPrelimPrefix σ :=
+  ⟨fun ⟨e⟩ => ⟨e.unfoldZeroTimeExtension H n⟩,
+    fun ⟨e⟩ => ⟨e.inZeroTimeExtension H n⟩⟩
+
+/-- A bounded system witness starts with its first flow and each subsequent
+block is realized by one shortcut. The full projected signal is unchanged. -/
+theorem PrelimExecution.exists_bounded_startWithFlow {σ : FiniteSignal Var}
+    (e : H.PrelimExecution σ) (n : ℕ)
+    (bound : ∀ (i : Fin e.count) (hi : i.val + 1 < e.count),
+      H.BoundedZeroTime n (e.finish i) (e.start ⟨i.val + 1, hi⟩)) :
+    let K := H.withInitialJumpClosure.boundedZeroTimeExtension n
+    ∃ w : K.PrelimExecution σ,
+      (w.ReachesHorizon ↔ e.ReachesHorizon) ∧
+      w.initialState = w.start ⟨0, w.nonempty⟩ ∧
+      ∀ (i : Fin w.count) (hi : i.val + 1 < w.count),
+        K.DiscreteStep (w.finish i) (w.start ⟨i.val + 1, hi⟩) := by
+  refine ⟨(e.startWithFlow H).inZeroTimeExtension H.withInitialJumpClosure n,
+    Iff.rfl, rfl, ?_⟩
+  intro i hi
+  exact (H.withInitialJumpClosure.extension_step_iff n).mpr (Or.inr (bound i hi))
+
+end STLTableau.HybridAutomaton
+
+namespace STLTableau.Section4.Tableau
+open Section3
+variable {Clock Var State : Type*} (T : Tableau Clock Var State)
+variable (h : T.TranslationReady) (τ : ℝ)
+local notation "A" => T.canonicalAutomaton h τ
+
+theorem canonicalFlow_iff_continuousStep (a b : (A).State) (r : NNReal)
+    (γ : HybridFlow.Curve T.HAVar r) :
+    T.CanonicalFlow h τ a.val b.val r γ ↔ (A).ContinuousStep a b r γ := Iff.rfl
+
+end STLTableau.Section4.Tableau

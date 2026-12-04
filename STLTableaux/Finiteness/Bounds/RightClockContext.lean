@@ -53,16 +53,6 @@ theorem freshFor_context_noRightReset (p : Predicate Clock Var) (B Γ : MixedJ C
     (hdp : d ∉ syntaxClocks (.predicate p)) : RightClockAge.NoRightReset d B :=
   (noRightReset_iff_not_resetNames B d).2 (freshFor_excludes_context_reset p B Γ h d hdΓ hdp)
 
-/-- Endpoint preservation through all real reset/next scopes of the other
-branch, obtained from whole pending-context freshness rather than assumed. -/
-theorem freshFor_context_endpointAlong {D : Set ℝ} (P : IntervalPartition D)
-    (p : Predicate Clock Var) (B Γ : MixedJ Clock Var) (h : FreshFor p B Γ)
-    (d : Clock) (hdΓ : d ∈ syntaxClocks Γ) (hdp : d ∉ syntaxClocks (.predicate p))
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P) (u : ℝ) :
-    RightClockAge.EndpointAlong P d (RightClockAge.endpoint d u α) α k u B :=
-  RightClockAge.endpointAlong_of_noRightReset P d _ B
-    (freshFor_context_noRightReset p B Γ h d hdΓ hdp) α k u rfl
-
 /-- A `↑↓` source's own right clock is not reset by any of its actual
 finite or unbounded propagation branches. This complements context freshness:
 it covers the clock that does occur in the expanded source itself. -/
@@ -103,15 +93,6 @@ theorem owned_bounded_noRightReset [DecidableEq Clock]
     (φ : Formula Var) (B : MixedJ Clock Var)
     (h : RawBranch (.bounded c d b q kind I φ) B) : RightClockAge.NoRightReset d B :=
   bounded_noRightReset_of_eq h c d b q kind I φ rfl
-
-theorem owned_bounded_endpointAlong [DecidableEq Clock] {D : Set ℝ}
-    (P : IntervalPartition D) (c d : Clock) (b q : Marker) (kind : TemporalKind)
-    (I : TimeInterval) (φ : Formula Var) (B : MixedJ Clock Var)
-    (h : RawBranch (.bounded c d b q kind I φ) B)
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P) (u : ℝ) :
-    RightClockAge.EndpointAlong P d (RightClockAge.endpoint d u α) α k u B :=
-  RightClockAge.endpointAlong_of_noRightReset P d _ B
-    (owned_bounded_noRightReset c d b q kind I φ B h) α k u rfl
 
 private theorem marked_le {m : Marker} {x y : ℝ} (h : x <[m] y) : x ≤ y := by
   rcases h with h | ⟨h,_⟩

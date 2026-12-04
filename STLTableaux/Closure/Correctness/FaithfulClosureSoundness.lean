@@ -12,7 +12,6 @@ a fixed closure. Each step respects the current and next reset scopes. -/
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
 
-
 namespace Local
 
 theorem numeric_congr_of_agree (l : Local Clock Var) (σ : FiniteSignal Var)
@@ -142,34 +141,6 @@ theorem evaluatedNumeric_union
     · exact next_numeric_of_subsumed h.right σ P α k hB hM hm N hN hk
 
 namespace ClosureCatalogue
-
-/-- Minimality propagates all non-past numeric clauses using guards alone.
-The local preservation hypothesis is a rule contract, not closure existence
-or a predicate-truth assumption. -/
-theorem minimal_closure_numeric (E : ClosureCatalogue Clock Var)
-    (preserve : ∀ {p Λ B}, E.Branch p Λ B →
-      ∀ (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-        (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P),
-      (∀ hk : k.1 < P.size, p.Numeric (P.interval ⟨k.1,hk⟩) (Λ.apply α)) →
-      B.nonPredicateHolds σ P α k → B.EvaluatedNumeric σ P α k)
-    {anchor F : TransitionForm Clock Var} (hc : E.IsClosure anchor F)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P)
-    (hi : anchor.EvaluatedNumeric σ P α k)
-    (hs : F.nonPredicateHolds σ P α k) : F.EvaluatedNumeric σ P α k := by
-  have hanchor := hc.extension.numericProjectionTarget σ P α k hi
-  have hclosed : E.IsClosed (F.numericProjection σ P α k) := by
-    intro p hp
-    obtain ⟨hpF, hpn⟩ := hp
-    rcases hc.closed p hpF with hn | ⟨B, hb, hB⟩
-    · exact Or.inl hn
-    · have hBn := preserve hb σ P α k hpn (hB.nonPredicateHolds σ P α k hs)
-      exact Or.inr ⟨B, hb, hB.numericProjectionTarget σ P α k hBn⟩
-  have heq := E.minimal_restriction_eq hc _ _ hanchor hclosed
-  change F = F.numericProjection σ P α k at heq
-  have hn := F.numericProjection_numeric σ P α k
-  rw [← heq] at hn
-  exact hn
 
 /-- Closure soundness needs only the numeric clauses actually used by local
 rule soundness. No clause for no past satisfaction is propagated along an arbitrary path. -/

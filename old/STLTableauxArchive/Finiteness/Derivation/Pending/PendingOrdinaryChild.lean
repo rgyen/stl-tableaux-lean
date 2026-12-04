@@ -1,3 +1,4 @@
+import STLTableauxArchive.Finiteness.Derivation.Branches.NormalizedBranchConsequences
 import STLTableaux.Finiteness.Derivation.Pending.PendingStep
 import STLTableaux.Finiteness.Derivation.Pending.PendingNextPrivacy
 import STLTableaux.Finiteness.Derivation.Pending.PendingInputSemantics

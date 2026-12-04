@@ -1,0 +1,22 @@
+/-
+Copyright (c) 2026 Geunyeol Yu. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Geunyeol Yu
+-/
+import STLTableauxArchive.Finiteness.Derivation.JudgementResolutionConsequences
+
+open STLTableau.Section4.Finiteness
+
+#check FrozenByUpper.defer
+#print axioms FrozenByUpper.defer
+
+#check Resolve.atomic_plainAnd
+#print axioms Resolve.atomic_plainAnd
+
+#check FrozenByUpper.check
+#print axioms FrozenByUpper.check
+
+#check ACIdem.gather_reset_right
+#check ACIdem.split_consistent_resets
+#print axioms ACIdem.gather_reset_right
+#print axioms ACIdem.split_consistent_resets

@@ -16,13 +16,6 @@ theorem underReset_numeric (F : TransitionForm Clock Var) (Λ : ClockResetSet Cl
     (F.underReset Λ).EvaluatedNumeric σ P α k ↔ F.EvaluatedNumeric σ P (Λ.apply α) k := by
   simp only [underReset,EvaluatedNumeric,StateForm.EvaluatedNumeric,ClockResetSet.apply_union_eq_comp]
 
-theorem underReset_nonPredicate (F : TransitionForm Clock Var) (Λ : ClockResetSet Clock)
-    (hg : F.current.guards = ∅) (σ : FiniteSignal Var)
-    (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : STLTableau.Judgement.Position P) :
-    (F.underReset Λ).nonPredicateHolds σ P α k ↔ F.nonPredicateHolds σ P (Λ.apply α) k := by
-  simp only [underReset,nonPredicateHolds,StateForm.nonPredicateHolds,hg,Set.mem_empty_iff_false,
-    IsEmpty.forall_iff,implies_true,true_and,ClockResetSet.apply_union_eq_comp]
 end TransitionForm
 namespace NumericBranch
 

@@ -1,5 +1,6 @@
 import STLTableauxArchive.Automata.Recognition.Support.ExecutionFlowPartition
 import STLTableauxArchive.Automata.Recognition.TableauSignalProjection
+import STLTableauxArchive.Semantics.Partitions.BoundaryPartitionConsequences
 
 namespace STLTableau.Section4.Tableau
 variable {Clock Var State : Type*} (T : Tableau Clock Var State)

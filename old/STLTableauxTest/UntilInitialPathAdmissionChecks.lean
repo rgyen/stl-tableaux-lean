@@ -18,6 +18,7 @@ import STLTableauxArchive.Automata.Translation.NormalizedInputTranslation
 import STLTableauxArchive.Finiteness.Correctness.RootIntervalNecessity
 import STLTableauxArchive.Automata.Recognition.Support.ExecutionInducedPartitionReview
 import STLTableauxArchive.Automata.Recognition.ExecutionPathTiming
+import STLTableauxArchive.Closure.CatalogueConsequences
 
 namespace STLTableau.Section4.Finiteness
 open Section3

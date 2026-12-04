@@ -6,6 +6,7 @@ Authors: Kyungmin Bae
 import STLTableauxArchive.Automata.Composition.CanonicalTableauComposition
 import STLTableauxArchive.Automata.Composition.SharedParallelGoalProjection
 import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
+import STLTableauxArchive.Automata.Execution.PrefixExecutionConsequences
 
 /-! Section 2 signal projection for the printed canonical product. The
 monitor parameter `τ` is independent of the observation horizon. All

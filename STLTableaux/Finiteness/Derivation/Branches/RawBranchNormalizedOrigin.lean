@@ -136,39 +136,4 @@ theorem RawBranch.normalized_next_predicate_origin [DecidableEq Clock]
   obtain ⟨K,hK,hqK⟩ := (next_predicate_payload B q).1 hp
   exact ⟨K,actual_literal_next hRaw K hK,hqK⟩
 
-/-- Exact actual-source classification in the normalized next state. The upper
-alternative contains the literal raw freezing payload and marker witness. -/
-theorem RawBranch.normalized_next_bounded_origin [DecidableEq Clock]
-    {p : Predicate Clock Var} {B : MixedJ Clock Var} (hRaw : RawBranch p B)
-    {F : Section3.TransitionForm Clock Var} (hSafe : SafeNormalization B F)
-    {N : Section3.StateForm Clock Var} (hNext : F.nextPart = some N)
-    (c d : Clock) (m q : Marker) (kind : TemporalKind) (I : TimeInterval) (φ : Formula Var)
-    (hq : Local.predicate (.bounded c d m q kind I φ) ∈ N.locals) :
-    (∃ b, p = .upper c b kind I φ ∧ c ≠ d ∧
-      ∃ K ℓ, Conjunct B (.next K) ∧ q = Marker.complement ℓ ∧
-        FrozenOccurrence K c d m ℓ kind I φ) ∨
-      (∃ b, p = .bounded c d b q kind I φ ∧ c ≠ d) := by
-  obtain ⟨K,hK,hqK⟩ := hRaw.normalized_next_predicate_origin hSafe hNext _ hq
-  rcases hRaw.next_bounded_origin hK c d m q kind I φ hqK with
-    ⟨b,hp,hcd,ℓ,hqℓ,hf⟩ | hb
-  · exact Or.inl ⟨b,hp,hcd,K,ℓ,hK,hqℓ,hf⟩
-  · exact Or.inr hb
-
-/-- Normalization cannot multiply an actual branch's unique bounded next
-continuation. This counts neither plain next demands nor retained annotations. -/
-theorem RawBranch.normalized_next_bounded_unique [DecidableEq Clock]
-    {p : Predicate Clock Var} {B : MixedJ Clock Var} (hRaw : RawBranch p B)
-    {F : Section3.TransitionForm Clock Var} (hSafe : SafeNormalization B F)
-    {N : Section3.StateForm Clock Var} (hNext : F.nextPart = some N)
-    (c₁ d₁ : Clock) (m₁ q₁ : Marker) (kind₁ : TemporalKind) (I₁ : TimeInterval) (φ₁ : Formula Var)
-    (c₂ d₂ : Clock) (m₂ q₂ : Marker) (kind₂ : TemporalKind) (I₂ : TimeInterval) (φ₂ : Formula Var)
-    (hq₁ : Local.predicate (.bounded c₁ d₁ m₁ q₁ kind₁ I₁ φ₁) ∈ N.locals)
-    (hq₂ : Local.predicate (.bounded c₂ d₂ m₂ q₂ kind₂ I₂ φ₂) ∈ N.locals) :
-    Predicate.bounded c₁ d₁ m₁ q₁ kind₁ I₁ φ₁ =
-      Predicate.bounded c₂ d₂ m₂ q₂ kind₂ I₂ φ₂ := by
-  obtain ⟨K₁,hK₁,hqK₁⟩ := hRaw.normalized_next_predicate_origin hSafe hNext _ hq₁
-  obtain ⟨K₂,hK₂,hqK₂⟩ := hRaw.normalized_next_predicate_origin hSafe hNext _ hq₂
-  exact hRaw.next_bounded_unique hK₁ hK₂ c₁ d₁ m₁ q₁ kind₁ I₁ φ₁
-    c₂ d₂ m₂ q₂ kind₂ I₂ φ₂ hqK₁ hqK₂
-
 end STLTableau.Section4.Finiteness

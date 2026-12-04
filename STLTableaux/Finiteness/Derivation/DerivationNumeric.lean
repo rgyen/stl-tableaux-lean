@@ -184,18 +184,4 @@ theorem Resolve.recover_of_numericOccurrences [DecidableEq Clock] {J H A : Mixed
       obtain ⟨hJ,hH⟩ := ih α hi hs
       exact ⟨(unused_singleton_reset σ P α k d v _ hdJ).2 hJ,hH⟩
 
-/-- The local soundness conclusion uses only the INPUT numeric invariant.
-All internal numeric obligations are derived by forward propagation from the
-input and non-predicate leaves; no all-node assumption remains. -/
-theorem Resolve.recover_from_input_numeric [DecidableEq Clock]
-    {J H A : MixedJ Clock Var} (D : Resolve J H A) (σ : FiniteSignal Var)
-    (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : STLTableau.Judgement.Position P)
-    (hi : Judgement.EvaluatedNumeric σ P α k J)
-    (hs : Judgement.holds σ P α k A) :
-    Judgement.holds σ P α k J ∧ Judgement.holds σ P α k H := by
-  have hocc := (D.numeric_occurrences_and_outputs σ P α k hi
-    (holds_implies_nonPredicate σ P α k hs)).1
-  exact D.recover_of_numericOccurrences σ P α k hocc hs
-
 end STLTableau.Section4.Finiteness

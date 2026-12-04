@@ -93,14 +93,6 @@ def pointOpenPartition {n : ℕ} (b : Fin (n + 1) → ℝ) (hb : StrictMono b) :
       simp only [Fin.le_iff_val_le_val]
       omega
 
-theorem pointOpenPartition_finer {n : ℕ} (b : Fin (n + 1) → ℝ) (hb : StrictMono b) :
-    (pointOpenPartition b hb).FinerThan (ofBoundaries b hb) := by
-  intro i
-  change Fin (2 * n) at i
-  refine ⟨⟨i.val / 2, by have := i.isLt; change i.val / 2 < n; omega⟩, ?_⟩
-  simpa only [pointOpenPartition, ofBoundaries, MarkedInterval.carrier_eq] using
-    pointOpenPiece_subset_parent b hb i
-
 @[simp] theorem pointOpenPiece_leftMarker {n : ℕ}
     (b : Fin (n + 1) → ℝ) (i : Fin (2 * n)) :
     (pointOpenPiece b i).leftBoundary = if i.val % 2 = 0 then ● else ○ := by

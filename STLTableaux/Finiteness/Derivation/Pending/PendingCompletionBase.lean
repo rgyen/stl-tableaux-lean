@@ -51,9 +51,4 @@ theorem erased_safe (J : MixedJ Clock Var) (hz : pendingWeight J = 0)
   rw [projection_fixed J hz hsafe]
   exact hsafe
 
-theorem zero_completion (J : MixedJ Clock Var) (hz : pendingWeight J = 0)
-    {F : Section3.TransitionForm Clock Var} (hsafe : SafeNormalization J F) :
-    Nonempty (Resolve J J J) ∧ F.atomicProjection = F ∧ SafeNormalization J F.atomicProjection :=
-  ⟨nonempty_resolve_zero J hz,projection_fixed J hz hsafe,erased_safe J hz hsafe⟩
-
 end STLTableau.Section4.Finiteness.PendingCompletionBase

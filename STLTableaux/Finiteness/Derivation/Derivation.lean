@@ -103,7 +103,6 @@ inductive ACIdem : MixedJ Clock Var → MixedJ Clock Var → Prop
 
 abbrev StructuralEq := @ACIdem
 
-
 theorem ACIdem.holds_iff {J K : MixedJ Clock Var} (h : ACIdem J K)
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
     (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P) :
@@ -122,13 +121,6 @@ theorem ACIdem.holds_iff {J K : MixedJ Clock Var} (h : ACIdem J K)
       exact Judgement.holds_congr_of_agree (reset_apply_agrees_on_free R J hd α) σ P k
   | resetNested R S J =>
       simp only [Judgement.holds,ClockResetSet.apply_union_eq_comp]
-
-/-- Gather an independently scoped pending requirement under a reset whose
-bound values it does not use. This is the cross-parent plain-demand bridge. -/
-theorem ACIdem.gather_reset_right (R : ClockResetSet Clock) (J K : MixedJ Clock Var)
-    (h : Disjoint R.clocks K.freeClocks) :
-    ACIdem (.conj (.reset R J) K) (.reset R (.conj J K)) :=
-  .trans (.conj (.refl _) (.symm (.resetUnused R K h))) (.symm (.resetDistrib R J K))
 
 /-- Under actual consistency, the left-biased reset maps agree in either order. -/
 theorem reset_union_comm_of_consistent (R S : ClockResetSet Clock) (h : R.Consistent S) :
@@ -151,12 +143,6 @@ theorem reset_union_comm_of_consistent (R S : ClockResetSet Clock) (h : R.Consis
           have he : v = w := h c v w hr hs
           cases he
           rfl
-
-/-- Splitting compatible paired resets retains the requested outer order. -/
-theorem ACIdem.split_consistent_resets (R S : ClockResetSet Clock) (J : MixedJ Clock Var)
-    (h : R.Consistent S) : ACIdem (.reset (R.union S) J) (.reset R (.reset S J)) := by
-  rw [reset_union_comm_of_consistent R S h]
-  exact .symm (.resetNested R S J)
 
 /-- Conjunct occurrence never crosses a next or reset boundary. -/
 inductive Conjunct : MixedJ Clock Var → MixedJ Clock Var → Prop
@@ -194,71 +180,6 @@ structure FrozenByUpper [DecidableEq Clock] (c d : Clock) (m ℓ : Marker)
   actual : RawBranch (.upper c sourceMarker kind I φ) branch
   nextOccurrence : Conjunct branch (.next nextBody)
   frozenOccurrence : FrozenOccurrence nextBody c d m ℓ kind I φ
-
-/-- Concrete frozen-successor certificates exist for each literal defer family.
-The certificate contains actual rule membership and exact syntax occurrences. -/
-def FrozenByUpper.defer [DecidableEq Clock] (c d : Clock) (m ℓ : Marker)
-    (kind : TemporalKind) (I : TimeInterval) (φ : Formula Var) (hcd : c ≠ d) :
-    FrozenByUpper c d m ℓ kind I φ := by
-  cases I with
-  | bounded I =>
-      cases kind with
-      | always =>
-          refine ⟨hcd,m,Judgement.ofFinite (ExpansionRule.upperAlways_defer c d m ℓ I φ),
-            _,.finite (.upperAlways c d m I φ hcd) ?_,.here _,.defer (.right (.here _))⟩
-          cases ℓ <;> simp [ExpansionRule.upperAlways]
-      | eventually =>
-          refine ⟨hcd,m,Judgement.ofFinite (ExpansionRule.upperEventually_defer c d m ℓ I φ),
-            _,.finite (.upperEventually c d m I φ hcd) ?_,.here _,.defer (.right (.here _))⟩
-          cases ℓ <;> simp [ExpansionRule.upperEventually]
-  | unbounded a =>
-      cases kind with
-      | always =>
-          refine ⟨hcd,m,Judgement.ofUnbounded (UnboundedClocked.upperAlwaysDefer c d m ℓ a φ),
-            _,.infinite (.upperAlways c d m a φ hcd) ?_,.here _,.defer (.right (.here _))⟩
-          cases ℓ <;> simp [UnboundedClocked.upperAlwaysBranches]
-      | eventually =>
-          refine ⟨hcd,m,Judgement.ofUnbounded (UnboundedClocked.upperEventuallyDefer c d m ℓ a φ),
-            _,.infinite (.upperEventually c d m a φ hcd) ?_,.here _,.defer (.here _)⟩
-          cases ℓ <;> simp [UnboundedClocked.upperEventuallyBranches]
-
-/-- Every enabled literal check branch supplies the paired frozen shape.
-Eventuality's zero-lower branch is plain rather than a check and is excluded
-by the syntactic branch-list side condition, not a semantic premise. -/
-def FrozenByUpper.check [DecidableEq Clock] (c d : Clock) (b ℓ : Marker)
-    (kind : TemporalKind) (I : TimeInterval) (φ : Formula Var) (hcd : c ≠ d)
-    (henabled : kind = .always ∨ lowerEndpoint I ≠ 0) :
-    FrozenByUpper c d ℓ ℓ kind I φ := by
-  cases I with
-  | bounded I =>
-      cases kind with
-      | always =>
-          refine ⟨hcd,b,Judgement.ofFinite (ExpansionRule.upperAlways_check c d b ℓ I φ),
-            _,.finite (.upperAlways c d b I φ hcd) ?_,.right (.here _),
-            .check (.right (.here _))⟩
-          cases ℓ <;> simp [ExpansionRule.upperAlways]
-      | eventually =>
-          have ha : I.lower ≠ 0 := by
-            intro hzero
-            have haNN : lowerEndpoint (.bounded I) ≠ 0 := henabled.resolve_left (by decide)
-            exact haNN (Subtype.ext hzero)
-          refine ⟨hcd,b,Judgement.ofFinite (ExpansionRule.upperEventually_check c d b ℓ I φ),
-            _,.finite (.upperEventually c d b I φ hcd) ?_,.right (.here _),
-            .check (.right (.here _))⟩
-          cases ℓ <;> simp [ExpansionRule.upperEventually,ha]
-  | unbounded a =>
-      cases kind with
-      | always =>
-          refine ⟨hcd,b,Judgement.ofUnbounded (UnboundedClocked.upperAlwaysCheck c d b ℓ a φ),
-            _,.infinite (.upperAlways c d b a φ hcd) ?_,.right (.here _),
-            .check (.right (.here _))⟩
-          cases ℓ <;> simp [UnboundedClocked.upperAlwaysBranches]
-      | eventually =>
-          have ha : a ≠ 0 := henabled.resolve_left (by decide)
-          refine ⟨hcd,b,Judgement.ofUnbounded (UnboundedClocked.upperEventuallyCheck c d b ℓ a φ),
-            _,.infinite (.upperEventually c d b a φ hcd) ?_,.right (.here _),
-            .check (.right (.here _))⟩
-          cases ℓ <;> simp [UnboundedClocked.upperEventuallyBranches,ha]
 
 /-- Only atomic current requirements or a literal next requirement may stop. -/
 inductive ResolutionLeaf : MixedJ Clock Var → Prop
@@ -316,22 +237,6 @@ inductive Resolve [DecidableEq Clock] :
         (.conj (.predicate (.bounded c d m (¬ₘ ℓ) kind I φ)) (.conj (.marker ℓ) Γ))) H A
   | unusedReset {J H A} (d : Clock) (v : NNReal) : (d ∉ J.freeClocks) →
       (d ∉ H.freeClocks) → Resolve J H A → Resolve (.reset (ClockResetSet.singleton d v) J) H A
-
-/-- A concrete singleton non-atomic root is resolvable without a fake empty
-context: select the actual conjunction branch and stop at its atomic operands. -/
-def Resolve.atomic_plainAnd [DecidableEq Clock] (φ ψ : Formula Var)
-    (hφ : (Predicate.plain φ : Predicate Clock Var).IsAtomic)
-    (hψ : (Predicate.plain ψ : Predicate Clock Var).IsAtomic) :
-    Resolve (Clock := Clock) (.predicate (.plain (.and φ ψ)))
-      (.conj (.predicate (.plain (.and φ ψ)))
-        (.conj (.predicate (.plain φ)) (.predicate (.plain ψ))))
-      (.conj (.predicate (.plain φ)) (.predicate (.plain ψ))) := by
-  refine .expandSolo (.finite (.plainAnd φ ψ)
-    (B := .conj (.predicate (.plain φ)) (.predicate (.plain ψ))) ?_) ?_ ?_
-    (.conj (.leaf (.atomic _ hφ)) (.leaf (.atomic _ hψ)))
-  · simp [ExpansionRule.plainAnd]
-  · simp [Predicate.IsAtomic]
-  · simp [FreshWithoutContext,resetNames,Judgement.ofFinite]
 
 /-- Evaluated rule occurrences belong in theorem
 hypotheses, never in signal-independent resolution constructors. -/

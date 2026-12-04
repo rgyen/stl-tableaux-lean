@@ -1,4 +1,5 @@
 import STLTableaux.Finiteness.Inventory.FiniteInventory
+import STLTableauxArchive.Closure.CatalogueConsequences
 
 /-! Minimalization preserves a finite inventory and satisfaction.
 These local results do not assert preservation of a path's next generators. -/

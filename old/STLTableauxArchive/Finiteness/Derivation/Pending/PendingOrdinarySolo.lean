@@ -1,3 +1,4 @@
+import STLTableauxArchive.Finiteness.Derivation.Branches.NormalizedBranchConsequences
 import STLTableauxArchive.Finiteness.Derivation.Pending.PendingOrdinaryChild
 
 /-! An actual selected ordinary positive step with ABSENT residual context.

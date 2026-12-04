@@ -5,6 +5,7 @@ Authors: Geunyeol Yu
 -/
 import STLTableaux.Rules.Catalogue.RuleComplexity
 import STLTableaux.Syntax.ClockResetInclusion
+import STLTableauxArchive.Rules.Invariants.ReplacementConsequences
 
 /-!
 # Transition forms and closures

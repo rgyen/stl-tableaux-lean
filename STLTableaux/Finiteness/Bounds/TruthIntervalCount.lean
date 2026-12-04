@@ -162,11 +162,4 @@ open endpoints. There is no cardinality assumption in these hypotheses. -/
   have he := Finset.card_sdiff_add_card_eq_card hsub
   omega
 
-/-- The stronger ceiling bound fits the conservative endpoint budget. -/
-theorem endpoint_bound_le_conservative_budget (I : BoundedTimeInterval) :
-    ⌈I.upper/(I.upper-I.lower)⌉₊ + 3 ≤
-      2 * ⌊I.upper/(I.upper-I.lower)⌋₊ + 7 := by
-  have h := Nat.ceil_le_floor_add_one (I.upper/(I.upper-I.lower))
-  omega
-
 end STLTableau.Section4.Finiteness

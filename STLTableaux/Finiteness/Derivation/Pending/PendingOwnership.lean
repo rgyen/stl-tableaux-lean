@@ -73,34 +73,6 @@ theorem empty_reset_clocks : (ClockResetSet.empty : ClockResetSet Clock).clocks 
   · intro h
     cases h
 
-/-- Clock-free initial formulas establish ownership without any clock or
-neutral-current requirement. The empty common reset is explicit and harmless. -/
-def OwnedPending.plain_root (φ : Formula Var) :
-    OwnedPending (Section3.Judgement.predicate (.plain φ) : MixedJ Clock Var) ClockResetSet.empty ∅ := by
-  refine ⟨[],[.predicate (.plain φ)],[],.reset ClockResetSet.empty (.predicate (.plain φ)),
-    rfl,?_,?_,by simp,?_,?_,by simp,?_,?_,?_,Set.finite_empty,?_⟩
-  · exact .symm (.resetUnused ClockResetSet.empty _ (by
-      change Disjoint ClockResetSet.empty.clocks ∅
-      exact Set.disjoint_empty _))
-  · exact le_rfl
-  · intro p q hp hq hne
-    have hp' : p = .plain φ := by simpa using hp
-    have hq' : q = .plain φ := by simpa using hq
-    exact False.elim (hne (hp'.trans hq'.symm))
-  · intro p K hp hK
-    cases hK
-  · intro K hK
-    cases hK
-  · intro hlocals
-    cases hlocals
-  · refine ⟨_,.reset ClockResetSet.empty (.predicate _) ?_⟩
-    apply Set.disjoint_left.2
-    intro c hc hg
-    obtain ⟨g,hg,_⟩ := hg
-    exact False.elim hg
-  · simp only [syntaxClocks,empty_reset_clocks,Set.union_empty ]
-    exact Set.Subset.refl _
-
 /-- Prefix a present requirement without inventing a neutral judgement. -/
 def prependCurrent (J : MixedJ Clock Var) : Option (MixedJ Clock Var) → MixedJ Clock Var
   | none => J

@@ -53,10 +53,6 @@ def CanonicalFlow (a b : T.states × (T.HAVar → ℝ)) (r : NNReal)
     ∀ u : Set.Icc (0 : ℝ) r, (A).flow a ⟨u.val,u.property.1⟩ (γ u) ∧
       (a.1, γ u) ∈ (A).invariant
 
-theorem canonicalFlow_iff_continuousStep (a b : (A).State) (r : NNReal)
-    (γ : HybridFlow.Curve T.HAVar r) :
-    T.CanonicalFlow h τ a.val b.val r γ ↔ (A).ContinuousStep a b r γ := Iff.rfl
-
 /-- An ordinary automaton jump from a flow endpoint at the horizon. -/
 structure HorizonJump (b c : T.states × (T.HAVar → ℝ)) : Prop where
   at_horizon : b.2 T.globalClock = τ

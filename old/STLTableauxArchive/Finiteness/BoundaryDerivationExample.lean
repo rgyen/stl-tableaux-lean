@@ -1,4 +1,5 @@
 import STLTableauxArchive.Finiteness.Derivation.DerivationRelation
+import STLTableauxArchive.Finiteness.Derivation.JudgementResolutionConsequences
 
 /-! A concrete resolved boundary edge, constructed with actual safety proofs.
 It witnesses admission of the new boundary operation, not bounded completeness. -/

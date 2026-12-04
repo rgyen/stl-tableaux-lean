@@ -239,7 +239,6 @@ private theorem boundary_input_support
       · exact Or.inl (hΓ h)
   · exact Or.inr (hS h)
 
-
 /-- One name is budgeted for each actual raw expansion, even when its chosen
 branch does not use that name. Boundary replacement itself adds no name. -/
 noncomputable def SelectedTree.freshClocks
@@ -252,17 +251,6 @@ noncomputable def SelectedTree.freshClocks
   | .ordinary _ choice tail => choice.x :: tail.freshClocks
   | .required _ _ tail => tail.freshClocks
   | .optional _ _ upper _ tail => upper.x :: tail.freshClocks
-
-theorem SelectedTree.freshClocks_length
-    {E : Set (Predicate Clock Var)} {U : Set Clock}
-    {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
-    {owned : OwnedPending J R W} {H Er : MixedJ Clock Var}
-    (T : SelectedTree E U owned H Er) : T.freshClocks.length=T.rawLedger.length := by
-  induction T with
-  | zero => rfl
-  | ordinary owned choice tail ih => exact congrArg Nat.succ ih
-  | required owned choice tail ih => exact ih
-  | optional owned choice upper forced tail ih => exact congrArg Nat.succ ih
 
 omit [DecidableEq Clock] in
 private theorem cons_lift {A B : Set Clock} {x : Clock} {xs : List Clock}
@@ -325,16 +313,6 @@ theorem SelectedTree.syntax_clock_support
         exact Set.union_subset hSource (ih.1.trans hLift)
       · apply outside_bound owned _ Set.subset_union_left
         exact outside_bound choice.child _ hInput (ih.2.trans hLift)
-
-/-- Actual normalized whole-form support follows from the same raw output. -/
-theorem SelectedTree.normalized_clock_support
-    {E : Set (Predicate Clock Var)} {U : Set Clock}
-    {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
-    {owned : OwnedPending J R W} {H Er : MixedJ Clock Var}
-    (T : SelectedTree E U owned H Er) {F : Section3.TransitionForm Clock Var}
-    (hSafe : SafeNormalization H F) :
-    F.allClocks⊆inputClockSupport J R∪{c | c∈T.freshClocks} :=
-  hSafe.allClocks_subset_syntax.trans T.syntax_clock_support.1
 
 omit [DecidableEq Clock] in
 theorem SafeNormalization.allClocks_eq_syntax

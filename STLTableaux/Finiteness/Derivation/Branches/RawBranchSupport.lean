@@ -130,31 +130,4 @@ theorem RawBranch.current_child_disjoint_history
     Disjoint (syntaxClocks (.predicate q)) W :=
   hr.mono_left (h.current_child_new q hq)
 
-/-- A selected branch uses only the source clocks and the selected fresh
-clock. Its current children avoid the given history. -/
-theorem exists_selected_branch_history_with_support [Infinite Clock]
-    (p : Predicate Clock Var) (hp : p.Ready) (hn : ¬ p.IsAtomic) (Γ : MixedJ Clock Var)
-    (W : Set Clock) (hW : W.Finite)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P)
-    (hi : ∀ hk : k.val < P.size, p.Invariant σ P α k hk)
-    (hst : σ.StablePartition p.formula P)
-    (hs : Judgement.holds σ P α k (.predicate p)) :
-    ∃ (x : Clock) (B : MixedJ Clock Var) (F : Section3.TransitionForm Clock Var),
-      x ∉ W ∪ syntaxClocks Γ ∪ syntaxClocks (.predicate p) ∧
-      RawBranch p B ∧ FreshFor p B Γ ∧
-      resetNames B ⊆ syntaxClocks (.predicate p) ∪ {x} ∧
-      syntaxClocks B ⊆ syntaxClocks (.predicate p) ∪ {x} ∧
-      Disjoint (syntaxClocks B \ syntaxClocks (.predicate p)) W ∧
-      (∀ q ∈ B.currentPredicates, Disjoint (syntaxClocks (.predicate q)) W) ∧
-      (∀ q ∈ B.currentPredicates, syntaxClocks (.predicate q) ⊆ {x}) ∧
-      SafeNormalization B F ∧ F.current.guards = ∅ ∧
-      F.holds σ P α k ∧ F.EvaluatedInvariant σ P α k ∧ F.UnderlyingStable σ P := by
-  obtain ⟨x,B,F,hx,hB,hfresh,hreset,hhistory,hsafe,hguards,htrue,hfull,hstable⟩ :=
-    exists_selected_branch_history p hp hn Γ W hW σ P α k hi hst hs
-  exact ⟨x,B,F,hx,hB,hfresh,hreset,hB.syntaxClocks_subset_source_union_singleton x hreset,
-    hB.new_support_disjoint_history W hhistory,
-    hB.current_child_disjoint_history W hhistory,hB.current_child_subset_singleton x hreset,
-    hsafe,hguards,htrue,hfull,hstable⟩
-
 end STLTableau.Section4.Finiteness

@@ -156,9 +156,4 @@ namespace STLTableau.Section4.Finiteness
 open Section3
 variable {Clock Var : Type*}
 
-theorem normalizedReady_current_not_false {F : Section3.TransitionForm Clock Var}
-    (hf : F.NormalizedReady) : Local.predicate (.plain Formula.falsity) ∉ F.current.locals := by
-  intro hl
-  exact Formula.not_normalizedReady_falsity (hf.1 _ hl)
-
 end STLTableau.Section4.Finiteness

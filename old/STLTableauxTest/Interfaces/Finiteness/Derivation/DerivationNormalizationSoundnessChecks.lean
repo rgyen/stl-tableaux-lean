@@ -1,0 +1,12 @@
+/-
+Copyright (c) 2026 Geunyeol Yu. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Geunyeol Yu
+-/
+import STLTableauxArchive.Finiteness.Derivation.JudgementResolutionConsequences
+
+open STLTableau.Section4.Finiteness
+
+#check SafeNormalization.paired_reset
+#check SafeNormalization.nested_pair_reset
+#print axioms SafeNormalization.nested_pair_reset

@@ -6,6 +6,7 @@ Authors: Geunyeol Yu
 import STLTableauxArchive.Closure.ResidualSubsumptionSemantics
 import STLTableauxArchive.Closure.ResidualBranchEvaluation
 import STLTableauxArchive.Closure.ResidualRuleInvariant
+import STLTableauxArchive.Rules.Invariants.ReplacementConsequences
 
 /-! Structural representatives of residual catalogue branches and their invariant laws. -/
 namespace STLTableau

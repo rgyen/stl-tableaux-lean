@@ -3,6 +3,7 @@ import STLTableauxArchive.Automata.Execution.HybridAutomata
 import STLTableaux.Semantics.Partitions.PointOpenPartition
 import STLTableaux.Semantics.Partitions.MarkedBoundaryPartition
 import STLTableaux.Automata.Translation.TableauAutomata
+import STLTableauxArchive.Semantics.Partitions.BoundaryPartitionConsequences
 
 /-! Flow, marked-flow and point/open partitions of a hybrid automaton execution. -/
 namespace STLTableau.HybridAutomaton.Execution

@@ -1,4 +1,5 @@
 import STLTableauxArchive.Automata.Recognition.Support.ExecutionFlowPartition
+import STLTableauxArchive.Semantics.Partitions.BoundaryPartitionConsequences
 
 open STLTableau
 

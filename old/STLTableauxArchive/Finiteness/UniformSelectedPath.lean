@@ -3,6 +3,7 @@ import STLTableaux.Finiteness.Derivation.Selection.SelectedClockSupport
 import STLTableauxArchive.Finiteness.Derivation.ResolveSubformula
 import STLTableaux.Finiteness.Bounds.SelectedRootBudget
 import STLTableauxArchive.Finiteness.ClockAllocation.SelectedNextClockSupport
+import STLTableauxArchive.Finiteness.Derivation.Selection.SelectedTreeEstimates
 
 /-! Uniform full-label and WHOLE-clock bounds carried through the actual path
 recursion. Input support is linked to the preceding actual normalized next.

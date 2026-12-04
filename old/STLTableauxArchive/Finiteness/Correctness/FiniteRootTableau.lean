@@ -1,6 +1,7 @@
 import STLTableaux.Finiteness.Inventory.RootSlotPalette
 import STLTableauxArchive.Finiteness.Correctness.SparseDerivesTableau
 import STLTableaux.Finiteness.Inventory.ClockSupport
+import STLTableauxArchive.Finiteness.Inventory.ClockInventoryConsequences
 
 /-! Finiteness and recognition soundness for the restriction of the
 derivation tableau to the fixed clock set of the root formula. -/

@@ -59,7 +59,6 @@ theorem StateForm.eq_of_componentCount_eq
   have hLeq := Set.eq_of_subset_of_ncard_le hL hLcard.ge S₂.locals_finite
   exact StateForm.ext_components hCeq hΛeq hLeq
 
-
 theorem SyntacticallySubsumed.refl (Φ : TransitionForm Clock Var) :
     SyntacticallySubsumed Φ Φ := by
   refine ⟨⟨fun _ h => h, fun _ _ h => h, fun _ h => h⟩, ?_, ?_⟩
@@ -190,7 +189,6 @@ theorem IsClosure.nextPart_eq_none_of_current_closed
       obtain ⟨K, hK, _⟩ := hback.next M hn
       cases hK
 
-
 /-- A satisfied terminal state form has no interval predicates, so it is
 its own literal closure. No interval or invariant at the terminal is invented. -/
 theorem terminal_state_is_own_closure (E : ClosureCatalogue Clock Var)
@@ -203,28 +201,6 @@ theorem terminal_state_is_own_closure (E : ClosureCatalogue Clock Var)
   have hf := hs.2 (Local.predicate p) hp
   have hnot : ¬ k.1 < P.size := by omega
   simp only [Local.holds, Local.toJudgement, Judgement.holds, dif_neg hnot] at hf
-
-/-- Finite-component counting turns any nonempty family of closed extensions
-into a genuinely minimal closure. This theorem does not assume a closure. -/
-theorem exists_minimal_closed_extension (E : ClosureCatalogue Clock Var)
-    (Φ : TransitionForm Clock Var)
-    (hex : ∃ U, SyntacticallySubsumed Φ U ∧ E.IsClosed U) : ∃ U, E.IsClosure Φ U := by
-  classical
-  let Q : ℕ → Prop := fun n => ∃ U : TransitionForm Clock Var,
-    U.componentCount = n ∧ SyntacticallySubsumed Φ U ∧ E.IsClosed U
-  have hQ : ∃ n, Q n := by
-    obtain ⟨U, hu, hc⟩ := hex
-    exact ⟨U.componentCount, U, rfl, hu, hc⟩
-  obtain ⟨U, hn, hu, hc⟩ := Nat.find_spec hQ
-  refine ⟨U, hu, hc, ?_⟩
-  intro Θ hext hclosed hsub
-  have hmin : Nat.find hQ ≤ Θ.componentCount := Nat.find_min' hQ ⟨Θ, rfl, hext, hclosed⟩
-  have heq : Θ.componentCount = U.componentCount := by
-    have := hsub.componentCount_le
-    omega
-  have hEq := hsub.eq_of_componentCount_eq heq
-  subst Θ
-  exact SyntacticallySubsumed.refl U
 
 /-- Minimalization can stay below a given closed extension, so its semantic
 truth transfers by syntactic-subsumption soundness. -/
@@ -247,14 +223,6 @@ theorem exists_minimal_closed_extension_below (E : ClosureCatalogue Clock Var)
   have hEq := hΘV.eq_of_componentCount_eq he
   subst Θ
   exact SyntacticallySubsumed.refl V
-
-theorem exists_satisfied_minimal_below (E : ClosureCatalogue Clock Var)
-    {Φ U : TransitionForm Clock Var} (hu : SyntacticallySubsumed Φ U) (hc : E.IsClosed U)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : STLTableau.Judgement.Position P) (hs : U.holds σ P α k) :
-    ∃ V, E.IsClosure Φ V ∧ SyntacticallySubsumed V U ∧ V.holds σ P α k := by
-  obtain ⟨V, hV, hVU⟩ := E.exists_minimal_closed_extension_below hu hc
-  exact ⟨V, hV, hVU, hVU.sound σ P α k hs⟩
 
 end ClosureCatalogue
 end STLTableau.Section3

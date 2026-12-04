@@ -159,40 +159,4 @@ theorem underReset_numeric_constants (C : Finset NNReal)
     FormConstantsWithin C (F.underReset Γ) :=
   ⟨⟨hF.1.1,reset_union C F.current.resets Γ hF.1.2 hΓ⟩,hF.2⟩
 
-/-- Literal syntactic subformula confinement entails numeric confinement. -/
-theorem rootClockConstants_mono {φ root : Formula Var} (h : φ ≼ root) :
-    rootClockConstants φ ⊆ rootClockConstants root := by
-  classical
-  induction h with
-  | refl => exact Finset.Subset.refl _
-  | neg h ih => exact ih
-  | and_left h ih => exact fun a ha => Finset.mem_union_left _ (ih ha)
-  | and_right h ih => exact fun a ha => Finset.mem_union_right _ (ih ha)
-  | until_left h ih => exact fun a ha => Finset.mem_union_left _ (Finset.mem_union_right _ (ih ha))
-  | until_right h ih => exact fun a ha => Finset.mem_union_right _ (ih ha)
-
-theorem numeric_mono {C D : Finset NNReal} (hCD : C ⊆ D)
-    {F : Section3.TransitionForm Clock Var} (h : FormConstantsWithin C F) :
-    FormConstantsWithin D F :=
-  ⟨⟨fun g hg => hCD (h.1.1 g hg),fun c a ha => hCD (h.1.2 c a ha)⟩,
-    fun N hN => ⟨fun g hg => hCD ((h.2 N hN).1 g hg),
-      fun c a ha => hCD ((h.2 N hN).2 c a ha)⟩⟩
-
-/-- Every actual raw mixed branch is confined to its source formula's constants. -/
-theorem mixed_branch_numeric_constants [DecidableEq Clock]
-    {p : Predicate Clock Var} {R : Section3.TransitionForm Clock Var}
-    (h : ConcreteMixed.catalogue.Branch p ClockResetSet.empty R) :
-    FormConstantsWithin (rootClockConstants p.formula) R := by
-  rcases h with h | h | h
-  · obtain ⟨p,E,Ψ,F,rfl,hr,hm,hn,rfl⟩ := h
-    exact underReset_numeric_constants _ F _ (finite_raw_branch_numeric_constants hr hm hn)
-      (reset_empty _)
-  · obtain ⟨p,E,Ψ,F,rfl,hr,hm,hn,rfl⟩ := h
-    exact underReset_numeric_constants _ F _ (infinite_raw_branch_numeric_constants hr hm hn)
-      (reset_empty _)
-  · obtain ⟨c,m,kind,a,φ,F,rfl,hn,rfl⟩ := h
-    apply underReset_numeric_constants _ F _ _ (reset_empty _)
-    have hh := opening_raw_branch_numeric_constants c m kind a φ hn
-    cases kind <;> exact hh
-
 end STLTableau.Section4.Finiteness

@@ -11,11 +11,6 @@ namespace STLTableau.Section4.Finiteness.BoundaryGuardScope
 open Section3
 variable {Clock Var : Type*}
 
-theorem absent_restrict (R : ClockResetSet Clock) (A : Set Clock) (c : Clock)
-    (hc : c ∉ R.clocks) : c ∉ (Finiteness.LocalResetSupport.restrictResets R A).clocks := by
-  rw [Finiteness.LocalResetSupport.restrictResets_clocks]
-  exact fun h => hc h.1
-
 theorem absent_union (R S : ClockResetSet Clock) (c : Clock)
     (hR : c ∉ R.clocks) (hS : c ∉ S.clocks) : c ∉ (R.union S).clocks := by
   rw [ClockResetSet.clocks_union]
@@ -25,11 +20,6 @@ theorem absent_singleton_union [DecidableEq Clock] (S : ClockResetSet Clock)
     (c d : Clock) (v : NNReal) (hcd : c ≠ d) (hS : c ∉ S.clocks) :
     c ∉ ((ClockResetSet.singleton d v).union S).clocks :=
   absent_union _ S c (by simpa only [ClockResetSet.clocks_singleton,Set.mem_singleton_iff] using hcd) hS
-
-theorem absent_union_singleton [DecidableEq Clock] (S : ClockResetSet Clock)
-    (c d : Clock) (v : NNReal) (hcd : c ≠ d) (hS : c ∉ S.clocks) :
-    c ∉ (S.union (ClockResetSet.singleton d v)).clocks :=
-  absent_union S _ c hS (by simpa only [ClockResetSet.clocks_singleton,Set.mem_singleton_iff] using hcd)
 
 /-- The actual defer map changes d but cannot change the guarded left c. -/
 theorem defer_guard_absent [DecidableEq Clock] (S : ClockResetSet Clock)
@@ -96,28 +86,6 @@ theorem safe_boundary_guard_under_reset
       have hcx : c = x := hgx
       exact hc rfl (hcx.symm ▸ hx)
     · exact Set.disjoint_left.1 hd hx ⟨g,hg,hgx⟩
-
-/-- Actual defer conditions discharge the strict-clock noncapture premise;
-the exact inside-reset raw syntax is retained in the certificate. -/
-theorem safe_defer_guard_under_reset [DecidableEq Clock]
-    {Γ : MixedJ Clock Var} {F : Section3.TransitionForm Clock Var}
-    (h : SafeNormalization Γ F) (S : ClockResetSet Clock) (c d : Clock)
-    (m ℓ : Marker) (hcd : c ≠ d) (hS : c ∉ S.clocks)
-    (hd : Disjoint ((ClockResetSet.singleton d 0).union S).clocks F.current.guardClocks) :
-    SafeNormalization (.reset ((ClockResetSet.singleton d 0).union S)
-      (withBoundaryGuard c (Marker.imp ℓ m) Γ))
-      ((boundaryNormal c (Marker.imp ℓ m) F).underReset ((ClockResetSet.singleton d 0).union S)) :=
-  safe_boundary_guard_under_reset h _ c _ hd (fun _ => defer_guard_absent S c d hcd hS)
-
-/-- Check adds no new guard, so no condition excludes c from R. R may record
-its actual c:=lowerEndpoint assignment, including a positive value. -/
-theorem safe_check_guard_under_reset
-    {Γ : MixedJ Clock Var} {F : Section3.TransitionForm Clock Var}
-    (h : SafeNormalization Γ F) (R : ClockResetSet Clock) (c : Clock) (ℓ : Marker)
-    (hd : Disjoint R.clocks F.current.guardClocks) :
-    SafeNormalization (.reset R (withBoundaryGuard c (Marker.imp ℓ ℓ) Γ)) (F.underReset R) := by
-  rw [check_guard_eq]
-  exact .reset R h hd
 
 /-- Exact structural extraction when the strict guard is unreset. The closed
 case is identity, and does not demand any clock-freshness condition. -/

@@ -9,6 +9,7 @@ import STLTableaux.Finiteness.Derivation.Branches.RawBranchNormalization
 import STLTableauxArchive.Finiteness.Inventory.BranchFormulaConfinement
 import STLTableauxArchive.Finiteness.ContextualRootClockConstants
 import STLTableaux.Finiteness.Inventory.RootFormulaInventory
+import STLTableauxArchive.Finiteness.Inventory.ClockInventoryConsequences
 
 /-! Local finiteness of successor orbits. Alpha conversion may split names
 that coincide in different scopes, so clock support is bounded by counting

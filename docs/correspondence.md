@@ -189,10 +189,10 @@ clock bound to a required finiteness goal.
 
 | Stage | Object and required conclusion | Existing Lean interface |
 |---|---|---|
-| Local closure | Termination and satisfaction-preserving raw closure construction | `RawClosure.satisfied_closure_exists` |
+| Local closure | Termination and satisfaction-preserving raw closure construction | `RawClosure.satisfied_closure_exists_via_rank_zero` |
 | Original tableau | Soundness/completeness with infinite clock alphabet; no uniform state bound is required | `RawGenerated.recognizes_iff_formula` |
 | Paper reduction | Merge/replace obligations using the paper's semantic reduction; preserve accepting-run existence | `CompletedDerivation.Tree`, `RawFiniteness.simplified_satisfied_accepting_iff` |
-| Selected reduced run | Existence of a run with formula-dependent domain/predicate bounds | `InputOrigins.bounded_domain_card_root`, `SelectedTree.rawLedger_length_bound` |
+| Selected reduced run | Existence of a run with formula-dependent domain/predicate bounds | `RawFiniteness.finiteTableau_bounded_accepting_path` |
 | Clock allocation | Extend the assignment only on new names; keep the previous input assignment fixed | `SelectedTree.exists_root_typed_extension` |
 | Finite tableau | Restrict the simplified tableau to finite clock and judgement inventories, preserving completeness | `RawFiniteness.finiteTableau_complete_with_allocation`, `RawFiniteness.finiteTableau_states_finite` |
 

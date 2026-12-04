@@ -145,24 +145,4 @@ theorem RawBranch.reset_triple_indices
   obtain ⟨j,hj⟩ := BranchTriple.constant_index (BranchTriple.source_constants hs (h.reset_constant ha))
   exact ⟨i,j,hi,hj⟩
 
-/-- The support bound is supplied by the actual selected choice, rather than
- left as an extra assumption on a constructed path. -/
-theorem OrdinaryChoice.guard_triple_indices
-    {E : Set (Predicate Clock Var)} {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
-    {owned : OwnedPending J R W} (choice : OrdinaryChoice E owned)
-    (t : FiniteInventory.Triple Clock Var) (hs : BranchTriple.SourceFits t choice.p)
-    (hx : BranchTriple.FreshRoleFits t choice.p choice.x)
-    {c : Clock} {a : NNReal} (ha : RawGuardAt c a choice.B) :
-    ∃i j : Fin 3,c=FiniteInventory.clockAt t i ∧ a=FiniteInventory.endpoint t.interval j :=
-  choice.branch.guard_triple_indices t hs choice.x hx choice.reset_support ha
-
-theorem OrdinaryChoice.reset_triple_indices
-    {E : Set (Predicate Clock Var)} {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
-    {owned : OwnedPending J R W} (choice : OrdinaryChoice E owned)
-    (t : FiniteInventory.Triple Clock Var) (hs : BranchTriple.SourceFits t choice.p)
-    (hx : BranchTriple.FreshRoleFits t choice.p choice.x)
-    {c : Clock} {a : NNReal} (ha : RawResetAt c a choice.B) :
-    ∃i j : Fin 3,c=FiniteInventory.clockAt t i ∧ a=FiniteInventory.endpoint t.interval j :=
-  choice.branch.reset_triple_indices t hs choice.x hx choice.reset_support ha
-
 end STLTableau.Section4.Finiteness

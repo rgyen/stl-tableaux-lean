@@ -1,6 +1,7 @@
 import STLTableauxArchive.Finiteness.UniformSelectedPath
 import STLTableauxArchive.Finiteness.Bounds.SelectedRootCount
 import STLTableaux.Finiteness.Bounds.SelectedRetainedCount
+import STLTableauxArchive.Finiteness.Derivation.Selection.SelectedTreeEstimates
 
 /-! Constructs bounded accepting paths on a fixed signal, fully stable
 partition, and clock valuation. The bounds follow from the chosen expansions

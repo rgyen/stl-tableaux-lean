@@ -1,4 +1,5 @@
 import STLTableaux.Semantics.Partitions.MarkedBoundaryPartition
+import STLTableauxArchive.Semantics.Partitions.BoundaryPartitionConsequences
 
 /-! Exact feasibility of assigning left markers to positive-length pieces.
 The final boundary marker is a sentinel: closed there makes the preceding

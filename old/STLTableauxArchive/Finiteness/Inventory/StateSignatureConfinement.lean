@@ -1,5 +1,6 @@
 import STLTableaux.Finiteness.Inventory.ClosureFormulaConfinement
 import STLTableaux.Finiteness.Inventory.RootTemporalSignatures
+import STLTableauxArchive.Finiteness.Inventory.ClockInventoryConsequences
 
 /-! State-level formula and temporal signature confinement, without paths. -/
 namespace STLTableau.Section4.Finiteness
