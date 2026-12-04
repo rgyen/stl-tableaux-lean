@@ -8,7 +8,7 @@ import STLTableauxArchive.Finiteness.ClockAllocation.AllocatedRootPath
 import STLTableaux.Finiteness.Derivation.NextInputNormalization
 import STLTableaux.Finiteness.Derivation.EmptyStateCompletion
 import STLTableauxArchive.Finiteness.Derivation.ResolveSubformula
-import STLTableaux.Finiteness.ClockAllocation.SelectedNextClockSupport
+import STLTableauxArchive.Finiteness.ClockAllocation.SelectedNextClockSupport
 import STLTableaux.Finiteness.Bounds.SelectedRootBudget
 import STLTableaux.Finiteness.Bounds.SelectedRetainedCount
 import STLTableauxArchive.Finiteness.AllocatedResolvedPath

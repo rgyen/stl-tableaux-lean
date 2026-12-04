@@ -1,5 +1,5 @@
 import STLTableauxArchive.Automata.Composition.SystemTableauJumpLift
-import STLTableaux.Automata.Recognition.PrelimPartitionConnection
+import STLTableauxArchive.Automata.Recognition.PrelimPartitionConnection
 import STLTableauxArchive.Automata.Recognition.Support.ProjectedFlowAssembly
 
 namespace STLTableau.Section4.Tableau

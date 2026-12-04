@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.PrelimPartitionConnection
+import STLTableauxArchive.Automata.Recognition.PrelimPartitionConnection
 import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
 
 /-! Compress only actually bounded SYSTEM boundary blocks. Artificial cuts

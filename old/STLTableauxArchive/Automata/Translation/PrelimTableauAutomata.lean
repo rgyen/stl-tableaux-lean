@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Execution.PrelimExecution
+import STLTableauxArchive.Automata.Execution.PrelimExecution
 import STLTableauxArchive.Automata.Translation.EndPositionTranslation
 
 namespace STLTableau.Section4.Tableau

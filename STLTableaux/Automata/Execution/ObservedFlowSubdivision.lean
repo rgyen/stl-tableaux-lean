@@ -53,12 +53,6 @@ noncomputable def slice (a b : NNReal) (ab : a < b) (br : b ≤ f.duration) :
     apply congrArg f.curve
     exact Subtype.ext (by dsimp; ring)
 
-theorem slice_begin (a b : NNReal) (ab : a < b) (br : b ≤ f.duration) :
-    (f.slice a b ab br).beginTime = f.beginTime + a := rfl
-
-theorem slice_end (a b : NNReal) (ab : a < b) (br : b ≤ f.duration) :
-    (f.slice a b ab br).endTime = f.beginTime + b := rfl
-
 /-- The same restriction, specified by absolute observation times. -/
 noncomputable def sliceAt (a b : ℝ)
     (inside : f.beginTime ≤ a ∧ a < b ∧ b ≤ f.endTime) : ObservedFlow H σ :=

@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Execution.HybridAutomata
+import STLTableauxArchive.Automata.Execution.HybridAutomata
 
 namespace STLTableau.HybridAutomaton
 variable {Mode Label Var : Type*} (H : HybridAutomaton Mode Label Var)

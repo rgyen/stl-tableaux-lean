@@ -4,52 +4,6 @@ open STLTableau
 
 namespace HybridAutomataDiagnostics
 
-/-- Signals may differ strictly after the stopping time, but must agree at
-the observed early endpoint as well as throughout the executed prefix. -/
-theorem prefix_congr {Mode Label Var : Type*}
-    {H : HybridAutomaton Mode Label Var} {σ σ' : FiniteSignal Var}
-    (e : H.Execution σ) (horizon : σ'.horizon = σ.horizon)
-    (hprefix : ∀ t : σ'.Time,
-      t.val ≤ e.boundary ⟨e.count, by omega⟩ →
-      σ'.value t = σ.value ⟨t.val, by simpa only [horizon] using t.property⟩) :
-    Nonempty (H.Execution σ') := by
-  refine ⟨{
-    count := e.count
-    nonempty := e.nonempty
-    initialState := e.initialState
-    initial_mem := e.initial_mem
-    initial_signal_eq := by
-      have nonnegative := e.increasing.monotone
-        (show (0 : Fin (e.count + 1)) ≤ ⟨e.count, by omega⟩ from Fin.zero_le _)
-      have start : e.boundary 0 = 0 := e.first_zero
-      rw [start] at nonnegative
-      exact (hprefix ⟨0, le_rfl, σ'.horizon_pos⟩ nonnegative).trans e.initial_signal_eq
-    start := e.start
-    finish := e.finish
-    boundary := e.boundary
-    first_zero := e.first_zero
-    increasing := e.increasing
-    last_le_horizon := by simpa only [horizon] using e.last_le_horizon
-    duration := e.duration
-    duration_eq := e.duration_eq
-    curve := e.curve
-    continuousStep := e.continuousStep
-    initialSteps := e.initialSteps
-    discreteSteps := e.discreteSteps
-    finalState := e.finalState
-    finalSteps := e.finalSteps
-    final_signal_eq := by
-      intro t ht
-      rw [hprefix t (le_of_eq ht)]
-      exact e.final_signal_eq _ ht
-    signal_eq := ?_ }⟩
-  intro i t ht positive
-  have hlast : e.boundary ⟨i.val + 1, by omega⟩ ≤
-      e.boundary ⟨e.count, by omega⟩ :=
-    e.increasing.monotone (by change i.val + 1 ≤ e.count; omega)
-  rw [hprefix t (ht.2.le.trans hlast)]
-  exact e.signal_eq i _ ht positive
-
 /-- Closed-endpoint invariants rule out reaching the horizon while remaining
 in a mode whose global-clock invariant is strict. -/
 theorem no_closed_step_to_strict_horizon {Mode Label Var : Type*}
@@ -65,26 +19,8 @@ theorem no_closed_step_to_strict_horizon {Mode Label Var : Type*}
 
 end HybridAutomataDiagnostics
 
-namespace HybridAutomataBoundaryChecks
-
-/-- Appending a discrete tail does not extend the executed time interval. -/
-theorem final_tail_preserves_boundaries {Mode Label Var : Type*}
-    {H : HybridAutomaton Mode Label Var} {σ : FiniteSignal Var}
-    (e : H.Execution σ) (s : H.State)
-    (h : Relation.ReflTransGen H.DiscreteStep e.finalState s)
-    (hobs : ∀ t : σ.Time, t.val = e.boundary ⟨e.count, by omega⟩ →
-      σ.value t = s.val.2) :
-    (e.appendFinalSteps s h hobs).boundary = e.boundary := rfl
-
-end HybridAutomataBoundaryChecks
-
 run_elab do
-  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``HybridAutomataDiagnostics.prefix_congr,
-      ``HybridAutomataDiagnostics.no_closed_step_to_strict_horizon,
-      ``HybridAutomaton.Execution.reaches_of_finalSteps,
-      ``HybridAutomaton.Execution.appendFinalStepsAtHorizon,
-      ``HybridAutomataBoundaryChecks.final_tail_preserves_boundaries] do
+  for name in #[``HybridAutomataDiagnostics.no_closed_step_to_strict_horizon] do
     for ax in ← Lean.collectAxioms name do
-      unless allowed.contains ax do
-        throwError "{name} uses unapproved axiom {ax}"
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name}: unexpected axiom {ax}"

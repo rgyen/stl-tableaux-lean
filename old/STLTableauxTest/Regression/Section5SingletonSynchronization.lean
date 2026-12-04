@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Kyungmin Bae
 -/
 import STLTableaux.ModelChecking.Reduction.RawCanonicalModelChecking
+import STLTableauxArchive.Automata.Composition.CanonicalTableauComposition
 
 /-! Section 5 proposal: check the system-idle exit at the level of labelled
 product edges. The reverse lemma concerns a singleton followed by a positive

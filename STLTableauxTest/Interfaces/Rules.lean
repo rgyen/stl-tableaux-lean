@@ -2,7 +2,6 @@ import STLTableaux.Compatibility
 
 /-! Interface and axiom checks for the Section 3 rules and related results,
 including Theorem 3.13 and Proposition 3.14. -/
-#check STLTableau.HybridAutomaton.IsTrajectory
 #check STLTableau.rule_correct
 #check STLTableau.rule_sound_without_past
 #check STLTableau.rule_correct_preserving
@@ -58,8 +57,6 @@ run_elab do
       ``STLTableau.UnboundedClocked.predicate_merge_connected,
       ``STLTableau.Section3.Predicate.predicate_merge_connected,
       ``STLTableau.Section3.Judgement.predicate_merge_connected,
-      ``STLTableau.Section3.connectedMergeCondition_elapse_iff,
-      ``STLTableau.Section3.Predicate.predicate_merge_connected_after_elapse,
       ``STLTableau.Section3.StateForm.merge_connected_pair_holds,
       ``STLTableau.Section3.ConnectedPrefix.holds_iff,
       ``STLTableau.predicate_merge_bounded_connected,
@@ -67,7 +64,6 @@ run_elab do
       ``STLTableau.Section3.Predicate.predicate_merge_bounded_connected,
       ``STLTableau.Section3.StateForm.merge_connected_prefix_holds,
       ``STLTableau.Section3.StateForm.merge_connected_bounded_pair_holds,
-      ``STLTableau.Section3.ConnectedDefer.predicates_merge,
       ``STLTableau.UnboundedClocked.rule_sound_without_past,
       ``STLTableau.UnboundedClocked.rule_complete,
       ``STLTableau.UnboundedClocked.rule_correct_preserving,

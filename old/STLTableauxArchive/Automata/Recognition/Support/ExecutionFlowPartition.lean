@@ -1,4 +1,5 @@
 import STLTableaux.Semantics.Partitions.BoundaryPartition
+import STLTableauxArchive.Automata.Execution.HybridAutomata
 import STLTableaux.Semantics.Partitions.PointOpenPartition
 import STLTableaux.Semantics.Partitions.MarkedBoundaryPartition
 import STLTableaux.Automata.Translation.TableauAutomata

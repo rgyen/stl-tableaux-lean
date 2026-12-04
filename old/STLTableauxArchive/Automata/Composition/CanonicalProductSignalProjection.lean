@@ -3,7 +3,7 @@ Copyright (c) 2026 Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Kyungmin Bae
 -/
-import STLTableaux.Automata.Composition.CanonicalTableauComposition
+import STLTableauxArchive.Automata.Composition.CanonicalTableauComposition
 import STLTableauxArchive.Automata.Composition.SharedParallelGoalProjection
 import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
 

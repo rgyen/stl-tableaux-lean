@@ -1,3 +1,6 @@
+import STLTableauxArchive.Automata.Execution.HybridAutomata
+import STLTableauxArchive.Rules.Merging.ConnectedMergeTransport
+import STLTableauxArchive.Rules.Merging.ConnectedDeferMerge
 import STLTableauxArchive.Rules.Unbounded.Unbounded
 
 /-! Interface and axiom checks for fixed-horizon input compilation. -/
@@ -14,3 +17,13 @@ run_elab do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do
         throwError "{name} depends on an unapproved axiom: {ax}"
+
+#check STLTableau.HybridAutomaton.IsTrajectory
+
+run_elab do
+  for name in #[``STLTableau.Section3.connectedMergeCondition_elapse_iff,
+      ``STLTableau.Section3.Predicate.predicate_merge_connected_after_elapse,
+      ``STLTableau.Section3.ConnectedDefer.predicates_merge] do
+    for ax in ← Lean.collectAxioms name do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name}: unexpected axiom {ax}"

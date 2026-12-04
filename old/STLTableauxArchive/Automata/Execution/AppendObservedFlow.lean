@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Execution.HybridAutomata
+import STLTableauxArchive.Automata.Execution.HybridAutomata
 
 namespace STLTableau.HybridAutomaton.Execution
 variable {M L V : Type*} {H : HybridAutomaton M L V} {σ : FiniteSignal V}

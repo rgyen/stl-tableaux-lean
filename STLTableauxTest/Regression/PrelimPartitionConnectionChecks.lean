@@ -118,30 +118,9 @@ theorem fine : R.FinerThan (e.fullFlowPartition full) := by
       · exact impossible.elim
     · exact impossible.elim
 
-theorem singleton_next_idle :
-    e.cellExitState full R fine ⟨1, by decide⟩ =
-      e.cellEntryState full R fine ⟨2, by decide⟩ :=
-  e.singleton_next_idle full R fine _ _ rfl (by change (1 : ℝ) - 1 = 0; ring)
-
-theorem actual_connector : Relation.ReflTransGen H.DiscreteStep
-    (e.cellExitState full R fine ⟨0, by decide⟩)
-    (e.cellEntryState full R fine ⟨1, by decide⟩) :=
-  e.cell_connector full R fine _ _ rfl
-
-theorem singleton_observes_postjump :
-    (e.cellEntryState full R fine ⟨1, by decide⟩).val.2 () = 2 := by
-  rw [← e.cell_entry_signal full R fine]
-  change (if (1 : ℝ) < 1 then 1 else 1 + 1) = 2
-  norm_num
-
 theorem signal_at_jump : σ.value ⟨1, by norm_num, by norm_num [σ]⟩ () = 2 := by
   dsimp only [σ]
   norm_num
-
-theorem singleton_exit_is_entry :
-    e.cellExitState full R fine ⟨1, by decide⟩ =
-      e.cellEntryState full R fine ⟨1, by decide⟩ :=
-  e.singleton_cell_state full R fine _ (by change (1 : ℝ) - 1 = 0; ring)
 
 theorem first_owner : e.cellOwner full R fine ⟨0, by decide⟩ = ⟨0, by decide⟩ := by
   have bounds := e.cell_mem_bounds full R fine ⟨0, by decide⟩ (t := 0) (by
@@ -150,38 +129,19 @@ theorem first_owner : e.cellOwner full R fine ⟨0, by decide⟩ = ⟨0, by deci
   apply Fin.ext
   exact_mod_cast le_antisymm lower (Nat.cast_nonneg _)
 
-theorem first_exit_prejump :
-    (e.cellExitState full R fine ⟨0, by decide⟩).val.2 () = 1 := by
-  change (if (e.cellOwner full R fine ⟨0, by decide⟩).val = 0 then
-    (R.interval ⟨0, by decide⟩).right - e.boundary (e.cellOwner full R fine ⟨0, by decide⟩).castSucc
-    else 2 + ((R.interval ⟨0, by decide⟩).right -
-      e.boundary (e.cellOwner full R fine ⟨0, by decide⟩).castSucc)) = 1
-  rw [first_owner]
-  dsimp only [R, IntervalPartition.ofSingletonBoundaries,
-    IntervalPartition.markedBoundaryPiece, bs, e]
-  norm_num
-
-theorem boundary_values_differ :
-    (e.cellExitState full R fine ⟨0, by decide⟩).val.2 () ≠
-      (e.cellEntryState full R fine ⟨1, by decide⟩).val.2 () := by
-  rw [first_exit_prejump, singleton_observes_postjump]
-  norm_num
-
-theorem refined_actual_observation (t : σ.Time)
-    (u : Set.Icc (0 : ℝ) (e.refinedObservedFlow full R fine ⟨2, by decide⟩
-      (by change (0 : ℝ) < 2 - 1; norm_num)).duration)
-    (time : (R.interval ⟨2, by decide⟩).left + u.val = t.val)
-    (before : u.val < (e.refinedObservedFlow full R fine ⟨2, by decide⟩
-      (by change (0 : ℝ) < 2 - 1; norm_num)).duration) :
-    (e.refinedObservedFlow full R fine ⟨2, by decide⟩
-      (by change (0 : ℝ) < 2 - 1; norm_num)).curve u = σ.value t :=
-  e.refinedObservedFlow_observe full R fine _ _ t u time before
+/-- The first flow ends at the pre-jump value. The signal at the boundary
+agrees with the start of the following flow. -/
+example :
+    (e.finish ⟨0, by decide⟩).val.2 () = 1 ∧
+      σ.value ⟨1, by norm_num, by norm_num [σ]⟩ () =
+        (e.start ⟨1, by decide⟩).val.2 () :=
+  ⟨rfl, signal_at_jump⟩
 
 run_elab do
-  for name in #[``full, ``fine, ``singleton_next_idle, ``actual_connector,
-      ``singleton_observes_postjump, ``first_exit_prejump, ``boundary_values_differ,
-      ``signal_at_jump, ``singleton_exit_is_entry,
-      ``refined_actual_observation] do
+  for name in #[``full,
+      ``fine,
+      ``signal_at_jump,
+      ``first_owner] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name}: unexpected axiom {ax}"

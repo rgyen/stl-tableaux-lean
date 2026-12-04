@@ -76,32 +76,6 @@ theorem cell_bounds (full : e.ReachesHorizon)
     exact (not_lt_of_ge (max_lt_iff.mp ht).2.le) h
   exact ⟨lower, xl.trans xr, upper⟩
 
-/-- Restrict the selected owner, retaining the same owner for connectors. -/
-noncomputable def refinedObservedFlow (full : e.ReachesHorizon)
-    (R : IntervalPartition σ.domain) (fine : R.FinerThan (e.fullFlowPartition full))
-    (i : Fin R.size) (positive : 0 < (STLTableau.Judgement.duration R i : ℝ)) :
-    ObservedFlow H σ :=
-  (e.observedFlow (e.cellOwner full R fine i)).sliceAt _ _
-    ⟨(e.cell_bounds full R fine i).1, by
-      change 0 < (R.interval i).right - (R.interval i).left at positive
-      linarith, (e.cell_bounds full R fine i).2.2⟩
-
-theorem refinedObservedFlow_endpoints (full : e.ReachesHorizon)
-    (R : IntervalPartition σ.domain) (fine : R.FinerThan (e.fullFlowPartition full))
-    (i : Fin R.size) (positive : 0 < (STLTableau.Judgement.duration R i : ℝ)) :
-    (e.refinedObservedFlow full R fine i positive).beginTime = (R.interval i).left ∧
-    (e.refinedObservedFlow full R fine i positive).endTime = (R.interval i).right :=
-  ⟨(e.observedFlow (e.cellOwner full R fine i)).sliceAt_begin _ _ _,
-    (e.observedFlow (e.cellOwner full R fine i)).sliceAt_end _ _ _⟩
-
-theorem exists_observedFlow_of_finer (full : e.ReachesHorizon)
-    (R : IntervalPartition σ.domain) (fine : R.FinerThan (e.fullFlowPartition full))
-    (i : Fin R.size) (positive : 0 < (STLTableau.Judgement.duration R i : ℝ)) :
-    ∃ f : ObservedFlow H σ,
-      f.beginTime = (R.interval i).left ∧ f.endTime = (R.interval i).right :=
-  ⟨e.refinedObservedFlow full R fine i positive,
-    e.refinedObservedFlow_endpoints full R fine i positive⟩
-
 /-- Refine before obtaining a tableau run, retaining full formula stability. -/
 theorem exists_common_stable_flow_refinement (full : e.ReachesHorizon)
     (P : IntervalPartition σ.domain) (φ : Formula Var)
@@ -112,12 +86,15 @@ theorem exists_common_stable_flow_refinement (full : e.ReachesHorizon)
   exact ⟨R, first, second, stable.of_finer first⟩
 
 run_elab do
-  for n in #[``fullFlowPartition, ``exists_observedFlow_of_finer,
-      ``cellOwner, ``cell_subset, ``cell_mem_bounds, ``cell_bounds, ``cell_entry_lt,
-      ``refinedObservedFlow, ``refinedObservedFlow_endpoints,
+  for name in #[``fullFlowPartition,
+      ``cellOwner,
+      ``cell_subset,
+      ``cell_mem_bounds,
+      ``cell_bounds,
+      ``cell_entry_lt,
       ``exists_common_stable_flow_refinement] do
-    for ax in ← Lean.collectAxioms n do
+    for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
-        throwError "{n}: unexpected axiom {ax}"
+        throwError "{name}: unexpected axiom {ax}"
 
 end STLTableau.HybridAutomaton.PrelimExecution

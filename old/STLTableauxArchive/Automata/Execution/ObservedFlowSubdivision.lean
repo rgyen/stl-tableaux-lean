@@ -8,6 +8,12 @@ variable {M L V : Type*} {H : HybridAutomaton M L V} {σ : FiniteSignal V}
 namespace ObservedFlow
 variable (f : ObservedFlow H σ)
 
+theorem slice_begin (a b : NNReal) (ab : a < b) (br : b ≤ f.duration) :
+    (f.slice a b ab br).beginTime = f.beginTime + a := rfl
+
+theorem slice_end (a b : NNReal) (ab : a < b) (br : b ≤ f.duration) :
+    (f.slice a b ab br).endTime = f.beginTime + b := rfl
+
 theorem slice_join (a b c : NNReal) (ab : a < b) (bc : b < c) (cr : c ≤ f.duration) :
     (f.slice a b ab (bc.le.trans cr)).finish = (f.slice b c bc cr).start := rfl
 

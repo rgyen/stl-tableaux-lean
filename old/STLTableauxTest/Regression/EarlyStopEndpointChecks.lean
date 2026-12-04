@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Execution.HybridAutomata
+import STLTableauxArchive.Automata.Execution.HybridAutomata
 
 /-! Regression for final endpoint observation. An early goal is permitted
 when its value is observed, but a signal with x = -1 everywhere cannot enter

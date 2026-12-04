@@ -17,11 +17,9 @@ import STLTableaux.Rules.Invariants.NumericBranchPreservation
 import STLTableaux.Rules.Invariants.NumericGuardTypePreservation
 import STLTableaux.Rules.Invariants.Section4RuleInvariants
 import STLTableaux.Rules.Merging.ConnectedBoundedMerge
-import STLTableaux.Rules.Merging.ConnectedDeferMerge
 import STLTableaux.Rules.Merging.ConnectedGeneratorMerge
 import STLTableaux.Rules.Merging.ConnectedMergeInvariant
 import STLTableaux.Rules.Merging.ConnectedMergeStability
-import STLTableaux.Rules.Merging.ConnectedMergeTransport
 import STLTableaux.Rules.Unbounded.UnboundedAlwaysCompleteness
 import STLTableaux.Rules.Unbounded.UnboundedClockedRules
 import STLTableaux.Rules.Unbounded.UnboundedCorrectness

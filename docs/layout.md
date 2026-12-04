@@ -27,8 +27,9 @@ correspondence guide when theorem numbers or Lean declarations change.
 Archived proof modules live in `old/STLTableauxArchive/`.
 The archive includes the earlier `Tableau.toAutomaton` translation, its execution and
 observation lemmas, and the disjoint-variable product. The typed and preliminary
-translations, their signal-indexed state-visit predicate, and their common-time
-flow refinement are also in the archive. The paper uses
+translations, their signal-indexed state and mode reachability predicates, the
+execution with a final discrete tail, and their common-time flow refinement are
+also in the archive. The paper uses
 `Tableau.canonicalAutomaton` and the shared-variable product for the hat monitor.
 The earlier pending-child lemmas choose clock names existentially. The finite
 allocation proof uses the branches at the prescribed names.

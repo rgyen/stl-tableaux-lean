@@ -1,4 +1,5 @@
 import STLTableauxArchive.Automata.Execution.HorizonWrapper
+import STLTableauxArchive.Automata.Execution.HybridAutomata
 import STLTableaux.Automata.Translation.TableauAutomata
 
 namespace STLTableau.Section4.Tableau

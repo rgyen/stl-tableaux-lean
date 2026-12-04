@@ -70,8 +70,6 @@ import STLTableaux.Semantics.Counterexamples.Claims
 import STLTableaux.Semantics.Counterexamples.Counterexamples
 
 import STLTableaux.Rules.Merging.ConnectedMergeStability
-import STLTableaux.Rules.Merging.ConnectedMergeTransport
-import STLTableaux.Rules.Merging.ConnectedDeferMerge
 -- Re-export the specialized outside-guard theorem.
 
 /-! Compatibility import for interval semantics, tableau construction, and
