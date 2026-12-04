@@ -10,6 +10,7 @@ import STLTableauxArchive.Finiteness.Bounds.SelectedLedgerCounts
 import STLTableauxArchive.Finiteness.Derivation.Selection.NormalizedBranchConstants
 import STLTableauxArchive.Finiteness.Derivation.Selection.SelectedFreshClockSupport
 import STLTableauxArchive.Finiteness.Inventory.NormalizedFormConstants
+import Batteries.Tactic.OpenPrivate
 
 /-! Clock support, recorded branch counts and bounds on the locals of a selected tree. -/
 
@@ -202,3 +203,33 @@ theorem SelectedTree.current_locals_card_bound
 
 end STLTableau.Section4.Finiteness
 end
+
+namespace STLTableau.Section4.Finiteness
+open Section3
+variable {Clock Var : Type*}
+variable [DecidableEq Clock]
+
+open private normalizedNextPredicates next_predicates_safe owned_next entry_next_iff from STLTableaux.Finiteness.Derivation.Selection.SelectedLedger in
+/-- The same exact next-predicate provenance for the erased output of this tree. -/
+theorem SelectedTree.erased_next_provenance
+    {E : Set (Predicate Clock Var)} {U : Set Clock}
+    {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
+    {owned : OwnedPending J R W} {H Er : MixedJ Clock Var}
+    (T : SelectedTree E U owned H Er)
+    {F : Section3.TransitionForm Clock Var} (hF : SafeNormalization Er F)
+    {N : Section3.StateForm Clock Var} (hn : F.nextPart = some N) (p : Predicate Clock Var) :
+    Local.predicate p ∈ N.locals ↔
+      (∃ K ∈ owned.nextInputs, p ∈ K.currentPredicates) ∨
+      ∃ entry ∈ T.rawLedger, ∃ K, Conjunct entry.body (.next K) ∧ p ∈ K.currentPredicates := by
+  have he : Local.predicate p ∈ N.locals ↔ p ∈ nextCurrentPredicates Er := by
+    rw [← next_predicates_safe hF]
+    simp only [normalizedNextPredicates,hn,Set.mem_setOf_eq]
+  rw [he,T.raw_next_provenance p |>.2,owned_next owned p]
+  exact or_congr Iff.rfl (by
+    constructor
+    · rintro ⟨entry,hm,hp⟩
+      exact ⟨entry,hm,(entry_next_iff entry p).1 hp⟩
+    · rintro ⟨entry,hm,hp⟩
+      exact ⟨entry,hm,(entry_next_iff entry p).2 hp⟩)
+
+end STLTableau.Section4.Finiteness

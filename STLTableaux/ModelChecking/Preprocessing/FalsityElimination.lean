@@ -251,11 +251,6 @@ theorem eliminateFalsity_atoms_continuous (φ : Formula Var) (h : φ.MixedReady)
     (a : AtomicProposition Var) (sub : IsSubformula (.atom a) (eliminateFalsity φ h).val) :
     Continuous a.function := (eliminateFalsity_spec φ h).atoms_continuous source a sub
 
-theorem robustness_eliminateFalsity_upper (φ : Formula Var) (h : φ.MixedReady)
-    (σ : FiniteSignal Var) (t : σ.Time) :
-    σ.Robustness (eliminateFalsity φ h).val t ≤ max (σ.Robustness φ t) (-1 : EReal) :=
-  (eliminateFalsity_spec φ h).robustness_upper σ t
-
 theorem robustness_eliminateFalsity_nonneg_reflect (φ : Formula Var) (h : φ.MixedReady)
     (σ : FiniteSignal Var) (t : σ.Time)
     (nonneg : 0 ≤ σ.Robustness (eliminateFalsity φ h).val t) :
@@ -274,7 +269,7 @@ run_elab do
       ``FalsityElimination.eq_of_normalizedReady,
       ``eliminateFalsity_spec, ``satisfies_eliminateFalsity,
       ``eliminateFalsity_atoms_ge, ``eliminateFalsity_atoms_continuous,
-      ``robustness_eliminateFalsity_upper, ``robustness_eliminateFalsity_nonneg_reflect,
+      ``robustness_eliminateFalsity_nonneg_reflect,
       ``eliminateFalsity_eq_of_normalizedReady] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do

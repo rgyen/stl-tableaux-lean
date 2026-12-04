@@ -19,12 +19,6 @@ noncomputable def intervalClockConstants : TimeInterval → Finset NNReal
 def ResetConstantsWithin (C : Finset NNReal) (Λ : ClockResetSet Clock) : Prop :=
   ∀ c a, Λ.value c = some a → a ∈ C
 
-theorem reset_empty (C : Finset NNReal) :
-    ResetConstantsWithin C (ClockResetSet.empty : ClockResetSet Clock) := by
-  intro c a h
-  change (Option.none : Option NNReal) = some a at h
-  cases h
-
 theorem reset_singleton [DecidableEq Clock] (C : Finset NNReal)
     (c : Clock) (a : NNReal) (ha : a ∈ C) : ResetConstantsWithin C (ClockResetSet.singleton c a) := by
   intro d b h

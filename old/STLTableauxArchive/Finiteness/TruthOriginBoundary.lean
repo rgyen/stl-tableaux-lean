@@ -9,6 +9,10 @@ assert that an arbitrary tableau predicate has such a history. -/
 namespace STLTableau.Section4.Finiteness.TruthPartitionIntervals
 variable {Clock Var : Type*}
 
+theorem blockOf_unique {n : ℕ} (p : Fin n → Prop) (i : Fin n) (hi : p i)
+    (b : Block p) (h : Connected p i b.val) : blockOf p i hi = b :=
+  end_unique _ _ (connected_trans (connected_symm (blockOf_connected p i hi)) h)
+
 theorem blockOf_last_of_false_successor {n : ℕ} (p : Fin n → Prop)
     (i j : Fin n) (hi : p i) (hij : j.val = i.val + 1) (hj : ¬p j) :
     (blockOf p i hi).val = i := by
@@ -41,5 +45,23 @@ theorem reset_endpoint_of_false_successor [DecidableEq Clock]
   rw [hb]
   simp only [ClockResetSet.apply,ClockResetSet.singleton,if_true,NNReal.coe_zero,sub_zero]
   exact (P.adjacent_right_eq_left i hn).symm
+
+end STLTableau.Section4.Finiteness.TruthPartitionIntervals
+
+namespace STLTableau.Section4.Finiteness.TruthPartitionIntervals
+variable {Var : Type*}
+
+theorem blockOf_eq_of_connected {n : ℕ} (p : Fin n → Prop) (i j : Fin n)
+    (hi : p i) (hj : p j) (h : Connected p i j) : blockOf p i hi = blockOf p j hj :=
+  blockOf_unique p i hi _ (connected_trans h (blockOf_connected p j hj))
+
+theorem blockOf_adjacent {n : ℕ} (p : Fin n → Prop) (i j : Fin n)
+    (hi : p i) (hj : p j) (hij : j.val=i.val+1) : blockOf p i hi = blockOf p j hj :=
+  blockOf_eq_of_connected p i j hi hj (connected_adjacent hij hi hj)
+
+theorem truthBlockOf_adjacent (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
+    (θ : Formula Var) (i j : Fin P.size) (hi : PieceTrue σ P θ i) (hj : PieceTrue σ P θ j)
+    (hij : j.val=i.val+1) : truthBlockOf σ P θ i hi = truthBlockOf σ P θ j hj :=
+  blockOf_adjacent _ i j hi hj hij
 
 end STLTableau.Section4.Finiteness.TruthPartitionIntervals

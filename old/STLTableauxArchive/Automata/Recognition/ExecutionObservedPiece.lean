@@ -1,5 +1,6 @@
 import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
 import STLTableauxArchive.Automata.Recognition.TableauSignalProjection
+import STLTableauxArchive.Semantics.Partitions.RawBoundaryObservation
 
 /-! Actual execution observations for positive pieces and singleton pieces.
 An intermediate zero-time state is observed through the following flow (or

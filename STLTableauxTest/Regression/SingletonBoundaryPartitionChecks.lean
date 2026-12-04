@@ -35,13 +35,6 @@ example : (partition.interval ⟨2, by decide⟩).carrier = Set.Ioo (1 : ℝ) 2 
 theorem no_points_lost : (⋃ i, (partition.interval i).carrier) = Set.Ico (0 : ℝ) 2 :=
   partition.covers
 
-theorem raw_predicates_preserved (P : Fin 3 → ℝ → Prop)
-    (hP : ∀ i t, t ∈ rawBoundaryPiece times i → P i t) :
-    ∀ i t, t ∈ (partition.interval i).carrier → P i t := by
-  intro i
-  apply markedBoundaryPiece_preserves_predicate times markers i ?_ (P i) (hP i)
-  fin_cases i <;> norm_num [times, markers]
-
 end SingletonBoundaryRegression
 
 /- A shared point may belong to the preceding positive piece. This is not
@@ -79,9 +72,7 @@ run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[``markedBoundaryPiece_nonempty_of_monotone,
       ``markedBoundaryPiece_disjoint_of_monotone, ``ofSingletonBoundaries,
-      ``markedBoundaryPiece_subset_raw, ``markedBoundaryPiece_preserves_predicate,
       ``SingletonBoundaryRegression.no_points_lost,
-      ``SingletonBoundaryRegression.raw_predicates_preserved,
       ``RightClosedBoundaryRegression.no_points_lost] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do

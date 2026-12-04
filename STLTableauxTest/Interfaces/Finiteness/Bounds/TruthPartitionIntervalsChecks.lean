@@ -3,8 +3,6 @@ import STLTableaux.Finiteness.Bounds.TruthPartitionIntervals
 open STLTableau.Section4.Finiteness.TruthPartitionIntervals
 
 #check exists_block
-#check blockOf_unique
-#check truthBlockOf_adjacent
 #check exists_truthBlock_of_true_origin
 #check source_true
 #check source_cofinal
@@ -14,7 +12,6 @@ open STLTableau.Section4.Finiteness.TruthPartitionIntervals
 #check false_point_separates
 #check ended_partition_truth_blocks_bound
 #print axioms exists_block
-#print axioms truthBlockOf_adjacent
 #print axioms source_iff_sameTruthBlock
 #print axioms source_cofinal
 #print axioms endpoint_injective

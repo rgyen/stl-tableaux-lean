@@ -7,8 +7,10 @@ import STLTableauxArchive.Automata.Execution.PrefixExecutionConsequences
 import STLTableauxArchive.ModelChecking.CanonicalRobustGoalBound
 
 run_elab do
-  for name in #[``STLTableau.HybridAutomaton.PrelimExecution.exists_bounded_startWithFlow,
+  for name in #[``STLTableau.HybridAutomaton.IsPrelimTrajectory.isPrefix,
+      ``STLTableau.HybridAutomaton.PrelimExecution.exists_bounded_startWithFlow,
       ``STLTableau.HybridAutomaton.boundedZeroTimeExtension_prefix_iff,
+      ``STLTableau.HybridAutomaton.initialJumpClosure_prefix_iff,
       ``STLTableau.Section4.RawFiniteness.canonical_robust_goal_upper_bound] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do

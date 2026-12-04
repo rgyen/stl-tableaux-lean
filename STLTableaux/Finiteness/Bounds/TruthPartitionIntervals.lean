@@ -82,18 +82,6 @@ noncomputable def blockOf {n : ℕ} (p : Fin n → Prop) (i : Fin n) (hi : p i) 
 theorem blockOf_connected {n : ℕ} (p : Fin n → Prop) (i : Fin n) (hi : p i) :
     Connected p i (blockOf p i hi).val := Classical.choose_spec (exists_block p i hi)
 
-theorem blockOf_unique {n : ℕ} (p : Fin n → Prop) (i : Fin n) (hi : p i)
-    (b : Block p) (h : Connected p i b.val) : blockOf p i hi = b :=
-  end_unique _ _ (connected_trans (connected_symm (blockOf_connected p i hi)) h)
-
-theorem blockOf_eq_of_connected {n : ℕ} (p : Fin n → Prop) (i j : Fin n)
-    (hi : p i) (hj : p j) (h : Connected p i j) : blockOf p i hi = blockOf p j hj :=
-  blockOf_unique p i hi _ (connected_trans h (blockOf_connected p j hj))
-
-theorem blockOf_adjacent {n : ℕ} (p : Fin n → Prop) (i j : Fin n)
-    (hi : p i) (hj : p j) (hij : j.val=i.val+1) : blockOf p i hi = blockOf p j hj :=
-  blockOf_eq_of_connected p i j hi hj (connected_adjacent hij hi hj)
-
 /-- Uniform formula truth on one actual partition piece. -/
 def PieceTrue (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
     (θ : Formula Var) (i : Fin P.size) : Prop :=
@@ -323,11 +311,6 @@ theorem truthBlockOf_contains (σ : FiniteSignal Var) (P : IntervalPartition σ.
     (x : σ.Time) (hx : x.val ∈ P.interval i) :
     x ∈ source σ P θ (truthBlockOf σ P θ i hi) :=
   ⟨i,blockOf_connected _ i hi,hx⟩
-
-theorem truthBlockOf_adjacent (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (θ : Formula Var) (i j : Fin P.size) (hi : PieceTrue σ P θ i) (hj : PieceTrue σ P θ j)
-    (hij : j.val=i.val+1) : truthBlockOf σ P θ i hi = truthBlockOf σ P θ j hj :=
-  blockOf_adjacent _ i j hi hj hij
 
 /-- A true origin selects an actual maximal truth interval containing its
 entire partition piece. Only stability of θ on each piece is needed. -/

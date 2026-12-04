@@ -96,11 +96,6 @@ through its entire time horizon. -/
 def IsPrelimTrajectory (H : HybridAutomaton Mode Label Var) (σ : FiniteSignal Var) : Prop :=
   ∃ e : H.PrelimExecution σ, e.ReachesHorizon
 
-theorem IsPrelimTrajectory.isPrefix {H : HybridAutomaton Mode Label Var}
-    {σ : FiniteSignal Var} (trajectory : H.IsPrelimTrajectory σ) : H.IsPrelimPrefix σ := by
-  obtain ⟨e, _⟩ := trajectory
-  exact ⟨e⟩
-
 /-- No unobserved suffix remains in a system trajectory. -/
 theorem IsPrelimTrajectory.invariant_at {H : HybridAutomaton Mode Label Var}
     {σ : FiniteSignal Var} (trajectory : H.IsPrelimTrajectory σ) (t : σ.Time) :
@@ -114,7 +109,6 @@ run_elab do
   for name in #[``PrelimExecution.signal_at_zero_curve,
       ``PrelimExecution.signal_at_zero,
       ``PrelimExecution.invariant_at,
-      ``IsPrelimTrajectory.isPrefix,
       ``IsPrelimTrajectory.invariant_at,
       ``PrelimExecution.duration_pos,
       ``PrelimExecution.entry_lt_horizon] do

@@ -3,6 +3,7 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
+import STLTableaux.ModelChecking.Preprocessing.FalsityElimination
 import STLTableaux.ModelChecking.Preprocessing.NormalizedInputPreservation
 
 /-! Exclusion of falsity in the current part of normalized judgements. -/
@@ -30,3 +31,13 @@ theorem normalizedReady_current_not_false {F : Section3.TransitionForm Clock Var
   exact Formula.not_normalizedReady_falsity (hf.1 _ hl)
 
 end STLTableau.Section4.Finiteness
+
+namespace STLTableau.Formula
+variable {Var : Type*}
+
+theorem robustness_eliminateFalsity_upper (φ : Formula Var) (h : φ.MixedReady)
+    (σ : FiniteSignal Var) (t : σ.Time) :
+    σ.Robustness (eliminateFalsity φ h).val t ≤ max (σ.Robustness φ t) (-1 : EReal) :=
+  (eliminateFalsity_spec φ h).robustness_upper σ t
+
+end STLTableau.Formula

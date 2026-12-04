@@ -216,11 +216,6 @@ private theorem PrelimExecution.unfoldInitialJumpClosure {σ : FiniteSignal Var}
     initial_mem := initial
     initialSteps := (hb ▸ jumps).trans e.initialSteps }, Iff.rfl⟩
 
-theorem initialJumpClosure_prefix_iff (σ : FiniteSignal Var) :
-    H.withInitialJumpClosure.IsPrelimPrefix σ ↔ H.IsPrelimPrefix σ :=
-  ⟨fun ⟨e⟩ => let ⟨out, _⟩ := e.unfoldInitialJumpClosure H; ⟨out⟩,
-    fun ⟨e⟩ => ⟨e.startWithFlow H⟩⟩
-
 theorem initialJumpClosure_trajectory_iff (σ : FiniteSignal Var) :
     H.withInitialJumpClosure.IsPrelimTrajectory σ ↔ H.IsPrelimTrajectory σ :=
   ⟨fun ⟨e, full⟩ => let ⟨out, same⟩ := e.unfoldInitialJumpClosure H; ⟨out, same.mpr full⟩,
@@ -233,7 +228,7 @@ run_elab do
       ``PrelimExecution.unfoldZeroTimeExtension, ``PrelimExecution.inZeroTimeExtension,
       ``boundedZeroTimeExtension_trajectory_iff,
       ``PrelimExecution.startWithFlow,
-      ``initialJumpClosure_prefix_iff, ``initialJumpClosure_trajectory_iff] do
+      ``initialJumpClosure_trajectory_iff] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do throwError "{name} uses unexpected axiom {ax}"
 end STLTableau.HybridAutomaton

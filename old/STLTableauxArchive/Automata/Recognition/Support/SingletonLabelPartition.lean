@@ -1,6 +1,7 @@
 import STLTableaux.Semantics.Partitions.SingletonBoundaryPartition
 import STLTableaux.Automata.Recognition.NormalizedInputLabelSemantics
 import STLTableauxArchive.Semantics.Partitions.SingletonMarkerAssignment
+import STLTableauxArchive.Semantics.Partitions.RawBoundaryObservation
 
 /-! Label satisfaction for the singleton/open-piece construction.
 The selected states, raw atomic observations and marker compatibility remain

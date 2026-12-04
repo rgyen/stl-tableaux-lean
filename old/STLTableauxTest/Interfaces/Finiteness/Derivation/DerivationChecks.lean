@@ -8,6 +8,8 @@ import STLTableauxArchive.Finiteness.Derivation.ResolutionNumericSupport
 
 open STLTableau.Section4.Finiteness
 
+#check RawBranch.sound
+#print axioms RawBranch.sound
 #check FrozenByUpper.defer
 #print axioms FrozenByUpper.defer
 
@@ -24,3 +26,7 @@ open STLTableau.Section4.Finiteness
 
 #check Resolve.nonPredicate_recover
 #print axioms Resolve.nonPredicate_recover
+
+#check Resolve.Evaluated
+#check Resolve.recover
+#print axioms Resolve.recover

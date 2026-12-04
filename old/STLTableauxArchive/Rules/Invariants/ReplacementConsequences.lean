@@ -76,6 +76,36 @@ theorem setInvariant_replace_of_evaluated {Clock Var : Type*}
     simpa only [EvaluatedInvariant, dif_pos hk] using hB
   · exact hL p hp.1
 
+/-- Flatten only the outer conjunctions of a branch. Next/reset bodies
+remain intact so their time and clock evaluation contexts are preserved.
+The result is a set of judgement conjuncts. -/
+def conjuncts {Clock Var : Type*} : Judgement Clock Var → Set (Judgement Clock Var)
+  | .conj Φ Ψ => conjuncts Φ ∪ conjuncts Ψ
+  | Ψ => {Ψ}
+
+/-- Replacing outer conjunctions by a set preserves satisfaction. -/
+theorem satisfies_conjuncts_iff {Clock Var : Type*}
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
+    (α : ClockValuation Clock) (k : Position P) (B : Judgement Clock Var) :
+    (∀ Ψ ∈ conjuncts B, (σ,P,α,k)⊨ⱼΨ) ↔ (σ,P,α,k)⊨ⱼB := by
+  induction B with
+  | conj Φ Ψ ihΦ ihΨ =>
+      simpa only [conjuncts, Set.mem_union, or_imp, forall_and, Satisfies] using
+        and_congr ihΦ ihΨ
+  | _ => simp only [conjuncts, Set.mem_singleton_iff, forall_eq]
+
+/-- Flattening preserves recursive invariant obligations as well. -/
+theorem evaluatedInvariant_conjuncts_iff {Clock Var : Type*}
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
+    (α : ClockValuation Clock) (k : Position P) (B : Judgement Clock Var) :
+    (∀ Ψ ∈ conjuncts B, EvaluatedInvariant σ P α k Ψ) ↔
+      EvaluatedInvariant σ P α k B := by
+  induction B with
+  | conj Φ Ψ ihΦ ihΨ =>
+      simpa only [conjuncts, Set.mem_union, or_imp, forall_and, EvaluatedInvariant] using
+        and_congr ihΦ ihΨ
+  | _ => simp only [conjuncts, Set.mem_singleton_iff, forall_eq]
+
 /-- Replace one set member with all outer conjuncts of a checked branch.
 The unchanged context retains its clocks and direct-member invariant. -/
 theorem setInvariant_replace_conjuncts_of_evaluated {Clock Var : Type*}

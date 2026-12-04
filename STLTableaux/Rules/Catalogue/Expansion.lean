@@ -18,22 +18,6 @@ open scoped STL
 
 namespace Judgement
 
-/-- The invariant for a set of judgements: check exactly the interval
-predicates that are members of the set, not predicates beneath resets or next.
-Those are evaluated separately at their respective valuations and positions. -/
-def SetInvariant {Clock Var : Type*} (J : MarkedInterval) (α : ClockValuation Clock)
-    (L : Set (Judgement Clock Var)) : Prop :=
-  ∀ p, Judgement.predicate p ∈ L → IntervalPredicate.Invariant J α p
-
-@[simp] theorem setInvariant_empty {Clock Var : Type*} (J : MarkedInterval)
-    (α : ClockValuation Clock) : SetInvariant J α (∅ : Set (Judgement Clock Var)) := by
-  simp [SetInvariant]
-
-theorem setInvariant_union {Clock Var : Type*} (J : MarkedInterval)
-    (α : ClockValuation Clock) (L M : Set (Judgement Clock Var)) :
-    SetInvariant J α (L ∪ M) ↔ SetInvariant J α L ∧ SetInvariant J α M := by
-  simp only [SetInvariant, Set.mem_union, or_imp, forall_and]
-
 /-- Satisfaction of the non-interval-predicate part of a judgement.
 Reset and next scopes are retained; interval predicates contribute no tests.
 This is the `T` part in Proposition 4.16. -/
@@ -87,36 +71,6 @@ def EvaluatedInvariant {Clock Var : Type*} (σ : FiniteSignal Var)
     (Ψ : Judgement Clock Var) :
     EvaluatedInvariant σ P α k (Λ ·ⱼ Ψ) ↔
       EvaluatedInvariant σ P (Λ.apply α) k Ψ := Iff.rfl
-
-/-- Flatten only the outer conjunctions of a branch. Next/reset bodies
-remain intact so their time and clock evaluation contexts are preserved.
-The result is a set of judgement conjuncts. -/
-def conjuncts {Clock Var : Type*} : Judgement Clock Var → Set (Judgement Clock Var)
-  | .conj Φ Ψ => conjuncts Φ ∪ conjuncts Ψ
-  | Ψ => {Ψ}
-
-/-- Replacing outer conjunctions by a set preserves satisfaction. -/
-theorem satisfies_conjuncts_iff {Clock Var : Type*}
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Position P) (B : Judgement Clock Var) :
-    (∀ Ψ ∈ conjuncts B, (σ,P,α,k)⊨ⱼΨ) ↔ (σ,P,α,k)⊨ⱼB := by
-  induction B with
-  | conj Φ Ψ ihΦ ihΨ =>
-      simpa only [conjuncts, Set.mem_union, or_imp, forall_and, Satisfies] using
-        and_congr ihΦ ihΨ
-  | _ => simp only [conjuncts, Set.mem_singleton_iff, forall_eq]
-
-/-- Flattening preserves recursive invariant obligations as well. -/
-theorem evaluatedInvariant_conjuncts_iff {Clock Var : Type*}
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Position P) (B : Judgement Clock Var) :
-    (∀ Ψ ∈ conjuncts B, EvaluatedInvariant σ P α k Ψ) ↔
-      EvaluatedInvariant σ P α k B := by
-  induction B with
-  | conj Φ Ψ ihΦ ihΨ =>
-      simpa only [conjuncts, Set.mem_union, or_imp, forall_and, EvaluatedInvariant] using
-        and_congr ihΦ ihΨ
-  | _ => simp only [conjuncts, Set.mem_singleton_iff, forall_eq]
 
 end Judgement
 

@@ -1,5 +1,6 @@
 import STLTableauxArchive.Automata.Recognition.SingletonRecognition
 import STLTableauxArchive.Semantics.Partitions.PointSuffixPartition
+import STLTableauxArchive.Semantics.Partitions.RawBoundaryObservation
 
 /-! Early acceptance with retained singleton frames. The final observed point
 is followed by an unlabelled open suffix; no invariant is required there.

@@ -44,7 +44,7 @@ private theorem finite_literal_constants [DecidableEq Clock]
       STLTableau.Judgement.markedLT_eq_clock,STLTableau.Judgement.markedGT_eq_clock] )
   all_goals simp [RawConstantsWithin,Judgement.ofFinite,Judgement.ofUnbounded,
     branchConstants,Predicate.ofFinite,Predicate.ofUnbounded,intervalClockConstants]
-  all_goals repeat' first | apply And.intro | exact reset_empty _ | refine reset_singleton _ _ _ ?_ | refine reset_union _ _ _ ?_ ?_
+  all_goals repeat' first | apply And.intro | refine reset_singleton _ _ _ ?_ | refine reset_union _ _ _ ?_ ?_
   all_goals try simp [branchConstants,intervalClockConstants]
 
 set_option maxHeartbeats 400000 in
@@ -68,7 +68,7 @@ private theorem infinite_literal_constants [DecidableEq Clock]
         UnboundedClocked.Node.lt, UnboundedClocked.Node.gt] )
   all_goals simp [RawConstantsWithin,Judgement.ofFinite,Judgement.ofUnbounded,
     branchConstants,Predicate.ofFinite,Predicate.ofUnbounded,intervalClockConstants]
-  all_goals repeat' first | apply And.intro | exact reset_empty _ | refine reset_singleton _ _ _ ?_ | refine reset_union _ _ _ ?_ ?_
+  all_goals repeat' first | apply And.intro | refine reset_singleton _ _ _ ?_ | refine reset_union _ _ _ ?_ ?_
   all_goals try simp [branchConstants,intervalClockConstants]
 
 theorem RawBranch.raw_constants [DecidableEq Clock]

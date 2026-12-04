@@ -5,6 +5,7 @@ Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
 import STLTableaux.Automata.Translation.CanonicalTableauExecution
+import Batteries.Tactic.OpenPrivate
 
 /-! Prefix and first-flow variants of the execution correspondence. -/
 
@@ -47,3 +48,24 @@ theorem canonicalFlow_iff_continuousStep (a b : (A).State) (r : NNReal)
     T.CanonicalFlow h τ a.val b.val r γ ↔ (A).ContinuousStep a b r γ := Iff.rfl
 
 end STLTableau.Section4.Tableau
+
+namespace STLTableau.HybridAutomaton
+variable {Mode Label Var : Type*}
+
+theorem IsPrelimTrajectory.isPrefix {H : HybridAutomaton Mode Label Var}
+    {σ : FiniteSignal Var} (trajectory : H.IsPrelimTrajectory σ) : H.IsPrelimPrefix σ := by
+  obtain ⟨e, _⟩ := trajectory
+  exact ⟨e⟩
+
+end STLTableau.HybridAutomaton
+
+namespace STLTableau.HybridAutomaton
+variable {Mode Label Var : Type*} (H : HybridAutomaton Mode Label Var)
+
+open private PrelimExecution.unfoldInitialJumpClosure from STLTableaux.Automata.Execution.BoundedZeroTimeExtension in
+theorem initialJumpClosure_prefix_iff (σ : FiniteSignal Var) :
+    H.withInitialJumpClosure.IsPrelimPrefix σ ↔ H.IsPrelimPrefix σ :=
+  ⟨fun ⟨e⟩ => let ⟨out, _⟩ := PrelimExecution.unfoldInitialJumpClosure H e; ⟨out⟩,
+    fun ⟨e⟩ => ⟨e.startWithFlow H⟩⟩
+
+end STLTableau.HybridAutomaton

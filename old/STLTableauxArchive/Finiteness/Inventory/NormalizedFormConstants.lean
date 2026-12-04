@@ -11,6 +11,12 @@ open STLTableau.ExpansionRule
 open scoped STL
 variable {Clock Var : Type*}
 
+theorem reset_empty (C : Finset NNReal) :
+    ResetConstantsWithin C (ClockResetSet.empty : ClockResetSet Clock) := by
+  intro c a h
+  change (Option.none : Option NNReal) = some a at h
+  cases h
+
 noncomputable def rootClockConstants : Formula Var → Finset NNReal
   | .truth | .atom _ => {0}
   | .neg φ => rootClockConstants φ

@@ -25,30 +25,6 @@ inductive RawBranch [DecidableEq Clock] : Predicate Clock Var → MixedJ Clock V
       RawBranch (.plain (UnboundedClocked.formula kind a φ))
         (Judgement.ofUnbounded (UnboundedClocked.opening c m kind a φ))
 
-/-- Soundness follows from the expansion-rule soundness theorems. -/
-theorem RawBranch.sound [DecidableEq Clock] {p : Predicate Clock Var} {B : MixedJ Clock Var}
-    (h : RawBranch p B) (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P)
-    (hi : ∀ hk : k.1 < P.size, p.Invariant σ P α k hk)
-    (hs : Judgement.holds σ P α k B) : Judgement.holds σ P α k (.predicate p) := by
-  cases h with
-  | @finite p₀ R rule B₀ member =>
-      apply (Judgement.holds_ofFinite σ P α k (.predicate p₀)).2
-      apply STLTableau.rule_sound rule σ P α k
-      · intro hk
-        cases p₀ <;> exact hi hk
-      · exact ⟨_, member, (Judgement.holds_ofFinite σ P α k _).1 hs⟩
-  | @infinite p₀ Bs rule B₀ member =>
-      apply (Judgement.holds_ofUnbounded σ P α k (.predicate p₀)).2
-      apply UnboundedClocked.rule_sound rule σ P α k
-      · intro hk
-        cases p₀ <;> exact hi hk
-      · exact ⟨_, member, (Judgement.holds_ofUnbounded σ P α k _).1 hs⟩
-  | opening c m kind a φ =>
-      have hp := (UnboundedClocked.opening_correct σ P α k c kind a φ).2
-        ⟨m, (Judgement.holds_ofUnbounded σ P α k _).1 hs⟩
-      exact (Judgement.holds_ofUnbounded σ P α k _).2 hp
-
 /-- All names, including reset bindings and next guards, for syntactic freshness. -/
 def syntaxClocks : MixedJ Clock Var → Set Clock
   | .terminal | .marker _ | .predicate (.plain _) => ∅
@@ -238,24 +214,6 @@ inductive Resolve [DecidableEq Clock] :
   | unusedReset {J H A} (d : Clock) (v : NNReal) : (d ∉ J.freeClocks) →
       (d ∉ H.freeClocks) → Resolve J H A → Resolve (.reset (ClockResetSet.singleton d v) J) H A
 
-/-- Evaluated rule occurrences belong in theorem
-hypotheses, never in signal-independent resolution constructors. -/
-def Resolve.Evaluated [DecidableEq Clock] {J H A : MixedJ Clock Var} (D : Resolve J H A)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P) : Prop :=
-  match D with
-  | .leaf _ => True
-  | .conj D E => D.Evaluated σ P α k ∧ E.Evaluated σ P α k
-  | .reset R D => D.Evaluated σ P (R.apply α) k
-  | .structural _ D => D.Evaluated σ P α k
-  | @Resolve.expandCtx _ _ _ p _ _ _ _ _ _ _ D =>
-      (∀ hk : k.1 < P.size, p.Invariant σ P α k hk) ∧ D.Evaluated σ P α k
-  | @Resolve.expandSolo _ _ _ p _ _ _ _ _ _ D =>
-      (∀ hk : k.1 < P.size, p.Invariant σ P α k hk) ∧ D.Evaluated σ P α k
-  | .boundaryRequired _ _ D => D.Evaluated σ P α k
-  | .boundaryOptional _ _ D => D.Evaluated σ P α k
-  | .unusedReset _ _ _ _ D => D.Evaluated σ P α k
-
 theorem recover_boundary_input [DecidableEq Clock]
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
     (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P)
@@ -282,48 +240,6 @@ theorem recover_boundary_input [DecidableEq Clock]
         (.conj (.predicate (.upper c m kind I φ)) (.conj (.marker ℓ) Γ)) := by
     simpa only [Judgement.holds, ClockResetSet.apply_empty] using he
   exact he'.2 hs
-
-/-- Backward recovery from the tree's atomic/next leaves recovers both its
-input and all retained source annotations. Rule occurrence invariants are
-explicit theorem hypotheses; strict boundary comparisons are actual child guards.
-No path invariant propagation is assumed or claimed here. -/
-theorem Resolve.recover [DecidableEq Clock] {J H A : MixedJ Clock Var}
-    (D : Resolve J H A) (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P)
-    (hi : D.Evaluated σ P α k) (hs : Judgement.holds σ P α k A) :
-    Judgement.holds σ P α k J ∧ Judgement.holds σ P α k H := by
-  induction D generalizing α with
-  | leaf h => exact ⟨hs,hs⟩
-  | conj D E ih ig =>
-      obtain ⟨hJ,hH⟩ := ih α hi.1 hs.1
-      obtain ⟨hK,hG⟩ := ig α hi.2 hs.2
-      exact ⟨⟨hJ,hK⟩,⟨hH,hG⟩⟩
-  | reset R D ih => exact ih (R.apply α) hi hs
-  | structural h D ih =>
-      obtain ⟨hK,hH⟩ := ih α hi hs
-      exact ⟨(h.holds_iff σ P α k).2 hK,hH⟩
-  | expandCtx hb hn hf D ih =>
-      obtain ⟨hBG,hH⟩ := ih α hi.2 hs
-      have hp := hb.sound σ P α k hi.1 hBG.1
-      exact ⟨⟨hp,hBG.2⟩,⟨hp,hH⟩⟩
-  | expandSolo hb hn hf D ih =>
-      obtain ⟨hB,hH⟩ := ih α hi.2 hs
-      have hp := hb.sound σ P α k hi.1 hB
-      exact ⟨hp,⟨hp,hH⟩⟩
-  | boundaryRequired frozen hdΓ D ih =>
-      obtain ⟨hU,hH⟩ := ih α hi hs
-      obtain ⟨hc,hΓ⟩ := (withBoundaryGuard_holds σ P α k _ _ _).1 hU.2.2
-      exact ⟨recover_boundary_input σ P α k _ _ _ _ _ _ _ _
-        frozen.distinct hdΓ hc ⟨hU.1,hU.2.1,hΓ⟩,hH⟩
-  | boundaryOptional frozen hdΓ D ih =>
-      obtain ⟨hU,hH⟩ := ih α hi hs
-      obtain ⟨hc,hΓ⟩ := (withBoundaryGuard_holds σ P α k _ _ _).1 hU.2.2
-      have hraw := recover_boundary_input σ P α k _ _ _ _ _ _ _ _
-        frozen.distinct hdΓ hc ⟨hU.1,hU.2.1,hΓ⟩
-      exact ⟨⟨hraw.1.1,hraw.2⟩,hH⟩
-  | unusedReset d v hdJ hdH D ih =>
-      obtain ⟨hJ,hH⟩ := ih α hi hs
-      exact ⟨(unused_singleton_reset σ P α k d v _ hdJ).2 hJ,hH⟩
 
 /-- Raw non-predicate truth depends only on syntactically free clocks,
 including guards below next. Predicate truth is never used in this lemma. -/
