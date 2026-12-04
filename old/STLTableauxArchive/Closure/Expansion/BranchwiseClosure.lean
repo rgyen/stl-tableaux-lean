@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.Normalization.AlphaFreeClocks
 import STLTableauxArchive.Closure.Expansion.FaithfulPExpansionProvenance
 import STLTableaux.Closure.Expansion.BranchwiseClosure
 import STLTableauxArchive.Closure.Expansion.BranchwiseExpansion

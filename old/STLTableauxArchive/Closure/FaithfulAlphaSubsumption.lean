@@ -1,3 +1,4 @@
+import STLTableauxArchive.Closure.Normalization.AlphaFreeClocks
 import STLTableaux.Closure.Catalogue.FaithfulContextualFreshBranch
 import STLTableaux.Closure.Subsumption.FaithfulClosureOrder
 

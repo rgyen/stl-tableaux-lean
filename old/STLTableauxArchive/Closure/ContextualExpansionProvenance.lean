@@ -3,6 +3,7 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
+import STLTableauxArchive.Closure.Normalization.AlphaFreeClocks
 import STLTableaux.Closure.Expansion.BranchwiseUnion
 import STLTableauxArchive.Closure.Expansion.FaithfulPExpansionProvenance
 import STLTableauxArchive.Closure.FaithfulPExpansion

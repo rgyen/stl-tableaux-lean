@@ -38,6 +38,12 @@ run_elab do
   let env ← Lean.getEnv
   let contextual := `STLTableau.Section3.ConcreteContextual
   for archived in #[
+      `STLTableau.Section3.StateForm.localClocks_alphaReset,
+      `STLTableau.Section3.StateForm.alphaReset_freeClocks,
+      `STLTableau.Section3.TransitionForm.alphaNext_freeClocks,
+      `STLTableau.Section3.TransitionForm.alphaOuter_bodyFreeClocks,
+      `STLTableau.Section3.TransitionForm.alphaOuter_freeClocks,
+      `STLTableau.Section3.TransitionForm.AlphaEquivalent.freeClocks,
       `STLTableau.Section3.StateForm.underlyingFormulas_alphaReset,
       `STLTableau.Section3.TransitionForm.underlyingFormulas_alphaOuter,
       `STLTableau.Section3.TransitionForm.underlyingFormulas_alphaNext,
