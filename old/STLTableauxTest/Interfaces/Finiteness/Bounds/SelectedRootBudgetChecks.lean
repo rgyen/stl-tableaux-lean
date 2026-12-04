@@ -1,4 +1,4 @@
-import STLTableaux.Finiteness.Bounds.SelectedRootBudget
+import STLTableauxArchive.Finiteness.Bounds.SelectedRootCount
 open STLTableau.Section4.Finiteness
 #print axioms InputOrigins.bounded_domain_card_root
 run_elab do

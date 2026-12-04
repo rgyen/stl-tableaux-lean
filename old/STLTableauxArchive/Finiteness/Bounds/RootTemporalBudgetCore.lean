@@ -1,8 +1,8 @@
-import STLTableaux.Finiteness.Bounds.TemporalLocalClockBudget
-import STLTableaux.Finiteness.Inventory.StateSignatureConfinement
-import STLTableaux.Finiteness.Inventory.RootFiniteEventualSignatures
-import STLTableaux.Finiteness.Inventory.RootFiniteAlwaysSignatures
-import STLTableaux.Finiteness.Inventory.RootUnboundedEventualSignatures
+import STLTableauxArchive.Finiteness.Bounds.TemporalLocalClockBudget
+import STLTableauxArchive.Finiteness.Inventory.StateSignatureConfinement
+import STLTableauxArchive.Finiteness.Inventory.RootFiniteEventualSignatures
+import STLTableauxArchive.Finiteness.Inventory.RootFiniteAlwaysSignatures
+import STLTableauxArchive.Finiteness.Inventory.RootUnboundedEventualSignatures
 
 /-! Root temporal caps and state-level local-clock budget; no path selection. -/
 namespace STLTableau.Section4.Finiteness

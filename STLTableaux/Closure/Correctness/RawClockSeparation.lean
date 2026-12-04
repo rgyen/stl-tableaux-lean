@@ -213,4 +213,22 @@ theorem raw_catalogue_branch {p : Predicate Clock Var} {B : MixedJ Clock Var}
   | infinite hr hm => exact Or.inr (Or.inl ⟨_, _, _, G, rfl, hr, hm, hn, rfl⟩)
   | opening c m kind a φ => exact Or.inr (Or.inr ⟨c, m, kind, a, φ, G, rfl, hn, rfl⟩)
 
+omit [DecidableEq Clock] in
+/-- Syntactic restriction cannot introduce a clock name. -/
+theorem subsumed_allClocks {F G : TransitionForm Clock Var}
+    (h : SyntacticallySubsumed F G) : F.allClocks ⊆ G.allClocks := by
+  have state {S T : StateForm Clock Var} (h : ComponentsIncluded S T) :
+      stateSupport S ⊆ stateSupport T := by
+    refine Set.union_subset_union (Set.union_subset_union ?_ ?_)
+      (ClockResetSet.clocks_mono h.resets)
+    · rintro c ⟨g, hg, he⟩; exact ⟨g, h.guards hg, he⟩
+    · rintro c ⟨l, hl, hc⟩; exact ⟨l, h.locals hl, hc⟩
+  rw [support_flat, support_flat]
+  refine Set.union_subset_union (state h.current) ?_
+  cases hn : F.nextPart with
+  | none => simp [nextSupport, hn]
+  | some N =>
+    obtain ⟨M, hm, hi, _⟩ := h.next N hn
+    simpa only [nextSupport, hn, hm] using state hi
+
 end STLTableau.Section3.RawClosure

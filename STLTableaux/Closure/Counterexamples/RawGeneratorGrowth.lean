@@ -5,7 +5,6 @@ Authors: Kyungmin Bae
 -/
 import STLTableaux.Closure.Counterexamples.RawAccumulationRules
 import STLTableaux.Tableau.Construction.RawGeneratorPath
-import STLTableaux.Closure.Correctness.RawFiniteClockAllocation
 import STLTableaux.Closure.Support.RawClosureReadiness
 
 /-! Forced accumulation for `(eventually[1,infinity] phi) U phi` while phi

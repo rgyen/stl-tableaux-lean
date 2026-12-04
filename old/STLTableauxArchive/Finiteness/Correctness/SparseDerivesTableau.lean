@@ -1,4 +1,5 @@
 import STLTableaux.Finiteness.Inventory.Subgraph
+import STLTableauxArchive.Finiteness.Inventory.SubgraphRepresentatives
 import STLTableauxArchive.Finiteness.Derivation.DerivationRelation
 
 /-! Actual finite sparse restrictions of the revised derivation tableau.

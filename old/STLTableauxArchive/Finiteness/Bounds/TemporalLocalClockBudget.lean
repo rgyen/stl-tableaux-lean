@@ -1,5 +1,5 @@
-import STLTableaux.Finiteness.Inventory.TemporalFamilyInventory
-import STLTableaux.Finiteness.Bounds.FullStateClockSupport
+import STLTableauxArchive.Finiteness.Inventory.TemporalFamilyInventory
+import STLTableauxArchive.Finiteness.Bounds.FullStateClockSupport
 
 /-! Finite signature inventories bound temporal endpoint clocks. Guards and
 reset clocks are deliberately excluded; no root confinement is assumed here. -/

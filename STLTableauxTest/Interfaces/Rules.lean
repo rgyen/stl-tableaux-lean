@@ -14,11 +14,6 @@ including Theorem 3.13 and Proposition 3.14. -/
 #check STLTableau.interval_eventually_stable
 #check STLTableau.Section3.Predicate.predicate_merge_connected
 #check STLTableau.Section3.Judgement.predicate_merge_connected
-#check STLTableau.Claims.PrintedSplitFixedMarker
-#check STLTableau.Claims.PrintedSplitChosenMarker
-#check STLTableau.Counterexamples.not_printed_opening_fixed_marker
-#check STLTableau.Counterexamples.not_printed_split_fixed_marker
-#check STLTableau.Counterexamples.not_printed_split_chosen_marker
 
 #print axioms STLTableau.conj_idem
 #print axioms STLTableau.reset_conj_reset_equiv_union
@@ -45,9 +40,6 @@ including Theorem 3.13 and Proposition 3.14. -/
 #print axioms STLTableau.Counterexamples.printed_upper_split_judgement_fails
 #print axioms STLTableau.Counterexamples.next_reset_same_clock_fails
 #print axioms STLTableau.Counterexamples.residual_always_is_strictly_weaker
-#print axioms STLTableau.Counterexamples.not_printed_opening_fixed_marker
-#print axioms STLTableau.Counterexamples.not_printed_split_fixed_marker
-#print axioms STLTableau.Counterexamples.not_printed_split_chosen_marker
 
 -- Allow only propositional extensionality, choice, and quotient soundness.
 run_elab do
@@ -88,10 +80,7 @@ run_elab do
       ``STLTableau.interval_eventually,
       ``STLTableau.interval_eventually_stable,
       ``STLTableau.Counterexamples.printed_upper_split_judgement_fails,
-      ``STLTableau.Counterexamples.next_reset_same_clock_fails,
-      ``STLTableau.Counterexamples.not_printed_opening_fixed_marker,
-      ``STLTableau.Counterexamples.not_printed_split_fixed_marker,
-      ``STLTableau.Counterexamples.not_printed_split_chosen_marker] do
+      ``STLTableau.Counterexamples.next_reset_same_clock_fails] do
     for axiomName in ← Lean.collectAxioms name do
       unless allowed.contains axiomName do
         throwError "{name} depends on an unapproved axiom: {axiomName}"

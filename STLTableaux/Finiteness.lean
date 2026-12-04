@@ -7,18 +7,15 @@ import STLTableaux.Finiteness.Correctness.RawFiniteTableau
 import STLTableaux.Finiteness.Bounds.AlwaysCheckingCells
 import STLTableaux.Finiteness.Bounds.AlwaysCheckingGeometry
 import STLTableaux.Finiteness.Bounds.BoundedAlternation
-import STLTableaux.Finiteness.Bounds.FullStateClockSupport
 import STLTableaux.Finiteness.Bounds.OrderedIntervalPacking
 import STLTableaux.Finiteness.Bounds.ResolutionClockBudget
 import STLTableaux.Finiteness.Bounds.RightClockAge
 import STLTableaux.Finiteness.Bounds.RightClockContext
-import STLTableaux.Finiteness.Bounds.RootTemporalBudgetCore
 import STLTableaux.Finiteness.Bounds.SelectedOriginCount
 import STLTableaux.Finiteness.Bounds.SelectedResolutionBudget
 import STLTableaux.Finiteness.Bounds.SelectedRetainedCount
 import STLTableaux.Finiteness.Bounds.SelectedRootBudget
 import STLTableaux.Finiteness.Bounds.SelectedSuccessorSlotCount
-import STLTableaux.Finiteness.Bounds.TemporalLocalClockBudget
 import STLTableaux.Finiteness.Bounds.TruthIntervalCount
 import STLTableaux.Finiteness.Bounds.TruthPartitionIntervals
 import STLTableaux.Finiteness.ClockAllocation.AllocatedSelectedPath
@@ -164,16 +161,11 @@ import STLTableaux.Finiteness.Inventory.FiniteInventory
 import STLTableaux.Finiteness.Inventory.LocalResetSupport
 import STLTableaux.Finiteness.Inventory.RoleTypedInventory
 import STLTableaux.Finiteness.Inventory.RootClockConstants
-import STLTableaux.Finiteness.Inventory.RootFiniteAlwaysSignatures
-import STLTableaux.Finiteness.Inventory.RootFiniteEventualSignatures
 import STLTableaux.Finiteness.Inventory.RootFormulaInventory
 import STLTableaux.Finiteness.Inventory.RootSlotPalette
 import STLTableaux.Finiteness.Inventory.RootTableauInventory
 import STLTableaux.Finiteness.Inventory.RootTemporalSignatures
-import STLTableaux.Finiteness.Inventory.RootUnboundedEventualSignatures
-import STLTableaux.Finiteness.Inventory.StateSignatureConfinement
 import STLTableaux.Finiteness.Inventory.Subgraph
-import STLTableaux.Finiteness.Inventory.TemporalFamilyInventory
 
 /-! The simplified tableau (Definition D.4) and finite tableau (Theorem 4.37).
 The proofs construct accepting runs over a finite set of clocks. -/

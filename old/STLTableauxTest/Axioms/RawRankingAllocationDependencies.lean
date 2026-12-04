@@ -3,7 +3,7 @@ Copyright (c) 2026 Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Kyungmin Bae
 -/
-import STLTableaux.Closure.Correctness.RawFiniteClockAllocation
+import STLTableauxArchive.Closure.Correctness.RawFiniteClockAllocation
 
 /-! Dependency checks for syntactic first appearance and prescribed finite
 palette allocation. Imported alpha APIs cannot discharge these obligations. -/

@@ -87,7 +87,7 @@
   Moreover, `literal_first_level_infinite` proves that even the first raw level
   can contain infinitely many exact upper labels: finite rank alone does not
   make the original syntactic catalogue finite.
-  [Raw finite palette](../STLTableaux/Closure/Correctness/RawFiniteClockAllocation.lean) ·
+  [Archived single-closure palette](../old/STLTableauxArchive/Closure/Correctness/RawFiniteClockAllocation.lean) ·
   [Dependency checks](../old/STLTableauxTest/Axioms/RawRankingAllocationDependencies.lean)
 - **Lemma C.15.** A literal target-guided search in the existing contextual
   catalogue now has an explicit bound: the sum of `3 ^ complexity` over the

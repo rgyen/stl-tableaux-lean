@@ -1,4 +1,5 @@
 import STLTableauxArchive.Closure.Correctness.FaithfulClosureSoundness
+import STLTableauxArchive.Finiteness.Correctness.JudgementRecognition
 import STLTableauxArchive.Syntax.ContextualReadiness
 import STLTableaux.Finiteness.Derivation.AtomicProjectionSemantics
 

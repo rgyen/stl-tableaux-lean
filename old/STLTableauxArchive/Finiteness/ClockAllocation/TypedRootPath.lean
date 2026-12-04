@@ -1,4 +1,5 @@
 import STLTableauxArchive.Finiteness.Derivation.ResolveSubformula
+import STLTableauxArchive.Finiteness.Correctness.JudgementTraceValuations
 import STLTableauxArchive.Finiteness.ClockAllocation.TypedSelectedPath
 import STLTableauxArchive.Finiteness.Derivation.Selection.SelectedSuccessorOrigins
 import STLTableauxArchive.Finiteness.Correctness.Step1AcceptingEquivalence

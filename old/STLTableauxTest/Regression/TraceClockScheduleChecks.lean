@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Recognition.TraceClockSchedule
+import STLTableauxArchive.Automata.Recognition.TraceClockSchedule
 
 open STLTableau STLTableau.Section4
 

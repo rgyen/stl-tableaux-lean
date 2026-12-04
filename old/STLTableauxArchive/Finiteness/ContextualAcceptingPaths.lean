@@ -1,4 +1,5 @@
 import STLTableauxArchive.Finiteness.OriginalPathInclusion
+import STLTableauxArchive.Finiteness.Bounds.SelectedRootCount
 import STLTableauxArchive.Finiteness.SatisfiedDerivesRun
 import STLTableauxArchive.Finiteness.RevisedRunFinitePath
 import STLTableauxArchive.Finiteness.AllocatedRootPaths

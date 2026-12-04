@@ -2,7 +2,6 @@ import STLTableaux.Closure.Correctness.RawClosureSoundness
 import STLTableaux.Closure.Support.RawClosureReadiness
 import STLTableaux.Closure.Expansion.RawBranchwiseRank
 import STLTableaux.Closure.Correctness.RawRankZeroClosure
-import STLTableaux.Closure.Correctness.RawFiniteClockAllocation
 /-
 Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.

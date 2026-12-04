@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Kyungmin Bae
 -/
 import STLTableaux.ModelChecking.Reduction.RawCanonicalModelChecking
+import STLTableauxArchive.Automata.Translation.RawInitialFlowRecognition
 
 /-! Kernel axioms and negative dependency checks for the raw completeness
 construction. Merely importing alpha-based modules does not justify using

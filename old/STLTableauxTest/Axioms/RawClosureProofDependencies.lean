@@ -4,6 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Kyungmin Bae
 -/
 import STLTableaux.Tableau.Construction.RawGeneratorPath
+import STLTableauxArchive.Closure.Correctness.DirectRawClosure
 
 /-! Kernel axioms and negative dependency checks for the raw completeness
 construction. Merely importing alpha-based modules does not justify using

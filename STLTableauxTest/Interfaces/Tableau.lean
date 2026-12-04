@@ -11,7 +11,6 @@ import STLTableaux.Tableau.Correctness.RawTableauCorrectness
 through tableau completeness (Theorem 4.34). -/
 
 #check STLTableau.Section3.SyntacticallySubsumed.sound
-#check STLTableau.Section3.ClosureCatalogue.closed_holds_of_atomicProjection
 #check STLTableau.Section4.Trace.holds_congr_of_agree
 #check STLTableau.Section4.Trace.holdsWith_mono
 #check STLTableau.Section4.Trace.holdsWith_congr
@@ -23,13 +22,11 @@ through tableau completeness (Theorem 4.34). -/
 #check STLTableau.UnboundedClocked.opening_nonpast_preserves
 
 #check STLTableau.Section3.ConcreteFinite.branch_normalization
-#check STLTableau.Section3.ConcreteFinite.closed_holds_of_atomicProjection
 
 #check STLTableau.Section4Counterexamples.normalized_generator_closed_extension_counterexample
 
 #check STLTableau.Section3.ConcreteInfinite.branch_normalization
 #check STLTableau.Section3.ConcreteInfinite.opening_normalization
-#check STLTableau.Section3.ConcreteMixed.closed_holds_of_atomicProjection
 
 #check STLTableau.Section3.Judgement.underlyingStable_plain
 #check STLTableau.Section3.GeneratorStability.finite_branch_subformula
@@ -82,12 +79,9 @@ run_elab do
     ``STLTableau.Section4Counterexamples.same_variable_generator_closed_extension_counterexample,
     ``STLTableau.Section3.ConcreteInfinite.branch_normalization,
     ``STLTableau.Section3.ConcreteInfinite.opening_normalization,
-    ``STLTableau.Section3.ConcreteMixed.closed_holds_of_atomicProjection,
     ``STLTableau.Section4Counterexamples.normalized_generator_closed_extension_counterexample,
     ``STLTableau.Section3.ConcreteFinite.branch_normalization,
-    ``STLTableau.Section3.ConcreteFinite.closed_holds_of_atomicProjection,
     ``STLTableau.Section3.SyntacticallySubsumed.sound,
-    ``STLTableau.Section3.ClosureCatalogue.closed_holds_of_atomicProjection,
     ``STLTableau.Section4.Trace.holds_congr_of_agree,
     ``STLTableau.Section4.Trace.holdsWith_mono,
     ``STLTableau.Section4.Trace.holdsWith_congr,

@@ -57,7 +57,6 @@ run_elab do
     ``STLTableau.Section4.Tableau.CanonicalReaches,
     ``STLTableau.Section4.RawFiniteness.ordinary_translation_correctness,
     ``STLTableau.Section4.RawFiniteness.canonical_translation_correctness,
-    ``STLTableau.Section4.RawFiniteness.canonical_forward_of_initialFlow,
     -- Bounded zero-time jumps
     ``STLTableau.HybridAutomaton.boundedZeroTimeExtension_trajectory_iff,
     ``STLTableau.HybridAutomaton.initialJumpClosure_trajectory_iff,

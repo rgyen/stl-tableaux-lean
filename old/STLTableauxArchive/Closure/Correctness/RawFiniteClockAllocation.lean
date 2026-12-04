@@ -87,24 +87,6 @@ theorem exists_preserving_fresh_step_at [Infinite Clock]
   · exact ConcreteMixed.branchwise_open_potential_decrease hp ho hstep.expansion
   · exact raw_step_support hp raw hsafe x hb
 
-omit [DecidableEq Clock] in
-/-- Syntactic restriction cannot introduce a clock name. -/
-theorem subsumed_allClocks {F G : TransitionForm Clock Var}
-    (h : SyntacticallySubsumed F G) : F.allClocks ⊆ G.allClocks := by
-  have state {S T : StateForm Clock Var} (h : ComponentsIncluded S T) :
-      stateSupport S ⊆ stateSupport T := by
-    refine Set.union_subset_union (Set.union_subset_union ?_ ?_)
-      (ClockResetSet.clocks_mono h.resets)
-    · rintro c ⟨g, hg, he⟩; exact ⟨g, h.guards hg, he⟩
-    · rintro c ⟨l, hl, hc⟩; exact ⟨l, h.locals hl, hc⟩
-  rw [support_flat, support_flat]
-  refine Set.union_subset_union (state h.current) ?_
-  cases hn : F.nextPart with
-  | none => simp [nextSupport, hn]
-  | some N =>
-    obtain ⟨M, hm, hi, _⟩ := h.next N hn
-    simpa only [nextSupport, hn, hm] using state hi
-
 /-- Positive remaining work reserves one unused member of the fixed pool. -/
 private theorem exists_palette_fresh (Q : Finset Clock) (F : TransitionForm Clock Var)
     (hbudget : F.allClocks_finite.toFinset.card +

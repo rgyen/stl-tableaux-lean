@@ -3,11 +3,11 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
-import STLTableaux.Finiteness.Inventory.RootFiniteAlwaysSignatures
-import STLTableaux.Finiteness.Inventory.RootFiniteEventualSignatures
+import STLTableauxArchive.Finiteness.Inventory.RootFiniteAlwaysSignatures
+import STLTableauxArchive.Finiteness.Inventory.RootFiniteEventualSignatures
 import STLTableaux.Finiteness.Inventory.RootTemporalSignatures
-import STLTableaux.Finiteness.Inventory.RootUnboundedEventualSignatures
-import STLTableaux.Finiteness.Inventory.TemporalFamilyInventory
+import STLTableauxArchive.Finiteness.Inventory.RootUnboundedEventualSignatures
+import STLTableauxArchive.Finiteness.Inventory.TemporalFamilyInventory
 
 /-! Operand stability and finiteness lemmas for temporal signature inventories. -/
 
