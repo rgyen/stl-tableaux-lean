@@ -79,11 +79,6 @@ theorem duration_pos (e : H.PrelimExecution σ) (i : Fin e.count) :
   rw [e.duration_eq]
   exact sub_pos.mpr (e.increasing (show i.castSucc < i.succ by simp))
 
-/-- Every flow starts strictly before the horizon, even if its endpoint is τ. -/
-theorem entry_lt_horizon (e : H.PrelimExecution σ) (i : Fin e.count) :
-    e.boundary i.castSucc < σ.horizon := by
-  exact (e.increasing (show i.castSucc < Fin.last e.count by simp)).trans_le e.last_le_horizon
-
 end PrelimExecution
 
 /-- The execution observes the signal up to the end of its last continuous
@@ -110,8 +105,7 @@ run_elab do
       ``PrelimExecution.signal_at_zero,
       ``PrelimExecution.invariant_at,
       ``IsPrelimTrajectory.invariant_at,
-      ``PrelimExecution.duration_pos,
-      ``PrelimExecution.entry_lt_horizon] do
+      ``PrelimExecution.duration_pos] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name}: unexpected axiom {ax}"

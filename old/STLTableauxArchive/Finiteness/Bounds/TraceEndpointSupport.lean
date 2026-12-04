@@ -9,6 +9,33 @@ namespace STLTableau.Section4.Finiteness.RightClockAge
 open Section3
 variable {Clock Var : Type*}
 
+theorem endpoint_elapse (d : Clock) (t : ℝ) (α : ClockValuation Clock) (δ : NNReal) :
+    endpoint d (t + δ) (ClockResetSet.elapse α δ) = endpoint d t α := by
+  simp only [endpoint,ClockResetSet.elapse,NNReal.coe_add]
+  ring
+
+/-- The actual check branch resets c, including when this reset is inside next.
+Its right d age is retained precisely because c and d are distinct. -/
+theorem endpoint_left_reset [DecidableEq Clock] (c d : Clock) (hcd : c ≠ d)
+    (t : ℝ) (α : ClockValuation Clock) (a : NNReal) :
+    endpoint d t ((ClockResetSet.singleton c a).apply α) = endpoint d t α := by
+  apply endpoint_reset
+  simp [ClockResetSet.singleton,hcd.symm]
+
+/-- Exact age at the descendant of a check branch: time elapses first, then
+only the left clock is reset by the actual next-scoped reset assignment. -/
+theorem right_age_after_next_left_reset [DecidableEq Clock]
+    (c d : Clock) (hcd : c ≠ d) (α : ClockValuation Clock) (δ a : NNReal) :
+    (ClockResetSet.singleton c a).apply (ClockResetSet.elapse α δ) d = α d + δ := by
+  rw [ClockResetSet.apply_singleton_of_ne a _ hcd.symm]
+  rfl
+
+theorem endpoint_after_next_left_reset [DecidableEq Clock]
+    (c d : Clock) (hcd : c ≠ d) (t : ℝ) (α : ClockValuation Clock) (δ a : NNReal) :
+    endpoint d (t + δ) ((ClockResetSet.singleton c a).apply (ClockResetSet.elapse α δ)) =
+      endpoint d t α :=
+  (endpoint_left_reset c d hcd _ _ a).trans (endpoint_elapse d t α δ)
+
 /-- Evaluate the endpoint through exactly the reset and next scopes of mixed
 Section 3 syntax, using the same durations and valuations as `Judgement.holds`.
 At terminal positions next has no evaluable child. No truth premise is needed. -/

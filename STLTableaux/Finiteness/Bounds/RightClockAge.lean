@@ -11,38 +11,11 @@ variable {Clock Var : Type*}
 /-- An absolute right endpoint represented by clock age at absolute time t. -/
 def endpoint (d : Clock) (t : ℝ) (α : ClockValuation Clock) : ℝ := t - (α d : ℝ)
 
-theorem endpoint_elapse (d : Clock) (t : ℝ) (α : ClockValuation Clock) (δ : NNReal) :
-    endpoint d (t + δ) (ClockResetSet.elapse α δ) = endpoint d t α := by
-  simp only [endpoint,ClockResetSet.elapse,NNReal.coe_add]
-  ring
-
 theorem endpoint_reset (d : Clock) (t : ℝ) (α : ClockValuation Clock)
     (R : ClockResetSet Clock) (h : R.value d = none) :
     endpoint d t (R.apply α) = endpoint d t α := by
   unfold endpoint ClockResetSet.apply
   rw [h]
-
-/-- The actual check branch resets c, including when this reset is inside next.
-Its right d age is retained precisely because c and d are distinct. -/
-theorem endpoint_left_reset [DecidableEq Clock] (c d : Clock) (hcd : c ≠ d)
-    (t : ℝ) (α : ClockValuation Clock) (a : NNReal) :
-    endpoint d t ((ClockResetSet.singleton c a).apply α) = endpoint d t α := by
-  apply endpoint_reset
-  simp [ClockResetSet.singleton,hcd.symm]
-
-/-- Exact age at the descendant of a check branch: time elapses first, then
-only the left clock is reset by the actual next-scoped reset assignment. -/
-theorem right_age_after_next_left_reset [DecidableEq Clock]
-    (c d : Clock) (hcd : c ≠ d) (α : ClockValuation Clock) (δ a : NNReal) :
-    (ClockResetSet.singleton c a).apply (ClockResetSet.elapse α δ) d = α d + δ := by
-  rw [ClockResetSet.apply_singleton_of_ne a _ hcd.symm]
-  rfl
-
-theorem endpoint_after_next_left_reset [DecidableEq Clock]
-    (c d : Clock) (hcd : c ≠ d) (t : ℝ) (α : ClockValuation Clock) (δ a : NNReal) :
-    endpoint d (t + δ) ((ClockResetSet.singleton c a).apply (ClockResetSet.elapse α δ)) =
-      endpoint d t α :=
-  (endpoint_left_reset c d hcd _ _ a).trans (endpoint_elapse d t α δ)
 
 /-- All nested reset scopes exclude d; next and conjunction are traversed. -/
 def NoRightReset (d : Clock) : Section3.Judgement Clock Var → Prop

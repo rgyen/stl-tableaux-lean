@@ -10,3 +10,6 @@ open STLTableau.Section4.Finiteness.TruthPartitionIntervals
 #check blockOf_unique
 #check truthBlockOf_adjacent
 #print axioms truthBlockOf_adjacent
+
+#check false_point_separates
+#print axioms false_point_separates

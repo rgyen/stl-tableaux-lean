@@ -2,9 +2,6 @@ import STLTableaux.Finiteness.Bounds.RightClockAge
 
 open STLTableau.Section4.Finiteness.RightClockAge
 
-#check endpoint_left_reset
-#check right_age_after_next_left_reset
-#check endpoint_after_next_left_reset
 #check finite_bounded_no_right_reset
 #check unbounded_bounded_no_right_reset
 #print axioms finite_bounded_no_right_reset

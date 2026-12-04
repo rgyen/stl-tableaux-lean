@@ -1,6 +1,20 @@
 import STLTableauxArchive.ModelChecking.ModelCheckingNegation
 import STLTableaux.Semantics.Robustness.RobustnessShift
 
+namespace STLTableau.FiniteSignal
+variable {Var : Type*} (σ : FiniteSignal Var)
+
+/-- The other half of the robust model-checking reduction: a Boolean
+counterexample to strengthening cannot have robustness above epsilon. -/
+theorem robustness_le_of_not_satisfies_strengthening (φ : Formula Var)
+    (nonStrict : ∀ a, Formula.IsSubformula (.atom a) φ → a.relation = .ge)
+    (ε : ℝ) (t : σ.Time) (violation : ¬ σ.Satisfies (φ.thresholdShift ε) t) :
+    σ.Robustness φ t ≤ (ε : EReal) := by
+  exact le_of_not_gt (fun positive =>
+    violation (σ.satisfies_strengthening_of_robustness_gt φ nonStrict ε t positive))
+
+end STLTableau.FiniteSignal
+
 /-! Robustness bounds using a Boolean-equivalent normalization of the
 negation of the `ε`-strengthening. The no-goal direction assumes finite
 variability of the normalized negation and a full system execution

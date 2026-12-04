@@ -64,4 +64,29 @@ theorem truthBlockOf_adjacent (σ : FiniteSignal Var) (P : IntervalPartition σ.
     (hij : j.val=i.val+1) : truthBlockOf σ P θ i hi = truthBlockOf σ P θ j hj :=
   blockOf_adjacent _ i j hi hj hij
 
+theorem index_le_of_point_le {D : Set ℝ} (P : IntervalPartition D)
+    {i j : Fin P.size} {x y : ℝ} (hx : x ∈ P.interval i) (hy : y ∈ P.interval j)
+    (hxy : x ≤ y) : i ≤ j := by
+  by_contra hnot
+  have hji : j < i := lt_of_not_ge hnot
+  exact (not_lt_of_ge hxy) (point_lt_of_index_lt P hji hy hx)
+
+theorem source_nonempty (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
+    (θ : Formula Var) (b : TruthBlock σ P θ) : (source σ P θ b).Nonempty := by
+  obtain ⟨x,hx⟩ := piece_point σ P b.val
+  exact ⟨x,b.val,connected_refl _ b.property.1,hx⟩
+
+/-- A false point in an intervening piece prevents truth-block connection.
+In particular this applies when that piece is just the single false endpoint;
+no positive duration hypothesis on the separator is present. -/
+theorem false_point_separates (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
+    (θ : Formula Var) (i k j : Fin P.size) (hik : i < k) (hkj : k < j)
+    (x z y : σ.Time) (hx : x.val ∈ P.interval i) (hz : z.val ∈ P.interval k)
+    (hy : y.val ∈ P.interval j) (hf : ¬ σ.Satisfies θ z) :
+    ¬ SameTruthBlock σ θ x y := by
+  intro h
+  have hxz := point_lt_of_index_lt P hik hx hz
+  have hzy := point_lt_of_index_lt P hkj hz hy
+  exact hf (h z ((min_le_left _ _).trans hxz.le) (hzy.le.trans (le_max_right _ _)))
+
 end STLTableau.Section4.Finiteness.TruthPartitionIntervals

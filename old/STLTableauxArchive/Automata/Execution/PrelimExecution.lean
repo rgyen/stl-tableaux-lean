@@ -7,6 +7,11 @@ variable {Mode Label Var : Type*}
 namespace PrelimExecution
 variable {H : HybridAutomaton Mode Label Var} {σ : FiniteSignal Var}
 
+/-- Every flow starts strictly before the horizon, even if its endpoint is τ. -/
+theorem entry_lt_horizon (e : H.PrelimExecution σ) (i : Fin e.count) :
+    e.boundary i.castSucc < σ.horizon := by
+  exact (e.increasing (show i.castSucc < Fin.last e.count by simp)).trans_le e.last_le_horizon
+
 def lastIndex (e : H.PrelimExecution σ) : Fin e.count :=
   ⟨e.count - 1, by have := e.nonempty; omega⟩
 

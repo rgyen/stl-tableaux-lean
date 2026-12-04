@@ -13,3 +13,7 @@ open STLTableau.Section4.Finiteness.RightClockAge
 #print axioms finite_bounded_endpointAlong
 #print axioms unbounded_bounded_endpointAlong
 #print axioms trace_endpoint_preserved
+
+#check endpoint_left_reset
+#check right_age_after_next_left_reset
+#check endpoint_after_next_left_reset

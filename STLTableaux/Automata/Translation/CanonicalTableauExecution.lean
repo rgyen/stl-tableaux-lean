@@ -334,16 +334,6 @@ theorem incoming_guards (i : Fin e.n) : T.guardsHold (e.incoming i) (e.incomingV
       show e.incomingValue ⟨k+1,hk⟩ = _ from e.incomingValue_jump j]
     exact (e.jump j).property.2.1
 
-theorem incoming_support (i : Fin e.n) : (e.incoming i).resets.clocks ⊆ T.clocks := by
-  obtain ⟨k,hk⟩ := i
-  cases k with
-  | zero =>
-    simpa [incoming] using h.initial_resets _ e.initial_edge
-  | succ k =>
-    let j : Fin (e.n-1) := ⟨k,by omega⟩
-    rw [show e.incoming ⟨k+1,hk⟩ = (e.jump j).val from e.incoming_jump j]
-    exact h.edge_resets _ (e.jump j).property.1
-
 theorem incoming_reset (i : Fin e.n) (c : T.clocks) :
     (e.start i).val.2 (.inr (.inl c)) =
       T.reset (e.incoming i).resets (e.incomingValue i) (.inr (.inl c)) := by

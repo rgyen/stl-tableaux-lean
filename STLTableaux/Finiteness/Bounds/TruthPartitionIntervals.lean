@@ -128,18 +128,6 @@ theorem point_lt_of_index_lt {D : Set ℝ} (P : IntervalPartition D)
   intro he
   exact (P.pairwiseDisjoint (ne_of_lt hij)).notMem_of_mem_left hx (he.symm ▸ hy)
 
-theorem index_le_of_point_le {D : Set ℝ} (P : IntervalPartition D)
-    {i j : Fin P.size} {x y : ℝ} (hx : x ∈ P.interval i) (hy : y ∈ P.interval j)
-    (hxy : x ≤ y) : i ≤ j := by
-  by_contra hnot
-  have hji : j < i := lt_of_not_ge hnot
-  exact (not_lt_of_ge hxy) (point_lt_of_index_lt P hji hy hx)
-
-theorem source_nonempty (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (θ : Formula Var) (b : TruthBlock σ P θ) : (source σ P θ b).Nonempty := by
-  obtain ⟨x,hx⟩ := piece_point σ P b.val
-  exact ⟨x,b.val,connected_refl _ b.property.1,hx⟩
-
 theorem source_upper (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
     (θ : Formula Var) (b : TruthBlock σ P θ) {x : σ.Time}
     (hx : x ∈ source σ P θ b) : x.val ≤ endpoint σ P θ b := by
@@ -321,19 +309,6 @@ theorem exists_truthBlock_of_true_origin
     ∃ b : TruthBlock σ P θ, ∀ y : σ.Time, y.val ∈ P.interval i → y ∈ source σ P θ b := by
   have hi := pieceTrue_of_mem σ P θ hst i x hx ht
   exact ⟨truthBlockOf σ P θ i hi,truthBlockOf_contains σ P θ i hi⟩
-
-/-- A false point in an intervening piece prevents truth-block connection.
-In particular this applies when that piece is just the single false endpoint;
-no positive duration hypothesis on the separator is present. -/
-theorem false_point_separates (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (θ : Formula Var) (i k j : Fin P.size) (hik : i < k) (hkj : k < j)
-    (x z y : σ.Time) (hx : x.val ∈ P.interval i) (hz : z.val ∈ P.interval k)
-    (hy : y.val ∈ P.interval j) (hf : ¬ σ.Satisfies θ z) :
-    ¬ SameTruthBlock σ θ x y := by
-  intro h
-  have hxz := point_lt_of_index_lt P hik hx hz
-  have hzy := point_lt_of_index_lt P hkj hz hy
-  exact hf (h z ((min_le_left _ _).trans hxz.le) (hzy.le.trans (le_max_right _ _)))
 
 /-- On a stable partition, bound the number of maximal truth intervals of a
 bounded temporal formula ending in a window of width `I.upper`. -/

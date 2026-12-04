@@ -121,20 +121,10 @@ theorem satisfies_strengthening_of_robustness_gt (φ : Formula Var)
     (a := σ.Robustness φ t) (Or.inl (EReal.coe_ne_bot ε)) (Or.inl (EReal.coe_ne_top ε))
   exact law.mpr (by simpa only [zero_add] using positive)
 
-/-- The other half of the robust model-checking reduction: a Boolean
-counterexample to strengthening cannot have robustness above epsilon. -/
-theorem robustness_le_of_not_satisfies_strengthening (φ : Formula Var)
-    (nonStrict : ∀ a, Formula.IsSubformula (.atom a) φ → a.relation = .ge)
-    (ε : ℝ) (t : σ.Time) (violation : ¬ σ.Satisfies (φ.thresholdShift ε) t) :
-    σ.Robustness φ t ≤ (ε : EReal) := by
-  exact le_of_not_gt (fun positive =>
-    violation (σ.satisfies_strengthening_of_robustness_gt φ nonStrict ε t positive))
-
 run_elab do
   for name in #[``Formula.thresholdShift, ``robustness_thresholdShift,
       ``Formula.NormalizedReady.thresholdShift, ``robustness_ge_of_satisfies_strengthening,
-      ``satisfies_strengthening_of_robustness_gt,
-      ``robustness_le_of_not_satisfies_strengthening] do
+      ``satisfies_strengthening_of_robustness_gt] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name}: unexpected axiom {ax}"

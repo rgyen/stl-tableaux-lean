@@ -330,3 +330,9 @@ run_elab do
         throwError "{name}: unexpected axiom {ax}"
 
 end PrelimPartitionConnectionChecks
+
+run_elab do
+  let name := ``STLTableau.FiniteSignal.robustness_le_of_not_satisfies_strengthening
+  for ax in ← Lean.collectAxioms name do
+    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+      throwError "unexpected axiom {ax} in {name}"

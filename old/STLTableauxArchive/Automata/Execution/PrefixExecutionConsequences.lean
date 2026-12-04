@@ -7,7 +7,7 @@ import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
 import STLTableaux.Automata.Translation.CanonicalTableauExecution
 import Batteries.Tactic.OpenPrivate
 
-/-! Prefix and first-flow variants of the execution correspondence. -/
+/-! Execution prefix variants and consequences of the canonical translation. -/
 
 namespace STLTableau.HybridAutomaton
 variable {Mode Label Var : Type*} (H : HybridAutomaton Mode Label Var)
@@ -69,3 +69,19 @@ theorem initialJumpClosure_prefix_iff (σ : FiniteSignal Var) :
     fun ⟨e⟩ => ⟨e.startWithFlow H⟩⟩
 
 end STLTableau.HybridAutomaton
+
+namespace STLTableau.Section4.Tableau.CanonicalExecution
+variable {Clock Var State : Type*} {T : Tableau Clock Var State}
+variable {h : T.TranslationReady} {τ : ℝ} {σ : FiniteSignal Var} (e : T.CanonicalExecution h τ σ)
+
+theorem incoming_support (i : Fin e.n) : (e.incoming i).resets.clocks ⊆ T.clocks := by
+  obtain ⟨k, hk⟩ := i
+  cases k with
+  | zero =>
+    simpa [incoming] using h.initial_resets _ e.initial_edge
+  | succ k =>
+    let j : Fin (e.n - 1) := ⟨k, by omega⟩
+    rw [show e.incoming ⟨k + 1, hk⟩ = (e.jump j).val by simp [incoming, j]]
+    exact h.edge_resets _ (e.jump j).property.1
+
+end STLTableau.Section4.Tableau.CanonicalExecution
