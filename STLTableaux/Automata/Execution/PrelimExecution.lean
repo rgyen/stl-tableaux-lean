@@ -55,10 +55,6 @@ theorem signal_at_zero_curve (e : H.PrelimExecution σ) :
   apply congrArg (e.curve i)
   exact Subtype.ext (by change 0 - e.boundary i.castSucc = 0; rw [zero, sub_self])
 
-theorem signal_at_zero (e : H.PrelimExecution σ) :
-    σ.value ⟨0, le_rfl, σ.horizon_pos⟩ = (e.start ⟨0, e.nonempty⟩).val.2 :=
-  e.signal_at_zero_curve.trans (e.continuousStep ⟨0, e.nonempty⟩).2.1
-
 theorem duration_pos (e : H.PrelimExecution σ) (i : Fin e.count) :
     0 < (e.duration i : ℝ) := by
   rw [e.duration_eq]
@@ -73,7 +69,6 @@ def IsPrelimTrajectory (H : HybridAutomaton Mode Label Var) (σ : FiniteSignal V
 
 run_elab do
   for name in #[``PrelimExecution.signal_at_zero_curve,
-      ``PrelimExecution.signal_at_zero,
       ``PrelimExecution.duration_pos] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do

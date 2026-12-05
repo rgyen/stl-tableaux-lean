@@ -65,7 +65,8 @@ theorem pre_jump_observation_rejected : ¬ Nonempty (H.PrelimExecution preJumpOb
   let t : preJumpObserved.Time := ⟨u, hu.le, upper.trans_le
     ((e.increasing.monotone (Fin.le_last _)).trans e.last_le_horizon)⟩
   have start : (e.start i).val.2 () = 0 := by
-    simpa [preJumpObserved, i] using congrFun e.signal_at_zero.symm ()
+    have atZero := e.signal_at_zero_curve.trans (e.continuousStep i).2.1
+    simpa [preJumpObserved, i] using congrFun atZero.symm ()
   have inside : e.boundary i.castSucc ≤ t.val ∧ t.val < e.boundary i.succ :=
     ⟨zero.symm ▸ hu.le, upper⟩
   have observed := e.signal_eq i t inside

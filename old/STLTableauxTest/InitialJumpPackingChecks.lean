@@ -74,8 +74,10 @@ theorem packed_initial_bit :
     exact congrFun (((e.continuousStep i).2.2.2 _).1) T.bit
 
 run_elab do
-  for ax in ← Lean.collectAxioms ``packed_initial_bit do
-    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
-      throwError "unexpected axiom {ax}"
+  for name in #[``packed_initial_bit,
+      ``STLTableau.HybridAutomaton.PrelimExecution.signal_at_zero] do
+    for ax in ← Lean.collectAxioms name do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name}: unexpected axiom {ax}"
 end Packing
 end InitialJumpSynchronizationChecks

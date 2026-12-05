@@ -12,6 +12,10 @@ def IsPrelimPrefix (H : HybridAutomaton Mode Label Var) (σ : FiniteSignal Var) 
 namespace PrelimExecution
 variable {H : HybridAutomaton Mode Label Var} {σ : FiniteSignal Var}
 
+theorem signal_at_zero (e : H.PrelimExecution σ) :
+    σ.value ⟨0, le_rfl, σ.horizon_pos⟩ = (e.start ⟨0, e.nonempty⟩).val.2 :=
+  e.signal_at_zero_curve.trans (e.continuousStep ⟨0, e.nonempty⟩).2.1
+
 /-- Every flow starts strictly before the horizon, even if its endpoint is τ. -/
 theorem entry_lt_horizon (e : H.PrelimExecution σ) (i : Fin e.count) :
     e.boundary i.castSucc < σ.horizon := by

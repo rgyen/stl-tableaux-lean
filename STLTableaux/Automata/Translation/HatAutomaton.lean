@@ -115,12 +115,6 @@ def hatMonitorName : T.HatVar ↪ T.HatName :=
 def hatProduct (H : HybridAutomaton Mode Label Var) (h : T.TranslationReady) (τ : ℝ) :=
   H.parallelOn (T.hatAutomaton h τ) T.hatSystemName T.hatMonitorName
 
-theorem hat_shared_name (x : T.realVariables) :
-    T.hatMonitorName (.inl (.inl x)) = T.hatSystemName x.val := rfl
-
-theorem hat_dwell_private (x : Var) : T.hatMonitorName T.hatDwell ≠ T.hatSystemName x :=
-  by intro eq; cases eq
-
 end STLTableau.Section4.Tableau
 
 namespace STLTableau.Section4.Tableau
