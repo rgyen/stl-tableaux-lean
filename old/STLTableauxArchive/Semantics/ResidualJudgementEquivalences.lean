@@ -14,6 +14,14 @@ open scoped STL
 
 variable {Clock Var : Type*}
 
+/-- Semantic equivalence of judgements. -/
+def Equivalent (Φ Ψ : Judgement Clock Var) : Prop :=
+  ∀ (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
+    (α : ClockValuation Clock) (k : Position P),
+    ((σ, P, α, k) ⊨ⱼ Φ) ↔ ((σ, P, α, k) ⊨ⱼ Ψ)
+
+scoped[STL] infix:50 " ≡ⱼ " => STLTableau.Judgement.Equivalent
+
 /-- Interval-predicate satisfaction depends only on its occurring clocks. -/
 private theorem predicate_satisfies_congr {p : IntervalPredicate Clock Var}
     {α β : ClockValuation Clock} (h : ∀ c ∈ predicateClocks p, α c = β c)

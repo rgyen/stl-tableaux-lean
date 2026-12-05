@@ -313,19 +313,12 @@ def Satisfies (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
 notation:45 "(" σ "," P "," α "," k ")" "⊨ⱼ" Ψ =>
   STLTableau.Judgement.Satisfies σ P α k Ψ
 
-/-- Semantic equivalence of judgements. -/
-def Equivalent (Φ Ψ : Judgement Clock Var) : Prop :=
-  ∀ (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Position P),
-    ((σ, P, α, k) ⊨ⱼ Φ) ↔ ((σ, P, α, k) ⊨ⱼ Ψ)
-
 /-- Semantic implication between judgements. -/
 def Implies (Φ Ψ : Judgement Clock Var) : Prop :=
   ∀ (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
     (α : ClockValuation Clock) (k : Position P),
     ((σ, P, α, k) ⊨ⱼ Φ) → ((σ, P, α, k) ⊨ⱼ Ψ)
 
-scoped[STL] infix:50 " ≡ⱼ " => STLTableau.Judgement.Equivalent
 scoped[STL] infix:50 " ⇒ⱼ " => STLTableau.Judgement.Implies
 scoped[STL] infixr:60 " ∧ⱼ " => STLTableau.Judgement.conj
 scoped[STL] prefix:max "Xⱼ " => STLTableau.Judgement.next
