@@ -3,6 +3,7 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
+import STLTableauxArchive.Semantics.ResidualPredicateClocks
 import STLTableaux.Closure.Residual.BranchNormalization
 import STLTableauxArchive.Closure.Residual.BranchTransitionForm
 

@@ -33,22 +33,6 @@ def Invariant (J : MarkedInterval) (α : ClockValuation Clock) :
       ((α d : ℝ) <[Marker.conj b q] ((α c : ℝ) + (I.upper - I.lower))) ∧
       ((α d : ℝ) <[Marker.conj J.leftBoundary q] I.upper)
 
-/-- Predicate invariants depend only on the clocks occurring in the
-predicate. -/
-theorem invariant_congr (J : MarkedInterval) (α β : ClockValuation Clock)
-    (p : IntervalPredicate Clock Var)
-    (hagree : ∀ c ∈ p.clockSet, α c = β c) :
-    Invariant J α p ↔ Invariant J β p := by
-  cases p with
-  | plain φ => simp [Invariant]
-  | upper c b kind I φ =>
-      have hc := hagree c (by simp [IntervalPredicate.clockSet])
-      cases kind <;> simp [Invariant, hc]
-  | bounded c d b q kind I φ =>
-      have hc := hagree c (by simp [IntervalPredicate.clockSet])
-      have hd := hagree d (by simp [IntervalPredicate.clockSet])
-      cases kind <;> simp [Invariant, hc, hd]
-
 /-- The marked bounds put the origin in the shift `J - I`: the translated
 window meets `J`, including equality when the endpoints are included. -/
 theorem exists_current_point_of_marked_bounds

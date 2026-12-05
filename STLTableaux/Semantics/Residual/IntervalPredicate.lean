@@ -86,8 +86,7 @@ namespace IntervalPredicate
 
 variable {Clock Var : Type*}
 
-/-- Clock variables occurring in an interval predicate, as a set. Unlike
-`clocks`, this definition needs no decidable equality. -/
+/-- Clock variables occurring in an interval predicate, as a set. -/
 @[simp] def clockSet : IntervalPredicate Clock Var → Set Clock
   | .plain _ => ∅
   | .upper c _ _ _ _ => {c}
@@ -100,12 +99,6 @@ def formula : IntervalPredicate Clock Var → Formula Var
   | .upper _ _ .eventually I φ => ◇[I] φ
   | .bounded _ _ _ _ .always I φ => □[I] φ
   | .bounded _ _ _ _ .eventually I φ => ◇[I] φ
-
-/-- The clock variables that occur in an interval predicate. -/
-def clocks [DecidableEq Clock] : IntervalPredicate Clock Var → Finset Clock
-  | .plain _ => ∅
-  | .upper c _ _ _ _ => {c}
-  | .bounded c d _ _ _ _ _ => {c, d}
 
 /-- Definition 3.2 (scope) for unclocked predicates and clocked predicates in the `↑` and
 `↑↓` forms. -/
@@ -140,20 +133,6 @@ def scope (J : MarkedInterval) (α : ClockValuation Clock) :
     (c d : Clock) (b b' : Marker) (I : BoundedTimeInterval) (φ : Formula Var) :
     scope J α (↑↓[c, d, b, b'] ◇[I] φ) =
       ⟨b, J.left - α c, J.left - α d, b'⟩ := rfl
-
-/-- Scope depends only on the clocks occurring in the predicate. -/
-theorem scope_eq_of_agree [DecidableEq Clock] {J : MarkedInterval}
-    {α β : ClockValuation Clock} {p : IntervalPredicate Clock Var}
-    (hagree : ∀ c ∈ p.clocks, α c = β c) : scope J α p = scope J β p := by
-  cases p with
-  | plain φ => rfl
-  | upper c b kind I φ =>
-      have hc := hagree c (by simp [clocks])
-      simp [scope, hc]
-  | bounded c d b b' kind I φ =>
-      have hc := hagree c (by simp [clocks])
-      have hd := hagree d (by simp [clocks])
-      simp [scope, hc, hd]
 
 /-- An `↑` scope contains the current interval exactly when its coincident
 left endpoint includes every point included by the current left marker. -/

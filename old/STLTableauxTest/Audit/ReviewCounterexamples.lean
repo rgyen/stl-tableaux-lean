@@ -1,3 +1,4 @@
+import STLTableauxArchive.Semantics.ResidualJudgementEquivalences
 import STLTableauxArchive.Semantics.Predicates.MatchingMarkerSplit
 import STLTableauxArchive.Closure.Residual.BranchTransitionForm
 import STLTableauxArchive.Closure.Residual.ResidualExpansionRanking
@@ -36,5 +37,8 @@ theorem invariantAt_last_interval
 #print axioms Judgement.upper_split_equiv
 #print axioms Judgement.upper_eventually_split_equiv
 #print axioms Judgement.upper_always_split_equiv
+
+#print axioms Judgement.plain_eventually_fixed_marker_equiv
+#print axioms Judgement.plain_always_fixed_marker_equiv
 
 end STLTableau.Review

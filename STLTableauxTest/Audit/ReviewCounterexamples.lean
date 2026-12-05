@@ -27,6 +27,4 @@ theorem terminal_wait_is_registered :
   exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self))
 
 #print axioms terminal_wait_reset_is_not_fresh
-#print axioms Judgement.plain_eventually_fixed_marker_equiv
-#print axioms Judgement.plain_always_fixed_marker_equiv
 end STLTableau.Review
