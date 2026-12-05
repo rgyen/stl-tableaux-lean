@@ -1,3 +1,4 @@
+import STLTableaux.Semantics.Partitions.BoundaryPartition
 import STLTableauxArchive.Automata.Execution.ObservedFlowExecution
 
 namespace STLTableau.HybridAutomaton

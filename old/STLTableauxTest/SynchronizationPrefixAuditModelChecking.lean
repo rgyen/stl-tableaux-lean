@@ -1,4 +1,4 @@
-import STLTableauxTest.Regression.SynchronizationPrefixAudit
+import old.STLTableauxTest.Regression.SystemPrefixChecks
 import STLTableauxArchive.ModelChecking.ModelCheckingForward
 import STLTableauxArchive.Automata.Translation.PrelimStateGoalForward
 

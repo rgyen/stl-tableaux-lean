@@ -55,7 +55,7 @@ theorem full_system_trajectory : H.IsPrelimTrajectory σ := by
   dsimp only [execution]
   norm_num [σ]
 
-theorem pre_jump_observation_rejected : ¬ H.IsPrelimPrefix preJumpObserved := by
+theorem pre_jump_observation_rejected : ¬ Nonempty (H.PrelimExecution preJumpObserved) := by
   rintro ⟨e⟩
   let i : Fin e.count := ⟨0, e.nonempty⟩
   have zero : e.boundary i.castSucc = 0 := e.first_zero

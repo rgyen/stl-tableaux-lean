@@ -204,7 +204,8 @@ theorem full_right_preserves_early_goal :
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``constant_add, ``twoFlows, ``idleStep, ``idleExecution,
+  for name in #[``parallelOn_right_idle_shared,
+      ``constant_add, ``twoFlows, ``idleStep, ``idleExecution,
       ``no_nonempty, ``idle_goal_same_stop, ``cycleStep, ``cycleExecution,
       ``skipped_goal_visit, ``skipped_goal_preserved, ``initial_skipped_goal_visit,
       ``initial_skipped_goal_preserved, ``interflow_skipped_goal_preserved,

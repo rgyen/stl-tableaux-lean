@@ -1,3 +1,4 @@
+import STLTableauxTest.Support.ExecutionInvariants
 import STLTableauxTest.Support.HybridFlows
 import STLTableaux.Automata.Recognition.ForwardWellBehaved
 import STLTableaux.Semantics.Partitions.BoundaryPartition
@@ -58,8 +59,6 @@ noncomputable def shortExecution : H.PrelimExecution σ where
     have bound : t.val < (1 : ℝ) / 4 := by simpa using ht.2
     linarith
 
-theorem system_prefix : H.IsPrelimPrefix σ := ⟨shortExecution⟩
-
 /-- At time 1, the ramp violates the system invariant. -/
 theorem not_system_trajectory : ¬ H.IsPrelimTrajectory σ := by
   intro trajectory
@@ -68,8 +67,8 @@ theorem not_system_trajectory : ¬ H.IsPrelimTrajectory σ := by
   change max 0 (2 * (1 : ℝ) - 1) = 0 at invariant
   norm_num at invariant
 
-theorem prefix_not_trajectory : H.IsPrelimPrefix σ ∧ ¬ H.IsPrelimTrajectory σ :=
-  ⟨system_prefix, not_system_trajectory⟩
+theorem prefix_not_trajectory : Nonempty (H.PrelimExecution σ) ∧ ¬ H.IsPrelimTrajectory σ :=
+  ⟨⟨shortExecution⟩, not_system_trajectory⟩
 
 theorem not_extended_system_trajectory (n : ℕ) :
     ¬ (H.boundedZeroTimeExtension n).IsPrelimTrajectory σ := by
@@ -180,7 +179,7 @@ theorem finite_variability : σ.HasFiniteVariability root.val := ⟨P, stable⟩
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``system_prefix, ``not_system_trajectory, ``prefix_not_trajectory,
+  for name in #[``not_system_trajectory, ``prefix_not_trajectory,
       ``not_extended_system_trajectory,
       ``all_flows_continuous,
       ``atomic_function_continuous, ``signal_wellBehaved, ``root_true,

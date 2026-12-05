@@ -1,3 +1,4 @@
+import STLTableaux.Semantics.Partitions.BoundaryPartition
 import STLTableaux.Syntax.Judgements
 import STLTableaux.Automata.Execution.ExecutionTimeRefinement
 import STLTableaux.Semantics.Partitions.PartitionRefinement

@@ -1,3 +1,4 @@
+import STLTableaux.Semantics.Partitions.BoundaryPartition
 import STLTableaux.Automata.Recognition.ForwardWellBehaved
 
 /-! Flow-local regularity transfers at every observed time, including zero.

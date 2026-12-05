@@ -13,6 +13,21 @@ local notation "P" => H₁.parallelOn H₂ ι₁ ι₂
 local notation "L" => H₁.leftStateOn H₂ ι₁ ι₂
 local notation "R" => H₁.rightStateOn H₂ ι₁ ι₂
 
+/-- An idle component keeps shared variables fixed as well; it does not
+permit the other component to overwrite an overlapping coordinate. -/
+theorem parallelOn_right_idle_shared {a b : (H₁.parallelOn H₂ ι₁ ι₂).State}
+    (e : {e // e ∈ (H₁.parallelOn H₂ ι₁ ι₂).edge})
+    (jump : (H₁.parallelOn H₂ ι₁ ι₂).jump e a.val b.val)
+    (idle : e.val.2.1.2 = none) {x : Var₁} {y : Var₂} (same : ι₁ x = ι₂ y) :
+    (H₁.leftStateOn H₂ ι₁ ι₂ a).val.2 x =
+      (H₁.leftStateOn H₂ ι₁ ι₂ b).val.2 x := by
+  have hj : H₂.IdleJump e.val.2.1.2
+      (H₁.rightStateOn H₂ ι₁ ι₂ a).val (H₁.rightStateOn H₂ ι₁ ι₂ b).val := jump.2
+  rw [idle] at hj
+  have hv := congrFun (congrArg Prod.snd hj) y
+  exact (H₁.parallelOn_shared_value H₂ ι₁ ι₂ a same).trans
+    (hv.trans (H₁.parallelOn_shared_value H₂ ι₁ ι₂ b same).symm)
+
 theorem parallelOn_initial_left (s : (H₁.parallelOn H₂ ι₁ ι₂).State)
     (hi : s.val ∈ (H₁.parallelOn H₂ ι₁ ι₂).initial) :
     (H₁.leftStateOn H₂ ι₁ ι₂ s).val ∈ H₁.initial := hi.1

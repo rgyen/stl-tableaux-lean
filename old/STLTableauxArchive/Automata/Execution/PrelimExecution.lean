@@ -4,6 +4,11 @@ import STLTableauxArchive.Automata.Execution.HybridAutomata
 namespace STLTableau.HybridAutomaton
 variable {Mode Label Var : Type*}
 
+/-- The execution observes the signal up to the end of its last continuous
+transition. This transition can end before the signal horizon. -/
+def IsPrelimPrefix (H : HybridAutomaton Mode Label Var) (σ : FiniteSignal Var) : Prop :=
+  Nonempty (H.PrelimExecution σ)
+
 namespace PrelimExecution
 variable {H : HybridAutomaton Mode Label Var} {σ : FiniteSignal Var}
 

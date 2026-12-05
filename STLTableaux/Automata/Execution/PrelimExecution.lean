@@ -1,5 +1,4 @@
 import STLTableaux.Automata.Execution.HybridAutomata
-import STLTableaux.Semantics.Partitions.BoundaryPartition
 
 /-! Execution prefixes end with a positive flow and observe the signal on the
 half-open interval up to the cut. Full system trajectories observe the signal
@@ -60,20 +59,6 @@ theorem signal_at_zero (e : H.PrelimExecution σ) :
     σ.value ⟨0, le_rfl, σ.horizon_pos⟩ = (e.start ⟨0, e.nonempty⟩).val.2 :=
   e.signal_at_zero_curve.trans (e.continuousStep ⟨0, e.nonempty⟩).2.1
 
-/-- The system invariant constrains every actually observed signal value. -/
-theorem invariant_at (e : H.PrelimExecution σ) (t : σ.Time)
-    (observed : t.val < e.boundary ⟨e.count, by omega⟩) :
-    ∃ q, (q, σ.value t) ∈ H.invariant := by
-  have between : t.val ∈ Set.Ico (e.boundary 0) (e.boundary ⟨e.count, by omega⟩) :=
-    ⟨by
-      change e.boundary ⟨0, by omega⟩ ≤ t.val
-      rw [e.first_zero]
-      exact t.property.1, observed⟩
-  obtain ⟨i, lower, upper⟩ := IntervalPartition.exists_boundary_piece e.boundary between
-  refine ⟨(e.start i).val.1, ?_⟩
-  rw [e.signal_eq i t ⟨lower, upper⟩]
-  exact ((e.continuousStep i).2.2.2 _).2
-
 theorem duration_pos (e : H.PrelimExecution σ) (i : Fin e.count) :
     0 < (e.duration i : ℝ) := by
   rw [e.duration_eq]
@@ -81,30 +66,14 @@ theorem duration_pos (e : H.PrelimExecution σ) (i : Fin e.count) :
 
 end PrelimExecution
 
-/-- The execution observes the signal up to the end of its last continuous
-transition. This transition can end before the signal horizon. -/
-def IsPrelimPrefix (H : HybridAutomaton Mode Label Var) (σ : FiniteSignal Var) : Prop :=
-  Nonempty (H.PrelimExecution σ)
-
 /-- A system trajectory for the model-checking reduction realizes the signal
 through its entire time horizon. -/
 def IsPrelimTrajectory (H : HybridAutomaton Mode Label Var) (σ : FiniteSignal Var) : Prop :=
   ∃ e : H.PrelimExecution σ, e.ReachesHorizon
 
-/-- No unobserved suffix remains in a system trajectory. -/
-theorem IsPrelimTrajectory.invariant_at {H : HybridAutomaton Mode Label Var}
-    {σ : FiniteSignal Var} (trajectory : H.IsPrelimTrajectory σ) (t : σ.Time) :
-    ∃ q, (q, σ.value t) ∈ H.invariant := by
-  obtain ⟨e, full⟩ := trajectory
-  apply e.invariant_at t
-  rw [full]
-  exact t.property.2
-
 run_elab do
   for name in #[``PrelimExecution.signal_at_zero_curve,
       ``PrelimExecution.signal_at_zero,
-      ``PrelimExecution.invariant_at,
-      ``IsPrelimTrajectory.invariant_at,
       ``PrelimExecution.duration_pos] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
