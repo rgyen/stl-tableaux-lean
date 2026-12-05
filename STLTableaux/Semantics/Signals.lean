@@ -129,9 +129,6 @@ def release (I : TimeInterval) (φ ψ : Formula Var) : Formula Var :=
   .neg (.until I (.neg φ) (.neg ψ))
 
 def untimedUntil (φ ψ : Formula Var) : Formula Var := .until (.unbounded 0) φ ψ
-def untimedEventually (φ : Formula Var) : Formula Var := eventually (.unbounded 0) φ
-def untimedAlways (φ : Formula Var) : Formula Var := always (.unbounded 0) φ
-
 /-- Readable STL syntax. Enable with `open scoped STL`. -/
 scoped[STL] prefix:max "¬ₛ " => STLTableau.Formula.neg
 scoped[STL] infixr:60 " ∧ₛ " => STLTableau.Formula.and
