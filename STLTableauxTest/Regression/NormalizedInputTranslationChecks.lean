@@ -22,7 +22,6 @@ run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[``Formula.NormalizedReady.mixedReady,
       ``Formula.not_normalizedReady_falsity,
-      ``Formula.mixedReady_not_sufficient_for_normalizedReady,
       ``Formula.normalizedReady_and,
       ``Formula.normalizedReady_or,
       ``Formula.normalizedReady_until,

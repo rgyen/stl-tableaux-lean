@@ -13,3 +13,6 @@ open STLTableau.Section4.Finiteness
 #print axioms SafeNormalization.nested_pair_reset
 
 #check SafeNormalization.underReset_pair
+
+#check unsafe_resolve_normalization
+#print axioms unsafe_resolve_normalization

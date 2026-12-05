@@ -3,12 +3,20 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
+import STLTableaux.Closure.Correctness.NumericFromInvariant
 import Batteries.Tactic.OpenPrivate
 import STLTableaux.Closure.Correctness.FaithfulClosureSoundness
 
 namespace STLTableau.Section3
 variable {Clock Var : Type*}
 namespace TransitionForm
+
+theorem numeric_of_invariant (F : TransitionForm Clock Var) (σ : FiniteSignal Var)
+    (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
+    (k : STLTableau.Judgement.Position P) (h : F.EvaluatedInvariant σ P α k) :
+    F.EvaluatedNumeric σ P α k :=
+  ⟨F.current.numeric_of_invariant σ P α k h.1,
+    fun N hN hk => N.numeric_of_invariant σ P _ _ (h.2 N hN hk)⟩
 
 def numericProjection (F : TransitionForm Clock Var) (σ : FiniteSignal Var)
     (P : IntervalPartition σ.domain) (α : ClockValuation Clock)

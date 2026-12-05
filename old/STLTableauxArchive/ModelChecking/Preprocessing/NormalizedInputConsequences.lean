@@ -62,4 +62,9 @@ theorem eliminateFalsity_atoms_ge (φ : Formula Var) (h : φ.MixedReady)
     (a : AtomicProposition Var) (sub : IsSubformula (.atom a) (eliminateFalsity φ h).val) :
     a.relation = .ge := (eliminateFalsity_spec φ h).atoms_ge source a sub
 
+/-- Being ready for the broader internal calculus does not certify normalized input. -/
+theorem mixedReady_not_sufficient_for_normalizedReady :
+    ¬ (∀ φ : Formula Var, φ.MixedReady → φ.NormalizedReady) :=
+  fun h => not_normalizedReady_falsity (h _ .falsity)
+
 end STLTableau.Formula

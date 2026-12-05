@@ -372,22 +372,4 @@ theorem nonPredicate {J : MixedJ Clock Var} {F : Section3.TransitionForm Clock V
 
 end SafeNormalization
 
-/-- A lawful resolution witness can still be unsafe to normalize: the raw
-reset makes the guard true, while normalization moves that guard outside it.
-Thus Resolve alone cannot establish semantic normalization correspondence. -/
-theorem unsafe_resolve_normalization [DecidableEq Clock] (c : Clock)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (k : STLTableau.Judgement.Position P) :
-    ∃ (J : MixedJ Clock Var) (F : Section3.TransitionForm Clock Var),
-      Nonempty (Resolve J J J) ∧ Section3.TransitionForm.normalize? J = some F ∧
-      Judgement.holds σ P (fun _ => 1) k J ∧ ¬ F.holds σ P (fun _ => 1) k := by
-  let R := ClockResetSet.singleton c 0
-  let J : MixedJ Clock Var := .reset R (.clock c .eq 0)
-  let F : Section3.TransitionForm Clock Var := (Section3.TransitionForm.ofState (Section3.StateForm.ofGuard (⟨c,.eq,0⟩ : Guard Clock))).underReset R
-  refine ⟨J,F,⟨.reset R (.leaf (.clock c .eq 0))⟩,rfl,?_,?_⟩
-  · simp [J,R,Judgement.holds,ClockRelation.Holds]
-  · simp [F,Section3.TransitionForm.underReset,Section3.TransitionForm.ofState,
-      Section3.TransitionForm.holds,Section3.StateForm.ofGuard,Section3.StateForm.holds,
-      Guard.holds,ClockRelation.Holds]
-
 end STLTableau.Section4.Finiteness

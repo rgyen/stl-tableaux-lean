@@ -268,21 +268,6 @@ def clocks : Judgement Clock Var → Set Clock
 @[simp] theorem atomic_clock (c : Clock) (r : ClockRelation) (a : NNReal) :
     IsAtomic (.clock c r a : Judgement Clock Var) := trivial
 
-@[simp] theorem atomic_clock_ge (c : Clock) (a : NNReal) :
-    IsAtomic (c ≥ᶜ a : Judgement Clock Var) := trivial
-
-@[simp] theorem atomic_clock_gt (c : Clock) (a : NNReal) :
-    IsAtomic (c >ᶜ a : Judgement Clock Var) := trivial
-
-@[simp] theorem atomic_clock_eq (c : Clock) (a : NNReal) :
-    IsAtomic (c =ᶜ a : Judgement Clock Var) := trivial
-
-@[simp] theorem atomic_clock_lt (c : Clock) (a : NNReal) :
-    IsAtomic (c <ᶜ a : Judgement Clock Var) := trivial
-
-@[simp] theorem atomic_clock_le (c : Clock) (a : NNReal) :
-    IsAtomic (c ≤ᶜ a : Judgement Clock Var) := trivial
-
 @[simp] theorem atomic_leftMarker (m : Marker) :
     IsAtomic (lty[m] : Judgement Clock Var) := trivial
 

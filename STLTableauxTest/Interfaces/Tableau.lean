@@ -25,7 +25,6 @@ through tableau completeness (Theorem 4.34). -/
 #check STLTableau.Section3.ConcreteInfinite.branch_normalization
 #check STLTableau.Section3.ConcreteInfinite.opening_normalization
 
-#check STLTableau.Section3.Judgement.underlyingStable_plain
 #check STLTableau.Section3.GeneratorStability.finite_branch_subformula
 #check STLTableau.Section3.GeneratorStability.finite_branch_stable
 #check STLTableau.Section3.GeneratorStability.infinite_branch_subformula
@@ -60,13 +59,11 @@ run_elab do
     ``STLTableau.Section3.SyntacticallySubsumed.type_subsumption,
     ``STLTableau.Section3.SyntacticallySubsumed.bodyFreeClocks_mono,
     ``STLTableau.Section4.RawGenerated.recognizes_iff_formula,
-    ``STLTableau.Section3.TransitionForm.numeric_of_invariant,
     ``STLTableau.Section3.SyntacticallySubsumed.nonPredicateHolds,
     ``STLTableau.Section3.ConcreteMixed.branch_freeClocks,
     ``STLTableau.Section3.TransitionForm.freeClocks_union_subset,
     ``STLTableau.Section3.TransitionForm.freeClocks_underReset_subset,
     ``STLTableau.Section3.SyntacticallySubsumed.evaluatedInvariant,
-    ``STLTableau.Section3.Judgement.underlyingStable_plain,
     ``STLTableau.Section3.GeneratorStability.finite_branch_subformula,
     ``STLTableau.Section3.GeneratorStability.finite_branch_stable,
     ``STLTableau.Section3.GeneratorStability.infinite_branch_subformula,

@@ -9,9 +9,7 @@ open STLTableau.Section4.Finiteness
 #check SafeNormalization.nonPredicate
 #check SafeNormalization.ready
 #check normalize_ready_iff
-#check unsafe_resolve_normalization
 #print axioms SafeNormalization.holds
 #print axioms SafeNormalization.numeric
 #print axioms SafeNormalization.nonPredicate
 #print axioms normalize_ready_iff
-#print axioms unsafe_resolve_normalization
