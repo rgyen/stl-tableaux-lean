@@ -736,20 +736,6 @@ theorem upper_always_fixed_marker_equiv [DecidableEq Clock]
     · simp [Satisfies, hk, Ne.symm hm]
   · simp [Satisfies, hk]
 
-/-- Eventuality case of Lemma 3.11 (1), at a valid
-partition position, including singleton pieces. -/
-theorem satisfies_bounded_eventually_of_upper_at
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Position P) (hk : k.1 < P.size)
-    (c d : Clock) (b b' : Marker) (I : BoundedTimeInterval) (φ : Formula Var)
-    (h : (σ,P,α,k)⊨ⱼ((↑[c,b]◇[I]φ : IntervalPredicate Clock Var) :
-      Judgement Clock Var)) :
-    (σ,P,α,k)⊨ⱼ((↑↓[c,d,b,b']◇[I]φ : IntervalPredicate Clock Var) :
-        Judgement Clock Var) := by
-  simp only [Satisfies, dif_pos hk] at h ⊢
-  exact IntervalPredicate.satisfies_bounded_eventually_of_upper
-    σ (P.interval ⟨k.1, hk⟩) α c d b b' I φ (P.nonempty _) h
-
 /-- Always case of Lemma 3.11 (1), at a valid
 partition position, including singleton pieces. -/
 theorem satisfies_bounded_always_of_upper_at
@@ -763,35 +749,6 @@ theorem satisfies_bounded_always_of_upper_at
   simp only [Satisfies, dif_pos hk] at h ⊢
   exact IntervalPredicate.satisfies_bounded_always_of_upper
     σ (P.interval ⟨k.1, hk⟩) α c d b b' I φ (P.nonempty _) h
-
-/-- Lemma 3.11(2) at consecutive partition intervals. Satisfaction of the next
-eventually predicate in the `↑` form entails satisfaction of the same
-predicate at the current position. -/
-theorem satisfies_upper_eventually_of_next_at
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Position P)
-    (hkNext : k.1 + 1 < P.size) (c : Clock) (b : Marker)
-    (I : BoundedTimeInterval) (φ : Formula Var)
-    (h : (σ,P,α,k)⊨ⱼ(Xⱼ
-      ((↑[c,b]◇[I]φ : IntervalPredicate Clock Var) : Judgement Clock Var))) :
-    (σ,P,α,k)⊨ⱼ((↑[c,b]◇[I]φ : IntervalPredicate Clock Var) :
-      Judgement Clock Var) := by
-  have hk : k.1 < P.size := by omega
-  let i : Fin P.size := ⟨k.1, hk⟩
-  let j : Fin P.size := ⟨k.1 + 1, hkNext⟩
-  let β := ClockResetSet.elapse α (duration P i)
-  have hadj : (P.interval i).right = (P.interval j).left := by
-    simpa [i, j] using P.adjacent_right_eq_left i (by simpa [i] using hkNext)
-  have hleft : (P.interval i).left - (α c : ℝ) =
-      (P.interval j).left - (β c : ℝ) := by
-    exact (next_left_sub_elapse_eq P α i (by simpa [i] using hkNext) c).symm
-  have hm : (P.interval i).rightBoundary =
-      Marker.complement (P.interval j).leftBoundary :=
-    P.adjacent_rightBoundary_eq_complement_leftBoundary i hkNext
-  simp only [Satisfies, dif_pos hk, dif_pos hkNext] at h ⊢
-  exact IntervalPredicate.satisfies_upper_eventually_of_adjacent
-    σ (P.interval i) (P.interval j) α β c b I φ
-    (P.nonempty i) (P.nonempty j) hadj hm hleft h
 
 /-- Lemma 3.11 (3) at consecutive partition positions,
 including singleton pieces. Both clock-shifted endpoints are preserved. -/
@@ -832,20 +789,6 @@ theorem next_bounded_eventually_implies_bounded
   intro σ P α k h
   by_cases hkNext : k.1 + 1 < P.size
   · exact satisfies_bounded_eventually_of_next_at σ P α k hkNext c d b b' I φ h
-  · by_cases hk : k.1 < P.size
-    · simp only [Satisfies, dif_pos hk, dif_neg hkNext] at h
-    · simp only [Satisfies, dif_neg hk] at h
-
-/-- The full judgement implication of Lemma 3.11 (2),
-including singleton intervals and terminal positions. -/
-theorem next_upper_eventually_implies_upper
-    (c : Clock) (b : Marker) (I : BoundedTimeInterval) (φ : Formula Var) :
-    (Xⱼ ((↑[c,b]◇[I]φ : IntervalPredicate Clock Var) :
-      Judgement Clock Var)) ⇒ⱼ
-      ((↑[c,b]◇[I]φ : IntervalPredicate Clock Var) : Judgement Clock Var) := by
-  intro σ P α k h
-  by_cases hkNext : k.1 + 1 < P.size
-  · exact satisfies_upper_eventually_of_next_at σ P α k hkNext c b I φ h
   · by_cases hk : k.1 < P.size
     · simp only [Satisfies, dif_pos hk, dif_neg hkNext] at h
     · simp only [Satisfies, dif_neg hk] at h
@@ -952,16 +895,6 @@ theorem satisfies_next_reset_bounded_always_of_upper_at
     (¬ₘ (P.interval j).leftBoundary) I φ hc hd hm
     (fun _ ht => IntervalPredicate.inCurrentSuffix_of_adjacent
       (P.interval i) (P.interval j) (P.nonempty i) hadj ht) h
-
-/-- Full eventuality case of Lemma 3.11 (1). -/
-theorem upper_eventually_implies_bounded
-    (c d : Clock) (b b' : Marker) (I : BoundedTimeInterval) (φ : Formula Var) :
-    ((↑[c,b]◇[I]φ : IntervalPredicate Clock Var) : Judgement Clock Var) ⇒ⱼ
-      ((↑↓[c,d,b,b']◇[I]φ : IntervalPredicate Clock Var) : Judgement Clock Var) := by
-  intro σ P α k h
-  by_cases hk : k.1 < P.size
-  · exact satisfies_bounded_eventually_of_upper_at σ P α k hk c d b b' I φ h
-  · simp only [Satisfies, dif_neg hk] at h
 
 /-- Full always case of Lemma 3.11 (1). -/
 theorem upper_always_implies_bounded

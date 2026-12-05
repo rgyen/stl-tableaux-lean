@@ -70,14 +70,6 @@ theorem parallelOn_shared_value (s : (H₁.parallelOn H₂ ι₁ ι₂).State)
       (H₁.rightStateOn H₂ ι₁ ι₂ s).val.2 y :=
   congrArg s.val.2 (shared_variable_eq ι₁ ι₂ same)
 
-theorem parallelOn_initial_left (s : (H₁.parallelOn H₂ ι₁ ι₂).State)
-    (hi : s.val ∈ (H₁.parallelOn H₂ ι₁ ι₂).initial) :
-    (H₁.leftStateOn H₂ ι₁ ι₂ s).val ∈ H₁.initial := hi.1
-
-theorem parallelOn_initial_right (s : (H₁.parallelOn H₂ ι₁ ι₂).State)
-    (hi : s.val ∈ (H₁.parallelOn H₂ ι₁ ι₂).initial) :
-    (H₁.rightStateOn H₂ ι₁ ι₂ s).val ∈ H₂.initial := hi.2
-
 theorem parallelOn_continuous_left {a b : (H₁.parallelOn H₂ ι₁ ι₂).State} {r : NNReal}
     {γ : Set.Icc (0 : ℝ) r → JoinedVar ι₁ ι₂ → ℝ}
     (step : (H₁.parallelOn H₂ ι₁ ι₂).ContinuousStep a b r γ) :
@@ -119,10 +111,6 @@ theorem parallelOn_step_right {a b : (H₁.parallelOn H₂ ι₁ ι₂).State}
       H₁.rightStateOn H₂ ι₁ ι₂ a = H₁.rightStateOn H₂ ι₁ ι₂ b := by
   obtain ⟨e, _, _, hj⟩ := step
   exact IdleJump.step_or_eq H₂ e.val.2.1.2 hj.2
-
-theorem parallelOn_no_both_idle
-    (e : {e // e ∈ (H₁.parallelOn H₂ ι₁ ι₂).edge}) :
-    e.val.2.1 ≠ (none, none) := e.property.1
 
 /-- An idle component keeps shared variables fixed as well; it does not
 permit the other component to overwrite an overlapping coordinate. -/

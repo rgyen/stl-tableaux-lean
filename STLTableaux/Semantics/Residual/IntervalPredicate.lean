@@ -331,24 +331,6 @@ theorem carrier_union_bounded_upper_alwaysRegion (J : MarkedInterval)
       · exact Or.inl hlt
       · exact Or.inr ⟨heq', fun _ => ((Marker.includes_conj _ _).1 hm).2⟩
 
-/-- If advancing to `K` preserves the shifted left endpoint and `K` extends
-strictly beyond `J`, the `↑` scope declared on `J` is contained in the one
-declared on `K`. -/
-theorem upperScope_subset_nextUpperScope (J K : MarkedInterval)
-    (α β : ClockValuation Clock) (c : Clock) (b : Marker)
-    (hleft : J.left - (α c : ℝ) = K.left - (β c : ℝ))
-    (hright : J.right < K.right) :
-    (⟨b, J.left - α c, J.right, J.rightBoundary⟩ : Scope).carrier ⊆
-      (⟨b, K.left - β c, K.right, K.rightBoundary⟩ : Scope).carrier := by
-  intro x hx
-  change MarkedInterval.Mem
-    ⟨J.left - α c, J.right, b, J.rightBoundary⟩ x at hx
-  change MarkedInterval.Mem
-    ⟨K.left - β c, K.right, b, K.rightBoundary⟩ x
-  constructor
-  · simpa [hleft] using hx.1
-  · exact Or.inl ((MarkedInterval.le_right_of_mem hx).trans_lt hright)
-
 /-- Closed-endpoint core of the covering fact needed for the always instance
 of Proposition 3.10 (1). -/
 theorem exists_mem_Icc_and_mem_translate
@@ -551,18 +533,6 @@ notation:45 "(" σ "," J "," α ")" "⊨ᵢ" p =>
 
 open scoped STL
 
-/-- On a nonempty current interval, satisfaction of an `↑` `◇`
-implies satisfaction of the corresponding `↑↓` `◇`.  This is the
-eventuality case of Lemma 3.11 (1). -/
-theorem satisfies_bounded_eventually_of_upper
-    (σ : FiniteSignal Var) (J : MarkedInterval) (α : ClockValuation Clock)
-    (c d : Clock) (b b' : Marker) (I : BoundedTimeInterval) (φ : Formula Var)
-    (hJ : J.carrier.Nonempty)
-    (h : (σ,J,α)⊨ᵢ(↑[c,b]◇[I]φ)) :
-    (σ,J,α)⊨ᵢ(↑↓[c,d,b,b']◇[I]φ) := by
-  intro t ht
-  exact h t (boundedScope_subset_upperScope J α c d b b' hJ ht)
-
 /-- On a nonempty current interval, satisfaction of a predicate in the `↑` form of `□`
 implies satisfaction of the corresponding bounded invariant.  This is the
 always case of Lemma 3.11 (1). -/
@@ -575,53 +545,6 @@ theorem satisfies_bounded_always_of_upper
   intro t ht hsuffix
   exact h t (boundedAlwaysRegion_subset_upperAlwaysRegion J α c d b b' I hJ ht)
     hsuffix
-
-/-- Satisfaction of the `↑` form of `◇` propagates from the next interval
-back to the current one when clock elapse preserves the shifted left endpoint.
-This is the semantic core of Lemma 3.11 (2). -/
-theorem satisfies_upper_eventually_of_next
-    (σ : FiniteSignal Var) (J K : MarkedInterval)
-    (α β : ClockValuation Clock) (c : Clock) (b : Marker)
-    (I : BoundedTimeInterval) (φ : Formula Var)
-    (hleft : J.left - (α c : ℝ) = K.left - (β c : ℝ))
-    (hright : J.right < K.right) (hadvance : J.left < K.left)
-    (h : (σ,K,β)⊨ᵢ(↑[c,b]◇[I]φ)) :
-    (σ,J,α)⊨ᵢ(↑[c,b]◇[I]φ) := by
-  intro t ht
-  obtain ⟨t', ht'I, ht'K, ht'φ⟩ := h t
-    (upperScope_subset_nextUpperScope J K α β c b hleft hright ht)
-  refine ⟨t', ht'I, ?_, ht'φ⟩
-  rcases ht'K with hlt | ⟨heq, _⟩
-  · exact Or.inl (hadvance.trans hlt)
-  · exact Or.inl (hadvance.trans_eq heq)
-
-/-- Singleton-safe version of backward `↑` `◇` propagation. The
-complementary markers exclude the shared endpoint from `J` when `K` is a singleton. -/
-theorem satisfies_upper_eventually_of_adjacent
-    (σ : FiniteSignal Var) (J K : MarkedInterval)
-    (α β : ClockValuation Clock) (c : Clock) (b : Marker)
-    (I : BoundedTimeInterval) (φ : Formula Var)
-    (hJ : J.carrier.Nonempty) (hK : K.carrier.Nonempty)
-    (hadj : J.right = K.left)
-    (hm : J.rightBoundary = Marker.complement K.leftBoundary)
-    (hc : J.left - (α c : ℝ) = K.left - (β c : ℝ))
-    (h : (σ,K,β)⊨ᵢ(↑[c,b]◇[I]φ)) :
-    (σ,J,α)⊨ᵢ(↑[c,b]◇[I]φ) := by
-  intro t ht
-  have htK : t ∈ scope K β (↑[c,b]◇[I]φ) := by
-    change MarkedInterval.Mem ⟨J.left - α c, J.right, b, J.rightBoundary⟩ t at ht
-    change MarkedInterval.Mem ⟨K.left - β c, K.right, b, K.rightBoundary⟩ t
-    constructor
-    · simpa only [hc] using ht.1
-    · rcases (MarkedInterval.nonempty_iff K).1 hK with hlt | ⟨heq, hmarkers⟩
-      · exact Or.inl ((MarkedInterval.le_right_of_mem ht).trans_lt (hadj ▸ hlt))
-      · have hclosed := ((Marker.includes_conj _ _).1 hmarkers).1
-        rcases ht.2 with hlt | ⟨_, hinc⟩
-        · exact Or.inl (hlt.trans_eq (hadj.trans heq))
-        · rw [hm] at hinc
-          exact ((Marker.includes_complement _).1 hinc hclosed).elim
-  obtain ⟨t', ht'I, ht'K, ht'φ⟩ := h t htK
-  exact ⟨t', ht'I, inCurrentSuffix_of_adjacent J K hJ hadj ht'K, ht'φ⟩
 
 /-- With equal scopes, transfer satisfaction from the next `↑↓` form of `◇`
 to the current `↑` form using inclusion of witness suffixes. -/

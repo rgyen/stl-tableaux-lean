@@ -27,21 +27,6 @@ theorem hat_of_canonical {σ : FiniteSignal Var}
   exact d.hatGoalPath (fun l q hi => finiteTableau_initial_nonterminal X root.val
     (e := (l, q.val)) hi) (d.monitor_goal_of_jointGoal goal)
 
-/-- A satisfying full system execution produces an ordinary goal path. The
-fixed-horizon extension premise is needed only for the converse existence claim. -/
-theorem hat_goal_of_formula (σ : FiniteSignal Var)
-    (nonStrict : ∀ a, Formula.IsSubformula (.atom a) root.val → a.relation = .ge)
-    (functions : ∀ a, Formula.IsSubformula (.atom a) root.val → Continuous a.function)
-    (sys : H.PrelimExecution σ) (full : sys.ReachesHorizon)
-    (direct : sys.initialState = sys.start ⟨0, sys.nonempty⟩) (n : ℕ)
-    (bounded : ∀ (k : Fin sys.count) (live : k.val + 1 < sys.count),
-      H.BoundedZeroTime n (sys.finish k) (sys.start ⟨k.val + 1, live⟩))
-    (flows : H.ContinuousFlows) (fv : σ.HasFiniteVariability root.val)
-    (truth : σ.Satisfies root.val ⟨0, le_rfl, σ.horizon_pos⟩) :
-    (U).HatReaches (H.boundedZeroTimeExtension n) (canonicalReady X root hX vars) σ.horizon :=
-  hat_of_canonical X root _ hX vars (canonical_goal_of_formula X root H hX vars nonStrict
-    functions σ sys full direct n bounded flows fv truth)
-
 /-- Reverse direction on every system extension of an individual goal path. -/
 theorem hat_path_formula {τ : ℝ} {σ : FiniteSignal Var}
     (nonStrict : ∀ a, Formula.IsSubformula (.atom a) root.val → a.relation = .ge)
@@ -145,7 +130,7 @@ theorem hat_robust_model_checking (H : HybridAutomaton Mode Label Var) (τ : ℝ
 end Robust
 
 run_elab do
-  for name in #[``Tableau.hat_extends_of_source_system, ``hat_path_formula, ``hat_goal_of_formula,
+  for name in #[``Tableau.hat_extends_of_source_system, ``hat_path_formula,
       ``hat_model_checking, ``hat_robust_model_checking] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do

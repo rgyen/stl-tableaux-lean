@@ -413,39 +413,6 @@ theorem disjoint_iff {I₁ I₂ : MarkedInterval}
           · exact hb
         exact ((Marker.includes_notConj _ _).1 hm).elim (fun h => h hb₁) (fun h => h hb₂)
 
-/-- Splitting a marked interval at a strict interior point, using complementary
-markers at the cut, preserves its carrier. -/
-theorem carrier_union_split_interior (L C R : ℝ) (l m r : Marker)
-    (hLC : L < C) (hCR : C < R) :
-    (⟨L, C, l, ¬ₘ m⟩ : MarkedInterval).carrier ∪
-        (⟨C, R, m, r⟩ : MarkedInterval).carrier =
-      (⟨L, R, l, r⟩ : MarkedInterval).carrier := by
-  cases l <;> cases m <;> cases r <;>
-    simp [carrier_eq, Marker.complement, hLC, hLC.le, hCR, hCR.le]
-
-/-- At a degenerate left cut, the split is valid under the marker
-compatibility used by the corrected form of Proposition 3.10 (2). -/
-theorem carrier_union_split_left (L R : ℝ) (l m r : Marker)
-    (hLR : L < R) (hmarker : m.Includes → l.Includes) :
-    (⟨L, L, l, ¬ₘ m⟩ : MarkedInterval).carrier ∪
-        (⟨L, R, m, r⟩ : MarkedInterval).carrier =
-      (⟨L, R, l, r⟩ : MarkedInterval).carrier := by
-  cases l <;> cases m <;> cases r <;>
-    simp [carrier_eq, Marker.complement, Marker.Includes, hLR, hLR.le] at hmarker ⊢
-
-/-- Union of two strictly overlapping marked intervals. The first interval
-starts no later than the second; if they start together, the second left
-marker may not include an endpoint excluded by the first. -/
-theorem carrier_union_overlap (L A B R : ℝ) (l q m r : Marker)
-    (hleft : L < A ∨ (L = A ∧ (m.Includes → l.Includes)))
-    (hoverlap : A < B) (hright : B < R) :
-    (⟨L, B, l, q⟩ : MarkedInterval).carrier ∪
-        (⟨A, R, m, r⟩ : MarkedInterval).carrier =
-      (⟨L, R, l, r⟩ : MarkedInterval).carrier := by
-  ext x
-  cases l <;> cases q <;> cases m <;> cases r <;>
-    simp [carrier_eq, Marker.Includes] at hleft ⊢ <;> grind
-
 /-- Merge overlapping or touching intervals, including all endpoint cases.
 At a shared cut at least one side must include the cut; coincident outer
 endpoints must respect containment of markers. -/

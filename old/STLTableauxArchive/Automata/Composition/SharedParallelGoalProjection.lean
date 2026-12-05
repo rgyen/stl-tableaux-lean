@@ -13,6 +13,18 @@ local notation "P" => H₁.parallelOn H₂ ι₁ ι₂
 local notation "L" => H₁.leftStateOn H₂ ι₁ ι₂
 local notation "R" => H₁.rightStateOn H₂ ι₁ ι₂
 
+theorem parallelOn_initial_left (s : (H₁.parallelOn H₂ ι₁ ι₂).State)
+    (hi : s.val ∈ (H₁.parallelOn H₂ ι₁ ι₂).initial) :
+    (H₁.leftStateOn H₂ ι₁ ι₂ s).val ∈ H₁.initial := hi.1
+
+theorem parallelOn_initial_right (s : (H₁.parallelOn H₂ ι₁ ι₂).State)
+    (hi : s.val ∈ (H₁.parallelOn H₂ ι₁ ι₂).initial) :
+    (H₁.rightStateOn H₂ ι₁ ι₂ s).val ∈ H₂.initial := hi.2
+
+theorem parallelOn_no_both_idle
+    (e : {e // e ∈ (H₁.parallelOn H₂ ι₁ ι₂).edge}) :
+    e.val.2.1 ≠ (none, none) := e.property.1
+
 def leftExecutionProjection : ExecutionProjection (P) H₁ where
   mode := Prod.fst
   coordinate := leftVar ι₁ ι₂
