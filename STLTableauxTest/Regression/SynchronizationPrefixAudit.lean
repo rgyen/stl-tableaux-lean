@@ -1,3 +1,4 @@
+import STLTableauxTest.Support.HybridFlows
 import STLTableaux.Automata.Recognition.ForwardWellBehaved
 import STLTableaux.Semantics.Partitions.BoundaryPartition
 import STLTableaux.Syntax.InputSyntax

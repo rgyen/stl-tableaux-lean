@@ -1,3 +1,4 @@
+import STLTableauxTest.Support.HybridFlows
 import STLTableaux.Automata.Composition.SharedParallelComposition
 
 namespace SharedParallelCompositionChecks

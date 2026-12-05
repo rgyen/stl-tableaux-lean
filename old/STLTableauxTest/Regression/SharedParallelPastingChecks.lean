@@ -1,3 +1,4 @@
+import STLTableauxTest.Support.HybridFlows
 import STLTableauxArchive.Automata.Composition.SharedParallelPasting
 
 namespace SharedParallelPastingChecks

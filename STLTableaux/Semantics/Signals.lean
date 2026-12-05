@@ -185,13 +185,6 @@ open scoped STL
 @[simp] theorem satisfies_and (σ : FiniteSignal Var) (φ ψ : Formula Var) (t : σ.Time) :
     ((σ, t) ⊨ (φ ∧ₛ ψ)) ↔ ((σ, t) ⊨ φ) ∧ ((σ, t) ⊨ ψ) := Iff.rfl
 
-theorem satisfies_until_iff (σ : FiniteSignal Var)
-    (I : TimeInterval) (φ ψ : Formula Var) (t : σ.Time) :
-    ((σ, t) ⊨ (φ U[I] ψ)) ↔
-      ∃ t' : σ.Time,
-        t'.1 ∈ I.translate t.1 ∧ ((σ, t') ⊨ ψ) ∧
-        ∀ t'' : σ.Time, t.1 ≤ t''.1 → t''.1 ≤ t'.1 → (σ, t'') ⊨ φ := Iff.rfl
-
 @[simp] theorem not_satisfies_falsity (σ : FiniteSignal Var)
     (t : σ.Time) : ¬((σ, t) ⊨ Formula.falsity) := by
   simp [Formula.falsity, Satisfies]

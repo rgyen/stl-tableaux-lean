@@ -44,7 +44,8 @@ run_elab do
 end NonStrictPositiveChecks
 
 run_elab do
-  for name in #[``STLTableau.FiniteSignal.satisfies_of_closed_strengthening,
+  for name in #[``STLTableau.Formula.NormalizedReady.thresholdShift,
+      ``STLTableau.FiniteSignal.satisfies_of_closed_strengthening,
       ``STLTableau.FiniteSignal.satisfies_closed_strengthening_of_robustness_gt] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do

@@ -3,8 +3,32 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
+import STLTableaux.Syntax.InputSyntax
 import STLTableaux.Semantics.Robustness.RobustnessShift
 import STLTableaux.ModelChecking.Preprocessing.NonStrictAtoms
+
+namespace STLTableau.Formula
+variable {Var : Type*}
+
+theorem NormalizedReady.thresholdShift {φ : Formula Var} (ready : φ.NormalizedReady) (ε : ℝ) :
+    (φ.thresholdShift ε).NormalizedReady := by
+  induction ready generalizing ε with
+  | truth => exact .truth
+  | atom a => exact .atom _
+  | and _ _ ihφ ihψ => exact .and (ihφ ε) (ihψ ε)
+  | or _ _ ihφ ihψ =>
+    simpa only [Formula.or, Formula.thresholdShift, neg_neg] using
+      (NormalizedReady.or (ihφ ε) (ihψ ε))
+  | «until» _ _ ihφ ihψ => exact .until (ihφ ε) (ihψ ε)
+  | release _ _ ihφ ihψ =>
+    simpa only [Formula.release, Formula.thresholdShift, neg_neg] using
+      (NormalizedReady.release (ihφ ε) (ihψ ε))
+  | eventually I _ ih => exact .eventually I (ih ε)
+  | always I _ ih =>
+    simpa only [Formula.always, Formula.eventually, Formula.thresholdShift, neg_neg] using
+      (NormalizedReady.always I (ih ε))
+
+end STLTableau.Formula
 
 namespace STLTableau
 namespace FiniteSignal

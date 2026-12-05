@@ -43,13 +43,6 @@ structure Closed (flow : (Mode × (Var → ℝ)) → NNReal → (Var → ℝ) �
     Evolves flow inv q γ → Evolves flow inv q δ →
     γ ⟨r, by simp⟩ = δ ⟨0, by simp⟩ → Evolves flow inv q (HybridFlow.concatCurve r s γ δ)
 
-theorem prefix_closed {flow : (Mode × (Var → ℝ)) → NNReal → (Var → ℝ) → Prop}
-    {inv : Set (Mode × (Var → ℝ))} {q r} {γ : Curve Var r}
-    (h : Evolves flow inv q γ) (s : NNReal) (hs : s ≤ r) :
-    Evolves flow inv q (prefixCurve γ s hs) := by
-  intro t
-  exact h ⟨t.val, t.property.1, t.property.2.trans hs⟩
-
 /-- An algebraic sufficient condition useful for concrete clock equations.
 The actual automaton interface only requires trajectory closure, not these
 stronger pointwise laws. -/
@@ -164,21 +157,9 @@ theorem Closed.parallel {M₁ M₂ V₁ V₂ V : Type*}
     rw [← concatCurve_map] at left right
     exact ⟨⟨(left t).1, (right t).1⟩, (left t).2, (right t).2⟩
 
-theorem Closed.constant (inv : Set (Mode × (Var → ℝ))) :
-    Closed (fun s _ v => v = s.2) inv := by
-  apply Closed.of_rebase_add
-  · intro q v a b r s first total
-    exact total.trans first.symm
-  · intro q v a b r s first second
-    exact second.trans first
-
-theorem Closed.unconstrained (inv : Set (Mode × (Var → ℝ))) :
-    Closed (fun _ _ _ => True) inv :=
-  Closed.of_rebase_add _ _ (by intros; trivial) (by intros; trivial)
-
 run_elab do
-  for n in #[``prefix_closed, ``Closed.of_rebase_add, ``Closed.strengthen,
-      ``Closed.parallel, ``Closed.constant, ``Closed.unconstrained] do
+  for n in #[``Closed.of_rebase_add, ``Closed.strengthen,
+      ``Closed.parallel] do
     for ax in ← Lean.collectAxioms n do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{n} uses unexpected axiom {ax}"
