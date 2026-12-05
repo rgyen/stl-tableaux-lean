@@ -1,3 +1,4 @@
+import STLTableauxArchive.Rules.Merging.OverlapMerge
 import STLTableauxArchive.Automata.Execution.HybridAutomata
 import STLTableauxArchive.Rules.Merging.ConnectedMergeTransport
 import STLTableauxArchive.Rules.Merging.ConnectedDeferMerge
@@ -20,8 +21,11 @@ run_elab do
 
 #check STLTableau.HybridAutomaton.IsTrajectory
 
+#print axioms STLTableau.merge_at
+
 run_elab do
-  for name in #[``STLTableau.Section3.connectedMergeCondition_elapse_iff,
+  for name in #[``STLTableau.UnboundedClocked.merge_at,
+      ``STLTableau.Section3.connectedMergeCondition_elapse_iff,
       ``STLTableau.Section3.Predicate.predicate_merge_connected_after_elapse,
       ``STLTableau.Section3.ConnectedDefer.predicates_merge] do
     for ax in ← Lean.collectAxioms name do

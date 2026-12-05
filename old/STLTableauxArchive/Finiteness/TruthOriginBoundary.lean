@@ -9,6 +9,22 @@ assert that an arbitrary tableau predicate has such a history. -/
 namespace STLTableau.Section4.Finiteness.TruthPartitionIntervals
 variable {Clock Var : Type*}
 
+theorem truthBlockOf_contains (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
+    (θ : Formula Var) (i : Fin P.size) (hi : PieceTrue σ P θ i)
+    (x : σ.Time) (hx : x.val ∈ P.interval i) :
+    x ∈ source σ P θ (truthBlockOf σ P θ i hi) :=
+  ⟨i,blockOf_connected _ i hi,hx⟩
+
+/-- A true origin selects an actual maximal truth interval containing its
+entire partition piece. Only stability of θ on each piece is needed. -/
+theorem exists_truthBlock_of_true_origin
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (θ : Formula Var)
+    (hst : ∀ i, σ.Stable (P.interval i) θ) (i : Fin P.size)
+    (x : σ.Time) (hx : x.val ∈ P.interval i) (ht : σ.Satisfies θ x) :
+    ∃ b : TruthBlock σ P θ, ∀ y : σ.Time, y.val ∈ P.interval i → y ∈ source σ P θ b := by
+  have hi := pieceTrue_of_mem σ P θ hst i x hx ht
+  exact ⟨truthBlockOf σ P θ i hi,truthBlockOf_contains σ P θ i hi⟩
+
 theorem blockOf_unique {n : ℕ} (p : Fin n → Prop) (i : Fin n) (hi : p i)
     (b : Block p) (h : Connected p i b.val) : blockOf p i hi = b :=
   end_unique _ _ (connected_trans (connected_symm (blockOf_connected p i hi)) h)

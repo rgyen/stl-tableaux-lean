@@ -11,6 +11,24 @@ variable {Clock Var State : Type*}
 
 namespace Trace
 
+/-- A satisfied trace cannot take next steps beyond the terminal position. -/
+theorem length_le_remaining (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
+    (t : Trace Clock Var) (α : ClockValuation Clock)
+    (k : STLTableau.Judgement.Position P) (hs : t.holds σ P α k) :
+    k.1 + t.length ≤ P.size + 1 := by
+  induction t generalizing α k with
+  | last S => have hk := k.isLt; simp only [length]; omega
+  | step S t ih =>
+      change _ ∧ (if hk : k.1 < P.size then _ else False) at hs
+      by_cases hk : k.1 < P.size
+      · simp only [dif_pos hk] at hs
+        have h := ih _ _ hs.2
+        change (k.1 + 1) + t.length ≤ P.size + 1 at h
+        simp only [length]
+        omega
+      · simp only [dif_neg hk] at hs
+        exact hs.2.elim
+
 /-- A satisfied trace remains satisfied when local judgements are removed. -/
 theorem holdsWith_mono {labels more : Section3.StateForm Clock Var → Set (Local Clock Var)}
     (hsub : ∀ S, labels S ⊆ more S)

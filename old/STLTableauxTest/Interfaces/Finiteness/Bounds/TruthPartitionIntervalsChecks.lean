@@ -7,6 +7,7 @@ import STLTableauxArchive.Finiteness.TruthOriginBoundary
 
 open STLTableau.Section4.Finiteness.TruthPartitionIntervals
 
+#check exists_truthBlock_of_true_origin
 #check blockOf_unique
 #check truthBlockOf_adjacent
 #print axioms truthBlockOf_adjacent

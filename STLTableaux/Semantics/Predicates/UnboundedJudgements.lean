@@ -141,20 +141,4 @@ theorem reset_split_correct_of_contains [DecidableEq Clock]
       (hcontains hk)
   · simp [Node.holds, hk]
 
-/-- Merge, including terminal positions. -/
-theorem merge_at (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Judgement.Position P)
-    (c₁ d₁ c₂ : Clock) (b₁ q₁ b₂ : Marker) (kind : TemporalKind)
-    (a : NNReal) (φ : Formula Var)
-    (hjoin : (α d₁ : ℝ) <[Marker.conj q₁ b₂] (α c₂ : ℝ))
-    (hleft : (α c₂ : ℝ) <[Marker.imp b₂ b₁] (α c₁ : ℝ)) :
-    Node.holds σ P α k
-      (.conj (.predicate (.bounded c₁ d₁ b₁ q₁ kind a φ))
-        (.predicate (.upper c₂ b₂ kind a φ))) ↔
-      Node.holds σ P α k (.predicate (.upper c₁ b₁ kind a φ)) := by
-  by_cases hk : k.1 < P.size
-  · simp only [Node.holds, dif_pos hk]
-    exact predicate_merge σ _ α c₁ d₁ c₂ b₁ q₁ b₂ kind a φ (P.nonempty _) hjoin hleft
-  · simp [Node.holds, hk]
-
 end STLTableau.UnboundedClocked

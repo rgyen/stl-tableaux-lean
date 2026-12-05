@@ -12,7 +12,6 @@ through tableau completeness (Theorem 4.34). -/
 
 #check STLTableau.Section3.SyntacticallySubsumed.sound
 #check STLTableau.Section4.Trace.holds_congr_of_agree
-#check STLTableau.Section4.Trace.length_le_remaining
 #check STLTableau.Section4Counterexamples.normalized_arbitrary_generator_stability_gap
 #check STLTableau.branch_nonpast_parts
 #check STLTableau.UnboundedClocked.branch_nonpast_preserves
@@ -77,7 +76,6 @@ run_elab do
     ``STLTableau.Section3.ConcreteFinite.branch_normalization,
     ``STLTableau.Section3.SyntacticallySubsumed.sound,
     ``STLTableau.Section4.Trace.holds_congr_of_agree,
-    ``STLTableau.Section4.Trace.length_le_remaining,
     ``STLTableau.Section4Counterexamples.normalized_arbitrary_generator_stability_gap,
     ``STLTableau.branch_nonpast_parts,
     ``STLTableau.UnboundedClocked.branch_nonpast_preserves,

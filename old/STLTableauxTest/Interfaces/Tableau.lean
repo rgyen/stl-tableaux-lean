@@ -10,12 +10,14 @@ import STLTableauxArchive.Rules.Invariants.ContextualNumericBranch
 import STLTableauxArchive.Semantics.Invariants.NumericFiniteExactness
 import STLTableauxArchive.Syntax.ContextualReadiness
 
+#check STLTableau.Section4.Trace.length_le_remaining
 #check STLTableau.Section3.Judgement.underlyingStable_plain
 #check STLTableau.Section3.NumericBranch.contextual_preserves
 #check STLTableau.Section3.NumericBranch.contextual_sound
 #check STLTableau.Section3.ConcreteContextual.closure_ready
 run_elab do
   for name in #[
+    ``STLTableau.Section4.Trace.length_le_remaining,
     ``STLTableau.Section3.TransitionForm.numeric_of_invariant,
     ``STLTableau.Section3.Judgement.underlyingStable_plain,
     ``STLTableau.Section3.ConcreteContextual.closure_ready,

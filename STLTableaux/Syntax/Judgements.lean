@@ -253,15 +253,6 @@ def freeClocks : Judgement Clock Var → Set Clock
   | .reset Λ Ψ => freeClocks Ψ \ Λ.clocks
   | .conj Φ Ψ => freeClocks Φ ∪ freeClocks Ψ
 
-/-- All clocks occurring in a judgement, including clocks bound by resets. -/
-def clocks : Judgement Clock Var → Set Clock
-  | .terminal | .leftMarker _ => ∅
-  | .clock c _ _ => {c}
-  | .predicate p => predicateClocks p
-  | .next Ψ => clocks Ψ
-  | .reset Λ Ψ => Λ.clocks ∪ clocks Ψ
-  | .conj Φ Ψ => clocks Φ ∪ clocks Ψ
-
 @[simp] theorem atomic_terminal :
     IsAtomic (∗ : Judgement Clock Var) := trivial
 
@@ -981,50 +972,6 @@ theorem upper_always_implies_bounded
   by_cases hk : k.1 < P.size
   · exact satisfies_bounded_always_of_upper_at σ P α k hk c d b b' I φ h
   · simp only [Satisfies, dif_neg hk] at h
-
-/-- Judgement-level eventually case of Lemma 3.12, including terminal positions. -/
-theorem satisfies_eventually_merge_iff
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Position P)
-    (c₁ d₁ c₂ : Clock) (b₁ q₁ b₂ : Marker)
-    (I : BoundedTimeInterval) (φ : Formula Var)
-    (hleft : (α c₂ : ℝ) < α c₁ ∨
-      ((α c₂ : ℝ) = α c₁ ∧ (b₂.Includes → b₁.Includes)))
-    (hjoin : (α d₁ : ℝ) < α c₂ ∨
-      ((α d₁ : ℝ) = α c₂ ∧ (q₁.Includes ∨ b₂.Includes))) :
-    ((σ,P,α,k)⊨ⱼ
-      ((↑↓[c₁,d₁,b₁,q₁]◇[I]φ : IntervalPredicate Clock Var) ∧ⱼ
-        (↑[c₂,b₂]◇[I]φ : IntervalPredicate Clock Var))) ↔
-      ((σ,P,α,k)⊨ⱼ((↑[c₁,b₁]◇[I]φ : IntervalPredicate Clock Var) :
-        Judgement Clock Var)) := by
-  by_cases hk : k.1 < P.size
-  · simp only [Satisfies, dif_pos hk]
-    exact IntervalPredicate.satisfies_eventually_merge_iff
-      σ (P.interval ⟨k.1, hk⟩) α c₁ d₁ c₂ b₁ q₁ b₂ I φ
-      (P.nonempty _) hleft hjoin
-  · simp [Satisfies, hk]
-
-/-- Judgement-level always case of Lemma 3.12, including terminal positions. -/
-theorem satisfies_always_merge_iff
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Position P)
-    (c₁ d₁ c₂ : Clock) (b₁ q₁ b₂ : Marker)
-    (I : BoundedTimeInterval) (φ : Formula Var)
-    (hleft : (α c₂ : ℝ) < α c₁ ∨
-      ((α c₂ : ℝ) = α c₁ ∧ (b₂.Includes → b₁.Includes)))
-    (hjoin : (α d₁ : ℝ) < α c₂ ∨
-      ((α d₁ : ℝ) = α c₂ ∧ (q₁.Includes ∨ b₂.Includes))) :
-    ((σ,P,α,k)⊨ⱼ
-      ((↑↓[c₁,d₁,b₁,q₁]□[I]φ : IntervalPredicate Clock Var) ∧ⱼ
-        (↑[c₂,b₂]□[I]φ : IntervalPredicate Clock Var))) ↔
-      ((σ,P,α,k)⊨ⱼ((↑[c₁,b₁]□[I]φ : IntervalPredicate Clock Var) :
-        Judgement Clock Var)) := by
-  by_cases hk : k.1 < P.size
-  · simp only [Satisfies, dif_pos hk]
-    exact IntervalPredicate.satisfies_always_merge_iff
-      σ (P.interval ⟨k.1, hk⟩) α c₁ d₁ c₂ b₁ q₁ b₂ I φ
-      (P.nonempty _) hleft hjoin
-  · simp [Satisfies, hk]
 
 end Judgement
 

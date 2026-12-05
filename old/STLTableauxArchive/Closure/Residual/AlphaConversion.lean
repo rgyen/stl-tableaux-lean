@@ -107,6 +107,15 @@ theorem satisfies_rename (e : Equiv.Perm Clock) (Ψ : Judgement Clock Var)
   | conj Φ Ψ ihΦ ihΨ => simp [rename, Satisfies, ihΦ, ihΨ]
   | _ => rfl
 
+/-- All clocks occurring in a judgement, including clocks bound by resets. -/
+def clocks : Judgement Clock Var → Set Clock
+  | .terminal | .leftMarker _ => ∅
+  | .clock c _ _ => {c}
+  | .predicate p => predicateClocks p
+  | .next Ψ => clocks Ψ
+  | .reset Λ Ψ => Λ.clocks ∪ clocks Ψ
+  | .conj Φ Ψ => clocks Φ ∪ clocks Ψ
+
 theorem clocks_finite (Ψ : Judgement Clock Var) : Ψ.clocks.Finite := by
   induction Ψ with
   | terminal => exact Set.finite_empty

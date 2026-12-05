@@ -130,21 +130,4 @@ theorem next_reset_bounded_implies_upper [DecidableEq Clock]
     · simp [satisfies, hk, hn] at hs
   · simp [satisfies, hk] at hs
 
-/-- Original overlap specialization, including the terminal position.
-The extended manuscript statement is `Section3.Judgement.predicate_merge_connected`. -/
-theorem merge_at (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Judgement.Position P)
-    (c₁ d₁ c₂ : Clock) (b₁ q₁ b₂ : Marker) (kind : TemporalKind)
-    (I : BoundedTimeInterval) (φ : Formula Var)
-    (hjoin : (α d₁ : ℝ) <[Marker.conj q₁ b₂] (α c₂ : ℝ))
-    (hleft : (α c₂ : ℝ) <[Marker.imp b₂ b₁] (α c₁ : ℝ)) :
-    satisfies σ P α k
-      (.conj (.predicate (.bounded c₁ d₁ b₁ q₁ kind I φ))
-        (.predicate (.upper c₂ b₂ kind I φ))) ↔
-      satisfies σ P α k (.predicate (.upper c₁ b₁ kind I φ)) := by
-  by_cases hk : k.1 < P.size
-  · simp only [satisfies, dif_pos hk]
-    exact predicate_merge σ _ α c₁ d₁ c₂ b₁ q₁ b₂ kind I φ (P.nonempty _) hjoin hleft
-  · simp [satisfies, hk]
-
 end STLTableau

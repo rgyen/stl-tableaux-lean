@@ -766,69 +766,6 @@ theorem satisfies_bounded_always_next_of_current
   · simpa only [scope, hc, hd] using ht
   · exact hsuffix t.1 hs
 
-/-- Eventuality case of Lemma 3.12 at the interval-predicate level. -/
-theorem satisfies_eventually_merge_iff
-    (σ : FiniteSignal Var) (J : MarkedInterval) (α : ClockValuation Clock)
-    (c₁ d₁ c₂ : Clock) (b₁ q₁ b₂ : Marker)
-    (I : BoundedTimeInterval) (φ : Formula Var) (hne : J.carrier.Nonempty)
-    (hleft : (α c₂ : ℝ) < α c₁ ∨
-      ((α c₂ : ℝ) = α c₁ ∧ (b₂.Includes → b₁.Includes)))
-    (hjoin : (α d₁ : ℝ) < α c₂ ∨
-      ((α d₁ : ℝ) = α c₂ ∧ (q₁.Includes ∨ b₂.Includes))) :
-    (((σ,J,α)⊨ᵢ(↑↓[c₁,d₁,b₁,q₁]◇[I]φ)) ∧
-      ((σ,J,α)⊨ᵢ(↑[c₂,b₂]◇[I]φ))) ↔
-      ((σ,J,α)⊨ᵢ(↑[c₁,b₁]◇[I]φ)) := by
-  have hu := carrier_union_bounded_upper J α c₁ d₁ c₂ b₁ q₁ b₂ hne hleft hjoin
-  constructor
-  · rintro ⟨hb, hupp⟩ t ht
-    change t ∈ (⟨b₁, J.left - α c₁, J.right, J.rightBoundary⟩ : Scope).carrier at ht
-    rw [← hu] at ht
-    exact ht.elim (hb t) (hupp t)
-  · intro h
-    constructor
-    · intro t ht
-      apply h t
-      change t ∈ (⟨b₁, J.left - α c₁, J.right, J.rightBoundary⟩ : Scope).carrier
-      rw [← hu]
-      exact Or.inl ht
-    · intro t ht
-      apply h t
-      change t ∈ (⟨b₁, J.left - α c₁, J.right, J.rightBoundary⟩ : Scope).carrier
-      rw [← hu]
-      exact Or.inr ht
-
-/-- Always case of Lemma 3.12 at the interval-predicate level. -/
-theorem satisfies_always_merge_iff
-    (σ : FiniteSignal Var) (J : MarkedInterval) (α : ClockValuation Clock)
-    (c₁ d₁ c₂ : Clock) (b₁ q₁ b₂ : Marker)
-    (I : BoundedTimeInterval) (φ : Formula Var) (hne : J.carrier.Nonempty)
-    (hleft : (α c₂ : ℝ) < α c₁ ∨
-      ((α c₂ : ℝ) = α c₁ ∧ (b₂.Includes → b₁.Includes)))
-    (hjoin : (α d₁ : ℝ) < α c₂ ∨
-      ((α d₁ : ℝ) = α c₂ ∧ (q₁.Includes ∨ b₂.Includes))) :
-    (((σ,J,α)⊨ᵢ(↑↓[c₁,d₁,b₁,q₁]□[I]φ)) ∧
-      ((σ,J,α)⊨ᵢ(↑[c₂,b₂]□[I]φ))) ↔
-      ((σ,J,α)⊨ᵢ(↑[c₁,b₁]□[I]φ)) := by
-  have hu := carrier_union_bounded_upper_alwaysRegion J α c₁ d₁ c₂ b₁ q₁ b₂ I
-    hne hleft hjoin
-  constructor
-  · rintro ⟨hb, hupp⟩ t ht hs
-    change t.1 ∈ (alwaysRegion ⟨b₁, J.left - α c₁, J.right, J.rightBoundary⟩ I).carrier at ht
-    rw [← hu] at ht
-    exact ht.elim (fun ht => hb t ht hs) (fun ht => hupp t ht hs)
-  · intro h
-    constructor
-    · intro t ht hs
-      apply h t _ hs
-      change t.1 ∈ (alwaysRegion ⟨b₁, J.left - α c₁, J.right, J.rightBoundary⟩ I).carrier
-      rw [← hu]
-      exact Or.inl ht
-    · intro t ht hs
-      apply h t _ hs
-      change t.1 ∈ (alwaysRegion ⟨b₁, J.left - α c₁, J.right, J.rightBoundary⟩ I).carrier
-      rw [← hu]
-      exact Or.inr ht
-
 @[simp] theorem satisfies_plain_iff (σ : FiniteSignal Var)
     (J : MarkedInterval) (α : ClockValuation Clock) (φ : Formula Var) :
     ((σ, J, α) ⊨ᵢ (.plain φ)) ↔

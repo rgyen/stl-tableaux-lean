@@ -3,7 +3,6 @@ import STLTableaux.Finiteness.Bounds.TruthPartitionIntervals
 open STLTableau.Section4.Finiteness.TruthPartitionIntervals
 
 #check exists_block
-#check exists_truthBlock_of_true_origin
 #check source_true
 #check source_cofinal
 #check source_iff_sameTruthBlock

@@ -96,24 +96,6 @@ theorem holds_independent_of_initial_clocks (σ : FiniteSignal Var)
 theorem length_pos (t : Trace Clock Var) : 0 < t.length := by
   cases t <;> simp [length]
 
-/-- A satisfied trace cannot take next steps beyond the terminal position. -/
-theorem length_le_remaining (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (t : Trace Clock Var) (α : ClockValuation Clock)
-    (k : STLTableau.Judgement.Position P) (hs : t.holds σ P α k) :
-    k.1 + t.length ≤ P.size + 1 := by
-  induction t generalizing α k with
-  | last S => have hk := k.isLt; simp only [length]; omega
-  | step S t ih =>
-      change _ ∧ (if hk : k.1 < P.size then _ else False) at hs
-      by_cases hk : k.1 < P.size
-      · simp only [dif_pos hk] at hs
-        have h := ih _ _ hs.2
-        change (k.1 + 1) + t.length ≤ P.size + 1 at h
-        simp only [length]
-        omega
-      · simp only [dif_neg hk] at hs
-        exact hs.2.elim
-
 end Trace
 
 /-- A sequence of incoming transition labels and states. `valid` checks the

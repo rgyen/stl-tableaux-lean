@@ -25,7 +25,6 @@ including Theorem 3.13 and Proposition 3.14. -/
 #print axioms STLTableau.next_upper_implies_upper
 #print axioms STLTableau.next_bounded_implies_bounded
 #print axioms STLTableau.next_reset_bounded_implies_upper
-#print axioms STLTableau.merge_at
 #print axioms STLTableau.pastSeparated_iff_max
 #print axioms STLTableau.satisfies_upper_iff_reset_split_of_contains
 #print axioms STLTableau.always_interval_vacuous
@@ -62,7 +61,6 @@ run_elab do
       ``STLTableau.UnboundedClocked.opening_correct,
       ``STLTableau.UnboundedClocked.opening_preserves,
       ``STLTableau.UnboundedClocked.reset_split_correct_of_contains,
-      ``STLTableau.UnboundedClocked.merge_at,
       ``STLTableau.Section3.Judgement.holds_ofFinite,
       ``STLTableau.Section3.Judgement.holds_ofUnbounded,
       ``STLTableau.Section3.Judgement.holds_congr_of_agree,

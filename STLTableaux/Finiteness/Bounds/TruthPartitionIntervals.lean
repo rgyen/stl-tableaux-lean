@@ -294,22 +294,6 @@ noncomputable def truthBlockOf (σ : FiniteSignal Var) (P : IntervalPartition σ
     (θ : Formula Var) (i : Fin P.size) (hi : PieceTrue σ P θ i) : TruthBlock σ P θ :=
   blockOf (PieceTrue σ P θ) i hi
 
-theorem truthBlockOf_contains (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (θ : Formula Var) (i : Fin P.size) (hi : PieceTrue σ P θ i)
-    (x : σ.Time) (hx : x.val ∈ P.interval i) :
-    x ∈ source σ P θ (truthBlockOf σ P θ i hi) :=
-  ⟨i,blockOf_connected _ i hi,hx⟩
-
-/-- A true origin selects an actual maximal truth interval containing its
-entire partition piece. Only stability of θ on each piece is needed. -/
-theorem exists_truthBlock_of_true_origin
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (θ : Formula Var)
-    (hst : ∀ i, σ.Stable (P.interval i) θ) (i : Fin P.size)
-    (x : σ.Time) (hx : x.val ∈ P.interval i) (ht : σ.Satisfies θ x) :
-    ∃ b : TruthBlock σ P θ, ∀ y : σ.Time, y.val ∈ P.interval i → y ∈ source σ P θ b := by
-  have hi := pieceTrue_of_mem σ P θ hst i x hx ht
-  exact ⟨truthBlockOf σ P θ i hi,truthBlockOf_contains σ P θ i hi⟩
-
 /-- On a stable partition, bound the number of maximal truth intervals of a
 bounded temporal formula ending in a window of width `I.upper`. -/
 theorem ended_partition_truth_blocks_bound
