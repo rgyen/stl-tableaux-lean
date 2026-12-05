@@ -233,35 +233,6 @@ theorem satisfies_plain_always_iff_reset_upper_of_marker
   · intro h
     exact ⟨m, h⟩
 
-/-- Fixed-marker judgement equivalence. The same marker test is included
-on the left, so this is an unrestricted `Equivalent`, not an existential
-choice of a marker after the context has been selected. -/
-theorem plain_eventually_fixed_marker_equiv [DecidableEq Clock]
-    (c : Clock) (m : Marker) (I : BoundedTimeInterval) (φ : Formula Var) :
-    (Judgement.predicate (.plain (◇[(I : TimeInterval)] φ)) ∧ⱼ lty[m]) ≡ₚ
-      (⟦c ↦ᶜ 0⟧ ·ⱼ ((↑[c, m]◇[I]φ : IntervalPredicate Clock Var) ∧ⱼ lty[m])) := by
-  intro σ P α k
-  by_cases hk : k.1 < P.size
-  · by_cases hm : m = (P.interval ⟨k.1, hk⟩).leftBoundary
-    · have h := satisfies_plain_eventually_iff_reset_upper_of_marker
-        σ P α k hk c m I φ hm
-      simpa only [satisfies, dif_pos hk, hm, and_true] using h
-    · simp [satisfies, hk, Ne.symm hm]
-  · simp [satisfies, hk]
-
-theorem plain_always_fixed_marker_equiv [DecidableEq Clock]
-    (c : Clock) (m : Marker) (I : BoundedTimeInterval) (φ : Formula Var) :
-    (Judgement.predicate (.plain (□[(I : TimeInterval)] φ)) ∧ⱼ lty[m]) ≡ₚ
-      (⟦c ↦ᶜ 0⟧ ·ⱼ ((↑[c, m]□[I]φ : IntervalPredicate Clock Var) ∧ⱼ lty[m])) := by
-  intro σ P α k
-  by_cases hk : k.1 < P.size
-  · by_cases hm : m = (P.interval ⟨k.1, hk⟩).leftBoundary
-    · have h := satisfies_plain_always_iff_reset_upper_of_marker
-        σ P α k hk c m I φ hm
-      simpa only [satisfies, dif_pos hk, hm, and_true] using h
-    · simp [satisfies, hk, Ne.symm hm]
-  · simp [satisfies, hk]
-
 
 /-- The decomposition of the `↑` predicate into `↑↓` and unclocked predicates needs endpoint
 compatibility when the source clock is zero. No source marker is silently

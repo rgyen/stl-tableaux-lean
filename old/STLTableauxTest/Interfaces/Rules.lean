@@ -1,3 +1,4 @@
+import STLTableauxArchive.Semantics.BoundedJudgementEquivalences
 import STLTableauxArchive.Rules.Merging.OverlapMerge
 import STLTableauxArchive.Automata.Execution.HybridAutomata
 import STLTableauxArchive.Rules.Merging.ConnectedMergeTransport
@@ -31,3 +32,7 @@ run_elab do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name}: unexpected axiom {ax}"
+
+#print axioms STLTableau.conj_idem
+#print axioms STLTableau.reset_conj_reset_equiv_union
+#print axioms STLTableau.reset_conj_nested_equiv_union

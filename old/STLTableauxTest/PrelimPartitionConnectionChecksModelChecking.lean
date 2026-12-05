@@ -1,3 +1,4 @@
+import STLTableauxArchive.ModelChecking.Preprocessing.NormalizedInputConsequences
 import old.STLTableauxTest.Regression.PrelimPartitionConnectionChecks
 import STLTableauxArchive.ModelChecking.ModelCheckingConverse
 import STLTableauxArchive.ModelChecking.ModelCheckingNegation

@@ -15,9 +15,6 @@ including Theorem 3.13 and Proposition 3.14. -/
 #check STLTableau.Section3.Predicate.predicate_merge_connected
 #check STLTableau.Section3.Judgement.predicate_merge_connected
 
-#print axioms STLTableau.conj_idem
-#print axioms STLTableau.reset_conj_reset_equiv_union
-#print axioms STLTableau.reset_conj_nested_equiv_union
 #print axioms STLTableau.satisfies_plain_eventually_iff_reset_upper
 #print axioms STLTableau.satisfies_plain_always_iff_reset_upper
 #print axioms STLTableau.upper_decomposition_zero

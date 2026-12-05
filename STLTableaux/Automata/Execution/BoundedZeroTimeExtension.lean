@@ -31,17 +31,6 @@ theorem BoundedZeroTime.transGen {n : ℕ} {a b : H.State}
     have tail := finite_chain_rtg k (fun i => v i.succ) (fun i => steps i.succ)
     exact first ▸ last ▸ Relation.TransGen.head' (steps 0) tail
 
-theorem boundedZeroTime_zero {a b : H.State} : ¬ H.BoundedZeroTime 0 a b := by
-  rintro ⟨k, _, hk, hn, _⟩
-  omega
-
-theorem boundedZeroTime_single {n : ℕ} (hn : 1 ≤ n) {a b : H.State}
-    (step : H.DiscreteStep a b) : H.BoundedZeroTime n a b := by
-  refine ⟨1, ![a, b], by decide, hn, rfl, rfl, ?_⟩
-  intro i
-  fin_cases i
-  exact step
-
 /-- The right summand names a shortcut by its endpoint modes. Multiple
 original chains with these endpoints are alternatives of the same jump
 relation; no overapproximation of guards, resets, or intermediate invariants
@@ -223,7 +212,7 @@ theorem initialJumpClosure_trajectory_iff (σ : FiniteSignal Var) :
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``BoundedZeroTime.transGen, ``boundedZeroTime_zero, ``boundedZeroTime_single,
+  for name in #[``BoundedZeroTime.transGen,
       ``extension_step_iff, ``extension_rtg_iff, ``extension_tg_iff,
       ``PrelimExecution.unfoldZeroTimeExtension, ``PrelimExecution.inZeroTimeExtension,
       ``boundedZeroTimeExtension_trajectory_iff,

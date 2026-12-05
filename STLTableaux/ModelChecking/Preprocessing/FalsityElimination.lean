@@ -171,28 +171,6 @@ theorem robustness_nonneg_reflect (h : FalsityElimination φ ψ)
   · have negative : (-1 : EReal) < 0 := by norm_cast; norm_num
     exact False.elim ((not_le_of_gt negative) bad)
 
-/-- Falsity elimination fixes formulas in the normalized input grammar. -/
-theorem eq_of_normalizedReady (h : FalsityElimination φ ψ) (source : φ.NormalizedReady) :
-    ψ = φ := by
-  induction h with
-  | truth => rfl
-  | falsity => exact (not_normalizedReady_falsity source).elim
-  | atom => rfl
-  | and _ _ left right =>
-    obtain ⟨hp, hq⟩ := normalizedReady_and.mp source
-    rw [left hp, right hq]
-  | or _ _ left right =>
-    obtain ⟨hp, hq⟩ := normalizedReady_or.mp source
-    rw [left hp, right hq]
-  | «until» _ _ left right =>
-    obtain ⟨hp, hq⟩ := normalizedReady_until.mp source
-    rw [left hp, right hq]
-  | release _ _ left right =>
-    obtain ⟨hp, hq⟩ := normalizedReady_release.mp source
-    rw [left hp, right hq]
-  | eventually I _ child => rw [child (normalizedReady_eventually.mp source)]
-  | always I _ child => rw [child (normalizedReady_always.mp source)]
-
 end FalsityElimination
 
 theorem MixedReady.exists_falsityElimination {φ : Formula Var} (h : φ.MixedReady) :
@@ -245,20 +223,14 @@ theorem robustness_eliminateFalsity_nonneg_reflect (φ : Formula Var) (h : φ.Mi
     0 ≤ σ.Robustness φ t :=
   (eliminateFalsity_spec φ h).robustness_nonneg_reflect σ t nonneg
 
-theorem eliminateFalsity_eq_of_normalizedReady (φ : Formula Var) (mixed : φ.MixedReady)
-    (ready : φ.NormalizedReady) : (eliminateFalsity φ mixed).val = φ :=
-  (eliminateFalsity_spec φ mixed).eq_of_normalizedReady ready
-
 run_elab do
   for name in #[``FalsityElimination.ready, ``FalsityElimination.satisfies_iff,
       ``FalsityElimination.atom_origin,
       ``FalsityElimination.atoms_continuous, ``MixedReady.exists_falsityElimination,
       ``FalsityElimination.robustness_upper, ``FalsityElimination.robustness_nonneg_reflect,
-      ``FalsityElimination.eq_of_normalizedReady,
       ``eliminateFalsity_spec, ``satisfies_eliminateFalsity,
       ``eliminateFalsity_atoms_continuous,
-      ``robustness_eliminateFalsity_nonneg_reflect,
-      ``eliminateFalsity_eq_of_normalizedReady] do
+      ``robustness_eliminateFalsity_nonneg_reflect] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name}: unexpected axiom {ax}"

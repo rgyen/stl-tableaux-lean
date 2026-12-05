@@ -200,4 +200,16 @@ theorem plainRelease_correct_at (φ ψ : Formula Var) (σ : FiniteSignal Var)
       branchSatisfied (plainRelease φ ψ) σ P α k :=
   ⟨plainRelease_complete_at φ ψ σ P α k hs, plainRelease_sound_at φ ψ σ P α k⟩
 
+/-- Every until expansion branch needs the current unclocked predicate for the left operand;
+this follows from the inclusive until semantics, without stability. -/
+theorem plainUntil_implies_left (φ ψ : Formula Var) :
+    (Judgement.predicate (.plain (Formula.untimedUntil φ ψ)) : Judgement Clock Var) ⇒ₚ
+      Judgement.predicate (.plain φ) := by
+  intro σ P α k h
+  by_cases hk : k.1 < P.size
+  · simp only [satisfies, dif_pos hk, predicateSatisfies] at h ⊢
+    intro t ht
+    exact FiniteSignal.satisfies_left_of_until σ (.unbounded 0) φ ψ t (h t ht)
+  · simp only [satisfies, dif_neg hk] at h
+
 end STLTableau

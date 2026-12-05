@@ -68,3 +68,39 @@ theorem mixedReady_not_sufficient_for_normalizedReady :
   fun h => not_normalizedReady_falsity (h _ .falsity)
 
 end STLTableau.Formula
+
+namespace STLTableau.Formula.FalsityElimination
+variable {Var : Type*} {φ ψ : Formula Var}
+
+/-- Falsity elimination fixes formulas in the normalized input grammar. -/
+theorem eq_of_normalizedReady (h : FalsityElimination φ ψ) (source : φ.NormalizedReady) :
+    ψ = φ := by
+  induction h with
+  | truth => rfl
+  | falsity => exact (not_normalizedReady_falsity source).elim
+  | atom => rfl
+  | and _ _ left right =>
+    obtain ⟨hp, hq⟩ := normalizedReady_and.mp source
+    rw [left hp, right hq]
+  | or _ _ left right =>
+    obtain ⟨hp, hq⟩ := normalizedReady_or.mp source
+    rw [left hp, right hq]
+  | «until» _ _ left right =>
+    obtain ⟨hp, hq⟩ := normalizedReady_until.mp source
+    rw [left hp, right hq]
+  | release _ _ left right =>
+    obtain ⟨hp, hq⟩ := normalizedReady_release.mp source
+    rw [left hp, right hq]
+  | eventually I _ child => rw [child (normalizedReady_eventually.mp source)]
+  | always I _ child => rw [child (normalizedReady_always.mp source)]
+
+end STLTableau.Formula.FalsityElimination
+
+namespace STLTableau.Formula
+variable {Var : Type*}
+
+theorem eliminateFalsity_eq_of_normalizedReady (φ : Formula Var) (mixed : φ.MixedReady)
+    (ready : φ.NormalizedReady) : (eliminateFalsity φ mixed).val = φ :=
+  (eliminateFalsity_spec φ mixed).eq_of_normalizedReady ready
+
+end STLTableau.Formula

@@ -4,7 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Kyungmin Bae
 -/
 import STLTableauxArchive.ModelChecking.Preprocessing.NormalizationFixedPoints
-import STLTableauxTest.Regression.Section5OrdinaryGoal
+import old.STLTableauxTest.Regression.BoundedPlantJumpChecks
 import old.STLTableauxTest.Regression.CanonicalProductObservationCounterexample
 
 /-! The unrestricted finite-goal reading of Section 5.7(1), after the actual

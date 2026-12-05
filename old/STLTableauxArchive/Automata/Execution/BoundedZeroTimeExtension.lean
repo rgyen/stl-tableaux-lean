@@ -4,6 +4,17 @@ import STLTableauxArchive.Automata.Translation.PrelimStateGoal
 namespace STLTableau.HybridAutomaton
 variable {Mode Label Var : Type*} (H : HybridAutomaton Mode Label Var)
 
+theorem boundedZeroTime_zero {a b : H.State} : ¬ H.BoundedZeroTime 0 a b := by
+  rintro ⟨k, _, hk, hn, _⟩
+  omega
+
+theorem boundedZeroTime_single {n : ℕ} (hn : 1 ≤ n) {a b : H.State}
+    (step : H.DiscreteStep a b) : H.BoundedZeroTime n a b := by
+  refine ⟨1, ![a, b], by decide, hn, rfl, rfl, ?_⟩
+  intro i
+  fin_cases i
+  exact step
+
 theorem PrelimExecution.extension_visitsState_iff (n : ℕ) {σ : FiniteSignal Var}
     (e : (H.boundedZeroTimeExtension n).PrelimExecution σ) (s : H.State) :
     (e.unfoldZeroTimeExtension H n).VisitsState s ↔ e.VisitsState s := by
