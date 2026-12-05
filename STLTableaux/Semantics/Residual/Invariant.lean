@@ -210,19 +210,6 @@ theorem satisfies_plain_of_bounded_always_of_marked_overlap
   intro u hu
   exact (hstable t u hxJ hu).1 htφ
 
-/-- The `↑↓` `□` checking region meets the current suffix when its
-left endpoint precedes the horizon. -/
-theorem bounded_always_region_inter_suffix_nonempty_of_invariant
-    (J : MarkedInterval) (α : ClockValuation Clock) (c d : Clock)
-    (b q : Marker) (I : BoundedTimeInterval) (φ : Formula Var) (τ : ℝ)
-    (h : Invariant J α (↑↓[c,d,b,q]□[I]φ))
-    (hJ : J.left < τ) (hstart : J.left - (α c : ℝ) + I.lower < τ) :
-    ((alwaysRegion (scope J α (↑↓[c,d,b,q]□[I]φ)) I).carrier ∩
-      (⟨J.left, τ, J.leftBoundary, ○⟩ : MarkedInterval).carrier).Nonempty := by
-  exact MarkedInterval.inter_suffix_nonempty _ J.left τ J.leftBoundary
-    (bounded_always_region_nonempty_of_invariant J α c d b q I φ h)
-    hJ hstart (bounded_always_right_reaches_of_invariant J α c d b q I φ h)
-
 /-- The eventuality opening reset establishes its invariant when `lty`
 selects the declaring interval's actual left marker. -/
 theorem upper_eventually_invariant_of_zero

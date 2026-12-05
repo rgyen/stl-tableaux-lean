@@ -427,22 +427,6 @@ theorem carrier_union_connected (L A B R : ℝ) (l q m r : Marker)
   cases l <;> cases q <;> cases m <;> cases r <;>
     simp [carrier_eq, Marker.Includes] at hleft hjoin hright ⊢ <;> grind
 
-/-- A nonempty interval intersects a half-open suffix if it starts before
-the horizon and its right endpoint reaches the suffix with compatible markers. -/
-theorem inter_suffix_nonempty (K : MarkedInterval) (u τ : ℝ) (m : Marker)
-    (hne : K.carrier.Nonempty) (hu : u < τ) (hstart : K.left < τ)
-    (hreach : u <[Marker.conj m K.rightBoundary] K.right) :
-    (K.carrier ∩ (⟨u, τ, m, ○⟩ : MarkedInterval).carrier).Nonempty := by
-  apply Set.not_disjoint_iff_nonempty_inter.1
-  intro hd
-  have hs : (⟨u, τ, m, ○⟩ : MarkedInterval).carrier.Nonempty :=
-    (nonempty_iff _).2 (Or.inl hu)
-  have hsep := (disjoint_iff hne hs).1 hd
-  rcases K with ⟨l, r, lb, rb⟩
-  cases m <;> cases lb <;> cases rb <;>
-    simp [MarkedLT, Marker.conj, Marker.notConj, Marker.Includes] at hsep hreach <;>
-    grind
-
 /-- Consecutive nonempty intervals with complementary markers cover every
 point between any point of the first and any point of the second. -/
 theorem mem_union_of_between_adjacent (J K : MarkedInterval)
