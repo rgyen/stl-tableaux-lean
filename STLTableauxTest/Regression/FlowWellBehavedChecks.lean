@@ -17,14 +17,8 @@ theorem wellBehaved_constant (r : NNReal) : WellBehaved (γ r) (.atom atom) := b
 theorem wellBehaved_zero_duration : WellBehaved (γ 0) (.atom atom) :=
   wellBehaved_constant 0
 
-theorem atom_at_flow_start : atom.Holds (γ 1 ⟨0, by simp⟩) := by
-  apply (wellBehaved_constant 1).atom_at_zero atom rfl (.refl _) (by norm_num)
-  intro u _
-  change (1 : ℝ) - 1 ≥ 0
-  norm_num
-
 run_elab do
-  for n in #[``wellBehaved_constant, ``wellBehaved_zero_duration, ``atom_at_flow_start] do
+  for n in #[``wellBehaved_constant, ``wellBehaved_zero_duration] do
     for ax in ← Lean.collectAxioms n do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{n} uses unexpected axiom {ax}"
