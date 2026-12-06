@@ -1,17 +1,27 @@
 # Source layout
 
-`STLTableaux.lean` imports the production library. Domain imports under
-`STLTableaux/` collect syntax, semantics, rules, closure, tableau construction,
-finiteness, automata, model checking, and examples. Finiteness contains the
-derivations, clock allocation, bounds, and finite correctness proofs.
-Signal semantics is defined in `Semantics/Signals.lean`. Interval-predicate
-satisfaction is defined in `Semantics/IntervalSemantics.lean`.
+## Library and build targets
 
-`STLTableauxTest/` contains interface and axiom checks, regressions, and
-supplemental checks. The terminal-label trace lemmas used by the regression tests
-are in `STLTableauxTest/Support/TerminalLabelAudit.lean`. Lake builds the test
-library as a separate target.
-The import check catches production imports of test modules. [Import check](../scripts/check_library_imports.py)
+| Lake target | Source | Contents |
+|---|---|---|
+| `STLTableaux` (default) | [Library](../STLTableaux/) | Paper definitions, proofs and examples. Use `import STLTableaux` for the public results. |
+| `STLTableauxTest` | [Default tests](../STLTableauxTest/) | Interface checks, axiom checks, regressions, diagnostics and test support. |
+| `STLTableauxArchiveProofs` | [Archived proofs](../old/STLTableauxArchive/) | Earlier constructions and supporting lemmas. Individual modules use the prefix `STLTableauxArchive`. |
+| `STLTableauxArchive` | [Archived tests](../old/STLTableauxTest/) | Check modules use the prefix `old.STLTableauxTest`. Building this target also builds `STLTableauxArchiveProofs`. |
+
+The [library entry point](../STLTableaux.lean) imports the subject modules.
+[Compatibility](../STLTableaux/Compatibility.lean) is a separate import of
+production modules. The [import check](../scripts/check_library_imports.py)
+rejects archive imports in the library and default tests, and test imports
+in the library. [Lake configuration](../lakefile.toml)
+
+Signal semantics is defined in [Signals](../STLTableaux/Semantics/Signals.lean).
+[IntervalSemantics](../STLTableaux/Semantics/IntervalSemantics.lean) defines
+bounded interval-predicate satisfaction. The Section 4 construction uses the
+mixed finite/unbounded syntax and semantics of
+[Section3 judgements](../STLTableaux/Syntax/Section3Judgements.lean).
+The terminal-label trace lemmas used only by the default regression tests
+are in [test support](../STLTableauxTest/Support/TerminalLabelAudit.lean).
 
 The correspondence guide connects theorem numbers to Lean declarations and
 their checks. [Correspondence](correspondence.md)
@@ -24,7 +34,10 @@ correspondence guide when theorem numbers or Lean declarations change.
 
 ## Archived proof modules
 
-Archived proof modules live in `old/STLTableauxArchive/`.
+In this section, shortened archive proof paths are relative to
+`old/STLTableauxArchive/` and use the module prefix `STLTableauxArchive`.
+For example, the contextual catalogue is imported with
+`import STLTableauxArchive.Closure.Catalogue.FaithfulContextualCatalogue`.
 The archive includes the earlier `Tableau.toAutomaton` translation, its execution and
 observation lemmas, and the disjoint-variable product. The typed and preliminary
 translations, their signal-indexed state and mode reachability predicates, the
@@ -53,8 +66,9 @@ rules and fresh-representative proofs live in `old/STLTableauxArchive/Closure/Re
 Their input preparation and readiness proofs are in the archive’s
 `ModelChecking/Preprocessing/` directory. The paper proofs use the
 `STLTableau.Section3` forms. The concrete bounded rules
-and their complexity proofs are in `STLTableaux/Rules/Catalogue/`. Shared clock
-permutations and reset inclusion are in `STLTableaux/Syntax/`.
+and their complexity proofs are in `STLTableaux/Rules/Catalogue/`. General clock renaming and reset inclusion are in `STLTableaux/Syntax/`.
+The slot permutation used in finite allocation is in
+[SelectedRolePermutation](../STLTableaux/Finiteness/ClockAllocation/SelectedRolePermutation.lean).
 
 `old/STLTableauxArchive/Closure/` contains the residual `AlphaTransport`, `AlphaClosure`,
 and `BranchExtension` modules. Their projection and satisfied-expansion theorems
@@ -86,7 +100,7 @@ The same archive contains the free-clock bound for contextual closures and
 `ResidualExpansionInvariant`, which transports branch invariants through
 residual expansions, paths, and closures. The enclosing reset and invariant
 used by those branch representatives are in `ResidualBranchEvaluation`. The
-raw closure free-clock bound remains in `Closure/Support/RawClosureFreeSupport`.
+raw closure free-clock bound remains in the production library. [Raw closure support](../STLTableaux/Closure/Support/RawClosureFreeSupport.lean)
 
 `old/STLTableauxArchive/Finiteness/` contains the contextual origin-certified,
 uniform, and allocated root path proofs, the normalized derivation tableau,
@@ -106,7 +120,7 @@ assembly (`PendingBackwardStep`, `PendingGeneralOuterAssembly`,
 
 The earlier bound restricted to always-formula truth blocks is in
 `old/STLTableauxArchive/Finiteness/AlwaysTruthBlocks.lean`. The finite construction
-uses the bound for both temporal operators in `Finiteness/Bounds/TruthIntervalCount`.
+uses the bound for both temporal operators in [TruthIntervalCount](../STLTableaux/Finiteness/Bounds/TruthIntervalCount.lean).
 The partition-prefix congruence lemmas and their checks are in
 `old/STLTableauxArchive/Tableau/TracePrefixTransport.lean` and `old/STLTableauxTest/`.
 
@@ -145,7 +159,7 @@ automata are also archived. The concrete until paths are checked in
 `old/STLTableauxTest/UntilInitialPathAdmissionChecks.lean`. Their general
 zero-duration partition lemmas remain in `STLTableauxTest/Regression/ZeroDurationPartitionChecks.lean`.
 
-The optional `STLTableauxArchive` library contains the alpha-conversion
+The archived proof tree contains the alpha-conversion
 versions of closure completeness and Lemma 4.13, the complete-round and
 orbit rankings, and the orbit proof of C.15 in `Closure/`. Their interface,
 dependency and fixed-order checks are in `old/STLTableauxTest/`. The earlier final-jump
@@ -181,6 +195,10 @@ The default `import STLTableaux` exports `tnf_exists_of_compatible`, literal
 ranking and closure completeness, and the permutation extending the incoming
 clock assignment in the finite tableau construction.
 
-Section 5 exports the canonical raw reduction and the composed-monitor results
-`RawFiniteness.hat_model_checking` and `RawFiniteness.hat_robust_model_checking`.
+In Section 5, `RawCanonicalTranslationCorrectness` proves Lemma 5.5.
+`RawCanonicalModelChecking` supplies the synchronized witness lemmas used by
+the final Boolean and robust results in `HatModelChecking`. All three modules
+are in the default library. [Translation](../STLTableaux/Automata/Translation/RawCanonicalTranslationCorrectness.lean) ·
+[Canonical witnesses](../STLTableaux/ModelChecking/Reduction/RawCanonicalModelChecking.lean) ·
+[Ordinary goal reachability](../STLTableaux/ModelChecking/Reduction/HatModelChecking.lean) ·
 [Section 5 theorem checks](../STLTableauxTest/Regression/LibraryImportChecks.lean)

@@ -1,29 +1,51 @@
 # Validation
 
-Run the quick or full check from the repository root.
-The toolchain and dependencies are pinned in `lean-toolchain` and
-`lake-manifest.json`. [Installation](../README.md#installation-and-quick-check) · [Dependency revisions](../lake-manifest.json)
+Run the checks from the repository root using the pinned toolchain and
+dependencies. [Installation](../README.md#installation-and-quick-check) ·
+[Toolchain](../lean-toolchain) · [Dependency revisions](../lake-manifest.json)
+
+## Default library and tests
+
+Choose the smoke check for the public results or the full check for all
+default tests.
 
 ```sh
 python3 scripts/check_formalization.py --smoke --lsp
 python3 scripts/check_formalization.py --full --lsp
 ```
 
-- **Quick check.** Builds `STLTableaux`, checks the main declarations and their
-  axioms, and compiles a small example that imports the library.
-- **Full check.** Builds `STLTableaux` and `STLTableauxTest`. It checks the
-  named results and examples, their axiom dependencies, and the Lean
-  regression and diagnostic files.
+| Mode | Lake build targets | Additional Lean checks |
+|---|---|---|
+| `--smoke` | `STLTableaux` | [Main theorem axiom checks](../STLTableauxTest/Axioms/Claims.lean) and [public import examples](../STLTableauxTest/Regression/LibraryImportChecks.lean). |
+| `--full` | `STLTableaux`, `STLTableauxTest` | The seven named axiom and interface checks in the [validation script](../scripts/check_formalization.py), then the Lean files directly under [Regression](../STLTableauxTest/Regression/) and [Audit](../STLTableauxTest/Audit/). |
 
-Both modes check the library's imports and run the Python tests. The direct
-axiom, interface, and regression checks treat compiler warnings as errors.
-With `--lsp`, the script requires complete diagnostics for the modules it checks.
-Lean errors fail the check, and LSP warnings appear in the logs.
+Both modes check import boundaries and run the Python tests in `scripts/tests/`.
+The direct axiom, interface and regression invocations treat compiler warnings
+as errors. The supplemental `Audit/` invocations retain warnings as diagnostics.
+The [whole-library axiom check](../STLTableauxTest/Axioms/Library.lean), included in
+full mode, checks the loaded production declarations against `propext`,
+`Classical.choice` and `Quot.sound`.
 
-The whole-library axiom check allows `propext`, `Classical.choice`, and
-`Quot.sound`.
-[Declaration checks](../STLTableauxTest/Axioms/Claims.lean) · [Whole-library check](../STLTableauxTest/Axioms/Library.lean)
+With `--lsp`, the script waits for complete language-server diagnostics on
+[STLTableaux](../STLTableaux.lean), [RawBranchwiseRank](../STLTableaux/Closure/Expansion/RawBranchwiseRank.lean)
+and [HatModelChecking](../STLTableaux/ModelChecking/Reduction/HatModelChecking.lean).
+Errors fail the check. Warnings appear in the logs.
 
-A passing run reports `smoke: PASS` or `full: PASS`. If a check fails, the
-script prints the path to its log. Logs and `summary.json` are in
-`.formalization-build/validation/smoke/` or `.formalization-build/validation/full/`.
+A passing run reports `smoke: PASS` or `full: PASS`. Each run writes step logs
+and `summary.json` under `.formalization-build/validation/smoke/` or
+`.formalization-build/validation/full/`. On failure, the script prints the
+failed step and its log path.
+
+## Archived proofs and tests
+
+To compile the archived proofs and their dedicated checks, run the separate
+archive target.
+
+```sh
+lake build STLTableauxArchive
+```
+
+This target builds `STLTableauxArchiveProofs` from `old/STLTableauxArchive/`
+and the test modules in `old/STLTableauxTest/`. To compile both default targets
+and the archive together, use `lake build STLTableaux STLTableauxTest STLTableauxArchive`.
+[Build target definitions](../lakefile.toml)

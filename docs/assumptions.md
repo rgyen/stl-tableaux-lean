@@ -1,10 +1,36 @@
 # Assumptions
 
+## Section 3 · Interval predicates and expansion rules
+
+- **Proposition 3.10(1).** At an interval position, opening a plain timed
+  predicate with a fixed marker uses the interval’s actual left marker.
+  [Bounded eventuality](../STLTableaux/Rules/Finite/Equivalences.lean#L38) ·
+  [Bounded always](../STLTableaux/Rules/Finite/Equivalences.lean#L218) ·
+  [Unbounded opening](../STLTableaux/Semantics/Predicates/UnboundedJudgements.lean#L71)
 - **Proposition 3.10(2).** Splitting the `↑` form (Definition 3.1(ii))
   yields an `↑↓` predicate, an unclocked interval predicate, and a judgement
   for the left marker under a distinct clock reset. At an interval position,
   the split uses the current interval's left marker and requires that
-  interval to lie in the predicate's scope. [Predicate splitting](../STLTableaux/Rules/Finite/Equivalences.lean#L353)
+  interval to lie in the predicate's scope. [Finite bounds](../STLTableaux/Rules/Finite/Equivalences.lean#L324) · [Unbounded timing](../STLTableaux/Semantics/Predicates/UnboundedJudgements.lean#L123)
+- **Theorem 3.13 and Proposition 3.14.** For an instance of a concrete rule,
+  the equivalences assume that the partition is stable for the source formula
+  and that the source invariant holds at the chosen position whenever it is
+  an interval position. For a satisfied source, Proposition 3.14 gives a
+  satisfied branch with evaluated invariants. For an unbounded opening, the selected branch uses the actual
+  left marker and establishes its invariant under the reset valuation.
+  [Finite rules](../STLTableaux/Rules/Finite/Preservation.lean#L419) ·
+  [Unbounded rules](../STLTableaux/Rules/Unbounded/UnboundedCorrectness.lean#L124) ·
+  [Unbounded opening](../STLTableaux/Rules/Unbounded/UnboundedOpeningPreservation.lean#L9)
+
+## Section 4 · Closures and finite tableaux
+
+- **Lemma 4.13.** The transition-form union uses the given clock names.
+  Its premises are an empty current guard set on the branch and union
+  compatibility after applying the source's current resets. In the raw
+  construction, the structural invariant and the selected fresh rule instance
+  supply compatibility.
+  [Transition-form existence](../STLTableaux/Closure/Normalization/FaithfulTNFExistence.lean#L8) ·
+  [Compatibility of the selected branch](../STLTableaux/Closure/Correctness/RawClosureStep.lean#L112)
 - **Raw closure completeness and accepting construction.**
   `ConcreteMixed.catalogue` registers literal instances of the original finite
   and unbounded rules. `RawClosure.satisfied_closure_exists_via_rank_zero` proves raw
@@ -17,7 +43,7 @@
   clock before choosing a satisfied invariant-preserving branch; source clock
   names and source components are retained literally.
   [Structural invariant](../STLTableaux/Closure/Correctness/RawClockSeparation.lean) ·
-  [Preserving step](../STLTableaux/Closure/Correctness/RawClosureStep.lean) ·
+  [Preserving step](../STLTableaux/Closure/Correctness/RawClosureCompleteness.lean#L27) ·
   [Raw completeness](../STLTableaux/Closure/Correctness/RawRankZeroClosure.lean)
 - **Raw accepting runs.** A state-form input requires readiness, clock
   separation, stability of its own underlying formulas, full evaluated
@@ -31,14 +57,12 @@
   works for every initial valuation, by a literal free-clock-support proof.
   [Raw accepting construction](../STLTableaux/Tableau/Construction/RawGeneratorPath.lean) ·
   [Free support](../STLTableaux/Closure/Support/RawClosureFreeSupport.lean) ·
-  [Axiom and no-renaming checks](../old/STLTableauxTest/Axioms/RawClosureProofDependencies.lean)
-- **Archived contextual APIs.** `STLTableauxArchive` contains
-  `ConcreteContextual.catalogue`, which permits alpha-conversion of a normalized
-  raw branch, and the completeness and accepting-path proofs that use it.
-  Their state-form closure result requires
-  satisfaction, evaluated invariants and underlying-formula stability, but no
-  construction-wide separation premise. Use the raw APIs above for the literal
-  construction with existing clocks preserved.
+  [Archived axiom and no-renaming checks](../old/STLTableauxTest/Axioms/RawClosureProofDependencies.lean)
+- **Archived contextual APIs.** `ConcreteContextual.catalogue` permits
+  alpha-conversion of a normalized raw branch. Its state-form closure theorem
+  assumes satisfaction, evaluated invariants and underlying-formula stability.
+  [Archived catalogue](../old/STLTableauxArchive/Closure/Catalogue/FaithfulContextualCatalogue.lean) ·
+  [Archived state-form theorem](../old/STLTableauxArchive/Closure/FaithfulClosureCompleteness.lean#L278)
 - **Lemmas 4.19–4.20 (raw syntax).**
   `ConcreteMixed.literal_rank_decrease` and `literal_rank_eventually_zero`
   now concern the exact syntactic first-appearance sets of
@@ -56,9 +80,9 @@
   [Literal replay](../STLTableaux/Closure/Expansion/RawRankReplay.lean)
 - **Rank zero and closure construction.** Rank zero bounds the newly appearing
   frontier, not all predicates of an individual transition. Positive-complexity
-  predicates (including every clocked predicate) at a zero-rank level already
-  belong to the previous pool; after that level
-  no new syntactic predicates appear. The pool need not be finite. The raw
+  predicates (including every clocked predicate) at a zero-rank successor level already
+  belong to the previous pool. After any zero-rank level, every later
+  syntactic predicate belongs to that level’s pool. The pool need not be finite. The raw
   accepting construction now calls `satisfied_closure_exists_via_rank_zero`:
   a fresh satisfied prefix reaches the first zero-rank depth (or closes
   earlier), then a separately bounded open-predicate search finishes the
@@ -66,7 +90,7 @@
   These explicit invariants elaborate the construction context; no new
   formula-root assumption or expansion rule is introduced.
   [Two-stage construction](../STLTableaux/Closure/Correctness/RawRankZeroClosure.lean)
-- **Fixed finite allocation (local raw closure).**
+- **Archived finite allocation for one raw closure.**
   `RawClosure.satisfied_closure_within` takes a finite palette `Q` selected
   before branch selection. Its premises include `Good F`, semantic satisfaction,
   evaluated invariants, stability, `F.allClocks ⊆ Q`, and
@@ -88,22 +112,17 @@
   can contain infinitely many exact upper labels: finite rank alone does not
   make the original syntactic catalogue finite.
   [Archived single-closure palette](../old/STLTableauxArchive/Closure/Correctness/RawFiniteClockAllocation.lean) ·
-  [Dependency checks](../old/STLTableauxTest/Axioms/RawRankingAllocationDependencies.lean)
-- **Lemma C.15.** A literal target-guided search in the existing contextual
-  catalogue now has an explicit bound: the sum of `3 ^ complexity` over the
-  source's non-rule-closed current predicates. Every minimal contextual closure
-  belongs to the exact literal level at that bound. The compatibility wrappers
-  at the first alpha/orbit rank zero use this potential proof, not prefix-orbit
-  finite branching. Separately, for `ConcreteMixed.catalogue`, every finite
-  sequence selecting only open current predicates has length at most its initial
-  potential, and no such infinite sequence exists. Every given minimal raw
-  closure is also proved to belong to the literal level at this uniform bound.
-  This raw-schema termination and reachability result does not supply closure
-  existence or a compatible satisfied branch by itself. Its connection to the
-  first raw zero rank is now explicit in
-  `ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero`; satisfied
-  branch existence is supplied separately by the fresh construction above.
-  [Potential bounds](../STLTableaux/Closure/Expansion/BranchwisePotential.lean)
+  [Archived dependency checks](../old/STLTableauxTest/Axioms/RawRankingAllocationDependencies.lean)
+- **Lemma C.15.** For the raw catalogue, the sum of `3 ^ complexity` over
+  the source’s non-rule-closed current predicates bounds the length of every
+  path that expands only such predicates. Every minimal closure belongs to the
+  literal expansion level at that bound. At the first zero-rank level `k`,
+  a single level `N ≥ k` contains every minimal closure of the source.
+  These bounds are syntactic. Selecting a satisfied branch additionally
+  uses the semantic premises of raw closure completeness.
+  [Raw potential bound](../STLTableaux/Closure/Expansion/BranchwisePotential.lean) ·
+  [Common level](../STLTableaux/Closure/Correctness/RawRankZeroClosure.lean#L39) ·
+  [Archived contextual bound](../old/STLTableauxArchive/Closure/ContextualPotential.lean)
 - **Lemma 4.35 and Theorem 4.37.** For a `MixedReady` formula and a fully
   stable partition, the original and simplified tableaux agree on the
   existence of a satisfied accepting run at the same clock valuation.
@@ -113,31 +132,65 @@
   every initial clock valuation. The clock and state bounds use the size
   and resolution of the formula supplied to the construction.
   [Raw simplified tableau](../STLTableaux/Finiteness/Correctness/RawSimplifiedTableauCorrectness.lean) · [Raw finite tableau](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean)
-- **Literal finite graph.** The separate `LiteralDerives` relation uses
+- **Archived literal finite graph.** The separate `LiteralDerives` relation uses
   `ConcreteContextual.catalogue.IsClosure` as well. Its name does not assert
   equivalence with the raw `ConcreteMixed.catalogue`.
   [Literal graph](../old/STLTableauxArchive/Finiteness/Correctness/LiteralRootTableau.lean)
-- **Lemma 5.5.** The translation assumes finite variable support
-  covering the input and a `NormalizedReady` formula with non-strict atoms.
-  Forward correctness uses atomic right continuity. An execution may stop
-  at a final singleton and observes the signal value at that point. The
-  remaining signal completes the induced partition. Reverse recognition
-  holds for every partition induced by an observing goal witness. All flows
-  check atomic invariants and the bound `c_g ≤ τ` on the closed duration
-  interval. At the horizon an ordinary jump can enter only an existing
-  final mode whose label holds at the terminal tableau position.
+
+## Section 5 · Translation and model checking
+
+- **Definition 5.1 and Lemma 5.2.** Well-behavedness means right continuity
+  of the real-valued function of each atom along the signal. Continuous system
+  flows and continuous atom functions imply this property for a trajectory
+  whose execution covers the signal horizon.
+  [Flow hypotheses](../STLTableaux/Automata/Execution/WellBehaved.lean#L63) ·
+  [Signal right continuity](../STLTableaux/Automata/Execution/FlowSignalContinuity.lean#L73)
+- **Lemma 5.5.** The canonical translation uses a normalized input with
+  non-strict atoms and a finite variable set covering that input. On a
+  right-continuous atomic observation, recognition yields an observing
+  execution reaching its goal at the cut, possibly at a final singleton.
+  Conversely, each canonical goal witness gives recognition on every partition
+  it induces on that signal. The flow invariant checks the atomic labels and
+  `c_g ≤ τ` through the endpoint. At `τ` a jump can enter only a final
+  tableau mode whose label holds at the terminal position.
+  [Canonical automaton](../STLTableaux/Automata/Translation/CanonicalTableauExecution.lean#L31) ·
   [Translation correctness](../STLTableaux/Automata/Translation/RawCanonicalTranslationCorrectness.lean#L92)
-- **Canonical reduction used in Theorem 5.7 and Corollary 5.8.** Both canonical results require a finite set covering the
-  variables of the tableau input and continuous system flows. In each system
-  execution reaching the fixed horizon, the end of each flow and the start
-  of the next must admit a chain of one to `n` zero-time jumps. Reachability
-  synchronizes a prefix of a full system trajectory with an admissible
-  property execution. Theorem 5.7 requires the normalized negation to satisfy
-  `NormalizedReady` and to have non-strict atoms with continuous functions.
-  Corollary 5.8 applies the atom conditions to the original formula. The
-  no-goal direction requires finite variability for the original formula
-  in Theorem 5.7 and for `Formula.robustCounterInput φ ε` in Corollary 5.8.
-  [Model checking](../STLTableaux/ModelChecking/Reduction/RawCanonicalModelChecking.lean#L148) · [Robust model checking](../STLTableaux/ModelChecking/Reduction/RawCanonicalModelChecking.lean#L228)
+- **Theorem 5.7 and Corollary 5.8.** Both ask whether an ordinary finite
+  path from an initial state of the shared-variable product reaches the
+  adapted monitor’s goal. Both take a finite variable set covering the
+  tableau input and continuous system flows. For every system execution
+  covering the fixed horizon `τ`, each pair of consecutive flow pieces must
+  admit a chain of one to `n` discrete steps between their endpoints.
+  Initial jump closure and the bounded extension preserve system trajectories.
+  [Product goal](../STLTableaux/Automata/Translation/HatAutomaton.lean#L123) ·
+  [Bounded extension](../STLTableaux/Automata/Execution/BoundedZeroTimeExtension.lean#L173)
+- **Fixed-horizon extension.** To recover a full system signal from an
+  arbitrary goal path, both theorems take `HatSystemExtends` on the
+  normalized system. A sufficient source-system premise is
+  `H.ExtendsToHorizon τ`: each initial system path of elapsed time at most
+  `τ` has a trajectory on `[0, τ)` with the same observations.
+  `hat_extends_of_source_system` transfers this premise through both system
+  transformations. The canonical synchronized witness is used in the other
+  direction to construct a finite goal path. At the HA interface,
+  `trajectory_closed` supplies closure of evolutions under suffixes and
+  finite concatenation at matching endpoints within a mode.
+  [Goal-path extension](../STLTableaux/Automata/Composition/HatObservedPath.lean#L51) ·
+  [Source-system premise](../STLTableaux/Automata/Composition/HatSystemExtension.lean#L19) ·
+  [Transfer](../STLTableaux/Automata/Composition/HatSystemExtension.lean#L133) ·
+  [Trajectory closure](../STLTableaux/Automata/Execution/HybridTrajectory.lean#L38)
+- **Boolean and robust inputs.** Theorem 5.7 requires the normalized negation
+  of `φ` to satisfy `NormalizedReady` and its atoms to be non-strict with
+  continuous functions. A reachable goal gives a system trajectory violating
+  `φ`. If no goal is reachable, every system trajectory at horizon `τ` with
+  finite variability for `φ` satisfies it. Corollary 5.8 requires non-strict
+  atoms with continuous functions in the source formula. Converting strict
+  atoms to non-strict ones preserves robustness. A reachable goal gives a
+  trajectory with robustness at most `ε`. In the no-goal case the lower
+  bound is `ε` for every system trajectory at that horizon with finite
+  variability for `Formula.robustCounterInput φ ε`.
+  [Boolean theorem](../STLTableaux/ModelChecking/Reduction/HatModelChecking.lean#L64) ·
+  [Robust theorem](../STLTableaux/ModelChecking/Reduction/HatModelChecking.lean#L100) ·
+  [Robustness-preserving conversion](../STLTableaux/ModelChecking/Preprocessing/NonStrictAtoms.lean#L115)
 
 [Theorem and example index](correspondence.md)
 
@@ -185,8 +238,7 @@ recognition (`raw_recognizes_delayed`, for every initial clock valuation).
 Scope: the negative theorem concerns the original syntactic raw catalogue on
 the **supplied stable partition**, including its ordinary atomic trace. It does
 not rule out a construction allowed to choose a different partition or a
-different finite abstraction/optimized tableau. The separately defined
-resolved/renamed finite tableau is not identified with this raw tableau.
+different finite abstraction/optimized tableau. The finite tableau in Theorem 4.37 restricts the reduced construction.
 The local finite-palette closure theorem and Lemmas 4.19–4.20 remain valid;
 they cannot supply the refuted global uniform bound.
 
@@ -195,7 +247,7 @@ they cannot supply the refuted global uniform bound.
 [Concrete signals and stable partitions](../STLTableaux/Closure/Counterexamples/RawDelayedSignal.lean) ·
 [Actual raw accepting runs and counterexample](../STLTableaux/Closure/Counterexamples/RawAcceptingGrowth.lean) ·
 [Atomic-trace counterexample](../STLTableaux/Closure/Counterexamples/RawAtomicGrowth.lean) ·
-[Dependency audit](../old/STLTableauxTest/Axioms/RawGeneratorGrowthDependencies.lean)
+[Archived dependency audit](../old/STLTableauxTest/Axioms/RawGeneratorGrowthDependencies.lean)
 
 ### Correction of the finiteness target
 
@@ -217,9 +269,8 @@ on the same supplied stable partition, for a clock palette depending only on
 the root. This and the raw obstruction are verified together in
 [RawReducedFinitenessChecks](../STLTableauxTest/Regression/RawReducedFinitenessChecks.lean).
 Thus a partition change or a weakening of the paper's finiteness statement does
-not follow from the raw counterexample. The remaining audit concerns fidelity
-of the reduced definitions and proofs to the paper, and extension of clock
-allocation without changing previously allocated input names.
+not follow from the raw counterexample. The selected slot extension agrees with the incoming assignment on every
+input clock. [Allocation extension](../STLTableaux/Finiteness/ClockAllocation/SelectedTypedExtension.lean#L59)
 
 ## Raw soundness and reduced finite endpoints
 
@@ -232,9 +283,8 @@ The full past-truth invariant remains part of the completeness construction.
 
 `RawFiniteness.simplified_satisfied_accepting_iff` and
 `RawFiniteness.finiteTableau_recognizes_iff` use raw original-closure admission
-and exactly the existing completed reduction tree constructors. Their root
-premises are the same normalized readiness and stable partition conditions as
-the corresponding manuscript results. Input readiness/separation required for
+and exactly the existing completed reduction tree constructors. Both equivalences assume a `MixedReady` root and a partition stable for that
+root. The separate finite-tableau soundness theorem applies on any partition. Input readiness/separation required for
 raw closure existence are derived from the actual `InputOrigins` data and
 preserved by injective allocation and unused-reset trimming. They are not
 additional root-formula premises.
@@ -249,33 +299,23 @@ The paper sources are unchanged.
 
 [Raw C.16 and closure soundness](../STLTableaux/Closure/Correctness/RawClosureSoundness.lean) ·
 [Raw finite theorem](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean) ·
-[Dependency checks](../old/STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean)
+[Archived dependency checks](../old/STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean)
 
-## Canonical Section 5 endpoints on the raw graph
+## Section 5 proof modules
 
-The raw translation and its canonical Boolean and robust reductions are
-`RawFiniteness.canonical_translation_correctness`, `.canonical_model_checking`
-and `.canonical_robust_model_checking`. The same canonical automaton and
-synchronized execution definitions are instantiated with the raw finite
-Section 4 graph. Their existing input normalization, atom non-strictness,
-continuity, bounded zero-time jump and finite-variability hypotheses are
-preserved. No new root premise is introduced by this connection.
+`RawFiniteness.canonical_translation_correctness` and the canonical Boolean
+and robust reductions remain in the default library. They connect the finite
+tableau to an observing execution on a given signal. Definition 5.3 retains
+the tableau modes, edges and resets and uses a fresh global clock. The monitor
+used for composition adds a private residence clock. On a monitor jump with
+zero residence time its shared real variables keep their values. A finite
+control marker records the left boundary. The final theorems use
+`RawFiniteness.hat_model_checking` and `RawFiniteness.hat_robust_model_checking`
+with the assumptions above.
 
-Raw closure minimality supplies the normalized label grammar and initial
-nonterminal conditions required by the translation. The transformation uses
-the same declared clock identities and reset maps. Its additional global clock
-is in a disjoint sum coordinate, and every unreset declared clock is preserved
-by an actual canonical jump. No new residence/marker clock, renaming of existing
-allocated clocks, or clock-equivalence quotient is introduced.
-
-The canonical model-checking proofs use raw Section 4 soundness/completeness,
-actual system synchronization, initial jump closure and bounded extension
-trajectory equivalence. They do not call contextual correctness endpoints.
-The earlier model-checking interfaces require an explicit archive import.
-Theorem 5.7 and Corollary 5.8 use the composed monitor and ordinary goal
-reachability. [Composed-monitor reductions](../STLTableaux/ModelChecking/Reduction/HatModelChecking.lean)
-
-[Raw translation](../STLTableaux/Automata/Translation/RawCanonicalTranslationCorrectness.lean) ·
-[Raw model checking](../STLTableaux/ModelChecking/Reduction/RawCanonicalModelChecking.lean) ·
-[Type/proof dependency checks](../old/STLTableauxTest/Axioms/RawSection5Dependencies.lean) ·
-[Concrete executions and robustness checks](../STLTableauxTest/Regression/RawCanonicalModelCheckingChecks.lean)
+[Canonical translation](../STLTableaux/Automata/Translation/RawCanonicalTranslationCorrectness.lean) ·
+[Canonical witness lemmas](../STLTableaux/ModelChecking/Reduction/RawCanonicalModelChecking.lean) ·
+[Adapted monitor](../STLTableaux/Automata/Translation/HatAutomaton.lean) ·
+[Ordinary reachability theorems](../STLTableaux/ModelChecking/Reduction/HatModelChecking.lean) ·
+[Archived dependency audit](../old/STLTableauxTest/Axioms/RawSection5Dependencies.lean) ·
+[Canonical execution and robustness checks](../STLTableauxTest/Regression/RawCanonicalModelCheckingChecks.lean)
