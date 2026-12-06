@@ -64,14 +64,13 @@ theorem pre_jump_observation_rejected : ¬ Nonempty (H.PrelimExecution preJumpOb
   obtain ⟨u, hu, upper⟩ := exists_between pos
   let t : preJumpObserved.Time := ⟨u, hu.le, upper.trans_le
     ((e.increasing.monotone (Fin.le_last _)).trans e.last_le_horizon)⟩
-  have start : (e.start i).val.2 () = 0 := by
-    have atZero := e.signal_at_zero_curve.trans (e.continuousStep i).2.1
-    simpa [preJumpObserved, i] using congrFun atZero.symm ()
-  have inside : e.boundary i.castSucc ≤ t.val ∧ t.val < e.boundary i.succ :=
-    ⟨zero.symm ▸ hu.le, upper⟩
-  have observed := e.signal_eq i t inside
-  have eq := (congrFun observed ()).trans
-    ((congrFun (((e.continuousStep i).2.2.2 _).1) ()).trans start)
+  have observed (s : preJumpObserved.Time)
+      (hs : e.boundary i.castSucc ≤ s.val ∧ s.val < e.boundary i.succ) :
+      preJumpObserved.value s = (e.start i).val.2 :=
+    (e.signal_eq i s hs).trans ((e.continuousStep i).2.2.2 _).1
+  have atZero := observed ⟨0, le_rfl, preJumpObserved.horizon_pos⟩ ⟨zero.le, pos⟩
+  have later := observed t ⟨zero.symm ▸ hu.le, upper⟩
+  have eq := congrFun (later.trans atZero.symm) ()
   simp [preJumpObserved, t, hu.ne'] at eq
 
 def atom : AtomicProposition Unit := ⟨1, fun _ => (), fun v => v 0 - 1, .ge⟩

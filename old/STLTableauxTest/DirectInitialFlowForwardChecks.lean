@@ -1,10 +1,16 @@
 import STLTableauxTest.Regression.DirectInitialFlowChecks
+import STLTableauxArchive.Automata.Execution.PrelimExecution
 import STLTableauxArchive.Automata.Recognition.EmptyContinuationRecognition
 import STLTableauxArchive.Automata.Translation.PrelimStateGoalCorrectness
 
 namespace DirectInitialFlowChecks
 open STLTableau STLTableau.HybridAutomaton
 open STLTableau.Section4 STLTableau.Section4.Finiteness
+
+theorem initial_equals_first_curve :
+    σ.value ⟨0, le_rfl, σ.horizon_pos⟩ =
+      direct.curve ⟨0, direct.nonempty⟩ ⟨0, by simp⟩ :=
+  direct.signal_at_zero_curve
 
 noncomputable def T := withEmptyContinuation (Clock := Nat) Set.univ root
 theorem ready : (inputTableau (Clock := Nat) Set.univ root).TranslationReady :=
@@ -63,7 +69,8 @@ theorem actual_forward :
   rfl
 
 run_elab do
-  for name in #[``recognized, ``singleton_jump_preserves_real, ``actual_forward] do
+  for name in #[``initial_equals_first_curve, ``recognized,
+      ``singleton_jump_preserves_real, ``actual_forward] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name}: unexpected axiom {ax}"

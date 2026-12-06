@@ -75,11 +75,6 @@ theorem full : direct.ReachesHorizon := by
 
 theorem starts_with_flow : direct.initialState = direct.start ⟨0, direct.nonempty⟩ := rfl
 
-theorem initial_equals_first_curve :
-    σ.value ⟨0, le_rfl, σ.horizon_pos⟩ =
-      direct.curve ⟨0, direct.nonempty⟩ ⟨0, by simp⟩ :=
-  direct.signal_at_zero_curve
-
 theorem continuous_flows : H.ContinuousFlows := by
   intro q r γ evolves
   apply continuous_pi
@@ -162,7 +157,7 @@ theorem hat_final_singleton_can_commit (a : (T.hatAutomaton h τ).State) (q : T.
 end Hat
 
 run_elab do
-  for name in #[``full, ``initial_equals_first_curve, ``continuous_flows,
+  for name in #[``full, ``continuous_flows,
       ``wellBehaved_system, ``signal_regularity_is_derived, ``raw_recognized,
       ``hat_singleton_jump_preserves_real, ``hat_final_singleton_can_commit] do
     for ax in ← Lean.collectAxioms name do

@@ -45,16 +45,6 @@ variable {H : HybridAutomaton Mode Label Var} {σ : FiniteSignal Var}
 def ReachesHorizon (e : H.PrelimExecution σ) : Prop :=
   e.boundary ⟨e.count, by omega⟩ = σ.horizon
 
-theorem signal_at_zero_curve (e : H.PrelimExecution σ) :
-    σ.value ⟨0, le_rfl, σ.horizon_pos⟩ = e.curve ⟨0, e.nonempty⟩ ⟨0, by simp⟩ := by
-  let i : Fin e.count := ⟨0, e.nonempty⟩
-  have zero : e.boundary i.castSucc = 0 := e.first_zero
-  have upper : 0 < e.boundary i.succ :=
-    zero ▸ e.increasing (show i.castSucc < i.succ by simp)
-  refine (e.signal_eq i ⟨0, le_rfl, σ.horizon_pos⟩ ⟨zero.le, upper⟩).trans ?_
-  apply congrArg (e.curve i)
-  exact Subtype.ext (by change 0 - e.boundary i.castSucc = 0; rw [zero, sub_self])
-
 theorem duration_pos (e : H.PrelimExecution σ) (i : Fin e.count) :
     0 < (e.duration i : ℝ) := by
   rw [e.duration_eq]
@@ -68,9 +58,7 @@ def IsPrelimTrajectory (H : HybridAutomaton Mode Label Var) (σ : FiniteSignal V
   ∃ e : H.PrelimExecution σ, e.ReachesHorizon
 
 run_elab do
-  for name in #[``PrelimExecution.signal_at_zero_curve,
-      ``PrelimExecution.duration_pos] do
-    for ax in ← Lean.collectAxioms name do
-      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
-        throwError "{name}: unexpected axiom {ax}"
+  for ax in ← Lean.collectAxioms ``PrelimExecution.duration_pos do
+    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+      throwError "PrelimExecution.duration_pos: unexpected axiom {ax}"
 end STLTableau.HybridAutomaton

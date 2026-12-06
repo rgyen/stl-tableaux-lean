@@ -12,6 +12,16 @@ def IsPrelimPrefix (H : HybridAutomaton Mode Label Var) (σ : FiniteSignal Var) 
 namespace PrelimExecution
 variable {H : HybridAutomaton Mode Label Var} {σ : FiniteSignal Var}
 
+theorem signal_at_zero_curve (e : H.PrelimExecution σ) :
+    σ.value ⟨0, le_rfl, σ.horizon_pos⟩ = e.curve ⟨0, e.nonempty⟩ ⟨0, by simp⟩ := by
+  let i : Fin e.count := ⟨0, e.nonempty⟩
+  have zero : e.boundary i.castSucc = 0 := e.first_zero
+  have upper : 0 < e.boundary i.succ :=
+    zero ▸ e.increasing (show i.castSucc < i.succ by simp)
+  refine (e.signal_eq i ⟨0, le_rfl, σ.horizon_pos⟩ ⟨zero.le, upper⟩).trans ?_
+  apply congrArg (e.curve i)
+  exact Subtype.ext (by change 0 - e.boundary i.castSucc = 0; rw [zero, sub_self])
+
 theorem signal_at_zero (e : H.PrelimExecution σ) :
     σ.value ⟨0, le_rfl, σ.horizon_pos⟩ = (e.start ⟨0, e.nonempty⟩).val.2 :=
   e.signal_at_zero_curve.trans (e.continuousStep ⟨0, e.nonempty⟩).2.1
@@ -122,7 +132,7 @@ def Execution.toPrelimExecution {H : HybridAutomaton Mode Label Var}
     · exact e.signal_eq i t ht positive
 
 run_elab do
-  for name in #[``PrelimExecution.no_entry_at_horizon,
+  for name in #[``PrelimExecution.signal_at_zero_curve, ``PrelimExecution.no_entry_at_horizon,
       ``PrelimExecution.interflow_time_lt_horizon,
       ``PrelimExecution.final_mode_entered_before_horizon,
       ``PrelimExecution.reaches_of_final_mode,
