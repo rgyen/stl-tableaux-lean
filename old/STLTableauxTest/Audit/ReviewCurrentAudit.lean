@@ -1,3 +1,4 @@
+import STLTableauxArchive.Semantics.Predicates.ResidualAtomicity
 import STLTableauxTest.Audit.ReviewCurrentAudit
 import STLTableauxArchive.ModelChecking.Preprocessing.ResidualClosureReadiness
 
@@ -5,6 +6,9 @@ import STLTableauxArchive.ModelChecking.Preprocessing.ResidualClosureReadiness
 
 namespace STLTableau.CurrentAudit
 open scoped STL
+
+theorem unsupported_not_atomic : ¬ unsupported.IsAtomic := by
+  simp [unsupported, IntervalPredicate.IsAtomic]
 
 /-- The new input boundary converts this raw syntax to atomic falsity. -/
 theorem normalized_triple_truth_atomic :

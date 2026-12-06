@@ -509,19 +509,6 @@ theorem inter_nonempty_of_cross_bounds (J K : MarkedInterval)
     simp [MarkedLT, Marker.conj, Marker.notConj, Marker.Includes] at hsep hJK hKJ <;>
     grind
 
-/-- Translate an interval by `t`; this is the notation `t + I`. -/
-def translate (t : ℝ) (I : MarkedInterval) : MarkedInterval where
-  left := t + I.left
-  right := t + I.right
-  leftBoundary := I.leftBoundary
-  rightBoundary := I.rightBoundary
-
-@[simp] theorem left_translate (t : ℝ) (I : MarkedInterval) :
-    (translate t I).left = t + I.left := rfl
-
-@[simp] theorem right_translate (t : ℝ) (I : MarkedInterval) :
-    (translate t I).right = t + I.right := rfl
-
 end MarkedInterval
 
 end STLTableau

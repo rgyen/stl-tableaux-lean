@@ -1,8 +1,13 @@
+import STLTableauxArchive.Semantics.Predicates.ResidualAtomicity
 import STLTableauxTest.Audit.SupplementalLemmaAudit
 import STLTableauxArchive.Closure.Residual.BranchTransitionForm
 
 namespace STLTableau.SupplementalLemmaChecks
 open scoped STL
+
+theorem falsity_is_atomic :
+    (IntervalPredicate.plain (Formula.falsity : Formula Unit) :
+      IntervalPredicate Nat Unit).IsAtomic := IntervalPredicate.atomic_plain_falsity
 
 def falseForm : TransitionForm Nat Unit :=
   TransitionForm.ofState (StateForm.ofLocal

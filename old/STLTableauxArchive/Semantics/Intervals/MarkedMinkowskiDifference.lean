@@ -10,6 +10,19 @@ import STLTableaux.Syntax.Time.Interval
 namespace STLTableau.MarkedInterval
 open scoped STL
 
+/-- Translate an interval by `t`; this is the notation `t + I`. -/
+def translate (t : ℝ) (I : MarkedInterval) : MarkedInterval where
+  left := t + I.left
+  right := t + I.right
+  leftBoundary := I.leftBoundary
+  rightBoundary := I.rightBoundary
+
+@[simp] theorem left_translate (t : ℝ) (I : MarkedInterval) :
+    (translate t I).left = t + I.left := rfl
+
+@[simp] theorem right_translate (t : ℝ) (I : MarkedInterval) :
+    (translate t I).right = t + I.right := rfl
+
 /-- Membership in a translated interval can be pulled back by subtraction. -/
 theorem mem_translate_iff {t x : ℝ} {I : MarkedInterval} :
     x ∈ translate t I ↔ x - t ∈ I := by

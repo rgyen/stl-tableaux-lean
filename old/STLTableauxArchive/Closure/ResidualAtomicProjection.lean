@@ -3,6 +3,7 @@ Copyright (c) 2026 Geunyeol Yu. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu
 -/
+import STLTableauxArchive.Semantics.Predicates.ResidualAtomicity
 import STLTableaux.Closure.Residual.ClosureSemantics
 import STLTableauxArchive.Closure.Residual.Closure
 

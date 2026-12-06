@@ -6,6 +6,14 @@ namespace STLTableau
 
 namespace IntervalPartition
 
+/-- The zero-based notation `intvOf J i`. -/
+def intervalAt {domain : Set ℝ} (P : IntervalPartition domain) (i : Fin P.size) :
+    MarkedInterval :=
+  P.interval i
+
+@[simp] theorem intervalAt_eq {domain : Set ℝ} (P : IntervalPartition domain)
+    (i : Fin P.size) : P.intervalAt i = P.interval i := rfl
+
 /-- The left marker supplied by the partition, including its terminal position. -/
 def positionMarker {domain : Set ℝ} (P : IntervalPartition domain)
     (k : Judgement.Position P) : Marker :=

@@ -8,10 +8,6 @@ theorem falsity_has_no_rule (R : ExpansionRule Nat Unit) :
   intro h
   cases h
 
-theorem falsity_is_atomic :
-    (IntervalPredicate.plain (Formula.falsity : Formula Unit) :
-      IntervalPredicate Nat Unit).IsAtomic := IntervalPredicate.atomic_plain_falsity
-
 theorem falsity_complexity_zero :
     (IntervalPredicate.plain (Formula.falsity : Formula Unit) :
       IntervalPredicate Nat Unit).complexity = 0 := rfl

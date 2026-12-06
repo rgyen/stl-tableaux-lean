@@ -38,9 +38,6 @@ theorem proposed_until_rewrite_true :
 /-- Without an admissibility boundary, no-rule does not mean atomic. -/
 def unsupported : IntervalPredicate Nat Unit := .plain (.neg (.neg (.neg .truth)))
 
-theorem unsupported_not_atomic : ¬ unsupported.IsAtomic := by
-  simp [unsupported, IntervalPredicate.IsAtomic]
-
 theorem unsupported_no_rule (R : ExpansionRule Nat Unit) :
     ¬ ConcreteRule unsupported R := by
   intro h
