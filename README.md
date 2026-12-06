@@ -39,7 +39,8 @@ RAM and 25 GB of free disk space.
 python3 scripts/check_formalization.py --full --lsp
 ```
 
-A successful run reports `full: PASS`.
+A successful run reports `full: PASS`. To build the archived proofs and their
+dedicated tests as well, run `lake build STLTableauxArchive`.
 [Checks and logs](docs/validation.md)
 
 ## Find and use the proofs
@@ -55,7 +56,7 @@ imports. The declarations in the example use the `STLTableau` namespace.
 ```lean
 import STLTableaux
 
-open STLTableau STLTableau.Section4.Finiteness
+open STLTableau STLTableau.Section4.RawFiniteness
 
 example {Clock Var : Type*} [DecidableEq Clock] [Infinite Clock]
     (X : Set Var) (root : Formula Var) :
