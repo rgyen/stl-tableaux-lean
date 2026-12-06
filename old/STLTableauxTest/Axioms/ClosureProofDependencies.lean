@@ -4,7 +4,7 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import old.STLTableauxTest.Axioms.ProjectDependencies
-import STLTableaux.Closure.Expansion.BranchwisePotential
+import STLTableauxArchive.Closure.OpenExpansionTermination
 import STLTableaux.Compatibility
 
 open STLTableauxTest
@@ -24,3 +24,8 @@ run_elab do
         `STLTableau.PrefixOrbitTermination.common_length_bound] do
       if deps.contains bad then
         throwError "Raw-schema termination depends on clock conversion: {name}: {bad}"
+
+run_elab do
+  for ax in ← Lean.collectAxioms ``STLTableau.Section3.ConcreteMixed.no_infinite_open_expansions do
+    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+      throwError "no_infinite_open_expansions uses unexpected axiom {ax}"

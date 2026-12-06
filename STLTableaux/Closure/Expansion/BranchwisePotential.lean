@@ -102,17 +102,6 @@ theorem open_expansion_length_le_potential
   have := aux n le_rfl
   omega
 
-/-- No infinite literal sequence can keep expanding open current predicates.
-This holds for every clock type, including the pre-finiteness infinite set. -/
-theorem no_infinite_open_expansions
-    (A : ℕ → TransitionForm Clock Var)
-    (hs : ∀ i, ∃ p, Local.predicate p ∈ (A i).current.locals ∧
-      ¬ catalogue.RuleClosedFor (A i) p ∧
-      catalogue.BranchwisePExpansion p (A i) (A (i + 1))) : False := by
-  have hb := open_expansion_length_le_potential A
-    (FaithfulClosure.rank catalogue (A 0) + 1) (fun i _ => hs i)
-  omega
-
 omit [DecidableEq Clock] in
 private theorem underReset_empty (F : TransitionForm Clock Var) :
     F.underReset ClockResetSet.empty = F := by
@@ -263,7 +252,6 @@ end ConcreteMixed
 run_elab do
   for name in #[``ConcreteMixed.branchwise_open_potential_decrease,
       ``ConcreteMixed.open_expansion_length_le_potential,
-      ``ConcreteMixed.no_infinite_open_expansions,
       ``ConcreteMixed.all_closures_mem_literal_level_at_potential] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do

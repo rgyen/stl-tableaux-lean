@@ -83,13 +83,13 @@ case is handled without assuming a stuttering predicate exists.
 [Regression checks](../STLTableauxTest/Regression/RawRankZeroClosureChecks.lean) ·
 [Transitive no-alpha and axiom checks](../old/STLTableauxTest/Axioms/RawClosureProofDependencies.lean)
 
-`ConcreteMixed.branchwise_open_potential_decrease`,
-`ConcreteMixed.open_expansion_length_le_potential`, and
-`ConcreteMixed.no_infinite_open_expansions` in
-[BranchwisePotential.lean](../STLTableaux/Closure/Expansion/BranchwisePotential.lean)
-apply to the original raw rule-schema catalogue. They require selecting a
-current predicate that is not rule-closed. The existing rules, syntactic
-subsumption, semantics, and the final tableau theorem statements are unchanged.
+Each expansion of a current predicate that is not rule-closed decreases the
+potential by `ConcreteMixed.branchwise_open_potential_decrease`.
+The resulting bound `ConcreteMixed.open_expansion_length_le_potential`
+applies to every finite prefix, so such an expansion sequence must terminate.
+[Raw potential and length bound](../STLTableaux/Closure/Expansion/BranchwisePotential.lean) ·
+[Archived infinite-sequence corollary](../old/STLTableauxArchive/Closure/OpenExpansionTermination.lean)
+
 The raw catalogue also has `all_closures_mem_literal_level_at_potential`,
 which reaches every given minimal raw closure at the source potential.
 The corresponding contextual theorem `all_closures_mem_branchwise_level_at_potential`
