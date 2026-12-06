@@ -14,3 +14,6 @@ open STLTableau.Section4.Finiteness.TruthPartitionIntervals
 
 #check false_point_separates
 #print axioms false_point_separates
+
+#check source_iff_sameTruthBlock
+#print axioms source_iff_sameTruthBlock

@@ -201,47 +201,6 @@ theorem connected_of_sameTruthBlock
   · exact connected_symm (connected_of_sameTruthBlock_ordered σ P θ hst j i hji y x hy hx
       (sameTruthBlock_symm σ θ x y h))
 
-theorem sameTruthBlock_of_connected
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (θ : Formula Var)
-    (i j : Fin P.size) (x y : σ.Time) (hx : x.val ∈ P.interval i) (hy : y.val ∈ P.interval j)
-    (h : Connected (PieceTrue σ P θ) i j) : SameTruthBlock σ θ x y := by
-  intro z hl hr
-  have hzD : z.val ∈ σ.domain := z.property
-  rw [← P.covers] at hzD
-  obtain ⟨k,hk⟩ := Set.mem_iUnion.mp hzD
-  have hklo : min i.val j.val ≤ k.val := by
-    by_contra hnot
-    have hki : k < i := by omega
-    have hkj : k < j := by omega
-    have hlt := lt_min (point_lt_of_index_lt P hki hk hx) (point_lt_of_index_lt P hkj hk hy)
-    exact (not_lt_of_ge hl) hlt
-  have hkhi : k.val ≤ max i.val j.val := by
-    by_contra hnot
-    have hik : i < k := by omega
-    have hjk : j < k := by omega
-    have hlt := max_lt (point_lt_of_index_lt P hik hx hk) (point_lt_of_index_lt P hjk hy hk)
-    exact (not_lt_of_ge hr) hlt
-  exact h k hklo hkhi z hk
-
-/-- The selected source is exactly the actual maximal uninterrupted truth
-interval containing any one of its origins, not merely a set of true samples. -/
-theorem source_iff_sameTruthBlock
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (θ : Formula Var)
-    (hst : ∀ i, σ.Stable (P.interval i) θ) (b : TruthBlock σ P θ)
-    (x : σ.Time) (hx : x ∈ source σ P θ b) (y : σ.Time) :
-    y ∈ source σ P θ b ↔ SameTruthBlock σ θ x y := by
-  obtain ⟨i,hi,hxi⟩ := hx
-  constructor
-  · rintro ⟨j,hj,hyj⟩
-    exact sameTruthBlock_of_connected σ P θ i j x y hxi hyj
-      (connected_trans hi (connected_symm hj))
-  · intro hxy
-    have hyD : y.val ∈ σ.domain := y.property
-    rw [← P.covers] at hyD
-    obtain ⟨j,hyj⟩ := Set.mem_iUnion.mp hyD
-    exact ⟨j,connected_trans (connected_symm
-      (connected_of_sameTruthBlock σ P θ hst i j x y hxi hyj hxy)) hi,hyj⟩
-
 theorem source_separated
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (θ : Formula Var)
     (hst : ∀ i, σ.Stable (P.interval i) θ) (b c : TruthBlock σ P θ) (hne : b ≠ c)
