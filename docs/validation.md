@@ -36,6 +36,16 @@ and `summary.json` under `.formalization-build/validation/smoke/` or
 `.formalization-build/validation/full/`. On failure, the script prints the
 failed step and its log path.
 
+## Validation record for `9c135cc`
+
+The local and GitHub Actions runs of `--full --lsp` both reported `full: PASS`.
+All 73 steps passed in both runs, and all three LSP checks completed with zero
+errors and warnings. [Run #6](https://github.com/rgyen/stl-tableaux-lean/actions/runs/47643483987) · [proof-evaluation-logs](https://github.com/rgyen/stl-tableaux-lean/actions/runs/47643483987/artifacts/15986865518)
+
+The uploaded `stl-tableaux-lean-source.tar.gz` and the archive rebuilt locally
+from this commit were byte-identical. Both had SHA-256
+`cf5867b92e623429f9d8fe221a7da2a8b492bcc7f4e4cb7e6b8b4d4943fbd293`. [proof-source](https://github.com/rgyen/stl-tableaux-lean/actions/runs/47643483987/artifacts/15986780916)
+
 ## Archived proofs and tests
 
 To compile the archived proofs and their dedicated checks, run the separate
