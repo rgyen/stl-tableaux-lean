@@ -1,8 +1,13 @@
+/-
+Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Geunyeol Yu, Kyungmin Bae
+-/
 import STLTableaux
 
 /-! These examples use the finite tableau and model checking results through
 `import STLTableaux`. -/
-open STLTableau STLTableau.Section4.Finiteness
+open STLTableau STLTableau.Section4.RawFiniteness
 
 example {Clock Var : Type*} [DecidableEq Clock] [Infinite Clock]
     (X : Set Var) (root : Formula Var) :
@@ -13,6 +18,10 @@ example {Var : Type*} (φ : Formula Var) (σ : FiniteSignal Var) (t : σ.Time) :
     σ.Satisfies φ.normalizeForTableau t ↔ σ.Satisfies φ t :=
   Formula.satisfies_normalizeForTableau φ σ t
 
--- Theorem 5.7 and Corollary 5.8 are available through the same import.
-#check canonical_model_checking
-#check canonical_robust_model_checking
+-- Theorem 5.7 and Corollary 5.8 for ordinary goal reachability.
+#check STLTableau.Section4.RawFiniteness.hat_model_checking
+#check STLTableau.Section4.RawFiniteness.hat_robust_model_checking
+
+-- The canonical raw reduction used by the composed monitor.
+#check STLTableau.Section4.RawFiniteness.canonical_model_checking
+#check STLTableau.Section4.RawFiniteness.canonical_robust_model_checking

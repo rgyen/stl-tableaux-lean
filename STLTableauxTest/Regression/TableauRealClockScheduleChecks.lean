@@ -30,8 +30,6 @@ theorem undeclared_coordinate_flows (incoming : ℕ → EdgeLabel Clock)
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[``Tableau.realClockSchedule_agrees, ``Tableau.realClockSchedule_guards,
-      ``Tableau.initial_continuousStep_realClocks,
-      ``Tableau.discreteStep_continuousStep_realClocks,
       ``negative_coordinate_flows, ``undeclared_coordinate_flows] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do

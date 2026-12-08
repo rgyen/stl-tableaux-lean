@@ -129,9 +129,6 @@ def release (I : TimeInterval) (φ ψ : Formula Var) : Formula Var :=
   .neg (.until I (.neg φ) (.neg ψ))
 
 def untimedUntil (φ ψ : Formula Var) : Formula Var := .until (.unbounded 0) φ ψ
-def untimedEventually (φ : Formula Var) : Formula Var := eventually (.unbounded 0) φ
-def untimedAlways (φ : Formula Var) : Formula Var := always (.unbounded 0) φ
-
 /-- Readable STL syntax. Enable with `open scoped STL`. -/
 scoped[STL] prefix:max "¬ₛ " => STLTableau.Formula.neg
 scoped[STL] infixr:60 " ∧ₛ " => STLTableau.Formula.and
@@ -184,13 +181,6 @@ open scoped STL
 
 @[simp] theorem satisfies_and (σ : FiniteSignal Var) (φ ψ : Formula Var) (t : σ.Time) :
     ((σ, t) ⊨ (φ ∧ₛ ψ)) ↔ ((σ, t) ⊨ φ) ∧ ((σ, t) ⊨ ψ) := Iff.rfl
-
-theorem satisfies_until_iff (σ : FiniteSignal Var)
-    (I : TimeInterval) (φ ψ : Formula Var) (t : σ.Time) :
-    ((σ, t) ⊨ (φ U[I] ψ)) ↔
-      ∃ t' : σ.Time,
-        t'.1 ∈ I.translate t.1 ∧ ((σ, t') ⊨ ψ) ∧
-        ∀ t'' : σ.Time, t.1 ≤ t''.1 → t''.1 ≤ t'.1 → (σ, t'') ⊨ φ := Iff.rfl
 
 @[simp] theorem not_satisfies_falsity (σ : FiniteSignal Var)
     (t : σ.Time) : ¬((σ, t) ⊨ Formula.falsity) := by

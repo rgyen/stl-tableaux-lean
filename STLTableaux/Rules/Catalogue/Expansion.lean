@@ -18,22 +18,6 @@ open scoped STL
 
 namespace Judgement
 
-/-- The invariant for a set of judgements: check exactly the interval
-predicates that are members of the set, not predicates beneath resets or next.
-Those are evaluated separately at their respective valuations and positions. -/
-def SetInvariant {Clock Var : Type*} (J : MarkedInterval) (α : ClockValuation Clock)
-    (L : Set (Judgement Clock Var)) : Prop :=
-  ∀ p, Judgement.predicate p ∈ L → IntervalPredicate.Invariant J α p
-
-@[simp] theorem setInvariant_empty {Clock Var : Type*} (J : MarkedInterval)
-    (α : ClockValuation Clock) : SetInvariant J α (∅ : Set (Judgement Clock Var)) := by
-  simp [SetInvariant]
-
-theorem setInvariant_union {Clock Var : Type*} (J : MarkedInterval)
-    (α : ClockValuation Clock) (L M : Set (Judgement Clock Var)) :
-    SetInvariant J α (L ∪ M) ↔ SetInvariant J α L ∧ SetInvariant J α M := by
-  simp only [SetInvariant, Set.mem_union, or_imp, forall_and]
-
 /-- Satisfaction of the non-interval-predicate part of a judgement.
 Reset and next scopes are retained; interval predicates contribute no tests.
 This is the `T` part in Proposition 4.16. -/
@@ -53,55 +37,6 @@ def NonPredicateSatisfies {Clock Var : Type*} (σ : FiniteSignal Var)
   | k, .reset Λ Ψ => NonPredicateSatisfies σ P (Λ.apply α) k Ψ
   | k, .conj Ψ₁ Ψ₂ => NonPredicateSatisfies σ P α k Ψ₁ ∧
       NonPredicateSatisfies σ P α k Ψ₂
-
-theorem nonPredicateSatisfies_congr_of_agree {Clock Var : Type*} {Ψ : Judgement Clock Var}
-    {α β : ClockValuation Clock} (h : ∀ c ∈ freeClocks Ψ, α c = β c)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (k : Position P) :
-    NonPredicateSatisfies σ P α k Ψ ↔ NonPredicateSatisfies σ P β k Ψ := by
-  induction Ψ generalizing α β k with
-  | terminal => rfl
-  | clock c r a =>
-      have hc := h c (by simp [freeClocks])
-      simp [NonPredicateSatisfies, hc]
-  | leftMarker m => rfl
-  | predicate p => rfl
-  | next Ψ ih =>
-      simp only [NonPredicateSatisfies]
-      split
-      · apply ih
-        intro c hc
-        simp [ClockResetSet.elapse, h c (by simpa [freeClocks] using hc)]
-      · rfl
-  | reset Λ Ψ ih =>
-      apply ih
-      intro c hc
-      cases hΛ : Λ.value c with
-      | some a => simp [ClockResetSet.apply, hΛ]
-      | none =>
-          have hcnot : c ∉ Λ.clocks := by
-            rintro ⟨a, ha⟩
-            rw [hΛ] at ha
-            cases ha
-          have hcfree : c ∈ freeClocks (.reset Λ Ψ) := ⟨hc, hcnot⟩
-          have hα : Λ.apply α c = α c := by
-            unfold ClockResetSet.apply
-            rw [hΛ]
-          have hβ : Λ.apply β c = β c := by
-            unfold ClockResetSet.apply
-            rw [hΛ]
-          rw [hα, hβ]
-          exact h c hcfree
-  | conj Φ Ψ ihΦ ihΨ =>
-      constructor
-      · rintro ⟨hΦ, hΨ⟩
-        constructor
-        · exact (ihΦ (fun c hc => h c (Or.inl hc)) k).1 hΦ
-        · exact (ihΨ (fun c hc => h c (Or.inr hc)) k).1 hΨ
-      · rintro ⟨hΦ, hΨ⟩
-        constructor
-        · exact (ihΦ (fun c hc => h c (Or.inl hc)) k).2 hΦ
-        · exact (ihΨ (fun c hc => h c (Or.inr hc)) k).2 hΨ
-
 
 /-- Auxiliary invariant traversal, not the direct-member
 `SetInvariant`. Follow elapsed clocks and reset scope. A predicate is checked only when
@@ -136,79 +71,6 @@ def EvaluatedInvariant {Clock Var : Type*} (σ : FiniteSignal Var)
     (Ψ : Judgement Clock Var) :
     EvaluatedInvariant σ P α k (Λ ·ⱼ Ψ) ↔
       EvaluatedInvariant σ P (Λ.apply α) k Ψ := Iff.rfl
-
-/-- Recursive checking of every set member implies the invariant
-for direct predicate members at a valid declaring interval. -/
-theorem setInvariant_of_evaluated {Clock Var : Type*}
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Position P) (hk : k.1 < P.size)
-    (L : Set (Judgement Clock Var))
-    (h : ∀ Ψ ∈ L, EvaluatedInvariant σ P α k Ψ) :
-    SetInvariant (P.interval ⟨k.1, hk⟩) α L := by
-  intro p hp
-  simpa only [EvaluatedInvariant, dif_pos hk] using h (.predicate p) hp
-
-/-- A recursively checked branch can replace one judgement in a set while
-preserving the direct-member invariant. No reset is applied to the
-other members; the branch retains its own evaluation context. -/
-theorem setInvariant_replace_of_evaluated {Clock Var : Type*}
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Position P) (hk : k.1 < P.size)
-    (L : Set (Judgement Clock Var)) (source B : Judgement Clock Var)
-    (hL : SetInvariant (P.interval ⟨k.1, hk⟩) α L)
-    (hB : EvaluatedInvariant σ P α k B) :
-    SetInvariant (P.interval ⟨k.1, hk⟩) α (insert B (L \ {source})) := by
-  intro p hp
-  rcases Set.mem_insert_iff.1 hp with heq | hp
-  · subst B
-    simpa only [EvaluatedInvariant, dif_pos hk] using hB
-  · exact hL p hp.1
-
-/-- Flatten only the outer conjunctions of a branch. Next/reset bodies
-remain intact so their time and clock evaluation contexts are preserved.
-The result is a set of judgement conjuncts. -/
-def conjuncts {Clock Var : Type*} : Judgement Clock Var → Set (Judgement Clock Var)
-  | .conj Φ Ψ => conjuncts Φ ∪ conjuncts Ψ
-  | Ψ => {Ψ}
-
-/-- Replacing outer conjunctions by a set preserves satisfaction. -/
-theorem satisfies_conjuncts_iff {Clock Var : Type*}
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Position P) (B : Judgement Clock Var) :
-    (∀ Ψ ∈ conjuncts B, (σ,P,α,k)⊨ⱼΨ) ↔ (σ,P,α,k)⊨ⱼB := by
-  induction B with
-  | conj Φ Ψ ihΦ ihΨ =>
-      simpa only [conjuncts, Set.mem_union, or_imp, forall_and, Satisfies] using
-        and_congr ihΦ ihΨ
-  | _ => simp only [conjuncts, Set.mem_singleton_iff, forall_eq]
-
-/-- Flattening preserves recursive invariant obligations as well. -/
-theorem evaluatedInvariant_conjuncts_iff {Clock Var : Type*}
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Position P) (B : Judgement Clock Var) :
-    (∀ Ψ ∈ conjuncts B, EvaluatedInvariant σ P α k Ψ) ↔
-      EvaluatedInvariant σ P α k B := by
-  induction B with
-  | conj Φ Ψ ihΦ ihΨ =>
-      simpa only [conjuncts, Set.mem_union, or_imp, forall_and, EvaluatedInvariant] using
-        and_congr ihΦ ihΨ
-  | _ => simp only [conjuncts, Set.mem_singleton_iff, forall_eq]
-
-/-- Replace one set member with all outer conjuncts of a checked branch.
-The unchanged context retains its clocks and direct-member invariant. -/
-theorem setInvariant_replace_conjuncts_of_evaluated {Clock Var : Type*}
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (α : ClockValuation Clock) (k : Position P) (hk : k.1 < P.size)
-    (L : Set (Judgement Clock Var)) (source B : Judgement Clock Var)
-    (hL : SetInvariant (P.interval ⟨k.1, hk⟩) α L)
-    (hB : EvaluatedInvariant σ P α k B) :
-    SetInvariant (P.interval ⟨k.1, hk⟩) α ((L \ {source}) ∪ conjuncts B) := by
-  apply (setInvariant_union _ _ _ _).2
-  constructor
-  · intro p hp
-    exact hL p hp.1
-  · exact setInvariant_of_evaluated σ P α k hk (conjuncts B)
-      ((evaluatedInvariant_conjuncts_iff σ P α k B).2 hB)
 
 end Judgement
 
@@ -333,18 +195,6 @@ theorem plainUntil_now_sound (φ ψ : Formula Var) :
     intro t ht
     exact FiniteSignal.satisfies_untimedUntil_of_and σ φ ψ t (h.1 t ht) (h.2 t ht)
   · simp [Judgement.Satisfies, hk] at h
-
-/-- Every until expansion branch needs the current unclocked predicate for the left operand;
-this follows from the inclusive until semantics, without stability. -/
-theorem plainUntil_implies_left (φ ψ : Formula Var) :
-    (Judgement.predicate (.plain (Formula.untimedUntil φ ψ)) : Judgement Clock Var) ⇒ⱼ
-      Judgement.predicate (.plain φ) := by
-  intro σ P α k h
-  by_cases hk : k.1 < P.size
-  · simp only [Judgement.Satisfies, dif_pos hk, IntervalPredicate.Satisfies] at h ⊢
-    intro t ht
-    exact FiniteSignal.satisfies_left_of_until σ (.unbounded 0) φ ψ t (h t ht)
-  · simp only [Judgement.Satisfies, dif_neg hk] at h
 
 /-- The first release branch in the figure is sound: under the
 dual semantics it requires only the left operand, not both operands. -/

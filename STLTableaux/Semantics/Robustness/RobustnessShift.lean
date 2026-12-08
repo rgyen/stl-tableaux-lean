@@ -1,6 +1,5 @@
 import STLTableaux.Semantics.Robustness.Robustness
 import STLTableaux.Semantics.Stability.Stability
-import STLTableaux.Syntax.InputSyntax
 
 /-! The appendix's signed atomic threshold shift: positive epsilon strengthens
 and negative epsilon weakens, with polarity reversed below negation.
@@ -19,23 +18,6 @@ def thresholdShift : Formula Var → ℝ → Formula Var
 scoped[STL] notation:max φ "⁺[" ε "]" => STLTableau.Formula.thresholdShift φ ε
 scoped[STL] notation:max φ "⁻[" ε "]" => STLTableau.Formula.thresholdShift φ (-ε)
 
-theorem NormalizedReady.thresholdShift {φ : Formula Var} (ready : φ.NormalizedReady) (ε : ℝ) :
-    (φ.thresholdShift ε).NormalizedReady := by
-  induction ready generalizing ε with
-  | truth => exact .truth
-  | atom a => exact .atom _
-  | and _ _ ihφ ihψ => exact .and (ihφ ε) (ihψ ε)
-  | or _ _ ihφ ihψ =>
-    simpa only [Formula.or, Formula.thresholdShift, neg_neg] using
-      (NormalizedReady.or (ihφ ε) (ihψ ε))
-  | «until» _ _ ihφ ihψ => exact .until (ihφ ε) (ihψ ε)
-  | release _ _ ihφ ihψ =>
-    simpa only [Formula.release, Formula.thresholdShift, neg_neg] using
-      (NormalizedReady.release (ihφ ε) (ihψ ε))
-  | eventually I _ ih => exact .eventually I (ih ε)
-  | always I _ ih =>
-    simpa only [Formula.always, Formula.eventually, Formula.thresholdShift, neg_neg] using
-      (NormalizedReady.always I (ih ε))
 end STLTableau.Formula
 
 namespace STLTableau.FiniteSignal
@@ -121,20 +103,10 @@ theorem satisfies_strengthening_of_robustness_gt (φ : Formula Var)
     (a := σ.Robustness φ t) (Or.inl (EReal.coe_ne_bot ε)) (Or.inl (EReal.coe_ne_top ε))
   exact law.mpr (by simpa only [zero_add] using positive)
 
-/-- The other half of the robust model-checking reduction: a Boolean
-counterexample to strengthening cannot have robustness above epsilon. -/
-theorem robustness_le_of_not_satisfies_strengthening (φ : Formula Var)
-    (nonStrict : ∀ a, Formula.IsSubformula (.atom a) φ → a.relation = .ge)
-    (ε : ℝ) (t : σ.Time) (violation : ¬ σ.Satisfies (φ.thresholdShift ε) t) :
-    σ.Robustness φ t ≤ (ε : EReal) := by
-  exact le_of_not_gt (fun positive =>
-    violation (σ.satisfies_strengthening_of_robustness_gt φ nonStrict ε t positive))
-
 run_elab do
   for name in #[``Formula.thresholdShift, ``robustness_thresholdShift,
-      ``Formula.NormalizedReady.thresholdShift, ``robustness_ge_of_satisfies_strengthening,
-      ``satisfies_strengthening_of_robustness_gt,
-      ``robustness_le_of_not_satisfies_strengthening] do
+      ``robustness_ge_of_satisfies_strengthening,
+      ``satisfies_strengthening_of_robustness_gt] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name}: unexpected axiom {ax}"

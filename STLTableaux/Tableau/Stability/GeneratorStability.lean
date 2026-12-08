@@ -42,19 +42,6 @@ theorem underlyingStable_of_subformulas (σ : FiniteSignal Var)
   intro ψ hψ j χ hχ
   exact hst j χ (hχ.trans (hsub ψ hψ))
 
-@[simp] theorem underlyingStable_next (σ : FiniteSignal Var)
-    (P : IntervalPartition σ.domain) (Ψ : Judgement Clock Var) :
-    UnderlyingStable σ P (.next Ψ) ↔ UnderlyingStable σ P Ψ := Iff.rfl
-
-@[simp] theorem underlyingStable_reset (σ : FiniteSignal Var)
-    (P : IntervalPartition σ.domain) (Λ : ClockResetSet Clock) (Ψ : Judgement Clock Var) :
-    UnderlyingStable σ P (.reset Λ Ψ) ↔ UnderlyingStable σ P Ψ := Iff.rfl
-
-@[simp] theorem underlyingStable_plain (σ : FiniteSignal Var)
-    (P : IntervalPartition σ.domain) (φ : Formula Var) :
-    UnderlyingStable σ P (.predicate (.plain φ) : Judgement Clock Var) ↔
-      σ.StablePartition φ P := by simp [UnderlyingStable, underlyingFormulas, Predicate.formula]
-
 end Judgement
 
 namespace GeneratorStability

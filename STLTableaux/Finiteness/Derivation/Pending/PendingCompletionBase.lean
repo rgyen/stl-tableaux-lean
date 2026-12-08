@@ -32,9 +32,6 @@ noncomputable def resolve_zero (J : MixedJ Clock Var) : pendingWeight J = 0 → 
     exact .conj (ih (Nat.add_eq_zero_iff.mp hz).1) (ig (Nat.add_eq_zero_iff.mp hz).2)
   | reset R J ih => exact fun hz => .reset R (ih hz)
 
-theorem nonempty_resolve_zero (J : MixedJ Clock Var) (hz : pendingWeight J = 0) :
-    Nonempty (Resolve J J J) := ⟨resolve_zero J hz⟩
-
 /-- Since full and erased syntax coincide in this constructed base witness,
 its successfully normalized form is already its own atomic projection. -/
 theorem projection_fixed (J : MixedJ Clock Var) (hz : pendingWeight J = 0)
@@ -50,10 +47,5 @@ theorem erased_safe (J : MixedJ Clock Var) (hz : pendingWeight J = 0)
     SafeNormalization J F.atomicProjection := by
   rw [projection_fixed J hz hsafe]
   exact hsafe
-
-theorem zero_completion (J : MixedJ Clock Var) (hz : pendingWeight J = 0)
-    {F : Section3.TransitionForm Clock Var} (hsafe : SafeNormalization J F) :
-    Nonempty (Resolve J J J) ∧ F.atomicProjection = F ∧ SafeNormalization J F.atomicProjection :=
-  ⟨nonempty_resolve_zero J hz,projection_fixed J hz hsafe,erased_safe J hz hsafe⟩
 
 end STLTableau.Section4.Finiteness.PendingCompletionBase

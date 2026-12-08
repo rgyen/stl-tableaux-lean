@@ -1,4 +1,4 @@
-import STLTableaux.Closure.Expansion.FaithfulPExpansion
+import STLTableaux.Closure.Subsumption.FaithfulClosureOrder
 
 /-! Natural-number descent used by the eventual-zero argument.
 The sequence supplied by the final application is the actual level maximum,

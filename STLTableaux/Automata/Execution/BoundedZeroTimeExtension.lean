@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.PrelimStateGoal
+import STLTableaux.Automata.Execution.PrelimExecution
 
 /-! Proposition 5.6: bounded zero-time jump extension. A shortcut is exactly
 a nonempty original discrete chain of at most n steps, through valid states.
@@ -30,17 +30,6 @@ theorem BoundedZeroTime.transGen {n : ℕ} {a b : H.State}
   | succ k =>
     have tail := finite_chain_rtg k (fun i => v i.succ) (fun i => steps i.succ)
     exact first ▸ last ▸ Relation.TransGen.head' (steps 0) tail
-
-theorem boundedZeroTime_zero {a b : H.State} : ¬ H.BoundedZeroTime 0 a b := by
-  rintro ⟨k, _, hk, hn, _⟩
-  omega
-
-theorem boundedZeroTime_single {n : ℕ} (hn : 1 ≤ n) {a b : H.State}
-    (step : H.DiscreteStep a b) : H.BoundedZeroTime n a b := by
-  refine ⟨1, ![a, b], by decide, hn, rfl, rfl, ?_⟩
-  intro i
-  fin_cases i
-  exact step
 
 /-- The right summand names a shortcut by its endpoint modes. Multiple
 original chains with these endpoints are alternatives of the same jump
@@ -179,12 +168,6 @@ def PrelimExecution.inZeroTimeExtension (n : ℕ) {σ : FiniteSignal Var}
   discreteSteps := fun i hi => (H.extension_tg_iff n).mpr (e.discreteSteps i hi)
   signal_eq := e.signal_eq
 
-/-- Prefix-language preservation, including early goal witnesses. -/
-theorem boundedZeroTimeExtension_prefix_iff (n : ℕ) (σ : FiniteSignal Var) :
-    (H.boundedZeroTimeExtension n).IsPrelimPrefix σ ↔ H.IsPrelimPrefix σ :=
-  ⟨fun ⟨e⟩ => ⟨e.unfoldZeroTimeExtension H n⟩,
-    fun ⟨e⟩ => ⟨e.inZeroTimeExtension H n⟩⟩
-
 /-- Proposition 5.6 for full-horizon system trajectories. The execution
 transfers preserve the final boundary as well as the observed signal. -/
 theorem boundedZeroTimeExtension_trajectory_iff (n : ℕ) (σ : FiniteSignal Var) :
@@ -194,30 +177,6 @@ theorem boundedZeroTimeExtension_trajectory_iff (n : ℕ) (σ : FiniteSignal Var
     exact ⟨e.unfoldZeroTimeExtension H n, full⟩
   · rintro ⟨e, full⟩
     exact ⟨e.inZeroTimeExtension H n, full⟩
-
-theorem PrelimExecution.extension_visitsState_iff (n : ℕ) {σ : FiniteSignal Var}
-    (e : (H.boundedZeroTimeExtension n).PrelimExecution σ) (s : H.State) :
-    (e.unfoldZeroTimeExtension H n).VisitsState s ↔ e.VisitsState s := by
-  change ((∃ i u, s.val = ((e.start i).val.1, e.curve i u)) ∨
-    (Relation.ReflTransGen H.DiscreteStep e.initialState s ∧
-      Relation.ReflTransGen H.DiscreteStep s (e.start ⟨0, e.nonempty⟩)) ∨
-    ∃ (i : Fin e.count) (hi : i.val + 1 < e.count),
-      Relation.ReflTransGen H.DiscreteStep (e.finish i) s ∧
-      Relation.ReflTransGen H.DiscreteStep s (e.start ⟨i.val + 1, hi⟩)) ↔ _
-  simp only [← H.extension_rtg_iff n]
-  rfl
-
-theorem boundedZeroTimeExtension_reachesState_iff (n : ℕ) (σ : FiniteSignal Var)
-    (goal : Set H.State) :
-    (H.boundedZeroTimeExtension n).PrelimReachesState σ goal ↔
-      H.PrelimReachesState σ goal := by
-  constructor
-  · rintro ⟨e, s, hg, visit⟩
-    exact ⟨e.unfoldZeroTimeExtension H n, s, hg,
-      (e.extension_visitsState_iff H n s).mpr visit⟩
-  · rintro ⟨e, s, hg, visit⟩
-    refine ⟨e.inZeroTimeExtension H n, s, hg, ?_⟩
-    exact ((e.inZeroTimeExtension H n).extension_visitsState_iff H n s).mp visit
 
 /-- Represent initial jump blocks in the initial condition. This operation
 is used on the system, not on the translated property automaton. -/
@@ -246,42 +205,19 @@ private theorem PrelimExecution.unfoldInitialJumpClosure {σ : FiniteSignal Var}
     initial_mem := initial
     initialSteps := (hb ▸ jumps).trans e.initialSteps }, Iff.rfl⟩
 
-theorem initialJumpClosure_prefix_iff (σ : FiniteSignal Var) :
-    H.withInitialJumpClosure.IsPrelimPrefix σ ↔ H.IsPrelimPrefix σ :=
-  ⟨fun ⟨e⟩ => let ⟨out, _⟩ := e.unfoldInitialJumpClosure H; ⟨out⟩,
-    fun ⟨e⟩ => ⟨e.startWithFlow H⟩⟩
-
 theorem initialJumpClosure_trajectory_iff (σ : FiniteSignal Var) :
     H.withInitialJumpClosure.IsPrelimTrajectory σ ↔ H.IsPrelimTrajectory σ :=
   ⟨fun ⟨e, full⟩ => let ⟨out, same⟩ := e.unfoldInitialJumpClosure H; ⟨out, same.mpr full⟩,
     fun ⟨e, full⟩ => ⟨e.startWithFlow H, full⟩⟩
 
-/-- A bounded system witness starts with its first flow and each subsequent
-block is realized by one shortcut. The full projected signal is unchanged. -/
-theorem PrelimExecution.exists_bounded_startWithFlow {σ : FiniteSignal Var}
-    (e : H.PrelimExecution σ) (n : ℕ)
-    (bound : ∀ (i : Fin e.count) (hi : i.val + 1 < e.count),
-      H.BoundedZeroTime n (e.finish i) (e.start ⟨i.val + 1, hi⟩)) :
-    let K := H.withInitialJumpClosure.boundedZeroTimeExtension n
-    ∃ w : K.PrelimExecution σ,
-      (w.ReachesHorizon ↔ e.ReachesHorizon) ∧
-      w.initialState = w.start ⟨0, w.nonempty⟩ ∧
-      ∀ (i : Fin w.count) (hi : i.val + 1 < w.count),
-        K.DiscreteStep (w.finish i) (w.start ⟨i.val + 1, hi⟩) := by
-  refine ⟨(e.startWithFlow H).inZeroTimeExtension H.withInitialJumpClosure n,
-    Iff.rfl, rfl, ?_⟩
-  intro i hi
-  exact (H.withInitialJumpClosure.extension_step_iff n).mpr (Or.inr (bound i hi))
-
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``BoundedZeroTime.transGen, ``boundedZeroTime_zero, ``boundedZeroTime_single,
+  for name in #[``BoundedZeroTime.transGen,
       ``extension_step_iff, ``extension_rtg_iff, ``extension_tg_iff,
       ``PrelimExecution.unfoldZeroTimeExtension, ``PrelimExecution.inZeroTimeExtension,
-      ``boundedZeroTimeExtension_prefix_iff, ``boundedZeroTimeExtension_trajectory_iff,
-      ``boundedZeroTimeExtension_reachesState_iff, ``PrelimExecution.startWithFlow,
-      ``initialJumpClosure_prefix_iff, ``initialJumpClosure_trajectory_iff,
-      ``PrelimExecution.exists_bounded_startWithFlow] do
+      ``boundedZeroTimeExtension_trajectory_iff,
+      ``PrelimExecution.startWithFlow,
+      ``initialJumpClosure_trajectory_iff] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do throwError "{name} uses unexpected axiom {ax}"
 end STLTableau.HybridAutomaton

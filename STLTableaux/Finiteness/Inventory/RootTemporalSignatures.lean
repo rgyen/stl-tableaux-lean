@@ -77,7 +77,6 @@ theorem mem_rootEventualSignatures_iff
   apply rootEventualSignatures_mono h
   simp [Formula.eventually,rootEventualSignatures,literalEventualAtRoot]
 
-
 /-- The exact encoding is neg(until I truth (neg operand)). -/
 noncomputable def literalAlwaysAtRoot : Formula Var → Finset (TimeInterval × Formula Var)
   | .neg (.until I .truth (.neg φ)) => {⟨I,φ⟩}
@@ -148,7 +147,6 @@ theorem mem_rootAlwaysSignatures_iff
   apply rootAlwaysSignatures_mono h
   simp [Formula.always,Formula.eventually,rootAlwaysSignatures,literalAlwaysAtRoot]
 
-
 end RootTemporalInventory
 
 noncomputable def rootTemporalSignatures (root : Formula Var) :
@@ -173,38 +171,5 @@ theorem mem_rootTemporalSignatures_iff (root : Formula Var)
     simp [rootTemporalSignatures,temporalSignatureFormula,
       RootTemporalInventory.mem_rootEventualSignatures_iff,
       RootTemporalInventory.mem_rootAlwaysSignatures_iff]
-
-theorem mem_rootTemporalSignatures_operand_subformula
-    (root : Formula Var) (kind : TemporalKind) (I : TimeInterval) (φ : Formula Var)
-    (hm : (kind,I,φ) ∈ rootTemporalSignatures root) : φ ≼ root := by
-  have ht := (mem_rootTemporalSignatures_iff root kind I φ).mp hm
-  apply Formula.IsSubformula.trans (φ := temporalSignatureFormula kind I φ) _ ht
-  cases kind with
-  | eventually => exact .until_right (.refl φ)
-  | always => exact .neg (.until_right (.neg (.refl φ)))
-
-theorem rootTemporalSignatures_operand_stablePartition
-    (root : Formula Var) (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
-    (hst : σ.StablePartition root P) (kind : TemporalKind) (I : TimeInterval)
-    (φ : Formula Var) (hm : (kind,I,φ) ∈ rootTemporalSignatures root) :
-    σ.StablePartition φ P := by
-  intro j ψ hψ
-  exact hst j ψ (hψ.trans (mem_rootTemporalSignatures_operand_subformula root kind I φ hm))
-
-theorem upper_signature_mem_of_formula_subformula {Clock : Type*}
-    (root : Formula Var) (c : Clock) (b : Marker) (kind : TemporalKind)
-    (I : TimeInterval) (φ : Formula Var)
-    (h : (Section3.Predicate.upper c b kind I φ).formula ≼ root) :
-    (kind,I,φ) ∈ rootTemporalSignatures root := by
-  apply (mem_rootTemporalSignatures_iff root kind I φ).mpr
-  cases kind <;> exact h
-
-theorem bounded_signature_mem_of_formula_subformula {Clock : Type*}
-    (root : Formula Var) (c d : Clock) (b q : Marker) (kind : TemporalKind)
-    (I : TimeInterval) (φ : Formula Var)
-    (h : (Section3.Predicate.bounded c d b q kind I φ).formula ≼ root) :
-    (kind,I,φ) ∈ rootTemporalSignatures root := by
-  apply (mem_rootTemporalSignatures_iff root kind I φ).mpr
-  cases kind <;> exact h
 
 end STLTableau.Section4.Finiteness

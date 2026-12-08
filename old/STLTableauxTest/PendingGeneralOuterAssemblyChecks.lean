@@ -1,0 +1,4 @@
+import STLTableauxArchive.Finiteness.PendingGeneralOuterAssembly
+open STLTableau.Section4.Finiteness
+#check assemble_owned_outside_guards_general
+#print axioms assemble_owned_outside_guards_general

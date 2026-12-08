@@ -39,13 +39,15 @@ RAM and 25 GB of free disk space.
 python3 scripts/check_formalization.py --full --lsp
 ```
 
-A successful run reports `full: PASS`.
+A successful run reports `full: PASS`. To build the archived proofs and their
+dedicated tests as well, run `lake build STLTableauxArchive`.
 [Checks and logs](docs/validation.md)
 
 ## Find and use the proofs
 
-The formalization is in `STLTableaux/`. The tests and axiom checks are in
-`STLTableauxTest/`. [Repository layout](docs/layout.md)
+The formalization is in `STLTableaux/`. The default tests and axiom checks are in
+`STLTableauxTest/`. Earlier proofs are in `old/STLTableauxArchive/` and their dedicated
+checks are in `old/STLTableauxTest/`. [Repository layout](docs/layout.md)
 
 The following example uses the finite tableau construction in Theorem 4.37
 to show that the tableau has finitely many states. Use `STLTableaux` in
@@ -54,7 +56,7 @@ imports. The declarations in the example use the `STLTableau` namespace.
 ```lean
 import STLTableaux
 
-open STLTableau STLTableau.Section4.Finiteness
+open STLTableau STLTableau.Section4.RawFiniteness
 
 example {Clock Var : Type*} [DecidableEq Clock] [Infinite Clock]
     (X : Set Var) (root : Formula Var) :

@@ -7,7 +7,6 @@ import STLTableaux.Finiteness.Derivation.Pending.PendingSelectedStep
 import STLTableaux.Finiteness.Derivation.Pending.PendingSelectedSolo
 import STLTableaux.Finiteness.Derivation.CanonicalResetMap
 import STLTableaux.Finiteness.Derivation.InheritedRetention
-import STLTableaux.Finiteness.Derivation.Pending.PendingGeneralOuterAssembly
 
 /-! Combined maximal boundary-priority selection. The output contains the same
 intrinsically indexed tree whose realization is the actual Resolve witness. -/

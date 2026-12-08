@@ -37,16 +37,6 @@ theorem expose (R : ClockResetSet Clock) (d : Clock) (v : NNReal)
   rw [singleton_union_of_value R d v hv] at h
   exact h.symm
 
-/-- Expose the already inherited assignment only around the focused conjunct;
-the other pending context remains literal and under the same inherited reset. -/
-theorem expose_conjunct (R : ClockResetSet Clock) (d : Clock) (v : NNReal)
-    (hv : R.value d = some v) (J Γ : MixedJ Clock Var) :
-    StructuralEq (.reset R (.conj J Γ))
-      (.reset R (.conj (.reset (ClockResetSet.singleton d v) J) Γ)) :=
-  .trans (.resetDistrib R J Γ)
-    (.trans (.conj (expose R d v hv J) (.refl _))
-      (.symm (.resetDistrib R (.reset (ClockResetSet.singleton d v) J) Γ)))
-
 /-- Actual optional-boundary assembly when the right-zero reset is already in
 the inherited input map. The body is exactly the existing boundaryOptional
 shape. Both full and erased outputs retain the entire original outer reset. -/
@@ -77,19 +67,5 @@ def required_boundary_with_inherited_reset
       (.reset R H) (.reset R A) :=
   .structural (expose R d 0 hr _)
     (.reset R (.boundaryRequired frozen hdΓ D))
-
-/-- Duplicating the inner binder changes neither the established erased/full
-normalization correspondence nor the retained outer reset on both outputs. -/
-theorem optional_erased_normalizes
-    (R : ClockResetSet Clock) (c d : Clock) (m ℓ : Marker)
-    (kind : TemporalKind) (I : TimeInterval) (φ : Formula Var) (Γ H A : MixedJ Clock Var)
-    (hr : R.value d = some 0) (frozen : FrozenByUpper c d m ℓ kind I φ)
-    (hdΓ : d ∉ Γ.freeClocks)
-    (D : Resolve (.conj (.predicate (.upper c m kind I φ))
-      (.conj (.marker ℓ) (withBoundaryGuard c (Marker.imp ℓ m) Γ))) H A)
-    {F : Section3.TransitionForm Clock Var}
-    (hF : Section3.TransitionForm.normalize? (.reset R H) = some F) :
-    Section3.TransitionForm.normalize? (.reset R A) = some F.atomicProjection :=
-  (optional_boundary_with_inherited_reset R c d m ℓ kind I φ Γ H A hr frozen hdΓ D).normalize_erased_of_full hF
 
 end STLTableau.Section4.Finiteness.InheritedResetExposure

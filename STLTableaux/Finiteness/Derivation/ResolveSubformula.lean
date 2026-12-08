@@ -1,12 +1,11 @@
-import STLTableaux.Finiteness.Derivation.DerivationRelation
+import STLTableaux.Finiteness.Derivation.AtomicProjectionSemantics
 import STLTableaux.Finiteness.Derivation.CompletionInvariantTransport
 import STLTableaux.Finiteness.Derivation.BoundaryReplacementSemantics
 import STLTableaux.Tableau.Stability.GeneratorStability
 import STLTableaux.Finiteness.Inventory.ClosureFormulaConfinement
-import STLTableaux.Finiteness.Inventory.Subgraph
 import STLTableaux.Closure.Normalization.FaithfulAlphaStability
 
-/-! Full current/next formula confinement of actual resolution and Derives.
+/-! Full current/next formula confinement of resolution.
 No truth, path provenance or representative-bound assumption is required. -/
 namespace STLTableau.Section4.Finiteness
 open Section3
@@ -115,43 +114,4 @@ theorem Resolve.normalized_formulas_below {N : Section3.StateForm Clock Var}
   rw [Section3.TransitionForm.normalize_underlyingFormulas H hH.normalizes] at hψ
   exact (D.subformula_confinement φ hInput).1 ψ hψ
 
-/-- Every actual Derives output remains in the subformula envelope of its
-actual input, both in the complete current labels and in the next state. -/
-theorem Derives.formulas_below {N : Section3.StateForm Clock Var} {F : Section3.TransitionForm Clock Var}
-    (D : Derives N F) (φ : Formula Var) (hN : Finiteness.StateFormulasBelow φ N) :
-    Finiteness.FormFormulasBelow φ F := by
-  cases D with
-  | original hc hr => exact Finiteness.closure_formulas_below φ hc hN
-  | resolved D hJ hH _ => exact D.normalized_formulas_below hJ hH φ hN
-
-theorem Derives.current_formula_below {N : Section3.StateForm Clock Var} {F : Section3.TransitionForm Clock Var}
-    (D : Derives N F) (φ : Formula Var) (hN : Finiteness.StateFormulasBelow φ N)
-    (p : Predicate Clock Var) (hp : Local.predicate p ∈ F.current.locals) : p.formula ≼ φ :=
-  (D.formulas_below φ hN).1 (.predicate p) hp
-
-theorem Derives.next_formula_below {N M : Section3.StateForm Clock Var} {F : Section3.TransitionForm Clock Var}
-    (D : Derives N F) (φ : Formula Var) (hN : Finiteness.StateFormulasBelow φ N)
-    (hn : F.nextPart = some M) (p : Predicate Clock Var) (hp : Local.predicate p ∈ M.locals) : p.formula ≼ φ :=
-  (D.formulas_below φ hN).2 M hn (.predicate p) hp
-
-/-- Every actual run from a confined root has confined FULL current and next
-labels at every state, independently of recognition or satisfaction. -/
-theorem Derives.run_formulas_below
-    (X : Set Var) (Q : Set Clock) (root : Section3.StateForm Clock Var) (φ : Formula Var)
-    (hroot : Finiteness.StateFormulasBelow φ root)
-    (p : Path Clock (Section3.TransitionForm Clock Var))
-    (hr : p.run (JudgementTableau.tableau X Q root Derives)) :
-    Subgraph.AllStates {F | Finiteness.FormFormulasBelow φ F} p := by
-  have go : ∀ q : Path Clock (Section3.TransitionForm Clock Var),
-      q.valid (JudgementTableau.tableau X Q root Derives) →
-      Finiteness.FormFormulasBelow φ q.firstState →
-      Subgraph.AllStates {F | Finiteness.FormFormulasBelow φ F} q := by
-    intro q
-    induction q with
-    | last e F => intro hv hf; exact hf
-    | step e F tail ih =>
-      intro hv hf
-      obtain ⟨N,hn,hD,hIncoming⟩ := hv.2.2.2.2
-      exact ⟨hf,ih hv.2.1 (hD.formulas_below φ (hf.2 N hn))⟩
-  exact go p hr.1 (hr.2.1.formulas_below φ hroot)
 end STLTableau.Section4.Finiteness

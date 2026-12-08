@@ -1,3 +1,4 @@
+import STLTableauxTest.Support.ExecutionInvariants
 import STLTableaux.Automata.Execution.WellBehaved
 
 /-! A direct-start observed prefix need not realize its signal's suffix.
@@ -54,7 +55,6 @@ noncomputable def e : H.PrelimExecution σ where
     simp [σ, upper]
 
 theorem direct_start : e.initialState = e.start ⟨0, e.nonempty⟩ := rfl
-theorem observed_prefix : H.IsPrelimPrefix σ := ⟨e⟩
 
 theorem prefix_stop : e.boundary ⟨e.count, by omega⟩ = (1 : ℝ) / 2 := by
   unfold e
@@ -76,11 +76,11 @@ theorem no_full_system_witness : ¬ H.IsPrelimTrajectory σ := by
   norm_num at inv
 
 theorem prefix_does_not_imply_full :
-    H.IsPrelimPrefix σ ∧ ¬ H.IsPrelimTrajectory σ :=
-  ⟨observed_prefix, no_full_system_witness⟩
+    Nonempty (H.PrelimExecution σ) ∧ ¬ H.IsPrelimTrajectory σ :=
+  ⟨⟨e⟩, no_full_system_witness⟩
 
 run_elab do
-  for name in #[``direct_start, ``observed_prefix, ``prefix_stop,
+  for name in #[``direct_start, ``prefix_stop,
       ``continuous_flows, ``no_full_system_witness, ``prefix_does_not_imply_full] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do

@@ -43,12 +43,6 @@ theorem restrictResets_apply (Λ : ClockResetSet Clock) (A : Set Clock)
 noncomputable def state (S : Section3.StateForm Clock Var) : Section3.StateForm Clock Var :=
   { S with resets := restrictResets S.resets S.localClocks }
 
-theorem resets_supported (S : Section3.StateForm Clock Var) :
-    (state S).resets.clocks ⊆ S.localClocks := by
-  change (restrictResets S.resets S.localClocks).clocks ⊆ _
-  rw [restrictResets_clocks]
-  exact Set.inter_subset_right
-
 theorem holds_iff (S : Section3.StateForm Clock Var) (σ : FiniteSignal Var)
     (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
     (k : STLTableau.Judgement.Position P) :

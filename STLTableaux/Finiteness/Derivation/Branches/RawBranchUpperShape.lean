@@ -149,16 +149,4 @@ theorem RawBranch.literal_next_no_upper [DecidableEq Clock]
   | opening c m kind a φ =>
     simp_all [UnboundedClocked.opening,Section3.Judgement.ofUnbounded,Section3.Predicate.ofUnbounded,Section3.Judgement.currentPredicates,nextPayloads]
 
-/-- A safely normalized next state of an actual branch never contains upper
-locals. Such upper requirements exist only during current local resolution. -/
-theorem RawBranch.normalized_next_no_upper [DecidableEq Clock]
-    {p : Predicate Clock Var} {B : MixedJ Clock Var} (h : RawBranch p B)
-    {F : Section3.TransitionForm Clock Var} (hSafe : SafeNormalization B F)
-    {N : Section3.StateForm Clock Var} (hNext : F.nextPart = some N)
-    (c : Clock) (m : Marker) (kind : TemporalKind) (I : TimeInterval) (φ : Formula Var) :
-    Local.predicate (.upper c m kind I φ) ∉ N.locals := by
-  intro hq
-  obtain ⟨K,hK,hqK⟩ := h.normalized_next_predicate_origin hSafe hNext _ hq
-  exact h.literal_next_no_upper hK c m kind I φ hqK
-
 end STLTableau.Section4.Finiteness

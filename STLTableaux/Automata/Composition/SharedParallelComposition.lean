@@ -70,14 +70,6 @@ theorem parallelOn_shared_value (s : (H₁.parallelOn H₂ ι₁ ι₂).State)
       (H₁.rightStateOn H₂ ι₁ ι₂ s).val.2 y :=
   congrArg s.val.2 (shared_variable_eq ι₁ ι₂ same)
 
-theorem parallelOn_initial_left (s : (H₁.parallelOn H₂ ι₁ ι₂).State)
-    (hi : s.val ∈ (H₁.parallelOn H₂ ι₁ ι₂).initial) :
-    (H₁.leftStateOn H₂ ι₁ ι₂ s).val ∈ H₁.initial := hi.1
-
-theorem parallelOn_initial_right (s : (H₁.parallelOn H₂ ι₁ ι₂).State)
-    (hi : s.val ∈ (H₁.parallelOn H₂ ι₁ ι₂).initial) :
-    (H₁.rightStateOn H₂ ι₁ ι₂ s).val ∈ H₂.initial := hi.2
-
 theorem parallelOn_continuous_left {a b : (H₁.parallelOn H₂ ι₁ ι₂).State} {r : NNReal}
     {γ : Set.Icc (0 : ℝ) r → JoinedVar ι₁ ι₂ → ℝ}
     (step : (H₁.parallelOn H₂ ι₁ ι₂).ContinuousStep a b r γ) :
@@ -120,30 +112,11 @@ theorem parallelOn_step_right {a b : (H₁.parallelOn H₂ ι₁ ι₂).State}
   obtain ⟨e, _, _, hj⟩ := step
   exact IdleJump.step_or_eq H₂ e.val.2.1.2 hj.2
 
-theorem parallelOn_no_both_idle
-    (e : {e // e ∈ (H₁.parallelOn H₂ ι₁ ι₂).edge}) :
-    e.val.2.1 ≠ (none, none) := e.property.1
-
-/-- An idle component keeps shared variables fixed as well; it does not
-permit the other component to overwrite an overlapping coordinate. -/
-theorem parallelOn_right_idle_shared {a b : (H₁.parallelOn H₂ ι₁ ι₂).State}
-    (e : {e // e ∈ (H₁.parallelOn H₂ ι₁ ι₂).edge})
-    (jump : (H₁.parallelOn H₂ ι₁ ι₂).jump e a.val b.val)
-    (idle : e.val.2.1.2 = none) {x : Var₁} {y : Var₂} (same : ι₁ x = ι₂ y) :
-    (H₁.leftStateOn H₂ ι₁ ι₂ a).val.2 x =
-      (H₁.leftStateOn H₂ ι₁ ι₂ b).val.2 x := by
-  have hj : H₂.IdleJump e.val.2.1.2
-      (H₁.rightStateOn H₂ ι₁ ι₂ a).val (H₁.rightStateOn H₂ ι₁ ι₂ b).val := jump.2
-  rw [idle] at hj
-  have hv := congrFun (congrArg Prod.snd hj) y
-  exact (H₁.parallelOn_shared_value H₂ ι₁ ι₂ a same).trans
-    (hv.trans (H₁.parallelOn_shared_value H₂ ι₁ ι₂ b same).symm)
-
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in #[``shared_variable_eq, ``every_joined_variable, ``parallelOn_shared_value,
       ``parallelOn_continuous_left, ``parallelOn_continuous_right,
-      ``parallelOn_step_left, ``parallelOn_step_right, ``parallelOn_right_idle_shared] do
+      ``parallelOn_step_left, ``parallelOn_step_right] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do throwError "{name} uses unexpected axiom {ax}"
 end STLTableau.HybridAutomaton

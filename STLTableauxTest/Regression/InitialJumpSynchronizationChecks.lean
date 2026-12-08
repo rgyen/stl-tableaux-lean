@@ -1,6 +1,6 @@
+import STLTableauxTest.Support.HybridFlows
 import STLTableaux.Automata.Execution.PrelimExecution
 import STLTableaux.Automata.Execution.BoundedZeroTimeExtension
-import STLTableaux.Automata.Recognition.ProjectedFlowWord
 import STLTableaux.Automata.Execution.FlowSignalContinuity
 
 /-! A raw initial jump does not own an observation in the general trajectory.
@@ -55,7 +55,7 @@ theorem full_system_trajectory : H.IsPrelimTrajectory σ := by
   dsimp only [execution]
   norm_num [σ]
 
-theorem pre_jump_observation_rejected : ¬ H.IsPrelimPrefix preJumpObserved := by
+theorem pre_jump_observation_rejected : ¬ Nonempty (H.PrelimExecution preJumpObserved) := by
   rintro ⟨e⟩
   let i : Fin e.count := ⟨0, e.nonempty⟩
   have zero : e.boundary i.castSucc = 0 := e.first_zero
@@ -64,13 +64,13 @@ theorem pre_jump_observation_rejected : ¬ H.IsPrelimPrefix preJumpObserved := b
   obtain ⟨u, hu, upper⟩ := exists_between pos
   let t : preJumpObserved.Time := ⟨u, hu.le, upper.trans_le
     ((e.increasing.monotone (Fin.le_last _)).trans e.last_le_horizon)⟩
-  have start : (e.start i).val.2 () = 0 := by
-    simpa [preJumpObserved, i] using congrFun e.signal_at_zero.symm ()
-  have inside : e.boundary i.castSucc ≤ t.val ∧ t.val < e.boundary i.succ :=
-    ⟨zero.symm ▸ hu.le, upper⟩
-  have observed := e.signal_eq i t inside
-  have eq := (congrFun observed ()).trans
-    ((congrFun (((e.continuousStep i).2.2.2 _).1) ()).trans start)
+  have observed (s : preJumpObserved.Time)
+      (hs : e.boundary i.castSucc ≤ s.val ∧ s.val < e.boundary i.succ) :
+      preJumpObserved.value s = (e.start i).val.2 :=
+    (e.signal_eq i s hs).trans ((e.continuousStep i).2.2.2 _).1
+  have atZero := observed ⟨0, le_rfl, preJumpObserved.horizon_pos⟩ ⟨zero.le, pos⟩
+  have later := observed t ⟨zero.symm ▸ hu.le, upper⟩
+  have eq := congrFun (later.trans atZero.symm) ()
   simp [preJumpObserved, t, hu.ne'] at eq
 
 def atom : AtomicProposition Unit := ⟨1, fun _ => (), fun v => v 0 - 1, .ge⟩
@@ -167,78 +167,4 @@ run_elab do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name} uses unexpected axiom {ax}"
 
-/- This example assembles the observed flows into a `FlowWord`. -/
-namespace Packing
-open STLTableau.Section4
-def T : Tableau Unit Unit Bool where
-  realVariables := Set.univ
-  clocks := ∅
-  states := Set.univ
-  edges := ∅
-  initial := ∅
-  final := ∅
-  label := fun _ => ∅
-  label_atomic := fun _ _ h => h.elim
-
-def A : HybridAutomaton T.states (EdgeLabel Unit) T.TypedVar where
-  modes_finite := inferInstance
-  variables_finite := inferInstance
-  edge := Set.univ
-  initial := Set.univ
-  invariant := Set.univ
-  flow := fun _ _ v => v = fun _ => 0
-  trajectory_closed := HybridFlow.Closed.of_rebase_add _ _
-    (fun _ _ _ _ _ _ _ h => h) (fun _ _ _ _ _ _ _ h => h)
-  jump := fun _ _ _ => True
-
-noncomputable def before : A.State :=
-  ⟨(⟨false, Set.mem_univ _⟩, fun x => if x = T.bit then 1 else 0), Set.mem_univ _⟩
-def after : A.State := ⟨(⟨true, Set.mem_univ _⟩, fun _ => 0), Set.mem_univ _⟩
-theorem jump : A.DiscreteStep before after :=
-  ⟨⟨(before.val.1, ⟨∅, Set.finite_empty, ClockResetSet.empty⟩, after.val.1), Set.mem_univ _⟩,
-    rfl, rfl, trivial⟩
-
-def piece : T.FlowPiece A zeroSignal where
-  left := 0
-  duration := 1
-  positive := by norm_num
-  start := after
-  finish := after
-  curve := fun _ _ => 0
-  flow := ⟨rfl, rfl, rfl, fun _ => ⟨rfl, Set.mem_univ _⟩⟩
-  obs := fun _ _ _ _ _ => rfl
-
-theorem packed_initial_bit :
-    ∃ aug, T.TypedProjectsTo aug zeroSignal ∧
-      ∃ e : A.PrelimExecution aug,
-        e.initialState = before ∧ e.start ⟨0, e.nonempty⟩ = after ∧
-        aug.value ⟨0, le_rfl, aug.horizon_pos⟩ T.bit = 0 ∧
-        (∀ t : aug.Time, aug.value t T.bit = 0) := by
-  have word : T.FlowWord A zeroSignal after 0 after 1 := by
-    simpa [piece] using (Tableau.FlowWord.last piece)
-  obtain ⟨aug, proj, e, initial, first, final, stop⟩ :=
-    word.prelim_execution_with_entries before (Set.mem_univ _) (.single jump)
-      (by norm_num [zeroSignal])
-  refine ⟨aug, proj, e, initial, first, ?_, ?_⟩
-  · rw [e.signal_at_zero, first]
-    rfl
-  · intro t
-    have bounds : t.val ∈ Set.Ico (e.boundary 0) (e.boundary ⟨e.count, by omega⟩) := by
-      constructor
-      · have zero : e.boundary 0 = 0 := e.first_zero
-        rw [zero]
-        exact t.property.1
-      · rw [stop]
-        have horizon := proj.1
-        change aug.horizon = 1 at horizon
-        exact t.property.2.trans_eq horizon
-    obtain ⟨i, lo, hi⟩ := IntervalPartition.exists_boundary_piece e.boundary bounds
-    rw [e.signal_eq i t ⟨lo, hi⟩]
-    exact congrFun (((e.continuousStep i).2.2.2 _).1) T.bit
-
-run_elab do
-  for ax in ← Lean.collectAxioms ``packed_initial_bit do
-    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
-      throwError "unexpected axiom {ax}"
-end Packing
 end InitialJumpSynchronizationChecks

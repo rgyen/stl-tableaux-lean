@@ -1,4 +1,5 @@
-import STLTableaux.Automata.Recognition.TerminalLabelAudit
+import STLTableauxTest.Support.TerminalLabelAudit
+import STLTableaux.Closure.Normalization.ConcreteNormalization
 
 open STLTableau STLTableau.Section4
 
