@@ -16,13 +16,6 @@ theorem underReset_numeric (F : TransitionForm Clock Var) (Λ : ClockResetSet Cl
     (F.underReset Λ).EvaluatedNumeric σ P α k ↔ F.EvaluatedNumeric σ P (Λ.apply α) k := by
   simp only [underReset,EvaluatedNumeric,StateForm.EvaluatedNumeric,ClockResetSet.apply_union_eq_comp]
 
-theorem underReset_nonPredicate (F : TransitionForm Clock Var) (Λ : ClockResetSet Clock)
-    (hg : F.current.guards = ∅) (σ : FiniteSignal Var)
-    (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : STLTableau.Judgement.Position P) :
-    (F.underReset Λ).nonPredicateHolds σ P α k ↔ F.nonPredicateHolds σ P (Λ.apply α) k := by
-  simp only [underReset,nonPredicateHolds,StateForm.nonPredicateHolds,hg,Set.mem_empty_iff_false,
-    IsEmpty.forall_iff,implies_true,true_and,ClockResetSet.apply_union_eq_comp]
 end TransitionForm
 namespace NumericBranch
 
@@ -133,21 +126,6 @@ theorem mixed_preserves [DecidableEq Clock]
   · exact infinite_preserves h σ P α k hi hs
   · exact opening_preserves h σ P α k hs
 
-theorem contextual_preserves [DecidableEq Clock]
-    {p : Predicate Clock Var} {Λ : ClockResetSet Clock} {B : TransitionForm Clock Var}
-    (hb : ConcreteContextual.catalogue.Branch p Λ B)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : STLTableau.Judgement.Position P)
-    (hi : ∀ hk : k.1 < P.size, p.Numeric (P.interval ⟨k.1,hk⟩) (Λ.apply α))
-    (hs : B.nonPredicateHolds σ P α k) : B.EvaluatedNumeric σ P α k := by
-  obtain ⟨R,A,hR,ha,rfl⟩ := hb
-  have hg := ha.current_guards.trans (FaithfulClosure.mixed_branch_currentGuards_empty hR)
-  have hA := (A.underReset_nonPredicate Λ hg σ P α k).1 hs
-  have hsR := (ha.nonPredicate σ P (Λ.apply α) k).1 hA
-  have hnR := mixed_preserves hR σ P (Λ.apply α) k
-    (by simpa only [ClockResetSet.apply_empty] using hi) hsR
-  exact (A.underReset_numeric Λ σ P α k).2
-    ((ha.evaluatedNumeric σ P (Λ.apply α) k).2 hnR)
 theorem finite_sound [DecidableEq Clock]
     {p : Predicate Clock Var} {Λ : ClockResetSet Clock} {B : TransitionForm Clock Var}
     (hb : ConcreteFinite.Branch p Λ B)
@@ -215,20 +193,5 @@ theorem mixed_sound [DecidableEq Clock]
   · exact infinite_sound h σ P α k hi hs
   · exact opening_sound h σ P α k hs
 
-/-- Local faithful soundness uses the derived numeric clauses, never a
-past-cover or branch-operand satisfaction premise. -/
-theorem contextual_sound [DecidableEq Clock]
-    {p : Predicate Clock Var} {Λ : ClockResetSet Clock} {B : TransitionForm Clock Var}
-    (hb : ConcreteContextual.catalogue.Branch p Λ B)
-    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
-    (k : STLTableau.Judgement.Position P)
-    (hi : ∀ hk : k.1 < P.size, p.Numeric (P.interval ⟨k.1,hk⟩) (Λ.apply α))
-    (hs : B.holds σ P α k) : Judgement.holds σ P (Λ.apply α) k (.predicate p) := by
-  obtain ⟨R,A,hR,ha,rfl⟩ := hb
-  have hg := ha.current_guards.trans (FaithfulClosure.mixed_branch_currentGuards_empty hR)
-  have hA := (A.underReset_holds Λ hg σ P α k).1 hs
-  have hsR := (ha.holds σ P (Λ.apply α) k).1 hA
-  simpa only [ClockResetSet.apply_empty] using mixed_sound hR σ P (Λ.apply α) k
-    (by simpa only [ClockResetSet.apply_empty] using hi) hsR
 end NumericBranch
 end STLTableau.Section3

@@ -20,6 +20,8 @@ class SourcePackageTests(unittest.TestCase):
                 (root / name).write_text('fixture\n')
             for name in ['STLTableaux/Example.lean', 'docs/correspondence.md',
                          'STLTableauxTest/Interfaces/ExampleChecks.lean',
+                         'old/STLTableauxArchive/Closure/Example.lean',
+                         'old/STLTableauxTest/ExampleChecks.lean',
                          'docs/draft.txt', 'docs/history/old.md',
                          'scripts/example.py', '.lake/build/cache', '.git/config',
                          'scripts/__pycache__/example.pyc']:
@@ -32,7 +34,9 @@ class SourcePackageTests(unittest.TestCase):
             with tarfile.open(first['archive']) as archive:
                 names = archive.getnames()
                 for name in ['STLTableaux/Example.lean', 'docs/correspondence.md',
-                             'STLTableauxTest/Interfaces/ExampleChecks.lean']:
+                             'STLTableauxTest/Interfaces/ExampleChecks.lean',
+                             'old/STLTableauxArchive/Closure/Example.lean',
+                             'old/STLTableauxTest/ExampleChecks.lean']:
                     self.assertIn('stl-tableaux-lean-source/' + name, names)
                 self.assertNotIn('stl-tableaux-lean-source/docs/draft.txt', names)
                 self.assertNotIn('stl-tableaux-lean-source/docs/history/old.md', names)

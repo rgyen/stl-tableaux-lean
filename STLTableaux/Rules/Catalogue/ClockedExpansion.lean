@@ -1497,16 +1497,6 @@ noncomputable def upperEventually [DecidableEq Clock] (c d : Clock) (b : Marker)
       else [upperEventually_check c d b ○ I φ, upperEventually_check c d b ● I φ]
     branches_nonempty := by simp }
 
-@[simp] theorem upperEventually_branch_count_of_zero [DecidableEq Clock]
-    (c d : Clock) (b : Marker) (I : BoundedTimeInterval) (φ : Formula Var)
-    (hzero : I.lower = 0) : (upperEventually c d b I φ).branches.length = 3 := by
-  simp [upperEventually, hzero]
-
-@[simp] theorem upperEventually_branch_count_of_pos [DecidableEq Clock]
-    (c d : Clock) (b : Marker) (I : BoundedTimeInterval) (φ : Formula Var)
-    (hpos : 0 < I.lower) : (upperEventually c d b I φ).branches.length = 4 := by
-  simp [upperEventually, ne_of_gt hpos]
-
 /-- Defer soundness directly reuses the `↑`-to-next-`↑↓` transition.
 Neither the clock guard, stability, nor an invariant is needed here. -/
 theorem upperEventually_defer_sound [DecidableEq Clock]

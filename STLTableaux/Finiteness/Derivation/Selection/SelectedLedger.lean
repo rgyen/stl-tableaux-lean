@@ -355,25 +355,4 @@ theorem SelectedTree.normalized_next_provenance
     · rintro ⟨entry,hm,hp⟩
       exact ⟨entry,hm,(entry_next_iff entry p).2 hp⟩)
 
-/-- The same exact next-predicate provenance for the erased output of this tree. -/
-theorem SelectedTree.erased_next_provenance
-    {E : Set (Predicate Clock Var)} {U : Set Clock}
-    {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
-    {owned : OwnedPending J R W} {H Er : MixedJ Clock Var}
-    (T : SelectedTree E U owned H Er)
-    {F : Section3.TransitionForm Clock Var} (hF : SafeNormalization Er F)
-    {N : Section3.StateForm Clock Var} (hn : F.nextPart = some N) (p : Predicate Clock Var) :
-    Local.predicate p ∈ N.locals ↔
-      (∃ K ∈ owned.nextInputs, p ∈ K.currentPredicates) ∨
-      ∃ entry ∈ T.rawLedger, ∃ K, Conjunct entry.body (.next K) ∧ p ∈ K.currentPredicates := by
-  have he : Local.predicate p ∈ N.locals ↔ p ∈ nextCurrentPredicates Er := by
-    rw [← next_predicates_safe hF]
-    simp only [normalizedNextPredicates,hn,Set.mem_setOf_eq]
-  rw [he,T.raw_next_provenance p |>.2,owned_next owned p]
-  exact or_congr Iff.rfl (by
-    constructor
-    · rintro ⟨entry,hm,hp⟩
-      exact ⟨entry,hm,(entry_next_iff entry p).1 hp⟩
-    · rintro ⟨entry,hm,hp⟩
-      exact ⟨entry,hm,(entry_next_iff entry p).2 hp⟩)
 end STLTableau.Section4.Finiteness

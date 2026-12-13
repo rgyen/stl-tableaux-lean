@@ -12,7 +12,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 GATES = ['STLTableauxTest/Axioms/Claims.lean', 'STLTableauxTest/Interfaces/Rules.lean',
-         'STLTableauxTest/Interfaces/Tableau.lean', 'STLTableauxTest/Axioms/ClosureProofDependencies.lean',
+         'STLTableauxTest/Interfaces/Tableau.lean',
          'STLTableauxTest/Axioms/Correspondence.lean', 'STLTableauxTest/Axioms/Examples.lean',
          'STLTableauxTest/Axioms/Library.lean', 'STLTableauxTest/Interfaces/FiniteInventory.lean']
 
@@ -104,8 +104,8 @@ def main(argv=None):
             run(path.stem, [lake, 'env', 'lean', *options, str(path)])
         run('python-regressions', [sys.executable, '-m', 'unittest', 'discover', '-s', 'scripts/tests', '-v'])
         if args.lsp:
-            for name in ['STLTableaux.lean', 'STLTableaux/Closure/Expansion/BranchwiseRank.lean',
-                         'STLTableaux/ModelChecking/Reduction/CanonicalModelChecking.lean']:
+            for name in ['STLTableaux.lean', 'STLTableaux/Closure/Expansion/RawBranchwiseRank.lean',
+                         'STLTableaux/ModelChecking/Reduction/HatModelChecking.lean']:
                 run('lsp-' + Path(name).stem,
                     [sys.executable, str(ROOT / 'scripts/lean_lsp_probe.py'),
                      str(ROOT / name), '--timeout', '180'])

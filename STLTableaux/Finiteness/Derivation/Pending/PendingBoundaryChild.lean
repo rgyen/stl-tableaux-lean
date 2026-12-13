@@ -132,7 +132,6 @@ theorem assemble_boundary_child
           ((ACIdem.symm (.assoc _ _ _)).trans (.conj (.comm _ _) (.refl _)))
       · simpa only [pendingWeight,guards_weight_zero G A hg,Nat.zero_add,hrawWeight] using hw
 
-
 private theorem canonical_support
     {R : ClockResetSet Clock} {G : List (Section3.Guard Clock)} {L : List (Local Clock Var)}
     {Ns : List (MixedJ Clock Var)} {C : MixedJ Clock Var} {W : Set Clock}
@@ -167,17 +166,6 @@ private theorem canonical_support
     have he : .conj A (.reset R B) = C := by simpa [canonicalSyntax,hg,hb,optionalConj] using hshape
     subst C
     exact Set.union_subset (hguards A hg) (Set.union_subset hR (hbody B hb))
-
-private theorem guard_support {J : MixedJ Clock Var} {g : Section3.Guard Clock}
-    (hg : g ∈ currentGuards J) : g.clock ∈ syntaxClocks J := by
-  induction J with
-  | clock c r a => have he : g = ⟨c,r,a⟩ := hg; subst g; exact rfl
-  | conj J K ih ik =>
-      rcases hg with hg | hg
-      · exact Or.inl (ih hg)
-      · exact Or.inr (ik hg)
-  | reset R J ih => exact Or.inr (ih hg)
-  | terminal | marker | predicate | next => cases hg
 
 private theorem not_mem_removed {α : Type*} (left right : List α) (a : α)
     (h : (left ++ a :: right).Nodup) : a ∉ left ++ right := by
@@ -322,31 +310,6 @@ theorem construct_boundary_child_owned_core
   rw [canonical_nextPrivate_iff hC]
   exact (canonical_nextPrivate_iff owned.shape).1 (owned.regroup.nextPrivate_iff.1 hNext)
 
-
-theorem construct_boundary_child_owned
-    {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
-    (owned : OwnedPending J R W) (hNext : NextPrivate J) (required : Bool)
-    (c d : Clock) (m ℓ : Marker) (kind : TemporalKind) (I : TimeInterval) (φ : Formula Var)
-    (left right rest : List (Local Clock Var))
-    (hsplit : owned.locals = left ++ .predicate (.bounded c d m (¬ₘ ℓ) kind I φ) :: right)
-    (hselection : (left ++ right).Perm (if required then
-      .predicate (.plain (timedFormula kind I φ)) :: .marker ℓ :: rest else .marker ℓ :: rest))
-    (Γ : MixedJ Clock Var) (hΓ : Γ = prependCurrent (.marker ℓ)
-      (foldCurrent (rest.map Local.toJudgement ++ owned.nextInputs.map Section3.Judgement.next)))
-    (hc : Marker.imp ℓ m = Marker.open → c ∉ R.clocks) :
-    ∃ child : OwnedPending (outsidePending owned.guards R (boundaryReplacementChild c m ℓ kind I φ Γ)) R W,
-      child.guards = boundaryChildGuards c (Marker.imp ℓ m) owned.guards ∧
-      child.locals = PendingCollection.collect (.predicate (.upper c m kind I φ) :: .marker ℓ :: .marker ℓ :: rest) ∧
-      child.nextInputs = owned.nextInputs ∧
-      currentGuards child.canonical = {g | g ∈ boundaryChildGuards c (Marker.imp ℓ m) owned.guards} ∧
-      NextPrivate (outsidePending owned.guards R (boundaryReplacementChild c m ℓ kind I φ Γ)) := by
-  apply construct_boundary_child_owned_core owned hNext required c d m ℓ kind I φ left right rest hsplit hselection Γ hΓ R owned.guards
-  · exact fun _ hx => owned.covers_input (Or.inr hx)
-  · intro g hg
-    have hm : g ∈ currentGuards owned.canonical := by rw [canonical_currentGuards owned.shape]; exact hg
-    exact owned.covers_input (Or.inl (Or.inr (guard_support hm)))
-  · exact hc
-
 private theorem fold_weight_sum (Js : List (MixedJ Clock Var)) :
     optionalWeight (foldCurrent Js) = (Js.map pendingWeight).sum := by
   induction Js with
@@ -439,12 +402,6 @@ theorem required_boundary_child_weight [DecidableEq Clock]
   rw [outsidePending_weight,boundary_exposure_weight owned true c d m ℓ kind I φ left right rest hsplit hselection Γ hΓ]
   exact required_boundary_weight_lt R c d m ℓ kind I φ Γ
 
-
-@[simp] theorem boundaryChildGuards_set (c : Clock) (b : Marker) (G : List (Section3.Guard Clock)) :
-    {g | g ∈ boundaryChildGuards c b G} =
-      (if b = Marker.open then {⟨c,.gt,0⟩} else ∅) ∪ {g | g ∈ G} := by
-  cases b <;> ext g <;> simp [boundaryChildGuards]
-
 /-- Replacing the selected bounded owner by its upper subset does not enlarge
 active support. This concerns active protection, not fixed guard support. -/
 theorem boundary_child_activeSupport_subset
@@ -488,30 +445,5 @@ theorem boundary_child_protected
   change Disjoint (activeSupport child.locals) A
   rw [hlocal]
   exact hprotected.mono_left (boundary_child_activeSupport_subset owned required c d m ℓ kind I φ left right rest hsplit hselection)
-
-
-/-- Collected canonical children never increase old potential; required
-replacement strictly decreases it. Optional replacement alone need not. -/
-theorem boundary_child_weight_compare [DecidableEq Clock]
-    {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
-    (owned : OwnedPending J R W) (required : Bool)
-    (c d : Clock) (m ℓ : Marker) (kind : TemporalKind) (I : TimeInterval) (φ : Formula Var)
-    (left right rest : List (Local Clock Var))
-    (hsplit : owned.locals = left ++ .predicate (.bounded c d m (¬ₘ ℓ) kind I φ) :: right)
-    (hselection : (left ++ right).Perm (if required then
-      .predicate (.plain (timedFormula kind I φ)) :: .marker ℓ :: rest else .marker ℓ :: rest))
-    (Γ : MixedJ Clock Var) (hΓ : Γ = prependCurrent (.marker ℓ)
-      (foldCurrent (rest.map Local.toJudgement ++ owned.nextInputs.map Section3.Judgement.next)))
-    (child : OwnedPending (outsidePending owned.guards R (boundaryReplacementChild c m ℓ kind I φ Γ)) R W) :
-    pendingWeight child.canonical ≤ pendingWeight owned.canonical ∧
-      (required = true → pendingWeight child.canonical < pendingWeight owned.canonical) := by
-  cases required with
-  | false =>
-      have he := optional_boundary_child_weight owned c d m ℓ kind I φ left right rest hsplit hselection Γ hΓ
-      exact ⟨child.regroup_nonincrease.trans_eq he,by intro h; cases h⟩
-  | true =>
-      have he := required_boundary_child_weight owned c d m ℓ kind I φ left right rest hsplit hselection Γ hΓ
-      have hlt := lt_of_le_of_lt child.regroup_nonincrease he
-      exact ⟨hlt.le,fun _ => hlt⟩
 
 end STLTableau.Section4.Finiteness

@@ -103,29 +103,6 @@ theorem predicate_merge_connected (σ : FiniteSignal Var) (J : MarkedInterval)
   · cases kind <;> exact carrier_union_bounded_upper J α c₁ d₁ c₂ b₁ q₁ b₂ hne hl hj
   · cases kind <;> exact carrier_union_bounded_upper_alwaysRegion J α c₁ d₁ c₂ b₁ q₁ b₂ I hne hl hj
 
-/-- Original overlap specialization of Lemma 3.12, retained for compatibility. -/
-theorem predicate_merge (σ : FiniteSignal Var) (J : MarkedInterval)
-    (α : ClockValuation Clock) (c₁ d₁ c₂ : Clock) (b₁ q₁ b₂ : Marker)
-    (kind : TemporalKind) (I : BoundedTimeInterval) (φ : Formula Var)
-    (hne : J.carrier.Nonempty)
-    (hjoin : (α d₁ : ℝ) <[Marker.conj q₁ b₂] (α c₂ : ℝ))
-    (hleft : (α c₂ : ℝ) <[Marker.imp b₂ b₁] (α c₁ : ℝ)) :
-    (predicateSatisfies σ J α (.bounded c₁ d₁ b₁ q₁ kind I φ) ∧
-      predicateSatisfies σ J α (.upper c₂ b₂ kind I φ)) ↔
-      predicateSatisfies σ J α (.upper c₁ b₁ kind I φ) := by
-  have hl : (α c₂ : ℝ) < α c₁ ∨
-      ((α c₂ : ℝ) = α c₁ ∧ (b₂.Includes → b₁.Includes)) := by
-    simpa only [MarkedLT, Marker.includes_imp] using hleft
-  have hj : (α d₁ : ℝ) < α c₂ ∨
-      ((α d₁ : ℝ) = α c₂ ∧ (q₁.Includes ∨ b₂.Includes)) := by
-    rcases hjoin with h | ⟨h, hm⟩
-    · exact Or.inl h
-    · exact Or.inr ⟨h, Or.inl ((Marker.includes_conj _ _).1 hm).1⟩
-  rw [bounded_temporal, upper_temporal, upper_temporal]
-  apply temporal_union σ kind I φ
-  · cases kind <;> exact carrier_union_bounded_upper J α c₁ d₁ c₂ b₁ q₁ b₂ hne hl hj
-  · cases kind <;> exact carrier_union_bounded_upper_alwaysRegion J α c₁ d₁ c₂ b₁ q₁ b₂ I hne hl hj
-
 /-- Proposition 3.10 (1), eventuality, with the actual left marker. -/
 theorem plain_eventually_iff_upper_zero (σ : FiniteSignal Var) (J : MarkedInterval)
     (α : ClockValuation Clock) (c : Clock) (I : BoundedTimeInterval) (φ : Formula Var)

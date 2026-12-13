@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Geunyeol Yu, Kyungmin Bae
+-/
+import STLTableaux.Closure.Correctness.RawRankZeroClosure
 import STLTableaux.Compatibility
 import STLTableaux.Examples
 import Lean
@@ -94,24 +100,16 @@ run_elab do
     ``STLTableau.Examples.TransitionForms.printedClosure_isClosure,
     ``STLTableau.Section3.Predicate.formulaComplexity,
     ``STLTableau.Section3.Predicate.complexity,
-    ``STLTableau.Section3.ConcreteContextual.catalogue,
+    ``STLTableau.Section3.ConcreteMixed.catalogue,
     ``STLTableau.Examples.TableauConstruction.release_complexity,
     ``STLTableau.Examples.TableauConstruction.introduced_predicate_strictly_smaller,
     ``STLTableau.Examples.TableauConstruction.release_branch_introduces_always,
     ``STLTableau.Section3.TransitionForm.tnf_exists_of_compatible,
-    ``STLTableau.Section3.TransitionForm.tnf_exists_up_to_alpha,
-    ``STLTableau.Section3.ConcreteContextual.minimal_closure_holds_of_atomicProjection,
     ``STLTableau.Section3.ClosureCatalogue.BranchwisePExpansion,
-    ``STLTableau.Section3.ConcreteContextual.AlphaBranchwisePExpansion,
-    ``STLTableau.Section3.ConcreteContextual.satisfied_alphaBranchwise_preserving,
-    ``STLTableau.Section3.ConcreteContextual.alphaBranchwiseExpansionLevel,
-    ``STLTableau.Section3.ConcreteContextual.branchwiseExpansionLevel,
-    ``STLTableau.Section3.ConcreteContextual.orbitBranchwiseLevelRank,
-    ``STLTableau.Section3.ConcreteContextual.orbitBranchwiseLevelRank_eq,
-    ``STLTableau.Section3.ConcreteContextual.alphaBranchwiseLevelRank,
-    ``STLTableau.Section3.ConcreteContextual.alpha_branchwise_rank_decrease,
-    ``STLTableau.Section3.ConcreteContextual.alpha_branchwise_rank_eventually_zero,
-    ``STLTableau.Section3.ConcreteContextual.satisfied_closure_branchwise_path,
+    ``STLTableau.Section3.ConcreteMixed.literal_freshProvenance,
+    ``STLTableau.Section3.ConcreteMixed.literal_rank_decrease,
+    ``STLTableau.Section3.ConcreteMixed.literal_rank_eventually_zero,
+    ``STLTableau.Section3.ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero,
     ``STLTableau.Section4.Tableau,
     ``STLTableau.Section4.EdgeLabel,
     ``STLTableau.Section4.Path,
@@ -130,31 +128,17 @@ run_elab do
     ``STLTableau.Examples.TableauConstruction.release_closure_isClosure,
     ``STLTableau.Examples.TableauConstruction.release_initial_incoming,
     ``STLTableau.Examples.TableauConstruction.release_successor_incoming,
-    ``STLTableau.Examples.TableauConstruction.release_successor_contextual_self_closure,
+    ``STLTableau.Examples.TableauConstruction.release_successor_self_closure,
     ``STLTableau.Examples.TableauConstruction.release_generated_initial,
     ``STLTableau.Examples.TableauConstruction.release_generated_edge,
     ``STLTableau.Examples.TableauConstruction.release_generated_final,
     ``STLTableau.Examples.TableauConstruction.release_generated_accepting_path,
     ``STLTableau.Section4.Path.fullTrace,
-    ``STLTableau.Section4.Generated.trace_equivalence,
-    ``STLTableau.Section4.Generated.formula_of_recognizes,
-    ``STLTableau.Section4.Generated.generator_path_exists_with_closure,
-    ``STLTableau.Section4.Generated.recognizes_of_formula,
     ``STLTableau.Section3.SyntacticallySubsumed.type_subsumption,
     ``STLTableau.Section3.SyntacticallySubsumed.bodyFreeClocks_mono,
     ``STLTableau.Section3.SyntacticallySubsumed.refl,
     ``STLTableau.Section3.SyntacticallySubsumed.antisymm,
     ``STLTableau.Section3.SyntacticallySubsumed.trans,
-    ``ConcreteContextual.all_closures_mem_branchwise_level_at_first_orbit_rank_zero,
-    ``STLTableau.Section3.ConcreteContextual.minimal_closure_numeric,
-    ``STLTableau.Section3.ConcreteContextual.minimal_closure_guided_path,
-    ``STLTableau.Section3.ConcreteContextual.minimal_closure_numeric_of_guardTypes,
-    ``STLTableau.Section4.Generated.trace_invariant,
-    ``STLTableau.Section4.Generated.trace_ftrace_implication,
-    ``STLTableau.Section3.ConcreteContextual.rootClockOrbit,
-    ``STLTableau.Section4.Trace.ScopePreservingSubsumed.sound,
-    ``STLTableau.Section4.Generated.atomic_trace_subsumed_fullTrace,
-    ``STLTableau.Section4.Generated.fullTrace_freeClocks_subset_generator,
   ]
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   for name in names do

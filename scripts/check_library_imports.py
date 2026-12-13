@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the production library for imports of test modules."""
+"""Check import boundaries for the production library, tests, and archive."""
 import re
 from pathlib import Path
 
@@ -95,11 +95,16 @@ def parse_imports(text):
 
 def check_imports(root):
     sources = [root / 'STLTableaux.lean', *sorted((root / 'STLTableaux').rglob('*.lean'))]
-    for source in sources:
+    tests = sorted((root / 'STLTableauxTest').rglob('*.lean'))
+    for source in sources + tests:
+        production = source.relative_to(root).parts[0] != 'STLTableauxTest'
         for dependency in parse_imports(source.read_text()):
-            if dependency == 'STLTableauxTest' or dependency.startswith('STLTableauxTest.'):
+            module_root = dependency.split('.', 1)[0]
+            if module_root == 'STLTableauxArchive' or dependency.split('.')[:2] == ['old', 'STLTableauxTest']:
+                raise ValueError(f'{source.relative_to(root)} imports archived module {dependency}')
+            if production and module_root == 'STLTableauxTest':
                 raise ValueError(f'{source.relative_to(root)} imports test module {dependency}')
-    return len(sources)
+    return len(sources) + len(tests)
 
 
 if __name__ == '__main__':
@@ -107,4 +112,4 @@ if __name__ == '__main__':
         count = check_imports(Path(__file__).resolve().parents[1])
     except (OSError, ValueError) as error:
         raise SystemExit(str(error)) from error
-    print(f'Checked imports in {count} production modules.')
+    print(f'Checked imports in {count} library and test modules.')

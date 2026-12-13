@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Geunyeol Yu, Kyungmin Bae
+-/
+import STLTableaux.Automata.Execution.FiniteReachability
 import STLTableaux.Automata.Recognition.IndexedPath
 import STLTableaux.Automata.Recognition.TableauRealClockSchedule
 import STLTableaux.Automata.Translation.EndPositionTranslation
@@ -16,18 +22,22 @@ open Section3
 variable {Clock Var State : Type*} (T : Tableau Clock Var State)
 variable (h : T.TranslationReady) (τ : ℝ)
 
-/-- Definition 5.3. The invariant is strict in ordinary modes. The
-endpoint convention at the horizon belongs to executions. -/
+/-- The target of a tableau edge is read on an interval before the horizon,
+or at the terminal position exactly at the horizon. -/
+def canonicalEntry (t : ℝ) (q : T.states) : Prop :=
+  (t < τ ∧ q ∉ T.terminalModes) ∨ (t = τ ∧ T.EndGoal q)
+
+/-- Definition 5.3 with the original modes, edges and clocks. -/
 def canonicalAutomaton : HybridAutomaton T.states (EdgeLabel Clock) T.HAVar :=
   let A := T.baseAutomaton h
   { A with
-    invariant := {s | s ∈ A.invariant ∧ (s.1 ∉ T.terminalModes → s.2 T.globalClock < τ)}
+    invariant := {s | s ∈ A.invariant ∧ s.2 T.globalClock ≤ τ}
     trajectory_closed := A.trajectory_closed.strengthen _
     jump := fun e s s' => s.1 = e.val.1 ∧ s'.1 = e.val.2.2 ∧
       T.guardsHold e.val.2.1 s.2 ∧
       (∀ c : T.clocks, s'.2 (.inr (.inl c)) = T.reset e.val.2.1.resets s.2 (.inr (.inl c))) ∧
       s'.2 T.globalClock = s.2 T.globalClock ∧
-      (s'.1 ∈ T.terminalModes → τ ≤ s'.2 T.globalClock) }
+      T.canonicalEntry τ (s'.2 T.globalClock) s'.1 }
 
 local notation "A" => T.canonicalAutomaton h τ
 
@@ -35,33 +45,44 @@ local notation "A" => T.canonicalAutomaton h τ
 def canonicalGoal : Set (A).State :=
   {s | s.val.1 ∈ T.goalModes}
 
-/-- A flow of the translated automaton checks the flow condition through
-the endpoint. At the horizon, its invariant is checked on the half-open
-interval and the endpoint is retained as a valuation. -/
+/-- Closed-interval flow on underlying valuations. Once the endpoints are
+bundled as states, this is definitionally a Section 2 continuous step. -/
 def CanonicalFlow (a b : T.states × (T.HAVar → ℝ)) (r : NNReal)
     (γ : Set.Icc (0 : ℝ) r → T.HAVar → ℝ) : Prop :=
   a.1 = b.1 ∧ γ ⟨0,by simp⟩ = a.2 ∧ γ ⟨r,by simp⟩ = b.2 ∧
     ∀ u : Set.Icc (0 : ℝ) r, (A).flow a ⟨u.val,u.property.1⟩ (γ u) ∧
-      ((u.val < r ∨ b.2 T.globalClock ≠ τ) → (a.1, γ u) ∈ (A).invariant)
+      (a.1, γ u) ∈ (A).invariant
 
-/-- An existing edge at the horizon, with the terminal-position tests and
-the relaxed target invariant from Appendix E.1. -/
+/-- An ordinary automaton jump from a flow endpoint at the horizon. -/
 structure HorizonJump (b c : T.states × (T.HAVar → ℝ)) : Prop where
   at_horizon : b.2 T.globalClock = τ
-  target : T.EndGoal c.1
-  target_invariant : c ∈ (T.baseAutomaton h).invariant ∧
-    (c.1 ∉ T.terminalModes → c.2 T.globalClock ≤ τ)
+  target_invariant : c ∈ (A).invariant
   jump : ∃ edge : {e // e ∈ (A).edge}, (A).jump edge b c
+
+theorem HorizonJump.target {T : Tableau Clock Var State} {h : T.TranslationReady} {τ : ℝ}
+    {b c} (step : T.HorizonJump h τ b c) : T.EndGoal c.1 := by
+  obtain ⟨_, _, _, _, _, eq, guard⟩ := step.jump
+  rcases guard with ⟨early, _⟩ | ⟨_, goal⟩
+  · exact ((eq.trans step.at_horizon).not_lt early).elim
+  · exact goal
+
+theorem horizonJump_iff_discreteStep (b c : (A).State) :
+    T.HorizonJump h τ b.val c.val ↔ b.val.2 T.globalClock = τ ∧ (A).DiscreteStep b c := by
+  constructor
+  · rintro ⟨time, _, e, jump⟩
+    exact ⟨time, e, jump.1.symm, jump.2.1.symm, jump⟩
+  · rintro ⟨time, e, _, _, jump⟩
+    exact ⟨time, c.property, e, jump⟩
 
 theorem horizon_entry (b : T.states × (T.HAVar → ℝ)) (atHorizon : b.2 T.globalClock = τ)
     (l : EdgeLabel Clock) (q : T.states)
     (edge : (b.1.val,l,q.val) ∈ T.edges) (guards : T.guardsHold l b.2)
     (target : T.EndGoal q) :
     T.HorizonJump h τ b (q,T.reset l.resets b.2) := by
-  refine ⟨atHorizon,target,⟨?_,fun _ => atHorizon.le⟩,?_⟩
+  refine ⟨atHorizon,⟨?_,atHorizon.le⟩,?_⟩
   · intro p hp
     rcases target.2 _ hp with he | he <;> cases he
-  · exact ⟨⟨(b.1,l,q),edge⟩,rfl,rfl,guards,fun _ => rfl,rfl,fun _ => atHorizon.ge⟩
+  · exact ⟨⟨(b.1,l,q),edge⟩,rfl,rfl,guards,fun _ => rfl,rfl,Or.inr ⟨atHorizon,target⟩⟩
 
 theorem HorizonJump.edge_data {b c : T.states × (T.HAVar → ℝ)}
     (step : T.HorizonJump h τ b c) :
@@ -103,7 +124,7 @@ structure TableauExecution (σ : FiniteSignal Var) where
     (s.1.val,l,s'.val.1.val) ∈ T.edges ∧ T.guardsHold l s.2 ∧
       (∀ c : T.clocks, s'.val.2 (.inr (.inl c)) = T.reset l.resets s.2 (.inr (.inl c))) ∧
       s'.val.2 T.globalClock = s.2 T.globalClock ∧
-      (s'.val.1 ∈ T.terminalModes → τ ≤ s'.val.2 T.globalClock) }
+      s'.val.1 ∉ T.terminalModes }
   observes : ∀ (i : Fin n) (t : σ.Time)
     (ht : time i.castSucc ≤ t.val ∧ t.val < time i.succ), ∀ x : T.realVariables,
     σ.value t x.val = curve i ⟨t.val - time i.castSucc, by
@@ -191,28 +212,32 @@ theorem not_terminal
   | zero =>
     exact initial e.initialLabel _ e.initial_edge
   | succ k =>
-    have horizon := (e.jump ⟨k,by omega⟩).property.2.2.2.2
-    intro ht
-    have hb := horizon ht
-    rw [e.start_global] at hb
-    exact (e.starts_before_horizon ⟨k+1,hk⟩).not_ge hb
+    exact (e.jump ⟨k,by omega⟩).property.2.2.2.2
 
 theorem finish_time (i : Fin e.n) : (e.finish i).2 T.globalClock = e.time i.succ := by
   rw [e.finish_global,e.start_global,e.duration_eq]
   ring
 
-def strictFinish (i : Fin e.n) (before : e.time i.succ < τ) : (A).State := by
-  refine ⟨e.finish i,?_⟩
-  have endpoint := (e.flow i).2.2.2 ⟨e.duration i,by simp⟩
-  have inv := endpoint.2 (Or.inr (by rw [e.finish_time]; exact before.ne))
-  rw [(e.flow i).2.2.1,(e.flow i).1] at inv
-  exact inv
+def finishState (i : Fin e.n) : (A).State := by
+  refine ⟨e.finish i, ?_⟩
+  have inv := ((e.flow i).2.2.2 ⟨e.duration i,by simp⟩).2
+  rwa [(e.flow i).2.2.1, (e.flow i).1] at inv
 
-theorem strictFlow (i : Fin e.n) (before : e.time i.succ < τ) :
-    (A).ContinuousStep (e.start i) (e.strictFinish i before) (e.duration i) (e.curve i) :=
-  ⟨(e.flow i).1,(e.flow i).2.1,(e.flow i).2.2.1, fun u =>
-    ⟨((e.flow i).2.2.2 u).1,
-      ((e.flow i).2.2.2 u).2 (Or.inr (by rw [e.finish_time]; exact before.ne))⟩⟩
+theorem continuousStep (i : Fin e.n) :
+    (A).ContinuousStep (e.start i) (e.finishState i) (e.duration i) (e.curve i) :=
+  e.flow i
+
+theorem terminalGoal_iff :
+    e.terminalGoal ↔ e.cut = τ ∧ ∃ b : (A).State, (A).DiscreteStep (e.finishState e.last) b := by
+  have clock : (e.finishState e.last).val.2 T.globalClock = e.cut :=
+    (e.finish_time e.last).trans (congrArg e.time e.last_succ)
+  constructor
+  · rintro ⟨c, jump⟩
+    let b : (A).State := ⟨c, jump.target_invariant⟩
+    have step := (T.horizonJump_iff_discreteStep h τ (e.finishState e.last) b).mp jump
+    exact ⟨clock.symm.trans step.1, b, step.2⟩
+  · rintro ⟨time, b, step⟩
+    exact ⟨b.val, (T.horizonJump_iff_discreteStep h τ _ b).mpr ⟨clock.trans time, step⟩⟩
 
 theorem internal_finish_before (i : Fin (e.n - 1)) :
     e.time (⟨i.val,by have := i.isLt; omega⟩ : Fin e.n).succ < τ :=
@@ -220,10 +245,47 @@ theorem internal_finish_before (i : Fin (e.n - 1)) :
 
 /-- Every jump between visits is an actual jump before the horizon. -/
 theorem discreteStep (i : Fin (e.n-1)) : (A).DiscreteStep
-    (e.strictFinish ⟨i.val,by have := i.isLt; omega⟩ (e.internal_finish_before i))
+    (e.finishState ⟨i.val,by have := i.isLt; omega⟩)
     (e.start ⟨i.val+1,by have := i.isLt; omega⟩) := by
   obtain ⟨l,edge,guard,reset,global,terminal⟩ := e.jump i
-  exact ⟨⟨(_,l,_),edge⟩,rfl,rfl,rfl,rfl,guard,reset,global,terminal⟩
+  exact ⟨⟨(_, l, _), edge⟩, rfl, rfl, rfl, rfl, guard, reset, global,
+    Or.inl ⟨(e.start_global _).trans_lt (e.starts_before_horizon _), terminal⟩⟩
+
+/-- Goal at the chosen observation cut, expressed in Section 2 states and steps. -/
+def reachesGoalAtCut : Prop :=
+  e.finishState e.last ∈ T.canonicalGoal h τ ∨
+    (e.cut = τ ∧ ∃ b : (A).State, (A).DiscreteStep (e.finishState e.last) b ∧
+      b ∈ T.canonicalGoal h τ)
+
+theorem goal_iff_reachesGoalAtCut : e.goal ↔ e.reachesGoalAtCut := by
+  unfold goal reachesGoalAtCut
+  apply or_congr_right
+  constructor
+  · rintro ⟨c, jump⟩
+    let b : (A).State := ⟨c, jump.target_invariant⟩
+    exact ⟨(e.terminalGoal_iff.mp ⟨c, jump⟩).1, b,
+      ((T.horizonJump_iff_discreteStep h τ _ b).mp jump).2, jump.target.1⟩
+  · rintro ⟨time, b, step, _⟩
+    exact e.terminalGoal_iff.mpr ⟨time, b, step⟩
+
+/-- Concatenate the very visits observing the signal and, if present, their
+closing edge. Zero-duration visits contribute no elapsed time. -/
+theorem finiteGoalReachable (accepted : e.reachesGoalAtCut) :
+    (A).FiniteGoalReachable (T.canonicalGoal h τ) := by
+  let first : Fin e.n := ⟨0, e.nonempty⟩
+  have visit (i : Fin e.n) : Relation.ReflTransGen (A).FiniteStep
+      (e.start first) (e.finishState i) := by
+    apply ((A).finite_iff_including_zero _ _).mpr
+    obtain ⟨j, hj⟩ := i
+    induction j with
+    | zero => exact .single (Or.inr ⟨_, _, e.continuousStep _⟩)
+    | succ j ih =>
+      let k : Fin (e.n - 1) := ⟨j, by omega⟩
+      exact ((ih (by omega)).tail (Or.inl (e.discreteStep k))).tail
+        (Or.inr ⟨_, _, e.continuousStep _⟩)
+  rcases accepted with goal | ⟨_, b, step, goal⟩
+  · exact ⟨_, _, e.initial, visit e.last, goal⟩
+  · exact ⟨_, b, e.initial, (visit e.last).tail (Or.inl step), goal⟩
 
 theorem start_eq_finish_of_zero (i : Fin e.n) (zero : e.duration i = 0) :
     (e.start i).val = e.finish i := by
@@ -271,16 +333,6 @@ theorem incoming_guards (i : Fin e.n) : T.guardsHold (e.incoming i) (e.incomingV
     rw [show e.incoming ⟨k+1,hk⟩ = (e.jump j).val from e.incoming_jump j,
       show e.incomingValue ⟨k+1,hk⟩ = _ from e.incomingValue_jump j]
     exact (e.jump j).property.2.1
-
-theorem incoming_support (i : Fin e.n) : (e.incoming i).resets.clocks ⊆ T.clocks := by
-  obtain ⟨k,hk⟩ := i
-  cases k with
-  | zero =>
-    simpa [incoming] using h.initial_resets _ e.initial_edge
-  | succ k =>
-    let j : Fin (e.n-1) := ⟨k,by omega⟩
-    rw [show e.incoming ⟨k+1,hk⟩ = (e.jump j).val from e.incoming_jump j]
-    exact h.edge_resets _ (e.jump j).property.1
 
 theorem incoming_reset (i : Fin e.n) (c : T.clocks) :
     (e.start i).val.2 (.inr (.inl c)) =
@@ -347,11 +399,7 @@ private theorem flow_atom (i : Fin e.n) (a : AtomicProposition Var)
     a.Holds (σ.value t) := by
   let u : Set.Icc (0 : ℝ) (e.duration i) := ⟨t.val - e.time i.castSucc, by
     constructor <;> linarith [ht.1, ht.2, e.duration_eq i]⟩
-  have beforeEnd : u.val < e.duration i := by
-    change t.val - e.time i.castSucc < (e.duration i : ℝ)
-    rw [e.duration_eq]
-    exact sub_lt_sub_right ht.2 _
-  have inv := ((e.flow i).2.2.2 u).2 (Or.inl beforeEnd)
+  have inv := ((e.flow i).2.2.2 u).2
   apply (T.atomHolds_iff a (e.curve i u) (σ.value t)
     (h.atom_variables _ (e.start i).val.1.property a ha) (fun x => (e.observes i t ht x).symm)).1
   exact inv.1 a ha

@@ -1,3 +1,4 @@
+import STLTableauxTest.Support.HybridFlows
 import STLTableaux.Automata.Execution.PrelimExecution
 
 namespace PrelimExecutionChecks
@@ -50,19 +51,10 @@ noncomputable def oneFlow (σ : FiniteSignal Unit) (r : NNReal)
 noncomputable def constantSignal : FiniteSignal Unit :=
   ⟨2, by norm_num, fun _ _ => 0⟩
 
-noncomputable def early : H.PrelimExecution constantSignal :=
-  oneFlow constantSignal 1 (by norm_num) (by norm_num [constantSignal]) (fun _ _ => rfl)
-
 noncomputable def atHorizon : H.PrelimExecution constantSignal :=
   oneFlow constantSignal 2 (by norm_num) (by norm_num [constantSignal]) (fun _ _ => rfl)
 
-example : H.PrelimReaches constantSignal {()} :=
-  early.reaches_of_final_mode rfl
-
 example : atHorizon.boundary ⟨1, by decide⟩ = constantSignal.horizon := rfl
-
-example : atHorizon.boundary atHorizon.lastIndex.castSucc < constantSignal.horizon :=
-  atHorizon.entry_lt_horizon _
 
 /-- A signal can have a different value at the unobserved stopping time. -/
 noncomputable def suffixChanged : FiniteSignal Unit := by
@@ -78,5 +70,5 @@ noncomputable def prefixOnly : H.PrelimExecution suffixChanged :=
 example : suffixChanged.value ⟨1, by norm_num [suffixChanged]⟩ () = 7 := by
   simp [suffixChanged]
 
-example : prefixOnly.finalState.val.2 () = 0 := rfl
+example : (prefixOnly.finish ⟨0, prefixOnly.nonempty⟩).val.2 () = 0 := rfl
 end PrelimExecutionChecks

@@ -1,3 +1,4 @@
+import STLTableauxTest.Support.HybridFlows
 import STLTableaux.Automata.Execution.FlowConcatenation
 import STLTableaux.Automata.Composition.SharedParallelConstruction
 
@@ -25,11 +26,6 @@ theorem step (r : NNReal) : constant.ContinuousStep state state r (fun _ _ => 0)
 example : constant.ContinuousStep state state (1 + 2 : NNReal)
     (ContinuousStep.concatCurve 1 2 (fun _ _ => 0) (fun _ _ => 0)) :=
   (step 1).concat (step 2)
-
-example : constant.ContinuousStep
-    ((step 2).stateAt ⟨1, by norm_num⟩) state (2 - 1 : NNReal)
-    (HybridFlow.suffixCurve (fun _ _ => 0) 1 (by norm_num : (1 : NNReal) ≤ 2)) :=
-  (step 2).suffixStep 1 (by norm_num)
 
 def badFlow (s : Unit × (Unit → ℝ)) (t : NNReal) (v : Unit → ℝ) : Prop :=
   v () = s.2 () + (t : ℝ) ^ 2

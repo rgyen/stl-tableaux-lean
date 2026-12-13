@@ -1,0 +1,16 @@
+import STLTableauxArchive.Finiteness.Inventory.SubgraphRepresentatives
+
+open STLTableau.Section4.Finiteness.Subgraph
+
+#check valid_iff
+#check ordinary_trace_eq
+#check full_trace_preserved
+#check judgement_full_trace_preserved
+#check soundness_transfer
+#check recognizes_of_member_representative
+#check sparse_restriction_states_finite
+#check sparse_restriction_state_card_le
+#print axioms soundness_transfer
+#print axioms recognizes_of_member_representative
+#print axioms sparse_restriction_states_finite
+#print axioms sparse_restriction_state_card_le

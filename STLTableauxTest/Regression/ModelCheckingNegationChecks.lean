@@ -27,23 +27,6 @@ theorem temporal_violation_admitted :
     (Formula.neg temporalRaw).normalizeForTableau.NormalizedReady :=
   Formula.NormalizedReady.eventually _ (.atom geAtom)
 
-def compound : Formula Unit := Formula.and
-  (Formula.untimedUntil
-    (Formula.always (.unbounded 0) (.atom geAtom))
-    (Formula.eventually (.unbounded 0) (.atom geAtom)))
-  (Formula.release (.unbounded 0) (.atom geAtom) (.atom geAtom))
-
-theorem compound_ready : compound.NormalizedReady :=
-  .and (.until (.always _ (.atom geAtom)) (.eventually _ (.atom geAtom)))
-    (.release (.atom geAtom) (.atom geAtom))
-
-theorem compound_normalization_fixed : compound.normalizeForTableau = compound :=
-  compound_ready.normalizeForTableau_eq
-
-theorem compound_double_negation_exact :
-    (Formula.neg (Formula.neg compound)).normalizeForTableau = compound :=
-  compound_ready.normalize_double_neg_eq
-
 /-- Truth's exact negation is not silently admitted as a normalized input. -/
 theorem truth_violation_not_admitted :
     ¬ (Formula.neg (Formula.truth : Formula Unit)).normalizeForTableau.NormalizedReady := by
@@ -66,7 +49,6 @@ run_elab do
   for name in #[``normalized_violation_is_ge, ``normalized_violation_admitted,
       ``exact_boolean_violation, ``truth_violation_not_admitted,
       ``temporal_violation_is_eventually_ge, ``temporal_violation_admitted,
-      ``compound_ready, ``compound_normalization_fixed, ``compound_double_negation_exact,
       ``ge_violation_is_strict, ``ge_violation_not_nonStrict] do
     for ax in ← Lean.collectAxioms name do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do

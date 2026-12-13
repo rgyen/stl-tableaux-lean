@@ -1,4 +1,5 @@
-import STLTableaux.Finiteness.Bounds.AlwaysTruthBlocks
+import STLTableaux.Finiteness.Bounds.BoundedAlternation
+import Mathlib.Data.Finset.Sort
 
 /-! Bounds the number of temporal truth intervals by counting their distinct
 endpoints. Used in the proof of Lemma 4.36. -/
@@ -159,13 +160,6 @@ open endpoints. There is no cardinality assumption in these hypotheses. -/
     linarith [(hend p pT).1, (hend q qT).1]
   have hsub : A ⊆ T := Finset.filter_subset _ _
   have he := Finset.card_sdiff_add_card_eq_card hsub
-  omega
-
-/-- The stronger ceiling bound fits the conservative endpoint budget. -/
-theorem endpoint_bound_le_conservative_budget (I : BoundedTimeInterval) :
-    ⌈I.upper/(I.upper-I.lower)⌉₊ + 3 ≤
-      2 * ⌊I.upper/(I.upper-I.lower)⌋₊ + 7 := by
-  have h := Nat.ceil_le_floor_add_one (I.upper/(I.upper-I.lower))
   omega
 
 end STLTableau.Section4.Finiteness

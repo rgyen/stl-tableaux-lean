@@ -113,19 +113,6 @@ theorem satisfies_bounded_until_iff_eventually_and_always_untimedUntil
     change 0 ≤ s.val - t.val ∧ s.val - t.val ≤ I.lower
     constructor <;> linarith
 
-/-- The equivalence for the unbounded until assumes satisfaction of
-`◇[I] ψ` with bounded `I`. -/
-theorem satisfies_unbounded_until_iff_always_of_bounded_eventually
-    (σ : FiniteSignal Var) (I : BoundedTimeInterval) (ha : 0 < I.lower)
-    (φ ψ : Formula Var) (t : σ.Time)
-    (he : (σ,t)⊨(◇[TimeInterval.bounded I] ψ)) :
-    ((σ,t)⊨(φ U[TimeInterval.unbounded ⟨I.lower, I.lower_nonnegative⟩] ψ)) ↔
-      ((σ,t)⊨(□[TimeInterval.bounded ⟨0, I.lower, le_rfl, ha⟩]
-        (Formula.untimedUntil φ ψ))) := by
-  have h := (σ.satisfies_bounded_until_iff_eventually_and_unbounded I φ ψ t).symm.trans
-    (σ.satisfies_bounded_until_iff_eventually_and_always_untimedUntil I ha φ ψ t)
-  simpa only [satisfies_and, he, true_and] using h
-
 /-- At lower endpoint zero the prefix condition is simply untimed until at
 the present time, so no singular timing interval is introduced. -/
 theorem satisfies_bounded_until_zero_iff_eventually_and_untimedUntil

@@ -93,16 +93,6 @@ theorem canonical_currentGuards
   · intro hg
     exact ⟨g.toJudgement,⟨g,hg,rfl⟩,by cases g; exact Set.mem_singleton _⟩
 
-theorem canonical_guards_nil_of_empty
-    {R : ClockResetSet Clock} {G : List (Section3.Guard Clock)}
-    {L : List (Local Clock Var)} {Ns : List (MixedJ Clock Var)} {C : MixedJ Clock Var}
-    (h : canonicalSyntax R G L Ns = some C) (hg : currentGuards C = ∅) : G = [] := by
-  apply List.eq_nil_iff_forall_not_mem.2
-  intro g hm
-  have he := canonical_currentGuards h
-  rw [hg] at he
-  exact (Set.ext_iff.mp he g).2 hm
-
 set_option maxHeartbeats 2400000 in
 set_option linter.unusedSimpArgs false in
 private theorem finite_current_guards [DecidableEq Clock]
@@ -149,7 +139,6 @@ private theorem infinite_current_guards [DecidableEq Clock]
     UnboundedClocked.boundedEventuallyDefer,UnboundedClocked.boundedEventuallyCheck,
     UnboundedClocked.boundedEventuallyFinish,UnboundedClocked.alwaysWait,UnboundedClocked.alwaysLast,
     UnboundedClocked.Node.lt,UnboundedClocked.Node.gt,ClockResetSet.clocks_union,Set.subset_def]
-
 
 theorem RawBranch.currentGuards_empty [DecidableEq Clock]
     {p : Predicate Clock Var} {B : MixedJ Clock Var} (h : RawBranch p B) :

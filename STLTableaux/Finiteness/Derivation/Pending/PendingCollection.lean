@@ -21,10 +21,6 @@ theorem collect_nodup {α : Type*} (L : List α) : (collect L).Nodup := by
   classical
   exact List.nodup_dedup _
 
-@[simp] theorem collect_eq_nil {α : Type*} (L : List α) : collect L = [] ↔ L = [] := by
-  classical
-  exact List.dedup_eq_nil _
-
 /-- A selected occurrence can absorb one duplicated prefix through actual
 AC-idempotence. This statement makes no claim about arbitrary rewrites' weight. -/
 theorem absorb_existing (L : List (MixedJ Clock Var)) (J K : MixedJ Clock Var)
@@ -74,12 +70,6 @@ theorem collect_map_prefix {α : Type*} (L : List α) (f : α → MixedJ Clock V
         refine ⟨.conj (f a) K,?_,.conj (.refl _) hGK,?_⟩
         · simp only [hcollect,List.map_cons,List.cons_append,foldCurrent_cons,hK,prependCurrent]
         · exact Nat.add_le_add_left hw _
-
-/-- Collection preserves literal absence as well as successful nonempty folds. -/
-theorem fold_collect_none_iff {α : Type*} (L : List α) (f : α → MixedJ Clock Var)
-    (tail : List (MixedJ Clock Var)) :
-    foldCurrent ((collect L).map f ++ tail) = none ↔ foldCurrent (L.map f ++ tail) = none := by
-  simp only [foldCurrent_none_iff,List.append_eq_nil_iff,List.map_eq_nil_iff,collect_eq_nil]
 
 /-- Actual local collection, retaining the same next syntax list byte-for-byte.
 Membership and Nodup concern the represented Local syntax, before mapping it. -/

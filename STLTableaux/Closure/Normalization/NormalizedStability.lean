@@ -54,14 +54,6 @@ theorem TransitionForm.underlyingFormulas_union (F G : TransitionForm Clock Var)
     simp [underlyingFormulas, union, unionNext, hF, hG, StateForm.underlyingFormulas_union,
       Set.union_assoc, Set.union_comm, Set.union_left_comm]
 
-theorem TransitionForm.UnderlyingStable.union {F G : TransitionForm Clock Var}
-    {σ : FiniteSignal Var} {P : IntervalPartition σ.domain}
-    (hF : F.UnderlyingStable σ P) (hG : G.UnderlyingStable σ P) :
-    (F.union G).UnderlyingStable σ P := by
-  intro φ hφ
-  rw [TransitionForm.underlyingFormulas_union] at hφ
-  exact hφ.elim (hF φ) (hG φ)
-
 theorem TransitionForm.normalize_underlyingFormulas (Ψ : Judgement Clock Var)
     {F : TransitionForm Clock Var} (h : normalize? Ψ = some F) :
     F.underlyingFormulas = Ψ.underlyingFormulas := by

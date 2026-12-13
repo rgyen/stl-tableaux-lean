@@ -24,11 +24,11 @@ example {C S V : Type*} (labels : S → Set (STLTableau.Section3.Local C V))
     (hf : ∀ s, (labels s).Finite) (e : STLTableau.Section4.EdgeLabel C) (s : S) :
     (STLTableau.Section4.Path.last e s).trace labels hf =
       .last ⟨e.guards,e.guards_finite,e.resets,labels s,hf s⟩ := path_trace_last labels hf e s
-example : STLTableau.Section3.ConcreteContextual.catalogue.IsClosure
+example : STLTableau.Section3.ConcreteMixed.catalogue.IsClosure
     (.ofState releaseSuccessor) (.ofState releaseSuccessor) :=
-  release_successor_contextual_self_closure
+  release_successor_self_closure
 example : successorState.incoming.guards = {⟨Clock.c,.gt,6⟩} := release_successor_incoming.1
-example : STLTableau.Section3.ConcreteContextual.catalogue.IsClosure
+example : STLTableau.Section3.ConcreteMixed.catalogue.IsClosure
     (.ofState releaseRoot) releaseClosure := release_closure_isClosure
 example : (releaseState.incoming,releaseState) ∈ releaseTableau.initial :=
   release_generated_initial
@@ -55,7 +55,7 @@ run_elab do
       ``release_upper_actual_branch, ``release_closure_closed,
       ``release_closed_extension_contains_always, ``release_closed_extension_opening,
       ``release_closed_extension_checked, ``release_closure_isClosure,
-      ``release_successor_contextual_self_closure, ``release_initial_incoming,
+      ``release_successor_self_closure, ``release_initial_incoming,
       ``release_generated_initial, ``release_generated_edge, ``release_generated_final,
       ``release_generated_accepting_path,
       ``symbolic_merging] do

@@ -86,8 +86,7 @@ namespace IntervalPredicate
 
 variable {Clock Var : Type*}
 
-/-- Clock variables occurring in an interval predicate, as a set. Unlike
-`clocks`, this definition needs no decidable equality. -/
+/-- Clock variables occurring in an interval predicate, as a set. -/
 @[simp] def clockSet : IntervalPredicate Clock Var → Set Clock
   | .plain _ => ∅
   | .upper c _ _ _ _ => {c}
@@ -100,12 +99,6 @@ def formula : IntervalPredicate Clock Var → Formula Var
   | .upper _ _ .eventually I φ => ◇[I] φ
   | .bounded _ _ _ _ .always I φ => □[I] φ
   | .bounded _ _ _ _ .eventually I φ => ◇[I] φ
-
-/-- The clock variables that occur in an interval predicate. -/
-def clocks [DecidableEq Clock] : IntervalPredicate Clock Var → Finset Clock
-  | .plain _ => ∅
-  | .upper c _ _ _ _ => {c}
-  | .bounded c d _ _ _ _ _ => {c, d}
 
 /-- Definition 3.2 (scope) for unclocked predicates and clocked predicates in the `↑` and
 `↑↓` forms. -/
@@ -140,20 +133,6 @@ def scope (J : MarkedInterval) (α : ClockValuation Clock) :
     (c d : Clock) (b b' : Marker) (I : BoundedTimeInterval) (φ : Formula Var) :
     scope J α (↑↓[c, d, b, b'] ◇[I] φ) =
       ⟨b, J.left - α c, J.left - α d, b'⟩ := rfl
-
-/-- Scope depends only on the clocks occurring in the predicate. -/
-theorem scope_eq_of_agree [DecidableEq Clock] {J : MarkedInterval}
-    {α β : ClockValuation Clock} {p : IntervalPredicate Clock Var}
-    (hagree : ∀ c ∈ p.clocks, α c = β c) : scope J α p = scope J β p := by
-  cases p with
-  | plain φ => rfl
-  | upper c b kind I φ =>
-      have hc := hagree c (by simp [clocks])
-      simp [scope, hc]
-  | bounded c d b b' kind I φ =>
-      have hc := hagree c (by simp [clocks])
-      have hd := hagree d (by simp [clocks])
-      simp [scope, hc, hd]
 
 /-- An `↑` scope contains the current interval exactly when its coincident
 left endpoint includes every point included by the current left marker. -/
@@ -351,24 +330,6 @@ theorem carrier_union_bounded_upper_alwaysRegion (J : MarkedInterval)
       rcases hle.lt_or_eq with hlt | heq'
       · exact Or.inl hlt
       · exact Or.inr ⟨heq', fun _ => ((Marker.includes_conj _ _).1 hm).2⟩
-
-/-- If advancing to `K` preserves the shifted left endpoint and `K` extends
-strictly beyond `J`, the `↑` scope declared on `J` is contained in the one
-declared on `K`. -/
-theorem upperScope_subset_nextUpperScope (J K : MarkedInterval)
-    (α β : ClockValuation Clock) (c : Clock) (b : Marker)
-    (hleft : J.left - (α c : ℝ) = K.left - (β c : ℝ))
-    (hright : J.right < K.right) :
-    (⟨b, J.left - α c, J.right, J.rightBoundary⟩ : Scope).carrier ⊆
-      (⟨b, K.left - β c, K.right, K.rightBoundary⟩ : Scope).carrier := by
-  intro x hx
-  change MarkedInterval.Mem
-    ⟨J.left - α c, J.right, b, J.rightBoundary⟩ x at hx
-  change MarkedInterval.Mem
-    ⟨K.left - β c, K.right, b, K.rightBoundary⟩ x
-  constructor
-  · simpa [hleft] using hx.1
-  · exact Or.inl ((MarkedInterval.le_right_of_mem hx).trans_lt hright)
 
 /-- Closed-endpoint core of the covering fact needed for the always instance
 of Proposition 3.10 (1). -/
@@ -572,18 +533,6 @@ notation:45 "(" σ "," J "," α ")" "⊨ᵢ" p =>
 
 open scoped STL
 
-/-- On a nonempty current interval, satisfaction of an `↑` `◇`
-implies satisfaction of the corresponding `↑↓` `◇`.  This is the
-eventuality case of Lemma 3.11 (1). -/
-theorem satisfies_bounded_eventually_of_upper
-    (σ : FiniteSignal Var) (J : MarkedInterval) (α : ClockValuation Clock)
-    (c d : Clock) (b b' : Marker) (I : BoundedTimeInterval) (φ : Formula Var)
-    (hJ : J.carrier.Nonempty)
-    (h : (σ,J,α)⊨ᵢ(↑[c,b]◇[I]φ)) :
-    (σ,J,α)⊨ᵢ(↑↓[c,d,b,b']◇[I]φ) := by
-  intro t ht
-  exact h t (boundedScope_subset_upperScope J α c d b b' hJ ht)
-
 /-- On a nonempty current interval, satisfaction of a predicate in the `↑` form of `□`
 implies satisfaction of the corresponding bounded invariant.  This is the
 always case of Lemma 3.11 (1). -/
@@ -596,53 +545,6 @@ theorem satisfies_bounded_always_of_upper
   intro t ht hsuffix
   exact h t (boundedAlwaysRegion_subset_upperAlwaysRegion J α c d b b' I hJ ht)
     hsuffix
-
-/-- Satisfaction of the `↑` form of `◇` propagates from the next interval
-back to the current one when clock elapse preserves the shifted left endpoint.
-This is the semantic core of Lemma 3.11 (2). -/
-theorem satisfies_upper_eventually_of_next
-    (σ : FiniteSignal Var) (J K : MarkedInterval)
-    (α β : ClockValuation Clock) (c : Clock) (b : Marker)
-    (I : BoundedTimeInterval) (φ : Formula Var)
-    (hleft : J.left - (α c : ℝ) = K.left - (β c : ℝ))
-    (hright : J.right < K.right) (hadvance : J.left < K.left)
-    (h : (σ,K,β)⊨ᵢ(↑[c,b]◇[I]φ)) :
-    (σ,J,α)⊨ᵢ(↑[c,b]◇[I]φ) := by
-  intro t ht
-  obtain ⟨t', ht'I, ht'K, ht'φ⟩ := h t
-    (upperScope_subset_nextUpperScope J K α β c b hleft hright ht)
-  refine ⟨t', ht'I, ?_, ht'φ⟩
-  rcases ht'K with hlt | ⟨heq, _⟩
-  · exact Or.inl (hadvance.trans hlt)
-  · exact Or.inl (hadvance.trans_eq heq)
-
-/-- Singleton-safe version of backward `↑` `◇` propagation. The
-complementary markers exclude the shared endpoint from `J` when `K` is a singleton. -/
-theorem satisfies_upper_eventually_of_adjacent
-    (σ : FiniteSignal Var) (J K : MarkedInterval)
-    (α β : ClockValuation Clock) (c : Clock) (b : Marker)
-    (I : BoundedTimeInterval) (φ : Formula Var)
-    (hJ : J.carrier.Nonempty) (hK : K.carrier.Nonempty)
-    (hadj : J.right = K.left)
-    (hm : J.rightBoundary = Marker.complement K.leftBoundary)
-    (hc : J.left - (α c : ℝ) = K.left - (β c : ℝ))
-    (h : (σ,K,β)⊨ᵢ(↑[c,b]◇[I]φ)) :
-    (σ,J,α)⊨ᵢ(↑[c,b]◇[I]φ) := by
-  intro t ht
-  have htK : t ∈ scope K β (↑[c,b]◇[I]φ) := by
-    change MarkedInterval.Mem ⟨J.left - α c, J.right, b, J.rightBoundary⟩ t at ht
-    change MarkedInterval.Mem ⟨K.left - β c, K.right, b, K.rightBoundary⟩ t
-    constructor
-    · simpa only [hc] using ht.1
-    · rcases (MarkedInterval.nonempty_iff K).1 hK with hlt | ⟨heq, hmarkers⟩
-      · exact Or.inl ((MarkedInterval.le_right_of_mem ht).trans_lt (hadj ▸ hlt))
-      · have hclosed := ((Marker.includes_conj _ _).1 hmarkers).1
-        rcases ht.2 with hlt | ⟨_, hinc⟩
-        · exact Or.inl (hlt.trans_eq (hadj.trans heq))
-        · rw [hm] at hinc
-          exact ((Marker.includes_complement _).1 hinc hclosed).elim
-  obtain ⟨t', ht'I, ht'K, ht'φ⟩ := h t htK
-  exact ⟨t', ht'I, inCurrentSuffix_of_adjacent J K hJ hadj ht'K, ht'φ⟩
 
 /-- With equal scopes, transfer satisfaction from the next `↑↓` form of `◇`
 to the current `↑` form using inclusion of witness suffixes. -/
@@ -787,69 +689,6 @@ theorem satisfies_bounded_always_next_of_current
   · simpa only [scope, hc, hd] using ht
   · exact hsuffix t.1 hs
 
-/-- Eventuality case of Lemma 3.12 at the interval-predicate level. -/
-theorem satisfies_eventually_merge_iff
-    (σ : FiniteSignal Var) (J : MarkedInterval) (α : ClockValuation Clock)
-    (c₁ d₁ c₂ : Clock) (b₁ q₁ b₂ : Marker)
-    (I : BoundedTimeInterval) (φ : Formula Var) (hne : J.carrier.Nonempty)
-    (hleft : (α c₂ : ℝ) < α c₁ ∨
-      ((α c₂ : ℝ) = α c₁ ∧ (b₂.Includes → b₁.Includes)))
-    (hjoin : (α d₁ : ℝ) < α c₂ ∨
-      ((α d₁ : ℝ) = α c₂ ∧ (q₁.Includes ∨ b₂.Includes))) :
-    (((σ,J,α)⊨ᵢ(↑↓[c₁,d₁,b₁,q₁]◇[I]φ)) ∧
-      ((σ,J,α)⊨ᵢ(↑[c₂,b₂]◇[I]φ))) ↔
-      ((σ,J,α)⊨ᵢ(↑[c₁,b₁]◇[I]φ)) := by
-  have hu := carrier_union_bounded_upper J α c₁ d₁ c₂ b₁ q₁ b₂ hne hleft hjoin
-  constructor
-  · rintro ⟨hb, hupp⟩ t ht
-    change t ∈ (⟨b₁, J.left - α c₁, J.right, J.rightBoundary⟩ : Scope).carrier at ht
-    rw [← hu] at ht
-    exact ht.elim (hb t) (hupp t)
-  · intro h
-    constructor
-    · intro t ht
-      apply h t
-      change t ∈ (⟨b₁, J.left - α c₁, J.right, J.rightBoundary⟩ : Scope).carrier
-      rw [← hu]
-      exact Or.inl ht
-    · intro t ht
-      apply h t
-      change t ∈ (⟨b₁, J.left - α c₁, J.right, J.rightBoundary⟩ : Scope).carrier
-      rw [← hu]
-      exact Or.inr ht
-
-/-- Always case of Lemma 3.12 at the interval-predicate level. -/
-theorem satisfies_always_merge_iff
-    (σ : FiniteSignal Var) (J : MarkedInterval) (α : ClockValuation Clock)
-    (c₁ d₁ c₂ : Clock) (b₁ q₁ b₂ : Marker)
-    (I : BoundedTimeInterval) (φ : Formula Var) (hne : J.carrier.Nonempty)
-    (hleft : (α c₂ : ℝ) < α c₁ ∨
-      ((α c₂ : ℝ) = α c₁ ∧ (b₂.Includes → b₁.Includes)))
-    (hjoin : (α d₁ : ℝ) < α c₂ ∨
-      ((α d₁ : ℝ) = α c₂ ∧ (q₁.Includes ∨ b₂.Includes))) :
-    (((σ,J,α)⊨ᵢ(↑↓[c₁,d₁,b₁,q₁]□[I]φ)) ∧
-      ((σ,J,α)⊨ᵢ(↑[c₂,b₂]□[I]φ))) ↔
-      ((σ,J,α)⊨ᵢ(↑[c₁,b₁]□[I]φ)) := by
-  have hu := carrier_union_bounded_upper_alwaysRegion J α c₁ d₁ c₂ b₁ q₁ b₂ I
-    hne hleft hjoin
-  constructor
-  · rintro ⟨hb, hupp⟩ t ht hs
-    change t.1 ∈ (alwaysRegion ⟨b₁, J.left - α c₁, J.right, J.rightBoundary⟩ I).carrier at ht
-    rw [← hu] at ht
-    exact ht.elim (fun ht => hb t ht hs) (fun ht => hupp t ht hs)
-  · intro h
-    constructor
-    · intro t ht hs
-      apply h t _ hs
-      change t.1 ∈ (alwaysRegion ⟨b₁, J.left - α c₁, J.right, J.rightBoundary⟩ I).carrier
-      rw [← hu]
-      exact Or.inl ht
-    · intro t ht hs
-      apply h t _ hs
-      change t.1 ∈ (alwaysRegion ⟨b₁, J.left - α c₁, J.right, J.rightBoundary⟩ I).carrier
-      rw [← hu]
-      exact Or.inr ht
-
 @[simp] theorem satisfies_plain_iff (σ : FiniteSignal Var)
     (J : MarkedInterval) (α : ClockValuation Clock) (φ : Formula Var) :
     ((σ, J, α) ⊨ᵢ (.plain φ)) ↔
@@ -890,58 +729,6 @@ theorem satisfies_plain_eventually_iff_upper_of_zero
       simpa [hscope] using hu
     obtain ⟨t', ht'I, _, ht'φ⟩ := h u.1 hscope
     exact ⟨t', ht'I, ht'φ⟩
-
-/-- Auxiliary conditional decomposition into the `↑↓` and unclocked forms of `◇`.
-The current interval is handled by an unclocked predicate. -/
-theorem satisfies_upper_eventually_iff_bounded_and_plain
-    (σ : FiniteSignal Var) (J : MarkedInterval) (α : ClockValuation Clock)
-    (c d : Clock) (b : Marker) (I : BoundedTimeInterval) (φ : Formula Var)
-    (hd : (α d : ℝ) = 0) (hJ : J.carrier.Nonempty)
-    (hmarker : (α c : ℝ) = 0 → J.leftBoundary.Includes → b.Includes)
-    (hDomain : J.carrier ⊆ σ.domain) :
-    ((σ,J,α)⊨ᵢ(↑[c,b]◇[I]φ)) ↔
-      ((σ,J,α)⊨ᵢ(↑↓[c,d,b,¬ₘ J.leftBoundary]◇[I]φ)) ∧
-        ((σ,J,α)⊨ᵢ(.plain (◇[(I : TimeInterval)] φ))) := by
-  have hplain := satisfies_plain_eventually_iff_upper_of_zero
-    σ J α d J.leftBoundary I φ hd rfl hDomain
-  rw [hplain]
-  have hsplit := carrier_union_split_upperScope J α c b hJ hmarker
-  have hscopeCurrent : scope J α (↑[d, J.leftBoundary] ◇[I] φ) =
-      Scope.ofMarkedInterval J := by
-    rcases J with ⟨left, right, lb, rb⟩
-    simp [scope, Scope.ofMarkedInterval, hd]
-  constructor
-  · intro h
-    constructor
-    · intro t ht
-      apply h t
-      have htLeft : t ∈
-          (⟨b, J.left - α c, J.left, ¬ₘ J.leftBoundary⟩ : Scope).carrier := by
-        simpa [scope, hd] using ht
-      have htUnion : t ∈
-          (⟨b, J.left - α c, J.left, ¬ₘ J.leftBoundary⟩ : Scope).carrier ∪
-            (Scope.ofMarkedInterval J).carrier := Or.inl htLeft
-      rw [hsplit] at htUnion
-      exact htUnion
-    · intro t ht
-      apply h t
-      have htJ : t ∈ (Scope.ofMarkedInterval J).carrier := by
-        simpa [hscopeCurrent] using ht
-      have htUnion : t ∈
-          (⟨b, J.left - α c, J.left, ¬ₘ J.leftBoundary⟩ : Scope).carrier ∪
-            (Scope.ofMarkedInterval J).carrier := Or.inr htJ
-      rw [hsplit] at htUnion
-      exact htUnion
-  · rintro ⟨hbounded, hcurrent⟩ t ht
-    have htUpper : t ∈
-        (⟨b, J.left - α c, J.right, J.rightBoundary⟩ : Scope).carrier := by
-      simpa [scope] using ht
-    rw [← hsplit] at htUpper
-    rcases htUpper with htLeft | htRight
-    · apply hbounded t
-      simpa [scope, hd] using htLeft
-    · apply hcurrent t
-      simpa [hscopeCurrent] using htRight
 
 /-- Easy direction of the always instance of Proposition 3.10 (1): an
 clocked interval predicate in the `↑` form with a zero clock and the current left marker entails
@@ -1020,63 +807,6 @@ theorem satisfies_plain_always_iff_upper_of_zero
   ⟨satisfies_upper_always_of_plain_of_zero σ J α c b I φ hc hb hne hJ,
     satisfies_plain_always_of_upper_of_zero σ J α c b I φ hc hb⟩
 
-/-- Auxiliary conditional decomposition into the `↑↓` and unclocked forms of `□`.
-The current interval is handled by an unclocked predicate. -/
-theorem satisfies_upper_always_iff_bounded_and_plain
-    (σ : FiniteSignal Var) (J : MarkedInterval) (α : ClockValuation Clock)
-    (c d : Clock) (b : Marker) (I : BoundedTimeInterval) (φ : Formula Var)
-    (hd : (α d : ℝ) = 0) (hJ : J.carrier.Nonempty)
-    (hmarker : (α c : ℝ) = 0 → J.leftBoundary.Includes → b.Includes)
-    (hDomain : J.carrier ⊆ σ.domain) :
-    ((σ,J,α)⊨ᵢ(↑[c,b]□[I]φ)) ↔
-      ((σ,J,α)⊨ᵢ(↑↓[c,d,b,¬ₘ J.leftBoundary]□[I]φ)) ∧
-        ((σ,J,α)⊨ᵢ(.plain (□[(I : TimeInterval)] φ))) := by
-  have hne : J.carrier.Nonempty := hJ
-  have hplain := satisfies_plain_always_iff_upper_of_zero
-    σ J α d J.leftBoundary I φ hd rfl hne hDomain
-  rw [hplain]
-  have hscopeCurrent : scope J α (↑[d, J.leftBoundary] □[I] φ) =
-      Scope.ofMarkedInterval J := by
-    rcases J with ⟨left, right, lb, rb⟩
-    simp [scope, Scope.ofMarkedInterval, hd]
-  have hsplit := carrier_union_split_upperAlwaysRegion J α c b I hJ hmarker
-  constructor
-  · intro h
-    constructor
-    · intro t ht hsuffix
-      apply h t
-      · have htLeft : t.1 ∈
-            (alwaysRegion ⟨b, J.left - α c, J.left, ¬ₘ J.leftBoundary⟩ I).carrier := by
-          simpa [scope, hd] using ht
-        have htUnion := (show t.1 ∈
-          (alwaysRegion ⟨b, J.left - α c, J.left, ¬ₘ J.leftBoundary⟩ I).carrier ∪
-            (alwaysRegion (Scope.ofMarkedInterval J) I).carrier from Or.inl htLeft)
-        rw [hsplit] at htUnion
-        exact htUnion
-      · exact hsuffix
-    · intro t ht hsuffix
-      apply h t
-      · have htCurrent : t.1 ∈ (alwaysRegion (Scope.ofMarkedInterval J) I).carrier := by
-          simpa [hscopeCurrent] using ht
-        have htUnion := (show t.1 ∈
-          (alwaysRegion ⟨b, J.left - α c, J.left, ¬ₘ J.leftBoundary⟩ I).carrier ∪
-            (alwaysRegion (Scope.ofMarkedInterval J) I).carrier from Or.inr htCurrent)
-        rw [hsplit] at htUnion
-        exact htUnion
-      · exact hsuffix
-  · rintro ⟨hbounded, hcurrent⟩ t ht hsuffix
-    have htUpper : t.1 ∈
-        (alwaysRegion ⟨b, J.left - α c, J.right, J.rightBoundary⟩ I).carrier := by
-      simpa [scope] using ht
-    rw [← hsplit] at htUpper
-    rcases htUpper with htLeft | htCurrent
-    · apply hbounded t
-      · simpa [scope, hd] using htLeft
-      · exact hsuffix
-    · apply hcurrent t
-      · simpa [hscopeCurrent] using htCurrent
-      · exact hsuffix
-
 /-- If an `↑` `□` checking region starts strictly before the current
 right endpoint, it supplies a truth point in a non-singular declaring interval.
 Stability then lifts that point to the whole interval. -/
@@ -1135,22 +865,6 @@ theorem satisfies_plain_of_upper_always_of_marked_overlap
   have htφ : (σ,t)⊨φ := h t hxK hxJ.1
   intro u hu
   exact (hstable t u hxJ hu).1 htφ
-
-/-- Atomic interval predicates are unclocked predicates for atomic propositions or Boolean
-constants.
-Here `Formula.falsity` is represented by `.neg .truth`. -/
-def IsAtomic : IntervalPredicate Clock Var → Prop
-  | .plain (.atom _) | .plain .truth | .plain (.neg .truth) => True
-  | _ => False
-
-@[simp] theorem atomic_plain_atom (a : AtomicProposition Var) :
-    IsAtomic (IntervalPredicate.plain (.atom a) : IntervalPredicate Clock Var) := trivial
-
-@[simp] theorem atomic_plain_truth :
-    IsAtomic (IntervalPredicate.plain .truth : IntervalPredicate Clock Var) := trivial
-
-@[simp] theorem atomic_plain_falsity :
-    IsAtomic (IntervalPredicate.plain Formula.falsity : IntervalPredicate Clock Var) := trivial
 
 end IntervalPredicate
 

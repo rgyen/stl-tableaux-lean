@@ -193,29 +193,6 @@ theorem RawBranch.canonical {p : Predicate Clock Var} {B : MixedJ Clock Var}
 /-- The actual canonical current reset avoids the source predicate and comes
 from resets actually present in the chosen raw branch. This extra provenance
 cannot be inferred from arbitrary structural equivalence alone. -/
-theorem RawBranch.canonical_with_reset_support {p : Predicate Clock Var} {B : MixedJ Clock Var}
-    (h : RawBranch p B) :
-    ∃ (R : ClockResetSet Clock) (locals : List (Local Clock Var))
-      (nextInputs : List (MixedJ Clock Var)) (C : MixedJ Clock Var),
-      canonicalSyntax R [] locals nextInputs = some C ∧ StructuralEq B C ∧
-      pendingWeight C ≤ pendingWeight B ∧ nextInputs.length ≤ 1 ∧
-      (∀ K ∈ nextInputs, noNext K) ∧
-      (R = ClockResetSet.empty ∨ ∃ c, R = ClockResetSet.singleton c 0) ∧
-      (∃ F, SafeNormalization C F) ∧
-      Disjoint R.clocks (syntaxClocks (.predicate p)) ∧ R.clocks ⊆ resetNames B := by
-  obtain ⟨R,L,N,C,hshape,hregroup,hweight,hlen,hflat,hreset,hform,hdisjoint,hsubset⟩ := canonical_shape h
-  obtain ⟨F,hsafe,_⟩ := h.safe_normalization
-  have hc : ∃ G, SafeNormalization C G := by
-    rcases hform with rfl | rfl
-    · exact ⟨F,hsafe⟩
-    · refine ⟨_,.reset ClockResetSet.empty hsafe ?_⟩
-      rw [empty_reset_clocks]
-      exact Set.empty_disjoint _
-  exact ⟨R,L,N,C,hshape,hregroup,hweight,hlen,hflat,hreset,hc,hdisjoint,hsubset⟩
-
-/-- The actual canonical current reset avoids the source predicate and comes
-from resets actually present in the chosen raw branch. This extra provenance
-cannot be inferred from arbitrary structural equivalence alone. -/
 theorem RawBranch.canonical_with_exact_reset_map {p : Predicate Clock Var} {B : MixedJ Clock Var}
     (h : RawBranch p B) :
     ∃ (R : ClockResetSet Clock) (locals : List (Local Clock Var))

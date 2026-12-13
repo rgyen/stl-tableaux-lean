@@ -7,16 +7,17 @@ noncomputable def σ : FiniteSignal Unit := ⟨1, by norm_num, fun _ _ => 0⟩
 def zeroAtom : AtomicProposition Unit := ⟨0, Fin.elim0, fun _ => 0, .ge⟩
 def zeroTime : σ.Time := ⟨0, le_rfl, by norm_num [σ]⟩
 
-private theorem closed_of_normalized_ready (φ : Formula Unit)
-    (ready : φ.normalizeForTableau.NormalizedReady) :
+private theorem closed_of_normalized_atom (φ : Formula Unit) (a : AtomicProposition Unit)
+    (ha : φ.normalizeForTableau = .atom a) :
     (Formula.closedTableauInput φ).val = φ.normalizeForTableau.closeNonStrictAtoms := by
   change (Formula.eliminateFalsity φ.normalizeForTableau _).val.closeNonStrictAtoms = _
-  rw [Formula.eliminateFalsity_eq_of_normalizedReady _ _ ready]
-
-theorem input_atom_elimination_fixed :
-    (Formula.eliminateFalsity (Formula.atom zeroAtom).normalizeForTableau
-      (Formula.mixedReady_normalizeForTableau _)).val = .atom zeroAtom :=
-  Formula.eliminateFalsity_eq_of_normalizedReady _ _ (.atom zeroAtom)
+  generalize out : (Formula.eliminateFalsity φ.normalizeForTableau
+    (Formula.mixedReady_normalizeForTableau φ)).val = ψ
+  have spec := Formula.eliminateFalsity_spec φ.normalizeForTableau
+    (Formula.mixedReady_normalizeForTableau φ)
+  rw [out, ha] at spec
+  cases spec
+  rw [ha]
 
 def truthBranch : Formula Unit := Formula.or .truth Formula.falsity
 
@@ -52,8 +53,7 @@ theorem closed_negated_boundary :
   constructor
   · change ¬ ¬ ((0 : ℝ) ≥ 0)
     norm_num
-  · rw [closed_of_normalized_ready (.neg (.atom zeroAtom))
-      (.atom {zeroAtom with relation := .lt})]
+  · rw [closed_of_normalized_atom (.neg (.atom zeroAtom)) _ rfl]
     change -(0 : ℝ) ≥ 0
     norm_num
 
@@ -75,10 +75,7 @@ theorem boundary_robustness_upper :
     (by intro a sub; cases sub; rfl) σ zeroTime (by
       change σ.Satisfies
         (Formula.closedTableauInput (.neg ((Formula.atom zeroAtom).thresholdShift 0))).val zeroTime
-      have ready : Formula.NormalizedReady
-          ((Formula.neg ((Formula.atom zeroAtom).thresholdShift 0)).normalizeForTableau) :=
-        .atom _
-      rw [closed_of_normalized_ready _ ready]
+      rw [closed_of_normalized_atom (.neg ((Formula.atom zeroAtom).thresholdShift 0)) _ rfl]
       change -((0 : ℝ) - 0) ≥ 0
       norm_num)
 
@@ -166,7 +163,7 @@ theorem empty_always_shift_stays_top :
   simp
 
 run_elab do
-  for name in #[``input_atom_elimination_fixed, ``truth_branch_closed_satisfies,
+  for name in #[``truth_branch_closed_satisfies,
       ``closed_falsity_not_satisfies, ``closed_negated_boundary, ``actual_input_metadata,
       ``boundary_robustness_upper, ``boundary_robustness_equality,
       ``bounded_until_normalization_exact, ``unbounded_until_elimination_exact,

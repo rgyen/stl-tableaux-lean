@@ -55,24 +55,4 @@ theorem owned_select_maximal
   exact hmax (.predicate q) (Finset.mem_filter.mpr
     ⟨List.mem_toFinset.mpr hq, q, rfl, hnq⟩)
 
-/-- Replacing a maximal current source by an actual raw branch introduces only
-strictly smaller current children. Surviving old nonatomic locals stay at most
-as complex as the selected source. -/
-theorem maximal_raw_branch_replacement [DecidableEq Clock]
-    {p : Predicate Clock Var} {B : MixedJ Clock Var}
-    (left right : List (Local Clock Var))
-    (hmax : ∀ q, Local.predicate q ∈ left ++ Local.predicate p :: right →
-      ¬q.IsAtomic → q.complexity ≤ p.complexity)
-    (hB : RawBranch p B) :
-    (∀ q ∈ B.currentPredicates, q.complexity < p.complexity) ∧
-    (∀ q, q ∈ B.currentPredicates ∨ Local.predicate q ∈ left ++ right →
-      ¬q.IsAtomic → q.complexity ≤ p.complexity) := by
-  refine ⟨hB.current_smaller, ?_⟩
-  intro q hq hna
-  rcases hq with hnew | hold
-  · exact (hB.current_smaller q hnew).le
-  · apply hmax q _ hna
-    simp only [List.mem_append, List.mem_cons] at hold ⊢
-    tauto
-
 end STLTableau.Section4.Finiteness

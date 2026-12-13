@@ -1,5 +1,4 @@
 import STLTableaux.Examples
-import Lean
 
 /-! Check the Lean declarations for the twelve examples in Sections 3–4 and Appendix C. -/
 
@@ -59,7 +58,7 @@ run_elab do
     ``STLTableau.Examples.TableauConstruction.release_closure_isClosure,
     ``STLTableau.Examples.TableauConstruction.release_initial_incoming,
     ``STLTableau.Examples.TableauConstruction.release_successor_incoming,
-    ``STLTableau.Examples.TableauConstruction.release_successor_contextual_self_closure,
+    ``STLTableau.Examples.TableauConstruction.release_successor_self_closure,
     ``STLTableau.Examples.TableauConstruction.release_generated_initial,
     ``STLTableau.Examples.TableauConstruction.release_generated_edge,
     ``STLTableau.Examples.TableauConstruction.release_generated_final,

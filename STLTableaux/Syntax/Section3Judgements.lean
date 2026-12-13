@@ -1,4 +1,4 @@
-import STLTableaux.Semantics.Predicates.UnboundedStructural
+import STLTableaux.Rules.Unbounded.UnboundedClockedRules
 import STLTableaux.Semantics.IntervalSemantics
 import STLTableaux.Semantics.Predicates.UnboundedProperties
 

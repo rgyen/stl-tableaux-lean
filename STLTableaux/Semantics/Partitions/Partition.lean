@@ -287,14 +287,6 @@ theorem rightBoundary_last {L R : ℝ} (P : IntervalPartition (Set.Ico L R))
     have hx := MarkedInterval.right_mem (P.interval i) (P.nonempty i) hm
     exact (lt_irrefl _ (P.lt_right_of_mem_last i hlast hx)).elim
 
-/-- The zero-based notation `intvOf J i`. -/
-def intervalAt {domain : Set ℝ} (P : IntervalPartition domain) (i : Fin P.size) :
-    MarkedInterval :=
-  P.interval i
-
-@[simp] theorem intervalAt_eq {domain : Set ℝ} (P : IntervalPartition domain)
-    (i : Fin P.size) : P.intervalAt i = P.interval i := rfl
-
 /-- A partition `Q` is finer than `P` when every interval of `Q` is contained
 in an interval of `P`. This is the relation `Q ⊑ P` in the manuscript. -/
 def FinerThan {domain : Set ℝ} (Q P : IntervalPartition domain) : Prop :=

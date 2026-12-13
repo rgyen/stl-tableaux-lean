@@ -138,27 +138,4 @@ theorem BranchwisePExpansion.of_compatible_union {E : ClosureCatalogue Clock Var
 
 end ClosureCatalogue
 
-namespace ConcreteContextual
-
-theorem branchwise_free_under_current_subset [DecidableEq Clock]
-    {p : Predicate Clock Var} {F G : TransitionForm Clock Var}
-    (hp : Local.predicate p ∈ F.current.locals)
-    (h : catalogue.BranchwisePExpansion p F G) :
-    G.bodyFreeClocks \ G.current.resets.clocks ⊆
-      F.bodyFreeClocks \ F.current.resets.clocks := by
-  rcases h.eq_union_or_identity with ⟨_, rfl⟩ | ⟨B, hb, _, rfl⟩
-  · exact Set.Subset.rfl
-  obtain ⟨R, A, hR, ha, rfl⟩ := hb
-  have hg : A.current.guards = ∅ :=
-    ha.current_guards.trans (FaithfulClosure.mixed_branch_currentGuards_empty hR)
-  intro c hc
-  rcases TransitionForm.unboundBody_union_subset _ _ hc with hf | hb
-  · exact hf
-  · have haFree := TransitionForm.freeClocks_underReset_subset A F.current.resets hg
-      (Or.inr hb)
-    have hcp : c ∈ (Judgement.predicate p).freeClocks :=
-      ConcreteMixed.branch_freeClocks hR (ha.freeClocks ▸ haFree.1)
-    exact ⟨Or.inl ⟨.predicate p, hp, hcp⟩, haFree.2⟩
-
-end ConcreteContextual
 end STLTableau.Section3

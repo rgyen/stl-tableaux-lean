@@ -1,31 +1,24 @@
 /-
-Copyright (c) 2026 Geunyeol Yu. All rights reserved.
+Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
-Authors: Geunyeol Yu
+Authors: Geunyeol Yu, Kyungmin Bae
 -/
+import STLTableaux.Finiteness.Correctness.RawFiniteTableau
 import STLTableaux.Finiteness.Bounds.AlwaysCheckingCells
 import STLTableaux.Finiteness.Bounds.AlwaysCheckingGeometry
-import STLTableaux.Finiteness.Bounds.AlwaysTruthBlocks
 import STLTableaux.Finiteness.Bounds.BoundedAlternation
-import STLTableaux.Finiteness.Bounds.FullStateClockSupport
 import STLTableaux.Finiteness.Bounds.OrderedIntervalPacking
 import STLTableaux.Finiteness.Bounds.ResolutionClockBudget
 import STLTableaux.Finiteness.Bounds.RightClockAge
 import STLTableaux.Finiteness.Bounds.RightClockContext
-import STLTableaux.Finiteness.Bounds.RootTemporalBudgetCore
-import STLTableaux.Finiteness.Bounds.SelectedFamilyLedgerCount
 import STLTableaux.Finiteness.Bounds.SelectedOriginCount
 import STLTableaux.Finiteness.Bounds.SelectedResolutionBudget
 import STLTableaux.Finiteness.Bounds.SelectedRetainedCount
 import STLTableaux.Finiteness.Bounds.SelectedRootBudget
 import STLTableaux.Finiteness.Bounds.SelectedSuccessorSlotCount
-import STLTableaux.Finiteness.Bounds.TemporalLocalClockBudget
 import STLTableaux.Finiteness.Bounds.TruthIntervalCount
-import STLTableaux.Finiteness.Bounds.TruthOriginBoundary
 import STLTableaux.Finiteness.Bounds.TruthPartitionIntervals
-import STLTableaux.Finiteness.ClockAllocation.AllocatedRootPath
 import STLTableaux.Finiteness.ClockAllocation.AllocatedSelectedPath
-import STLTableaux.Finiteness.ClockAllocation.CompatibleClockNames
 import STLTableaux.Finiteness.ClockAllocation.InitialSlotFrame
 import STLTableaux.Finiteness.ClockAllocation.OpeningSlotAssignment
 import STLTableaux.Finiteness.ClockAllocation.RoleAllocationPermutation
@@ -55,32 +48,10 @@ import STLTableaux.Finiteness.ClockAllocation.SelectedUpperLeftOrigin
 import STLTableaux.Finiteness.ClockAllocation.SelectedUsedNames
 import STLTableaux.Finiteness.ClockAllocation.SlotFrame
 import STLTableaux.Finiteness.ClockAllocation.SupportedClockPermutations
-import STLTableaux.Finiteness.ClockAllocation.TypedRootPath
-import STLTableaux.Finiteness.ClockAllocation.TypedSelectedPath
-import STLTableaux.Finiteness.Correctness.FiniteRootTableau
-import STLTableaux.Finiteness.Correctness.FiniteRootTableauEdges
-import STLTableaux.Finiteness.Correctness.JudgementPathLifting
 import STLTableaux.Finiteness.Correctness.JudgementTableau
 import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness
 import STLTableaux.Finiteness.Correctness.JudgementTraceFreeSupport
-import STLTableaux.Finiteness.Correctness.LiteralMinimization
-import STLTableaux.Finiteness.Correctness.LiteralRootTableau
-import STLTableaux.Finiteness.Correctness.LiteralSuccessor
-import STLTableaux.Finiteness.Correctness.NormalizedRootTableau
-import STLTableaux.Finiteness.Correctness.OriginalPathInclusion
-import STLTableaux.Finiteness.Correctness.FiniteTableau
-import STLTableaux.Finiteness.Correctness.SimplifiedTableau
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths
-import STLTableaux.Finiteness.Correctness.SimplifiedTableauCorrectness
-import STLTableaux.Finiteness.Correctness.RootIntervalNecessity
-import STLTableaux.Finiteness.Correctness.RootTraceClockIndependence
-import STLTableaux.Finiteness.Correctness.SelectedAcceptingPath
-import STLTableaux.Finiteness.Correctness.SelectedOriginPath
-import STLTableaux.Finiteness.Correctness.SparseDerivesTableau
-import STLTableaux.Finiteness.Correctness.Step1AcceptingEquivalence
-import STLTableaux.Finiteness.Correctness.UniformRootPath
-import STLTableaux.Finiteness.Correctness.UniformSelectedPath
-import STLTableaux.Finiteness.Derivation.BoundaryDerivationExample
 import STLTableaux.Finiteness.Derivation.BoundaryExtension
 import STLTableaux.Finiteness.Derivation.BoundaryGuardScope
 import STLTableaux.Finiteness.Derivation.BoundaryInvariant
@@ -90,7 +61,6 @@ import STLTableaux.Finiteness.Derivation.BoundaryRuleConditions
 import STLTableaux.Finiteness.Derivation.Branches.BranchBoundedSupport
 import STLTableaux.Finiteness.Derivation.Branches.BranchPlainOpening
 import STLTableaux.Finiteness.Derivation.Branches.BranchTripleAnnotations
-import STLTableaux.Finiteness.Derivation.Branches.BranchTripleDescendants
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchCanonical
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchCompleteness
 import STLTableaux.Finiteness.Derivation.Branches.RawBranchCurrentShape
@@ -113,7 +83,7 @@ import STLTableaux.Finiteness.Derivation.DerivationNormalization
 import STLTableaux.Finiteness.Derivation.DerivationNormalizationSoundness
 import STLTableaux.Finiteness.Derivation.DerivationNumeric
 import STLTableaux.Finiteness.Derivation.DerivationReady
-import STLTableaux.Finiteness.Derivation.DerivationRelation
+import STLTableaux.Finiteness.Derivation.AtomicProjectionSemantics
 import STLTableaux.Finiteness.Derivation.DerivationRenaming
 import STLTableaux.Finiteness.Derivation.EmptyStateCompletion
 import STLTableaux.Finiteness.Derivation.InheritedResetExposure
@@ -130,12 +100,10 @@ import STLTableaux.Finiteness.Derivation.NextStatePrivacy
 import STLTableaux.Finiteness.Derivation.NormalizationRenaming
 import STLTableaux.Finiteness.Derivation.NormalizationSupport
 import STLTableaux.Finiteness.Derivation.CompletedDerivation
-import STLTableaux.Finiteness.Derivation.SimplifiedClosure
 import STLTableaux.Finiteness.Derivation.CompletedFreeClocks
 import STLTableaux.Finiteness.Derivation.ResetTrimming
 import STLTableaux.Finiteness.Derivation.Pending.PendingAllocatedChild
 import STLTableaux.Finiteness.Derivation.Pending.PendingBackwardSemantics
-import STLTableaux.Finiteness.Derivation.Pending.PendingBackwardStep
 import STLTableaux.Finiteness.Derivation.Pending.PendingBoundaryBackward
 import STLTableaux.Finiteness.Derivation.Pending.PendingBoundaryChild
 import STLTableaux.Finiteness.Derivation.Pending.PendingBoundaryCopiedChild
@@ -147,17 +115,11 @@ import STLTableaux.Finiteness.Derivation.Pending.PendingComplexity
 import STLTableaux.Finiteness.Derivation.Pending.PendingComplexityBarrier
 import STLTableaux.Finiteness.Derivation.Pending.PendingFixedGuardSupport
 import STLTableaux.Finiteness.Derivation.Pending.PendingFold
-import STLTableaux.Finiteness.Derivation.Pending.PendingGeneralOuterAssembly
 import STLTableaux.Finiteness.Derivation.Pending.PendingInputSemantics
 import STLTableaux.Finiteness.Derivation.Pending.PendingMaximalSelection
 import STLTableaux.Finiteness.Derivation.Pending.PendingNextPrivacy
-import STLTableaux.Finiteness.Derivation.Pending.PendingOrdinaryBase
-import STLTableaux.Finiteness.Derivation.Pending.PendingOrdinaryChild
-import STLTableaux.Finiteness.Derivation.Pending.PendingOrdinarySolo
-import STLTableaux.Finiteness.Derivation.Pending.PendingOuterAssembly
 import STLTableaux.Finiteness.Derivation.Pending.PendingOwnership
 import STLTableaux.Finiteness.Derivation.Pending.PendingResetAgreement
-import STLTableaux.Finiteness.Derivation.Pending.PendingResetProjection
 import STLTableaux.Finiteness.Derivation.Pending.PendingSelectedBoundary
 import STLTableaux.Finiteness.Derivation.Pending.PendingSelectedExposure
 import STLTableaux.Finiteness.Derivation.Pending.PendingSelectedSolo
@@ -174,7 +136,6 @@ import STLTableaux.Finiteness.Derivation.Selection.NextEntryProvenance
 import STLTableaux.Finiteness.Derivation.Selection.SelectedAnnotationProvenance
 import STLTableaux.Finiteness.Derivation.Selection.SelectedBoundedConsumption
 import STLTableaux.Finiteness.Derivation.Selection.SelectedBoundedLedger
-import STLTableaux.Finiteness.Derivation.Selection.SelectedBranch
 import STLTableaux.Finiteness.Derivation.Selection.SelectedBranchHistory
 import STLTableaux.Finiteness.Derivation.Selection.SelectedClockSupport
 import STLTableaux.Finiteness.Derivation.Selection.SelectedConstantProvenance
@@ -192,28 +153,19 @@ import STLTableaux.Finiteness.Derivation.Selection.SelectedRetainedPredicates
 import STLTableaux.Finiteness.Derivation.Selection.SelectedSuccessorOrigins
 import STLTableaux.Finiteness.Derivation.Selection.SelectedUpperConsumption
 import STLTableaux.Finiteness.Derivation.Selection.SelectedUpperTruth
-import STLTableaux.Finiteness.Derivation.SharedResetCompatibility
 import STLTableaux.Finiteness.Derivation.StateInputLocals
 import STLTableaux.Finiteness.Derivation.StateInputOwnership
-import STLTableaux.Finiteness.Inventory.BranchFormulaConfinement
 import STLTableaux.Finiteness.Inventory.ClockSupport
 import STLTableaux.Finiteness.Inventory.ClosureFormulaConfinement
-import STLTableaux.Finiteness.Inventory.CurrentBoundedProvenance
 import STLTableaux.Finiteness.Inventory.FiniteInventory
 import STLTableaux.Finiteness.Inventory.LocalResetSupport
-import STLTableaux.Finiteness.Inventory.NextLocalProvenance
 import STLTableaux.Finiteness.Inventory.RoleTypedInventory
 import STLTableaux.Finiteness.Inventory.RootClockConstants
-import STLTableaux.Finiteness.Inventory.RootFiniteAlwaysSignatures
-import STLTableaux.Finiteness.Inventory.RootFiniteEventualSignatures
 import STLTableaux.Finiteness.Inventory.RootFormulaInventory
 import STLTableaux.Finiteness.Inventory.RootSlotPalette
+import STLTableaux.Finiteness.Inventory.RootTableauInventory
 import STLTableaux.Finiteness.Inventory.RootTemporalSignatures
-import STLTableaux.Finiteness.Inventory.RootUnboundedEventualSignatures
-import STLTableaux.Finiteness.Inventory.SignatureNumericProvenance
-import STLTableaux.Finiteness.Inventory.StateSignatureConfinement
 import STLTableaux.Finiteness.Inventory.Subgraph
-import STLTableaux.Finiteness.Inventory.TemporalFamilyInventory
 
 /-! The simplified tableau (Definition D.4) and finite tableau (Theorem 4.37).
 The proofs construct accepting runs over a finite set of clocks. -/

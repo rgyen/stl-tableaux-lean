@@ -17,18 +17,18 @@ example : ¬ TransitionSyntax (.reset (.singleton .c 2) (.clock .c .ge 5)) :=
   reset_guard_not_transition_syntax
 example : SyntacticallySubsumed positiveSource positiveTarget := positive_subsumption
 example : ¬ SyntacticallySubsumed captureSource captureTarget := reset_capture_not_subsumed
-example : ConcreteContextual.catalogue.RuleClosedFor atomicForm (.plain (ge .x 0)) :=
+example : ConcreteMixed.catalogue.RuleClosedFor atomicForm (.plain (ge .x 0)) :=
   atom_rule_closed
-example : ¬ ConcreteContextual.catalogue.RuleClosedFor nonclosedUpperForm upper23 :=
+example : ¬ ConcreteMixed.catalogue.RuleClosedFor nonclosedUpperForm upper23 :=
   upper_not_rule_closed
-example : ConcreteContextual.catalogue.IsClosed printedClosure := printedClosure_closed
+example : ConcreteMixed.catalogue.IsClosed printedClosure := printedClosure_closed
 example : SyntacticallySubsumed closureInput printedClosure := closureInput_subsumed
 example : printedClosure.current.resets = closureInput.current.resets := printedClosure_same_resets
-example : ConcreteContextual.catalogue.IsClosure closureInput printedClosure :=
+example : ConcreteMixed.catalogue.IsClosure closureInput printedClosure :=
   printedClosure_isClosure
 example (U : TransitionForm Clock Variable)
     (hext : SyntacticallySubsumed closureInput U)
-    (hc : ConcreteContextual.catalogue.IsClosed U)
+    (hc : ConcreteMixed.catalogue.IsClosed U)
     (hbelow : SyntacticallySubsumed U printedClosure) :
     SyntacticallySubsumed printedClosure U :=
   printedClosure_isClosure.minimal U hext hc hbelow

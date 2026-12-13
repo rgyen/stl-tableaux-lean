@@ -53,10 +53,6 @@ noncomputable def eliminateTimedUntil : Formula Var → Formula Var
   | .until I .truth ψ => eventually I (eliminateTimedUntil ψ)
   | .until I φ ψ => eliminateUntil I (eliminateTimedUntil φ) (eliminateTimedUntil ψ)
 
-/-- Already-admitted eventuality syntax is preserved exactly. -/
-theorem eliminateTimedUntil_eventually (I : TimeInterval) (φ : Formula Var) :
-    (eventually I φ).eliminateTimedUntil = eventually I φ.eliminateTimedUntil := rfl
-
 theorem timedUntilFree_eliminateUntil (I : TimeInterval) {φ ψ : Formula Var}
     (hφ : TimedUntilFree φ) (hψ : TimedUntilFree ψ) :
     TimedUntilFree (eliminateUntil I φ ψ) := by

@@ -43,24 +43,4 @@ theorem ordinary_child_reset_avoids_fixed_set
   rw [copyActiveResets_clocks]
   exact hR.mono_left Set.inter_subset_left
 
-/-- Every current predicate in the `↑↓` form in the assembled child
-comes from the unexpanded part of the input. -/
-theorem RawBranch.bounded_current_iff_residual [DecidableEq Clock]
-    {p : Predicate Clock Var} {B : MixedJ Clock Var} (hB : RawBranch p B)
-    (Γ : MixedJ Clock Var) (S : ClockResetSet Clock)
-    (c d : Clock) (m ℓ : Marker) (kind : TemporalKind) (I : TimeInterval) (φ : Formula Var) :
-    Predicate.bounded c d m ℓ kind I φ ∈
-      (Section3.Judgement.conj B (.reset S Γ)).currentPredicates ↔
-    Predicate.bounded c d m ℓ kind I φ ∈ Γ.currentPredicates := by
-  change (_ ∈ B.currentPredicates ∨ _ ∈ Γ.currentPredicates) ↔ _
-  exact or_iff_right (hB.no_current_bounded c d m ℓ kind I φ)
-
-/-- The same origin fact for a singleton child with no residual context. -/
-theorem RawBranch.no_bounded_current_under_reset [DecidableEq Clock]
-    {p : Predicate Clock Var} {B : MixedJ Clock Var} (hB : RawBranch p B)
-    (R : ClockResetSet Clock)
-    (c d : Clock) (m ℓ : Marker) (kind : TemporalKind) (I : TimeInterval) (φ : Formula Var) :
-    Predicate.bounded c d m ℓ kind I φ ∉ (Section3.Judgement.reset R B).currentPredicates :=
-  hB.no_current_bounded c d m ℓ kind I φ
-
 end STLTableau.Section4.Finiteness

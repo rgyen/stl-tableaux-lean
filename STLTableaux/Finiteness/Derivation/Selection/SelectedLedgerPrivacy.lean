@@ -131,32 +131,6 @@ private theorem leftClock_support (e : RawLedgerEntry (Clock := Clock) (Var := V
     have he : d=c := by simpa [RawLedgerEntry.leftClock,hs] using hc
     simp [syntaxClocks,he]
 
-private theorem leftClock_nodup
-    (L : List (RawLedgerEntry (Clock := Clock) (Var := Var)))
-    (hp : L.Pairwise (fun e f=>Disjoint (syntaxClocks (.predicate e.source)) (syntaxClocks (.predicate f.source)))) :
-    (L.filterMap RawLedgerEntry.leftClock).Nodup := by
-  induction L with
-  | nil => exact List.nodup_nil
-  | cons e L ih =>
-    obtain ⟨hh,ht⟩ := List.pairwise_cons.mp hp
-    simp only [List.filterMap_cons]
-    cases hc : e.leftClock with
-    | none => exact ih ht
-    | some c =>
-      apply List.nodup_cons.mpr
-      refine ⟨?_,ih ht⟩
-      intro hm
-      obtain ⟨f,hf,hfc⟩ := List.mem_filterMap.mp hm
-      exact Set.disjoint_left.mp (hh f hf) (leftClock_support e c hc) (leftClock_support f c hfc)
-
-/-- Actual clocked event occurrences have distinct left clocks. -/
-theorem SelectedTree.rawLedger_leftClocks_nodup
-    {E : Set (Predicate Clock Var)} {U : Set Clock}
-    {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
-    {owned : OwnedPending J R W} {H Er : MixedJ Clock Var}
-    (T : SelectedTree E U owned H Er) :
-    (T.rawLedger.filterMap RawLedgerEntry.leftClock).Nodup :=
-  leftClock_nodup _ T.rawLedger_sources_pairwise_disjoint
 private theorem same_left_of_pairwise
     (L : List (RawLedgerEntry (Clock := Clock) (Var := Var)))
     (hp : L.Pairwise (fun e f=>Disjoint (syntaxClocks (.predicate e.source)) (syntaxClocks (.predicate f.source))))

@@ -78,15 +78,6 @@ theorem SafeNormalization.next_local_of_payload {J K : MixedJ Clock Var}
     {l : Local Clock Var} (hl : l∈currentLocalSet K) : l∈N.locals :=
   (h.next_local_iff hn l).2 ⟨K,hK,hl⟩
 
-/-- A separately normalized literal payload contributes all its actual locals. -/
-theorem SafeNormalization.next_local_of_safe_payload {J K : MixedJ Clock Var}
-    {F : Section3.TransitionForm Clock Var} {N M : Section3.StateForm Clock Var}
-    (h : SafeNormalization J F) (hn : F.nextPart = some N) (hK : K∈nextPayloads J)
-    (hPayload : SafeNormalization K (.ofState M)) {l : Local Clock Var} (hl : l∈M.locals) : l∈N.locals := by
-  apply h.next_local_of_payload hn hK
-  rw [← hPayload.current_locals_eq]
-  exact hl
-
 variable [DecidableEq Clock]
 
 /-- Local inclusion for an actual payload recorded by this same selected tree. -/

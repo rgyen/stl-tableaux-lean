@@ -1,4 +1,4 @@
-import STLTableaux.Automata.Translation.NormalizedInputTranslation
+import STLTableaux.ModelChecking.Preprocessing.NormalizedInput
 import STLTableaux.ModelChecking.Preprocessing.NormalizedInputBranches
 
 open STLTableau STLTableau.Section4.Finiteness
@@ -20,16 +20,19 @@ example : ¬ (Formula.falsity : Formula Unit).normalizeForTableau.NormalizedRead
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``Formula.NormalizedReady.mixedReady, ``Formula.not_normalizedReady_falsity,
-      ``Formula.mixedReady_not_sufficient_for_normalizedReady,
-      ``Formula.normalizedReady_and, ``Formula.normalizedReady_or, ``Formula.normalizedReady_until,
-      ``Formula.normalizedReady_release, ``Formula.normalizedReady_eventually,
+  for name in #[``Formula.NormalizedReady.mixedReady,
+      ``Formula.not_normalizedReady_falsity,
+      ``Formula.normalizedReady_and,
+      ``Formula.normalizedReady_or,
+      ``Formula.normalizedReady_until,
+      ``Formula.normalizedReady_release,
+      ``Formula.normalizedReady_eventually,
       ``Formula.normalizedReady_always,
-      ``inputTableau, ``inputTableau_recognizes_iff, ``inputAutomaton,
-      ``finite_branch_normalizedReady, ``infinite_branch_normalizedReady,
+      ``finite_branch_normalizedReady,
+      ``infinite_branch_normalizedReady,
       ``RawBranch.normalizedReady,
-      ``ACIdem.normalizedReady_iff, ``withBoundaryGuard_normalizedReady, ``Resolve.normalizedReady,
-      ``normalizedReady_plain_not_false] do
+      ``ACIdem.normalizedReady_iff,
+      ``withBoundaryGuard_normalizedReady] do
     for ax in ← Lean.collectAxioms name do
       unless allowed.contains ax do
         throwError "{name} uses unapproved axiom {ax}"

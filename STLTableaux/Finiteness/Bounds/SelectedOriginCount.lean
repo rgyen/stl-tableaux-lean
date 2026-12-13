@@ -229,26 +229,5 @@ theorem unboundedFamily_card_le_one (O : InputOrigins σ P α k N)
   have he := unbounded_truthBlock_unique σ P kind a φ b c
   exact O.injective_per_formula q r (hqf.trans hrf.symm) (congrArg Subtype.val he)
 
-/-- An upper credit true now excludes every ended source of this unbounded
-formula. This is the exclusivity needed to count full retained labels. -/
-theorem unbounded_endedFamily_empty_of_truth (O : InputOrigins σ P α k N)
-    (kind : TemporalKind) (a : NNReal) (φ : Formula Var) (hk : k.val<P.size)
-    (ht : PieceTrue σ P (timedFormula kind (.unbounded a) φ) ⟨k.val,hk⟩) :
-    O.endedFamily kind (.unbounded a) φ=∅ := by
-  classical
-  apply Finset.eq_empty_iff_forall_notMem.mpr
-  intro q hq
-  obtain ⟨hFamily,hNotConnected⟩ := Finset.mem_filter.mp hq
-  have hBefore := (O.classification q).resolve_left hNotConnected
-  have hqf := family_formula hFamily
-  let b : TruthBlock σ P (timedFormula kind (.unbounded a) φ) :=
-    ⟨O.last q,by rw [←hqf]; exact O.is_end q⟩
-  let c := truthBlockOf σ P (timedFormula kind (.unbounded a) φ) ⟨k.val,hk⟩ ht
-  have he := unbounded_truthBlock_unique σ P kind a φ b c
-  have heLast : O.last q=c.val := congrArg Subtype.val he
-  have hGe : k.val≤c.val.val := connected_le_end c ⟨k.val,hk⟩ (blockOf_connected _ _ ht)
-  have hv := congrArg Fin.val heLast
-  omega
-
 end InputOrigins
 end STLTableau.Section4.Finiteness

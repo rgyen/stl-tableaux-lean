@@ -1,6 +1,5 @@
-import STLTableaux.Closure.Normalization.FaithfulAlphaNormalization
+import STLTableaux.Closure.Normalization.ClockRenaming
 import STLTableaux.Finiteness.Inventory.FiniteInventory
-import STLTableaux.Finiteness.ClockAllocation.CompatibleClockNames
 
 /-! Clock support of actual mixed transition forms in the sparse inventory.
 This does not establish representative-path membership in that inventory. -/
@@ -86,14 +85,5 @@ variable {Clock Var Slot : Type*} [Fintype Slot]
     · exact hN (Or.inl (Or.inr h))
     · exact hc (Or.inr h)
     · exact hN (Or.inr h)
-
- theorem transition_allClocks_card_le (P : Finset (Formula Var))
-    (t : Slot → Triple Clock Var) {S : Section3.TransitionForm Clock Var}
-    (hS : TransitionWithin (locals P t) (guards t) (resets t) S) :
-    S.allClocks_finite.toFinset.card ≤ 3 * Fintype.card Slot := by
-  classical
-  exact (Finset.card_le_card (by
-    intro c hc
-    exact transition_allClocks_subset P t hS (by simpa using hc))).trans (clocks_card_le t)
 
 end STLTableau.Section4.Finiteness.FiniteInventory

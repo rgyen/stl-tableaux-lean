@@ -1,0 +1,6 @@
+import STLTableauxArchive.Finiteness.Derivation.Pending.PendingSelectedStep
+
+open STLTableau.Section4.Finiteness
+
+#check exists_ordinary_child_present_of_input
+#print axioms exists_ordinary_child_present_of_input

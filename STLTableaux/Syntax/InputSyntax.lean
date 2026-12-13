@@ -32,11 +32,6 @@ theorem NormalizedReady.mixedReady {φ : Formula Var} (h : φ.NormalizedReady) :
   intro h
   cases h
 
-/-- Being ready for the broader internal calculus does not certify normalized input. -/
-theorem mixedReady_not_sufficient_for_normalizedReady :
-    ¬ (∀ φ : Formula Var, φ.MixedReady → φ.NormalizedReady) :=
-  fun h => not_normalizedReady_falsity (h _ .falsity)
-
 /-- An STL formula in the normalized input grammar. -/
 abbrev NormalizedInput (Var : Type*) := {φ : Formula Var // φ.NormalizedReady}
 

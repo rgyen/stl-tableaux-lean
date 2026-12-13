@@ -1,8 +1,8 @@
 import STLTableaux.Semantics.Invariants.Invariants
 import STLTableaux.Semantics.Counterexamples.Claims
 
-/-! Counterexamples to the unqualified splitting statements in `Claims.lean`,
-and regressions for interval-predicate satisfaction and residual satisfaction. -/
+/-! Concrete witnesses for the marker, scope-containment and freshness conditions,
+and for the distinction between ordinary and residual satisfaction. -/
 namespace STLTableau.Counterexamples
 open scoped STL
 open STLTableau.IntervalPredicate
@@ -189,10 +189,6 @@ theorem printed_opening_not_equivalent :
   change (● : Marker) = ○ at hm
   cases hm
 
-theorem not_printed_opening_fixed_marker : ¬ Claims.PrintedOpeningFixedMarker := by
-  intro h
-  exact printed_opening_not_equivalent (h 0 ○ zeroToOne .truth)
-
 /-- A judgement-level negation of the literal part (2) instance. -/
 theorem printed_upper_split_not_equivalent :
     ¬ Equivalent (.predicate (.upper 0 ○ .always zeroToOne positive))
@@ -200,10 +196,6 @@ theorem printed_upper_split_not_equivalent :
   intro he
   obtain ⟨hl, hnr⟩ := printed_upper_split_judgement_fails
   exact hnr ((he signal twoPiece (fun _ => 0) ⟨0, by norm_num [twoPiece]⟩).1 hl)
-
-theorem not_printed_split_fixed_marker : ¬ Claims.PrintedSplitFixedMarker := by
-  intro h
-  exact printed_upper_split_not_equivalent (h 0 1 ○ ● zeroToOne positive (by decide))
 
 /-- Without current-interval containment, selecting the right marker cannot
 repair the unrestricted split: its unclocked predicate adds a missing endpoint.
@@ -218,11 +210,5 @@ theorem printed_upper_split_chosen_marker_fails :
   apply plain_always_false
   have hp := hm.2
   simpa only [satisfies, twoPiece, Fin.val_zero, ite_true, zero_lt_two, dite_true] using hp
-
-theorem not_printed_split_chosen_marker : ¬ Claims.PrintedSplitChosenMarker := by
-  intro h
-  obtain ⟨hl, hnr⟩ := printed_upper_split_chosen_marker_fails
-  exact hnr ((h 0 1 ○ zeroToOne positive (by decide) signal twoPiece
-    (fun _ => 0) ⟨0, by norm_num [twoPiece]⟩).1 hl)
 
 end STLTableau.Counterexamples

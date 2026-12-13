@@ -124,9 +124,6 @@ theorem Resolve.freeClocks_outputs [DecidableEq Clock] {J H A : MixedJ Clock Var
  theorem Resolve.freeClocks_subset [DecidableEq Clock] {J H A : MixedJ Clock Var}
     (D : Resolve J H A) : H.freeClocks ⊆ J.freeClocks := D.freeClocks_outputs.1
 
- theorem Resolve.erased_freeClocks_subset [DecidableEq Clock] {J H A : MixedJ Clock Var}
-    (D : Resolve J H A) : A.freeClocks ⊆ J.freeClocks := D.freeClocks_outputs.2
-
 private theorem empty_clocks : (ClockResetSet.empty : ClockResetSet Clock).clocks = ∅ := by
   ext c
   constructor

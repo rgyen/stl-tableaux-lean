@@ -89,14 +89,4 @@ theorem SelectedTree.normalized_reset_agreement
   rw [safe_reset_map hF]
   exact T.raw_reset_agreement.1
 
-/-- The identical reset conclusion for the same tree's erased output. -/
-theorem SelectedTree.erased_reset_agreement
-    {E : Set (Predicate Clock Var)} {U : Set Clock}
-    {J : MixedJ Clock Var} {R : ClockResetSet Clock} {W : Set Clock}
-    {owned : OwnedPending J R W} {H Er : MixedJ Clock Var}
-    (T : SelectedTree E U owned H Er)
-    {F : Section3.TransitionForm Clock Var} (hF : SafeNormalization Er F) :
-    ∀ c ∈ W, F.current.resets.value c = R.value c := by
-  rw [safe_reset_map hF]
-  exact T.raw_reset_agreement.2
 end STLTableau.Section4.Finiteness

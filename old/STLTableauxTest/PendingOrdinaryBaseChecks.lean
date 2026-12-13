@@ -1,0 +1,5 @@
+import STLTableauxArchive.Finiteness.PendingOrdinaryBase
+open STLTableau.Section4.Finiteness
+#check OrdinaryCompletion
+#check ordinary_completion_zero
+#print axioms ordinary_completion_zero

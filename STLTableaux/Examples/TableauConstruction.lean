@@ -1,11 +1,11 @@
 /-
-Copyright (c) 2026 Geunyeol Yu. All rights reserved.
+Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
-Authors: Geunyeol Yu
+Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import STLTableaux.Tableau.Construction.GeneratorPath
-import STLTableaux.Closure.Expansion.FaithfulLevelRankBounds
-import STLTableaux.Examples.UpperAlwaysClosure
+import STLTableaux.Closure.Expansion.RawRuleSourceComplexity
+import STLTableaux.Examples.RawUpperAlwaysClosure
 
 /-! Complexity (Example 4.12), trace unfolding (Example 4.26), tableau
 construction (Example 4.29), and symbolic merging (Example 4.38). -/
@@ -87,35 +87,22 @@ theorem release_initial_incoming : releaseState.incoming.guards = ∅ ∧
 theorem release_successor_compatible :
     releaseState.edge successorState.incoming successorState := ⟨rfl,rfl⟩
 
-private theorem finite_contextual_branch (p : IntervalPredicate Clock Variable)
+private theorem finite_raw_branch (p : IntervalPredicate Clock Variable)
     (R : ExpansionRule Clock Variable) (hr : ConcreteRule p R)
     (J : STLTableau.Judgement Clock Variable) (hj : J ∈ R.branches)
     (F : STLTableau.Section3.TransitionForm Clock Variable)
     (hn : STLTableau.Section3.TransitionForm.normalize?
       (STLTableau.Section3.Judgement.ofFinite J) = some F) :
-    ConcreteContextual.catalogue.Branch (Predicate.ofFinite p) releaseReset
+    ConcreteMixed.catalogue.Branch (Predicate.ofFinite p) releaseReset
       (F.underReset releaseReset) := by
-  refine ⟨F,F,Or.inl ?_,.refl _,rfl⟩
-  refine ⟨p,R,J,F,rfl,hr,hj,hn,?_⟩
-  cases F with
-  | mk S N =>
-    congr 1
-    apply STLTableau.Section3.StateForm.ext_components
-    · rfl
-    · cases hS : S.resets with
-      | mk value finite =>
-        congr 1
-        funext clock
-        change value clock = match value clock with | some a => some a | none => none
-        cases value clock <;> rfl
-    · rfl
+  exact Or.inl ⟨p,R,J,F,rfl,hr,hj,hn,rfl⟩
 
 def releaseLeftBranch : STLTableau.Section3.TransitionForm Clock Variable :=
   .ofState (.ofLocal (.predicate (.plain alwaysSixTwelve)))
 
-theorem release_left_actual_branch : ConcreteContextual.catalogue.Branch
+theorem release_left_actual_branch : ConcreteMixed.catalogue.Branch
     (.plain releaseFormula) releaseReset (releaseLeftBranch.underReset releaseReset) := by
-  apply finite_contextual_branch (.plain releaseFormula)
+  apply finite_raw_branch (.plain releaseFormula)
     (ExpansionRule.plainRelease alwaysSixTwelve tLe5) (.plainRelease _ _)
     (.predicate (.plain alwaysSixTwelve)) (by simp [ExpansionRule.plainRelease])
   rfl
@@ -124,10 +111,10 @@ def releaseOpeningBranch : STLTableau.Section3.TransitionForm Clock Variable :=
   ((STLTableau.Section3.TransitionForm.ofState (.ofLocal (.predicate releaseUpper))).union
     (.ofState (.ofLocal (.marker ●)))).underReset releaseReset
 
-theorem release_opening_actual_branch : ConcreteContextual.catalogue.Branch
+theorem release_opening_actual_branch : ConcreteMixed.catalogue.Branch
     (.plain alwaysSixTwelve) releaseReset
     (releaseOpeningBranch.underReset releaseReset) := by
-  apply finite_contextual_branch (.plain alwaysSixTwelve)
+  apply finite_raw_branch (.plain alwaysSixTwelve)
     (ExpansionRule.openAlways Clock.c sixTwelve uGe4) (.openAlways _ _ _)
     (.reset releaseReset (.conj (.predicate (.upper .c ● .always sixTwelve uGe4))
       (.leftMarker ●))) (by simp [ExpansionRule.openAlways,releaseReset])
@@ -137,9 +124,9 @@ def releaseTerminalCheck : STLTableau.Section3.TransitionForm Clock Variable :=
   (STLTableau.Section3.TransitionForm.ofState (.ofLocal (.predicate (.plain uGe4)))).union
     (.ofNextState releaseSuccessor)
 
-theorem release_upper_actual_branch : ConcreteContextual.catalogue.Branch
+theorem release_upper_actual_branch : ConcreteMixed.catalogue.Branch
     releaseUpper releaseReset (releaseTerminalCheck.underReset releaseReset) := by
-  apply finite_contextual_branch (.upper Clock.c ● .always sixTwelve uGe4)
+  apply finite_raw_branch (.upper Clock.c ● .always sixTwelve uGe4)
     (ExpansionRule.upperAlways Clock.c Clock.d₁ ● sixTwelve uGe4)
     (.upperAlways _ _ _ _ _ (by decide))
     (.conj (.predicate (.plain uGe4)) (.next (.conj (.clock .c .gt 6) .terminal)))
@@ -210,7 +197,7 @@ private theorem release_terminal_subsumed : STLTableau.Section3.SyntacticallySub
     exact ⟨_,rfl,⟨fun _ h => h,fun _ _ h => h,fun _ h => h⟩,
       Set.disjoint_left.mpr (fun _ h he => he.2 h)⟩
 
-theorem release_closure_closed : ConcreteContextual.catalogue.IsClosed releaseClosure := by
+theorem release_closure_closed : ConcreteMixed.catalogue.IsClosed releaseClosure := by
   intro p hp
   rcases hp with hp | hp | hp | hp | hp
   · cases Local.predicate.inj hp
@@ -220,7 +207,7 @@ theorem release_closure_closed : ConcreteContextual.catalogue.IsClosed releaseCl
   · cases Local.predicate.inj hp
     exact Or.inr ⟨_,release_upper_actual_branch,release_terminal_subsumed⟩
   · cases Local.predicate.inj hp
-    apply ConcreteContextual.zero_complexity_ruleClosed
+    apply ConcreteMixed.zero_complexity_ruleClosed
     rfl
   · cases hp
 
@@ -239,39 +226,31 @@ private theorem release_finite_source {p₀ : IntervalPredicate Clock Variable}
 
 private theorem release_branch_current {Λ : ClockResetSet Clock}
     {B : STLTableau.Section3.TransitionForm Clock Variable}
-    (hb : ConcreteContextual.catalogue.Branch (.plain releaseFormula) Λ B) :
+    (hb : ConcreteMixed.catalogue.Branch (.plain releaseFormula) Λ B) :
     Local.predicate (.plain alwaysSixTwelve) ∈ B.current.locals ∨
       Local.predicate (.plain tLe5) ∈ B.current.locals := by
-  obtain ⟨R,A,hR,ha,rfl⟩ := hb
-  change ConcreteMixed.catalogue.Branch _ _ R at hR
-  rcases hR with hf | hi | ho
+  rcases hb with hf | hi | ho
   · obtain ⟨p₀,rule,J,F,hp,hr,hJ,hn,rfl⟩ := hf
     have he := release_finite_source hr hp.symm
     subst rule
-    have hm : Local.predicate (.plain alwaysSixTwelve) ∈
-          (F.underReset ClockResetSet.empty).current.locals ∨
-        Local.predicate (.plain tLe5) ∈
-          (F.underReset ClockResetSet.empty).current.locals := by
-      have hd : J = .predicate (.plain alwaysSixTwelve) ∨
-          J = .conj (.predicate (.plain tLe5))
-            (.next (.predicate (.plain releaseFormula))) ∨
-          J = .conj (.predicate (.plain tLe5)) (.next .terminal) := by
-        simpa [ExpansionRule.plainRelease,releaseFormula] using hJ
-      rcases hd with rfl | rfl | rfl
-      all_goals
-        simp only [STLTableau.Section3.Judgement.ofFinite,
-          STLTableau.Section3.TransitionForm.normalize?,
-          STLTableau.Section3.TransitionForm.ofState,STLTableau.Section3.TransitionForm.union,
-          STLTableau.Section3.TransitionForm.unionNext,
-          STLTableau.Section3.TransitionForm.ofNextState,
-          STLTableau.Section3.StateForm.ofLocal,STLTableau.Section3.StateForm.union,
-          Option.some.injEq,Option.bind_eq_bind,Option.bind_some,Option.pure_def,
-          Set.empty_union,Set.singleton_union] at hn
-        cases hn
-        simp [STLTableau.Section3.TransitionForm.underReset,Predicate.ofFinite,
-          STLTableau.Section3.StateForm.empty]
-    exact hm.elim (fun h => Or.inl ((ha.current_plain _).2 h))
-      (fun h => Or.inr ((ha.current_plain _).2 h))
+    have hd : J = .predicate (.plain alwaysSixTwelve) ∨
+        J = .conj (.predicate (.plain tLe5))
+          (.next (.predicate (.plain releaseFormula))) ∨
+        J = .conj (.predicate (.plain tLe5)) (.next .terminal) := by
+      simpa [ExpansionRule.plainRelease,releaseFormula] using hJ
+    rcases hd with rfl | rfl | rfl
+    all_goals
+      simp only [STLTableau.Section3.Judgement.ofFinite,
+        STLTableau.Section3.TransitionForm.normalize?,
+        STLTableau.Section3.TransitionForm.ofState,STLTableau.Section3.TransitionForm.union,
+        STLTableau.Section3.TransitionForm.unionNext,
+        STLTableau.Section3.TransitionForm.ofNextState,
+        STLTableau.Section3.StateForm.ofLocal,STLTableau.Section3.StateForm.union,
+        Option.some.injEq,Option.bind_eq_bind,Option.bind_some,Option.pure_def,
+        Set.empty_union,Set.singleton_union] at hn
+      cases hn
+      simp [STLTableau.Section3.TransitionForm.underReset,Predicate.ofFinite,
+        STLTableau.Section3.StateForm.empty]
   · obtain ⟨p₀,Bs,J,F,hp,_,_,_,_⟩ := hi
     cases p₀ <;> cases hp
   · obtain ⟨clock,m,kind,a,φ,F,hp,_,_⟩ := ho
@@ -283,13 +262,13 @@ private theorem release_branch_current {Λ : ClockResetSet Clock}
 theorem release_closed_extension_contains_always
     (Θ : STLTableau.Section3.TransitionForm Clock Variable)
     (he : STLTableau.Section3.SyntacticallySubsumed (.ofState releaseRoot) Θ)
-    (hc : ConcreteContextual.catalogue.IsClosed Θ)
+    (hc : ConcreteMixed.catalogue.IsClosed Θ)
     (hb : STLTableau.Section3.SyntacticallySubsumed Θ releaseClosure) :
     Local.predicate (.plain alwaysSixTwelve) ∈ Θ.current.locals := by
   have hp : Local.predicate (.plain releaseFormula) ∈ Θ.current.locals :=
     he.current.locals rfl
   rcases hc _ hp with hn | ⟨B,hB,hsub⟩
-  · exact (hn ⟨_,ConcreteContextual.branch_change_reset release_left_actual_branch
+  · exact (hn ⟨_,FaithfulClosure.mixed_branch_change_reset release_left_actual_branch
       Θ.current.resets |>.choose_spec⟩).elim
   · rcases release_branch_current hB with hg | ht
     · exact hsub.current.locals hg
@@ -316,82 +295,49 @@ def HasOpening (S : STLTableau.Section3.StateForm Clock Variable) : Prop :=
     Local.predicate (.upper clock m .always (.bounded sixTwelve) uGe4) ∈ S.locals ∧
     Local.marker m ∈ S.locals
 
-private theorem hasOpening_alpha (S : STLTableau.Section3.StateForm Clock Variable)
-    (e : Equiv.Perm Clock) : HasOpening (S.alphaReset e) ↔ HasOpening S := by
-  constructor
-  · rintro ⟨clock,m,hr,⟨l,hl,he⟩,⟨l',hl',he'⟩⟩
-    refine ⟨e.symm clock,m,hr,?_,?_⟩
-    · cases l with
-      | terminal => cases he
-      | marker n => cases he
-      | predicate p =>
-        cases p with
-        | plain φ => cases he
-        | bounded clock₁ clock₂ b q kind I φ => cases he
-        | upper clock₁ b kind I φ =>
-          simp only [Local.rename,Predicate.rename,Local.predicate.injEq,
-            Predicate.upper.injEq] at he
-          rcases he with ⟨hc,rfl,rfl,rfl,rfl⟩
-          simpa [← hc] using hl
-    · cases l' with
-      | terminal => cases he'
-      | predicate p => cases he'
-      | marker n => cases he'; exact hl'
-  · rintro ⟨clock,m,hr,hp,hm⟩
-    refine ⟨e clock,m,?_,⟨_,hp,?_⟩,⟨_,hm,rfl⟩⟩
-    · simpa [STLTableau.Section3.StateForm.alphaReset,STLTableau.Section3.StateForm.rename,
-        ClockResetSet.rename] using hr
-    · rfl
-
 private theorem opening_branch_hasOpening {Λ : ClockResetSet Clock}
     {B : STLTableau.Section3.TransitionForm Clock Variable}
-    (hb : ConcreteContextual.catalogue.Branch (.plain alwaysSixTwelve) Λ B) :
+    (hb : ConcreteMixed.catalogue.Branch (.plain alwaysSixTwelve) Λ B) :
     HasOpening B.current := by
-  obtain ⟨R,A,hR,ha,rfl⟩ := hb
-  have hraw : HasOpening R.current := by
-    rcases hR with hf | hi | ho
-    · obtain ⟨p₀,rule,J,F,hp,hr,hJ,hn,rfl⟩ := hf
-      obtain ⟨clock,he⟩ := opening_finite_source hr hp.symm
-      subst rule
-      have hd : J = .reset (ClockResetSet.singleton clock 0)
-          (.conj (.predicate (.upper clock ○ .always sixTwelve uGe4)) (.leftMarker ○)) ∨
-          J = .reset (ClockResetSet.singleton clock 0)
-          (.conj (.predicate (.upper clock ● .always sixTwelve uGe4)) (.leftMarker ●)) := by
-        simpa [ExpansionRule.openAlways] using hJ
-      rcases hd with rfl | rfl
-      all_goals
-        simp only [STLTableau.Section3.Judgement.ofFinite,
-          STLTableau.Section3.TransitionForm.normalize?,
-          STLTableau.Section3.TransitionForm.ofState,STLTableau.Section3.TransitionForm.union,
-          STLTableau.Section3.TransitionForm.unionNext,
-          STLTableau.Section3.StateForm.ofLocal,STLTableau.Section3.StateForm.union,
-          Option.pure_def,Option.bind_eq_bind,Option.bind_some,Set.union_empty,
-          Set.union_singleton,Option.map_some,Option.some.injEq] at hn
-        cases hn
-        refine ⟨clock,_,?_,Or.inr rfl,Or.inl rfl⟩
-        change (match (if clock = clock then some (0 : NNReal) else none) with
-          | some a => some a | none => none) = some 0
-        simp
-    · obtain ⟨p₀,Bs,J,F,hp,_,_,_,_⟩ := hi
-      cases p₀ <;> cases hp
-    · obtain ⟨clock,m,kind,a,φ,F,hp,_,_⟩ := ho
-      cases kind <;> simp [alwaysSixTwelve,STLTableau.UnboundedClocked.formula,
-        Formula.always,Formula.eventually] at hp
-  obtain ⟨clock,m,hr,hp,hm⟩ :=
-    (ha.current_state_observation HasOpening hasOpening_alpha).2 hraw
-  exact ⟨clock,m,by simp [STLTableau.Section3.TransitionForm.underReset,
-    ClockResetSet.union,hr],hp,hm⟩
+  rcases hb with hf | hi | ho
+  · obtain ⟨p₀,rule,J,F,hp,hr,hJ,hn,rfl⟩ := hf
+    obtain ⟨clock,he⟩ := opening_finite_source hr hp.symm
+    subst rule
+    have hd : J = .reset (ClockResetSet.singleton clock 0)
+        (.conj (.predicate (.upper clock ○ .always sixTwelve uGe4)) (.leftMarker ○)) ∨
+        J = .reset (ClockResetSet.singleton clock 0)
+        (.conj (.predicate (.upper clock ● .always sixTwelve uGe4)) (.leftMarker ●)) := by
+      simpa [ExpansionRule.openAlways] using hJ
+    rcases hd with rfl | rfl
+    all_goals
+      simp only [STLTableau.Section3.Judgement.ofFinite,
+        STLTableau.Section3.TransitionForm.normalize?,
+        STLTableau.Section3.TransitionForm.ofState,STLTableau.Section3.TransitionForm.union,
+        STLTableau.Section3.TransitionForm.unionNext,
+        STLTableau.Section3.StateForm.ofLocal,STLTableau.Section3.StateForm.union,
+        Option.pure_def,Option.bind_eq_bind,Option.bind_some,Set.union_empty,
+        Set.union_singleton,Option.map_some,Option.some.injEq] at hn
+      cases hn
+      refine ⟨clock,_,?_,Or.inr rfl,Or.inl rfl⟩
+      change (match (if clock = clock then some (0 : NNReal) else none) with
+        | some a => some a | none => Λ.value clock) = some 0
+      simp
+  · obtain ⟨p₀,Bs,J,F,hp,_,_,_,_⟩ := hi
+    cases p₀ <;> cases hp
+  · obtain ⟨clock,m,kind,a,φ,F,hp,_,_⟩ := ho
+    cases kind <;> simp [alwaysSixTwelve,STLTableau.UnboundedClocked.formula,
+      Formula.always,Formula.eventually] at hp
 
 theorem release_closed_extension_opening
     (Θ : STLTableau.Section3.TransitionForm Clock Variable)
     (he : STLTableau.Section3.SyntacticallySubsumed (.ofState releaseRoot) Θ)
-    (hc : ConcreteContextual.catalogue.IsClosed Θ)
+    (hc : ConcreteMixed.catalogue.IsClosed Θ)
     (hb : STLTableau.Section3.SyntacticallySubsumed Θ releaseClosure) :
     Θ.current.resets.value Clock.c = some 0 ∧
       Local.predicate releaseUpper ∈ Θ.current.locals ∧ Local.marker ● ∈ Θ.current.locals := by
   have hg := release_closed_extension_contains_always Θ he hc hb
   rcases hc _ hg with hn | ⟨B,hB,hsub⟩
-  · obtain ⟨B,hB⟩ := ConcreteContextual.branch_change_reset
+  · obtain ⟨B,hB⟩ := FaithfulClosure.mixed_branch_change_reset
       release_opening_actual_branch Θ.current.resets
     exact (hn ⟨B,hB⟩).elim
   · obtain ⟨clock,m,hr,hp,hm⟩ := opening_branch_hasOpening hB
@@ -405,12 +351,12 @@ theorem release_closed_extension_opening
 theorem release_closed_extension_checked
     (Θ : STLTableau.Section3.TransitionForm Clock Variable)
     (he : STLTableau.Section3.SyntacticallySubsumed (.ofState releaseRoot) Θ)
-    (hc : ConcreteContextual.catalogue.IsClosed Θ)
+    (hc : ConcreteMixed.catalogue.IsClosed Θ)
     (hb : STLTableau.Section3.SyntacticallySubsumed Θ releaseClosure) :
-    UpperAlwaysClosure.Checked Θ Clock.c sixTwelve
+    RawUpperAlwaysClosure.Checked Θ Clock.c sixTwelve
       ⟨1,fun _ => Variable.u,fun x => x 0 - 4,.ge⟩ := by
   have hp := (release_closed_extension_opening Θ he hc hb).2.1
-  exact UpperAlwaysClosure.ruleClosed_forced Clock.c Clock.d₁ (by decide) sixTwelve
+  exact RawUpperAlwaysClosure.ruleClosed_forced Clock.c Clock.d₁ (by decide) sixTwelve
     ⟨1,fun _ => Variable.u,fun x => x 0 - 4,.ge⟩ rfl rfl rfl hb (hc _ hp)
 
 private theorem release_body_closed :
@@ -427,7 +373,7 @@ private theorem release_body_closed :
   subst clock
   exact ⟨0,rfl⟩
 
-theorem release_closure_isClosure : ConcreteContextual.catalogue.IsClosure
+theorem release_closure_isClosure : ConcreteMixed.catalogue.IsClosure
     (.ofState releaseRoot) releaseClosure := by
   refine ⟨?_,release_closure_closed,?_⟩
   · refine ⟨⟨?_,?_,?_⟩,?_,?_⟩
@@ -480,14 +426,14 @@ theorem release_closure_isClosure : ConcreteContextual.catalogue.IsClosure
       · simp [releaseSuccessor,STLTableau.Section3.StateForm.localClocks,Local.freeClocks,
           Local.toJudgement,STLTableau.Section3.Judgement.freeClocks]
 
-theorem release_successor_contextual_self_closure : ConcreteContextual.catalogue.IsClosure
+theorem release_successor_self_closure : ConcreteMixed.catalogue.IsClosure
     (.ofState releaseSuccessor) (.ofState releaseSuccessor) := by
   apply ClosureCatalogue.IsClosure.self
   intro p hp
   have h : Local.predicate p = Local.terminal := hp
   cases h
 
-noncomputable def releaseTableau := Generated.closureTableau ConcreteContextual.catalogue
+noncomputable def releaseTableau := Generated.closureTableau ConcreteMixed.catalogue
   (Set.univ : Set Variable) (Set.univ : Set Clock) releaseRoot
 
 /-- Example 4.29. The incoming transition of the initial state resets `c` to zero. -/
@@ -498,12 +444,12 @@ theorem release_generated_initial :
 /-- Example 4.29. The successor transition has clock constraint `c > 6`. -/
 theorem release_generated_edge :
     (releaseState,successorState.incoming,successorState) ∈ releaseTableau.edges :=
-  ⟨release_closure_isClosure,release_successor_contextual_self_closure,
+  ⟨release_closure_isClosure,release_successor_self_closure,
     release_successor_compatible⟩
 
 theorem release_generated_final : successorState ∈ releaseTableau.states ∧
     successorState ∈ releaseTableau.final :=
-  ⟨release_successor_contextual_self_closure,rfl⟩
+  ⟨release_successor_self_closure,rfl⟩
 
 theorem release_generated_accepting_path :
     (Path.step releaseState.incoming releaseState

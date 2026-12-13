@@ -232,3 +232,27 @@ theorem trim_numeric (F : TransitionForm Clock Var)
       simp only [ClockResetSet.elapse, restrictResets_apply _ _ _ c hb]
 
 end STLTableau.Section4.Finiteness.ResetTrimming
+
+namespace STLTableau.Section4.Finiteness.CompletedDerivation
+
+open ResetTrimming Finiteness.LocalResetSupport
+variable {Clock Var : Type*}
+
+@[simp] theorem trimState_idempotent (S : Section3.StateForm Clock Var) :
+    trimState (trimState S) = trimState S := by
+  classical
+  have reset_ext {R T : ClockResetSet Clock} (h : R.value = T.value) : R = T := by
+    cases R
+    cases T
+    cases h
+    rfl
+  have hr : restrictResets (restrictResets S.resets S.localClocks) S.localClocks =
+      restrictResets S.resets S.localClocks := by
+    apply reset_ext
+    funext c
+    by_cases hc : c ∈ S.localClocks
+    · simp only [restrictResets, if_pos hc]
+    · simp only [restrictResets, if_neg hc]
+  exact congrArg (fun R => { S with resets := R }) hr
+
+end STLTableau.Section4.Finiteness.CompletedDerivation

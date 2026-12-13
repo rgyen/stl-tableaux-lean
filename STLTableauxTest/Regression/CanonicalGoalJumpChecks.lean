@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Geunyeol Yu, Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Geunyeol Yu, Kyungmin Bae
+-/
 import STLTableaux.Automata.Translation.CanonicalTableauExecution
 
 /-! Definition 5.3 and Lemma 5.5. A horizon jump enters a final mode labelled
@@ -64,7 +69,7 @@ private theorem atoms_hold (m : Marker) (q : Bool) (t c : ℝ) :
   · simp [T,mode] at ha
 
 def state (m : Marker) (q : Bool) (t c : ℝ) (within : t < 1) : (A m).State :=
-  ⟨(mode m q,value m t c), ⟨atoms_hold m q t c,fun _ => within⟩⟩
+  ⟨(mode m q,value m t c), ⟨atoms_hold m q t c,within.le⟩⟩
 
 def edge (m : Marker) : {e // e ∈ (A m).edge} :=
   ⟨(mode m false,action,mode m true),rfl⟩
@@ -121,6 +126,8 @@ theorem open_final_entry_before_horizon :
       b ∈ (T ○).canonicalGoal (ready ○) 1 := by
   refine ⟨state ○ true 0 1 (by norm_num), ⟨edge ○,rfl,rfl,?_⟩,rfl⟩
   refine ⟨rfl,rfl,guards_hold ○ 0,fun _ => rfl,rfl,?_⟩
+  left
+  refine ⟨by change (0 : ℝ) < 1; norm_num, ?_⟩
   intro terminal
   change Local.terminal ∈ ({Local.marker ○} : Set (Local Unit Unit)) at terminal
   cases terminal
@@ -129,35 +136,26 @@ theorem open_final_cannot_enter_at_horizon (b : (T ○).states × ((T ○).HAVar
     ¬ (T ○).HorizonJump (ready ○) 1 (mode ○ false, value ○ 1 1) b :=
   fun step => not_end_open b.1 step.target
 
-theorem ordinary_mode_is_strict :
-    (mode ● false, value ● 1 1) ∉ (A ●).invariant := by
-  intro bound
-  have nonterminal : mode ● false ∉ (T ●).terminalModes := by
-    change Local.terminal ∉ ({Local.predicate (.plain (.atom sourceAtom))} : Set (Local Unit Unit))
-    simp
-  exact (lt_irrefl 1) (bound.2 nonterminal)
+theorem ordinary_mode_allows_horizon :
+    (mode ● false, value ● 1 1) ∈ (A ●).invariant :=
+  ⟨atoms_hold _ _ _ _, le_rfl⟩
+
+theorem closed_target_step_at_horizon :
+    (A ●).DiscreteStep ⟨_, ordinary_mode_allows_horizon⟩
+      ⟨(mode ● true, value ● 1 1), atoms_hold _ _ _ _, le_rfl⟩ :=
+  ((T ●).horizonJump_iff_discreteStep (ready ●) 1 _ _).mp horizon_enters_goal_without_star |>.2
 
 noncomputable def horizonCurve (u : Set.Icc (0 : ℝ) (1 : NNReal)) : (T ●).HAVar → ℝ :=
   endpointValue ● u.val u.val (if u.val < 1 then 7 else -1)
 
-/-- The last flow may fail an atomic invariant at its unobserved endpoint. -/
-theorem atomic_invariant_is_half_open_at_horizon :
-    (T ●).CanonicalFlow (ready ●) 1 (mode ● false, value ● 0 0)
-      (mode ● false, endpointValue ● 1 1 (-1)) 1 horizonCurve ∧
-    ¬ (T ●).atomHolds sourceAtom (endpointValue ● 1 1 (-1)) := by
-  constructor
-  · refine ⟨rfl,?_,?_,?_⟩
-    · simp [horizonCurve]
-    · simp [horizonCurve]
-    · intro u
-      refine ⟨⟨fun _ => (zero_add u.val).symm, (zero_add u.val).symm⟩,?_⟩
-      intro before
-      have early : u.val < 1 := before.resolve_right (fun bad => bad rfl)
-      rw [show horizonCurve u = value ● u.val u.val by simp [horizonCurve,early]]
-      exact ⟨atoms_hold ● false u.val u.val,fun _ => early⟩
-  · rintro ⟨_,test⟩
-    change (0 : ℝ) ≤ -1 at test
-    norm_num at test
+/-- A flow whose unobserved endpoint violates the source atom is rejected. -/
+theorem atomic_invariant_includes_horizon :
+    ¬ (T ●).CanonicalFlow (ready ●) 1 (mode ● false, value ● 0 0)
+      (mode ● false, endpointValue ● 1 1 (-1)) 1 horizonCurve := by
+  intro flow
+  have endpoint := ((flow.2.2.2 ⟨1, by norm_num⟩).2.1 sourceAtom rfl).2
+  change (0 : ℝ) ≤ (if (1 : ℝ) < 1 then 7 else -1) at endpoint
+  norm_num at endpoint
 
 private def singletonSignal : FiniteSignal Unit := ⟨1,by norm_num,fun t _ => 7 - t.val⟩
 
@@ -198,7 +196,7 @@ theorem initial_goal_stops_at_singleton :
     curve := fun _ _ => start.val.2
     flow := by
       intro i
-      refine ⟨rfl,rfl,rfl,fun u => ⟨⟨fun _ => ?_,?_⟩,fun _ => start.property⟩⟩
+      refine ⟨rfl,rfl,rfl,fun u => ⟨⟨fun _ => ?_,?_⟩,start.property⟩⟩
       all_goals
         change (0 : ℝ) = 0 + u.val
         have eq : u.val = 0 := le_antisymm u.property.2 u.property.1
@@ -210,10 +208,11 @@ theorem initial_goal_stops_at_singleton :
   exact ⟨e,Or.inl rfl,rfl,rfl⟩
 
 run_elab do
-  for decl in #[``horizon_enters_goal_without_star, ``source_is_not_goal, ``failing_guard_cannot_jump,
+  for decl in #[``horizon_enters_goal_without_star, ``source_is_not_goal,
+       ``failing_guard_cannot_jump,
        ``open_final_entry_before_horizon, ``open_final_cannot_enter_at_horizon,
-       ``ordinary_mode_is_strict, ``atomic_invariant_is_half_open_at_horizon,
-      ``initial_goal_stops_at_singleton] do
+       ``ordinary_mode_allows_horizon, ``closed_target_step_at_horizon,
+       ``atomic_invariant_includes_horizon, ``initial_goal_stops_at_singleton] do
     for ax in ← Lean.collectAxioms decl do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{decl} uses unexpected axiom {ax}"
