@@ -13,6 +13,23 @@ namespace STLTableau.Section4.RawFiniteness
 open Section3
 open Section3.RawAccumulation
 
+-- A family has room for the input origins, one upper event and a vacant slot.
+open Finiteness in
+example {Var : Type*} (root : Formula Var) (kind : TemporalKind) (I : TimeInterval)
+    (φ : Formula Var) (hs : (kind, I, φ) ∈ rootTemporalSignatures root) :
+    (SlotFrame.familySlots (rootSlotTriples (Clock := ℕ) root) kind I φ).card =
+      intervalResolution I + 2 :=
+  rootSlot_family_card root kind I φ hs
+
+-- Check the actual bounds, including the constants in the final theorem statements.
+open Finiteness in
+example {Var : Type*} (X : Set Var) (φ : Formula Var) :
+    Nat.card ↥(finiteTableau (Clock := ℕ) X φ).clocks ≤
+      9 * literalFormulaSize φ * formulaResolution φ ∧
+    Nat.card ↥(finiteTableau (Clock := ℕ) X φ).states ≤
+      2 ^ (772 * literalFormulaSize φ * formulaResolution φ + 14) :=
+  ⟨finiteTableau_clock_card_le X φ, finiteTableau_state_card_le X φ⟩
+
 example (n : ℕ) :
     (finiteTableau (Clock := Nat) Set.univ (root Delayed.atom)).recognizes
       Generated.labels_finite (Delayed.signal n) (Delayed.partition n) :=

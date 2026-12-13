@@ -99,9 +99,7 @@ theorem SelectedTree.successor_occupiedFamily_card_le [Fintype Slot]
   have hb := T.boundedFamilyEvents_card_le O hLocal kind I φ
   have hsum := Finset.card_union_le A B
   have hcap : (boundedFamily N kind I φ).card≤temporalOriginCap I := by
-    cases I with
-    | bounded I => exact O.boundedFamily_card_floor_bound kind I φ
-    | unbounded a => exact O.unboundedFamily_card_le_one kind a φ
+    exact O.boundedFamily_card_le_resolution kind I φ
   change A.card≤1 at hu
   change B.card≤(boundedFamily N kind I φ).card at hb
   omega

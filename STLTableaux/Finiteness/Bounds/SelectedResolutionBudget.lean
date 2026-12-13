@@ -2,7 +2,7 @@ import STLTableaux.Finiteness.Bounds.SelectedRootBudget
 import STLTableaux.Finiteness.Bounds.ResolutionClockBudget
 
 /-! Bounds the number of tracked truth intervals in terms of formula resolution.
-For bounded timing the count uses `2 ⌊sup I / (sup I − inf I)⌋ + 7`. For
+For bounded timing the count uses the ceiling of the upper endpoint divided by the width. For
 unbounded timing it uses one. Used in the proof of Lemma 4.36. -/
 namespace STLTableau.Section4.Finiteness
 open scoped BigOperators
@@ -32,37 +32,19 @@ theorem root_inventory_card_le_literal_size (root : Formula Var) :
     change (insert (.until I φ ψ) (Finiteness.rootPlainFormulas φ∪Finiteness.rootPlainFormulas ψ)).card≤literalFormulaSize φ+literalFormulaSize ψ+1
     omega
 
-theorem temporal_origin_cap_le_nine_resolution (I : TimeInterval) :
-    temporalOriginCap I≤9*Finiteness.intervalResolution I := by
-  have hp := Finiteness.interval_resolution_pos I
-  cases I with
-  | unbounded a => simp [temporalOriginCap,Finiteness.intervalResolution]
-  | bounded I =>
-    have hf := Nat.floor_le_ceil (I.upper/(I.upper-I.lower))
-    simp only [temporalOriginCap,Finiteness.intervalResolution] at *
-    omega
-
-theorem root_origin_budget_le_nine_inventory_resolution (root : Formula Var) :
-    rootOriginBudget root≤9*(Finiteness.rootPlainFormulas root).card*Finiteness.formulaResolution root := by
+theorem root_origin_budget_le_inventory_resolution (root : Formula Var) :
+    rootOriginBudget root ≤ (rootPlainFormulas root).card * formulaResolution root := by
   classical
-  have hs : rootOriginBudget root≤
-      (Finiteness.rootTemporalSignatures root).card*(9*Finiteness.formulaResolution root) := by
-    unfold rootOriginBudget
-    calc
-      _ ≤ ∑ _s ∈ Finiteness.rootTemporalSignatures root, 9*Finiteness.formulaResolution root := by
-        apply Finset.sum_le_sum
-        intro s hs
-        exact (temporal_origin_cap_le_nine_resolution s.2.1).trans
-          (Nat.mul_le_mul_left 9 (Finiteness.signature_resolution_le root s hs))
-      _ = _ := by simp [Nat.mul_comm]
+  unfold rootOriginBudget
   calc
-    _ ≤ (Finiteness.rootPlainFormulas root).card*(9*Finiteness.formulaResolution root) :=
-      hs.trans (Nat.mul_le_mul_right _ (Finiteness.root_temporal_signatures_card_le_plain root))
-    _ = _ := by ring
+    _ ≤ ∑ _s ∈ rootTemporalSignatures root, formulaResolution root :=
+      Finset.sum_le_sum fun s hs => signature_resolution_le root s hs
+    _ = (rootTemporalSignatures root).card * formulaResolution root := by simp
+    _ ≤ _ := Nat.mul_le_mul_right _ (root_temporal_signatures_card_le_plain root)
 
-theorem root_origin_budget_le_nine_size_resolution (root : Formula Var) :
-    rootOriginBudget root≤9*literalFormulaSize root*Finiteness.formulaResolution root :=
-  (root_origin_budget_le_nine_inventory_resolution root).trans
-    (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 9 (root_inventory_card_le_literal_size root)))
+theorem root_origin_budget_le_size_resolution (root : Formula Var) :
+    rootOriginBudget root ≤ literalFormulaSize root * formulaResolution root :=
+  (root_origin_budget_le_inventory_resolution root).trans
+    (Nat.mul_le_mul_right _ (root_inventory_card_le_literal_size root))
 
 end STLTableau.Section4.Finiteness

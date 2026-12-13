@@ -19,7 +19,7 @@ theorem finiteRootTableau_states_finite (X : Set Var) (root : Formula Var) :
 
 theorem finiteRootTableau_state_card_le (X : Set Var) (root : Formula Var) :
     Nat.card ↥(finiteRootTableau (Clock := Clock) X root).states ≤
-      2^(5634*literalFormulaSize root*Finiteness.formulaResolution root+7) := by
+      2^(386*literalFormulaSize root*Finiteness.formulaResolution root+7) := by
   have hc := sparseDerivesTableau_state_card_le X
     ((FiniteInventory.clocks (rootSlotTriples (Clock := Clock) root)) : Set Clock) root
     (Finiteness.rootPlainFormulas root) (rootSlotTriples (Clock := Clock) root)
@@ -30,7 +30,7 @@ theorem finiteRootTableau_clocks_finite (X : Set Var) (root : Formula Var) :
 
 theorem finiteRootTableau_clock_card_le (X : Set Var) (root : Formula Var) :
     Nat.card ↥(finiteRootTableau (Clock := Clock) X root).clocks ≤
-      132*literalFormulaSize root*Finiteness.formulaResolution root := by
+      9 * literalFormulaSize root*Finiteness.formulaResolution root := by
   change Nat.card ↥((FiniteInventory.clocks (rootSlotTriples (Clock := Clock) root) : Finset Clock) : Set Clock) ≤ _
   rw [Nat.card_coe_set_eq,Set.ncard_coe_finset]
   exact rootSlot_clocks_card_le_resolution root
@@ -48,7 +48,7 @@ theorem finiteRootTableau_state_clock_card_le
     (X : Set Var) (root : Formula Var) (F : Section3.TransitionForm Clock Var)
     (hF : F∈(finiteRootTableau (Clock := Clock) X root).states) :
     F.allClocks_finite.toFinset.card ≤
-      132*literalFormulaSize root*Finiteness.formulaResolution root := by
+      9 * literalFormulaSize root*Finiteness.formulaResolution root := by
   have hc := FiniteInventory.transition_allClocks_card_le (Finiteness.rootPlainFormulas root)
     (rootSlotTriples (Clock := Clock) root) hF.2
   have hs := rootSlot_card_le_size_resolution root

@@ -17,7 +17,7 @@ theorem exists_opening_slots
     {τ : Slot→FiniteInventory.Triple Clock Var} {N : Section3.StateForm Clock Var}
     {incoming : Equiv.Perm Clock} (frame : SlotFrame τ N incoming) (root : Formula Var)
     (capacity : ∀s∈Finiteness.rootTemporalSignatures root,
-      4*(temporalOriginCap s.2.1+2)≤(familySlots τ s.1 s.2.1 s.2.2).card) :
+      temporalOriginCap s.2.1 + 2≤(familySlots τ s.1 s.2.1 s.2.2).card) :
     ∃newSlot : ↥(Finiteness.rootTemporalSignatures root)→Slot,
       Function.Injective newSlot ∧
       ∀s,slotFamily τ (newSlot s)=s.val ∧newSlot s∉occupied frame.role := by
@@ -26,7 +26,7 @@ theorem exists_opening_slots
       ∃a,slotFamily τ a=s.val ∧a∉occupied frame.role := by
     intro s
     obtain ⟨a,hk,hI,hφ,ha⟩ := exists_vacant_family_slot_of_bound τ frame.role
-      s.val.1 s.val.2.1 s.val.2.2 (temporalOriginCap s.val.2.1+2)
+      s.val.1 s.val.2.1 s.val.2.2 (temporalOriginCap s.val.2.1 + 1)
       (frame.occupied_bound _ _ _) (by have h:=capacity s.val s.property;omega)
     exact ⟨a,by simp [slotFamily,hk,hI,hφ],ha⟩
   choose newSlot hnew using hv

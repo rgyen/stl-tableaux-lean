@@ -124,7 +124,6 @@ noncomputable def SelectedTree.successorSlotFrame
   · exact T.selectedNextRole_right_unique O root hBelow hInput hLocal frame newSlot
       hFamily hnew hfree hEmpty hFacts.1 hn
   · intro kind I φ
-    have hb := T.selectedNextRole_occupied_bound O root hBelow hInput hLocal frame newSlot
+    exact T.selectedNextRole_occupied_bound O root hBelow hInput hLocal frame newSlot
       hFamily hEmpty hFacts.1 hn kind I φ
-    exact hb.trans (by omega)
 end STLTableau.Section4.Finiteness

@@ -11,7 +11,7 @@ open scoped BigOperators
 variable {Clock Var : Type*}
 
 abbrev RootSlot (root : Formula Var) :=
-  Σs : ↥(Finiteness.rootTemporalSignatures root), Fin (4*(temporalOriginCap s.val.2.1+2))
+  Σs : ↥(Finiteness.rootTemporalSignatures root), Fin (temporalOriginCap s.val.2.1 + 2)
 
 noncomputable def rootSlotClock [Infinite Clock] (root : Formula Var) :
     (RootSlot root × Fin 3) ↪ Clock := by
@@ -34,13 +34,14 @@ theorem rootSlot_clockAt_injective [Infinite Clock] (root : Formula Var) :
       FiniteInventory.clockAt (rootSlotTriples (Clock := Clock) root p.1) p.2) := by
   simpa only [rootSlot_clockAt] using (rootSlotClock (Clock := Clock) root).injective
 
-/-- The slot count for a timed subformula is `4 * (K + 2)`, where `K`
-bounds the number of tracked truth intervals. -/
+/-- The slot count for a timed subformula is `K + 2`, where `K`
+bounds the tracked two-clock origins. Allow one additional upper role and
+one vacant slot for an opening. -/
 theorem rootSlot_family_card [Infinite Clock] (root : Formula Var)
     (kind : TemporalKind) (I : TimeInterval) (φ : Formula Var)
     (hs : (kind,I,φ)∈Finiteness.rootTemporalSignatures root) :
     (SlotFrame.familySlots (rootSlotTriples (Clock := Clock) root) kind I φ).card=
-      4*(temporalOriginCap I+2) := by
+      temporalOriginCap I + 2 := by
   classical
   let s : ↥(Finiteness.rootTemporalSignatures root) := ⟨(kind,I,φ),hs⟩
   have he : (fun x : RootSlot root=>(rootSlotTriples (Clock := Clock) root x).kind=kind ∧
@@ -68,26 +69,25 @@ theorem rootSlot_family_card [Infinite Clock] (root : Formula Var)
 
 theorem rootSlot_card (root : Formula Var) :
     Fintype.card (RootSlot root)=
-      4*∑s∈Finiteness.rootTemporalSignatures root,(temporalOriginCap s.2.1+2) := by
+      ∑s∈Finiteness.rootTemporalSignatures root,(temporalOriginCap s.2.1+2) := by
   classical
   change Fintype.card (Σs : ↥(Finiteness.rootTemporalSignatures root),
-    Fin (4*(temporalOriginCap s.val.2.1+2))) = _
+    Fin (temporalOriginCap s.val.2.1 + 2)) = _
   rw [Fintype.card_sigma]
   simp only [Fintype.card_fin]
   rw [Finset.sum_coe_sort (Finiteness.rootTemporalSignatures root)
-    (fun s=>4*(temporalOriginCap s.2.1+2))]
-  exact (Finset.mul_sum _ _ _).symm
+    (fun s=>temporalOriginCap s.2.1 + 2)]
 
 theorem rootSlot_card_budget (root : Formula Var) :
-    Fintype.card (RootSlot root)=4*rootOriginBudget root+8*(Finiteness.rootTemporalSignatures root).card := by
+    Fintype.card (RootSlot root)=rootOriginBudget root + 2 * (Finiteness.rootTemporalSignatures root).card := by
   rw [rootSlot_card,Finset.sum_add_distrib]
   simp only [Finset.sum_const,smul_eq_mul]
   unfold rootOriginBudget
   ring
 
 theorem rootSlot_card_le_resolution (root : Formula Var) :
-    Fintype.card (RootSlot root)≤44*(Finiteness.rootPlainFormulas root).card*Finiteness.formulaResolution root := by
-  have hb := root_origin_budget_le_nine_inventory_resolution root
+    Fintype.card (RootSlot root)≤3 * (Finiteness.rootPlainFormulas root).card*Finiteness.formulaResolution root := by
+  have hb := root_origin_budget_le_inventory_resolution root
   have hm := Finiteness.root_temporal_signatures_card_le_plain root
   have hr := Finiteness.formula_resolution_pos root
   have hn := Nat.mul_le_mul_left (Finiteness.rootPlainFormulas root).card hr
@@ -95,13 +95,13 @@ theorem rootSlot_card_le_resolution (root : Formula Var) :
   nlinarith
 
 theorem rootSlot_card_le_size_resolution (root : Formula Var) :
-    Fintype.card (RootSlot root)≤44*literalFormulaSize root*Finiteness.formulaResolution root :=
+    Fintype.card (RootSlot root)≤3 * literalFormulaSize root*Finiteness.formulaResolution root :=
   (rootSlot_card_le_resolution root).trans
-    (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 44 (root_inventory_card_le_literal_size root)))
+    (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 3 (root_inventory_card_le_literal_size root)))
 
 theorem rootSlot_clocks_card_le_resolution [Infinite Clock] (root : Formula Var) :
     (FiniteInventory.clocks (rootSlotTriples (Clock := Clock) root)).card≤
-      132*literalFormulaSize root*Finiteness.formulaResolution root := by
+      9 * literalFormulaSize root*Finiteness.formulaResolution root := by
   have hc := FiniteInventory.clocks_card_le (rootSlotTriples (Clock := Clock) root)
   have hs := rootSlot_card_le_size_resolution root
   nlinarith
@@ -109,7 +109,7 @@ theorem rootSlot_clocks_card_le_resolution [Infinite Clock] (root : Formula Var)
 /-- Explicit sparse-state exponent arithmetic for this actual palette. -/
 theorem rootSlot_sparse_exponent_le_resolution (root : Formula Var) :
     2*((Finiteness.rootPlainFormulas root).card+3+64*Fintype.card (RootSlot root))+1≤
-      5634*literalFormulaSize root*Finiteness.formulaResolution root+7 := by
+      386*literalFormulaSize root*Finiteness.formulaResolution root+7 := by
   have hs := rootSlot_card_le_size_resolution root
   have hn := root_inventory_card_le_literal_size root
   have hr := Finiteness.formula_resolution_pos root

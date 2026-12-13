@@ -262,7 +262,7 @@ theorem ended_partition_truth_blocks_bound
     (T : Finset (TruthBlock σ P (boundedTemporal kind I φ))) (u : ℝ)
     (hend : ∀ b ∈ T, u-I.upper ≤ endpoint σ P (boundedTemporal kind I φ) b ∧
       endpoint σ P (boundedTemporal kind I φ) b ≤ u) :
-    T.card ≤ ⌈I.upper/(I.upper-I.lower)⌉₊ + 3 := by
+    T.card ≤ ⌈I.upper/(I.upper-I.lower)⌉₊ + 2 := by
   apply ended_truth_blocks_bound σ kind I φ T
     (source σ P (boundedTemporal kind I φ)) (endpoint σ P (boundedTemporal kind I φ)) u hend
   · exact (endpoint_injective σ P _).injOn

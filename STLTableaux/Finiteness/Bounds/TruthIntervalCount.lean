@@ -40,7 +40,7 @@ variable {Var : Type*}
     (ht : ∀ x ∈ T, σ.Satisfies (boundedTemporal kind I φ) x)
     (hb : ∀ x ∈ T, ∀ y ∈ T, x ≠ y →
       ¬ SameTruthBlock σ (boundedTemporal kind I φ) x y) :
-    T.card ≤ ⌈(v-u)/(I.upper-I.lower)⌉₊ + 2 := by
+    T.card ≤ ⌈(v-u)/(I.upper-I.lower)⌉₊ + 1 := by
   classical
   by_cases hz : T.card = 0
   · rw [hz]; omega
@@ -77,12 +77,11 @@ variable {Var : Type*}
     intro i hi
     rw [hzdef i hi]
     exact (hs i hi).2.2
-  have hcount : n+1 ≤ ⌈(v-u)/(I.upper-I.lower)⌉₊ + 2 := by
+  have hcount : n+1 ≤ ⌈(v-u)/(I.upper-I.lower)⌉₊ + 1 := by
     cases kind with
     | always =>
-      have h := always_separated_true_samples_bound σ I φ u v n t z
+      exact always_separated_true_samples_bound σ I φ u v n t z
         (fun i _ => hw _ (hm i)) (fun i _ => ht _ (hm i)) hbetween hfalse
-      exact h.trans (by omega)
     | eventually =>
       exact eventually_separated_samples_bound σ I φ u v n t z
         (fun i _ => hw _ (hm i)) (fun i _ => ht _ (hm i)) hbetween hfalse
@@ -102,7 +101,7 @@ open endpoints. There is no cardinality assumption in these hypotheses. -/
     (hcofinal : ∀ p ∈ T, ∀ v < endpoint p, ∃ x ∈ source p, v < x.val)
     (hblocks : ∀ p ∈ T, ∀ q ∈ T, p ≠ q → ∀ x ∈ source p, ∀ y ∈ source q,
       ¬ SameTruthBlock σ (boundedTemporal kind I φ) x y) :
-    T.card ≤ ⌈I.upper/(I.upper-I.lower)⌉₊ + 3 := by
+    T.card ≤ ⌈I.upper/(I.upper-I.lower)⌉₊ + 2 := by
   classical
   let A := T.filter (fun p => u-I.upper < endpoint p)
   have pick_exists : ∀ p : A, ∃ x ∈ source p.val, u-I.upper < x.val := by

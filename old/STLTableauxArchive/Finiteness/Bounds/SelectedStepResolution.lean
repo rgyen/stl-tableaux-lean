@@ -6,7 +6,7 @@ variable {Var : Type*}
 
 theorem root_step_budget_le_eleven_inventory_resolution (root : Formula Var) :
     rootStepBudget root≤11*(Finiteness.rootPlainFormulas root).card*Finiteness.formulaResolution root := by
-  have hb := root_origin_budget_le_nine_inventory_resolution root
+  have hb := root_origin_budget_le_inventory_resolution root
   have hp := Finiteness.formula_resolution_pos root
   have hn := Nat.mul_le_mul_left (2*(Finiteness.rootPlainFormulas root).card) hp
   unfold rootStepBudget

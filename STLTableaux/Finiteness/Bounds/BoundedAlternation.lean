@@ -41,17 +41,15 @@ theorem span_of_gaps (w : ℕ → ℝ) (d : ℝ) (n : ℕ)
     push_cast
     nlinarith
 
-/-- If n+1 true samples in [u,v] have false separators between successive
-samples, then their number is at most ceil((v-u)/(b-a))+2.
-The additive boundary allowance avoids assuming whole witness windows lie
-inside [u,v]. -/
+/-- Strict separation of witnesses saves one boundary term, even if their
+windows extend outside the observation interval. -/
 theorem separated_true_samples_bound (W : ℝ → Prop) (a b u v : ℝ)
     (hab : a < b) (n : ℕ) (t z : ℕ → ℝ)
     (ht : ∀ i ≤ n, u ≤ t i ∧ t i ≤ v)
     (htrue : ∀ i ≤ n, EventuallyAt W a b (t i))
     (hbetween : ∀ i < n, t i < z i ∧ z i < t (i + 1))
     (hfalse : ∀ i < n, ¬ EventuallyAt W a b (z i)) :
-    n + 1 ≤ ⌈(v - u) / (b - a)⌉₊ + 2 := by
+    n + 1 ≤ ⌈(v - u) / (b - a)⌉₊ + 1 := by
   classical
   have hw : ∀ i, ∃ w, i ≤ n → W w ∧ t i + a ≤ w ∧ w ≤ t i + b := by
     intro i
@@ -60,29 +58,26 @@ theorem separated_true_samples_bound (W : ℝ → Prop) (a b u v : ℝ)
       exact ⟨w, fun _ => hw⟩
     · exact ⟨0, fun h => (hi h).elim⟩
   choose w hw using hw
-  have hg : ∀ i < n, b - a ≤ w (i + 1) - w i := by
+  have hg : ∀ i < n, b - a < w (i + 1) - w i := by
     intro i hi
     have hwi := hw i (Nat.le_of_lt hi)
     have hws := hw (i + 1) (by omega)
-    exact le_of_lt (witness_gap W a b (t i) (t (i + 1)) (z i) (w i) (w (i + 1))
+    exact (witness_gap W a b (t i) (t (i + 1)) (z i) (w i) (w (i + 1))
       (hbetween i hi).1 (hbetween i hi).2 hwi.1 hwi.2.2
       hws.1 hws.2.1 (hfalse i hi))
-  have hspan := span_of_gaps w (b - a) n hg
-  have hw0 := hw 0 (Nat.zero_le n)
-  have hwn := hw n (le_refl n)
-  have ht0 := ht 0 (Nat.zero_le n)
-  have htn := ht n (le_refl n)
-  have hwidth : 0 < b - a := sub_pos.mpr hab
-  have hdiv : (n : ℝ) ≤ (v - u) / (b - a) + 1 := by
-    have hb : (n : ℝ) ≤ (v - u + (b - a)) / (b - a) := by
-      apply (le_div_iff₀ hwidth).mpr
-      nlinarith
-    simpa only [add_div, div_self (ne_of_gt hwidth)] using hb
-  have hceil : (v - u) / (b - a) ≤ (⌈(v - u) / (b - a)⌉₊ : ℝ) := Nat.le_ceil _
-  have hn : n ≤ ⌈(v - u) / (b - a)⌉₊ + 1 := by
-    have hcast : (n : ℝ) ≤ (⌈(v - u) / (b - a)⌉₊ : ℝ) + 1 := by linarith
-    exact_mod_cast hcast
-  omega
+
+  cases n with
+  | zero => omega
+  | succ n =>
+    have hspan := span_of_gaps w (b - a) n (fun i hi => (hg i (by omega)).le)
+    have hs := hg n (by omega)
+    have hlo := (hw 0 (by omega)).2.1
+    have hhi := (hw (n + 1) le_rfl).2.2
+    have hn : n < ⌈(v - u) / (b - a)⌉₊ := by
+      apply Nat.lt_ceil.mpr
+      apply (lt_div_iff₀ (by linarith : 0 < b - a)).mpr
+      linarith [(ht 0 (by omega)).1, (ht (n + 1) le_rfl).2]
+    omega
 
 variable {Var : Type*}
 
@@ -120,7 +115,7 @@ theorem always_iff_no_neg_witness (σ : FiniteSignal Var)
   change (¬ σ.Satisfies (Formula.eventually (.bounded I) (.neg φ)) t) ↔ _
   exact not_congr (eventuallyAt_iff_satisfaction σ I (.neg φ) t).symm
 
-/-- Bounded F has at most ceil(length/width)+2 separated true samples.
+/-- Bounded F has at most ceil(length/width)+1 separated true samples.
 For an observation interval of length I.upper this is the O(r(I)). -/
 theorem eventually_separated_samples_bound (σ : FiniteSignal Var)
     (I : BoundedTimeInterval) (φ : Formula Var) (u v : ℝ)
@@ -129,7 +124,7 @@ theorem eventually_separated_samples_bound (σ : FiniteSignal Var)
     (htrue : ∀ i ≤ n, σ.Satisfies (Formula.eventually (.bounded I) φ) (t i))
     (hbetween : ∀ i < n, (t i).1 < (z i).1 ∧ (z i).1 < (t (i + 1)).1)
     (hfalse : ∀ i < n, ¬ σ.Satisfies (Formula.eventually (.bounded I) φ) (z i)) :
-    n + 1 ≤ ⌈(v - u) / (I.upper - I.lower)⌉₊ + 2 := by
+    n + 1 ≤ ⌈(v - u) / (I.upper - I.lower)⌉₊ + 1 := by
   apply separated_true_samples_bound (signalWitness σ φ) I.lower I.upper u v
     I.nonSingular n (fun i => (t i).1) (fun i => (z i).1) ht
   · intro i hi

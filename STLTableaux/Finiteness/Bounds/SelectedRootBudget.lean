@@ -9,9 +9,8 @@ open Section3
 open scoped BigOperators
 variable {Clock Var : Type*} [DecidableEq Clock]
 
-noncomputable def temporalOriginCap : TimeInterval → ℕ
-  | .bounded I => 2*⌊I.upper/(I.upper-I.lower)⌋₊+7
-  | .unbounded _ => 1
+/-- The selected input uses at most one origin per unit of interval resolution. -/
+noncomputable def temporalOriginCap := intervalResolution
 
 noncomputable def rootOriginBudget (root : Formula Var) : ℕ :=
   ∑ s ∈ Finiteness.rootTemporalSignatures root, temporalOriginCap s.2.1

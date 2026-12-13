@@ -33,7 +33,7 @@ theorem always_separated_false_samples_bound (σ : FiniteSignal Var)
     (hfalse : ∀ i ≤ n, ¬ σ.Satisfies (Formula.always (.bounded I) φ) (t i))
     (hbetween : ∀ i < n, (t i).1 < (z i).1 ∧ (z i).1 < (t (i + 1)).1)
     (htrue : ∀ i < n, σ.Satisfies (Formula.always (.bounded I) φ) (z i)) :
-    n + 1 ≤ ⌈(v - u) / (I.upper - I.lower)⌉₊ + 2 := by
+    n + 1 ≤ ⌈(v - u) / (I.upper - I.lower)⌉₊ + 1 := by
   classical
   apply eventually_separated_samples_bound σ I (.neg φ) u v n t z ht
   · intro i hi

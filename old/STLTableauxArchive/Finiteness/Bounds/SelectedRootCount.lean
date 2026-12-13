@@ -38,9 +38,7 @@ theorem InputOrigins.bounded_domain_card_root
       apply Finset.sum_le_sum
       intro s hs
       rcases s with ⟨kind,I,φ⟩
-      cases I with
-      | bounded I => exact O.boundedFamily_card_floor_bound kind I φ
-      | unbounded a => exact O.unboundedFamily_card_le_one kind a φ
+      exact O.boundedFamily_card_le_resolution kind I φ
     _ = rootOriginBudget root := rfl
 
 end STLTableau.Section4.Finiteness

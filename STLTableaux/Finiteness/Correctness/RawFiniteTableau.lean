@@ -136,10 +136,10 @@ theorem finiteTableau_states_finite (X : Set Var) (root : Formula Var) :
 
 theorem finiteTableau_state_card_le (X : Set Var) (root : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := Clock) X root).states ≤
-      2 ^ (11268 * literalFormulaSize root * Finiteness.formulaResolution root + 14) := by
+      2 ^ (772 * literalFormulaSize root * Finiteness.formulaResolution root + 14) := by
   let A := ↥(finiteRootInventory (Clock := Clock) root)
   haveI : Finite A := Set.finite_coe_iff.mpr (finiteRootInventory_finite (Clock := Clock) root)
-  let e := 5634 * literalFormulaSize root * Finiteness.formulaResolution root + 7
+  let e := 386 * literalFormulaSize root * Finiteness.formulaResolution root + 7
   have hA : Nat.card A ≤ 2 ^ e :=
     (FiniteInventory.sparse_transition_card_le _ _).trans
       (Nat.pow_le_pow_right (by omega) (rootSlot_sparse_exponent_le_resolution root))
@@ -178,7 +178,7 @@ theorem finiteTableau_final_finite (X : Set Var) (root : Formula Var) :
 
 theorem finiteTableau_clock_card_le (X : Set Var) (root : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := Clock) X root).clocks ≤
-      132 * literalFormulaSize root * Finiteness.formulaResolution root := by
+      9 * literalFormulaSize root * Finiteness.formulaResolution root := by
   change Nat.card ↥((finiteRootClocks root : Finset Clock) : Set Clock) ≤ _
   rw [Nat.card_coe_set_eq, Set.ncard_coe_finset]
   exact rootSlot_clocks_card_le_resolution root

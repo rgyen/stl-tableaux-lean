@@ -27,7 +27,7 @@ theorem SelectedTree.exists_typed_slot_extension
     (frame : SlotFrame τ N incoming)
     (hτ : Function.Injective (fun p : Slot×Fin 3=>FiniteInventory.clockAt (τ p.1) p.2))
     (capacity : ∀sig∈Finiteness.rootTemporalSignatures root,
-      4*(temporalOriginCap sig.2.1+2)≤(SlotFrame.familySlots τ sig.1 sig.2.1 sig.2.2).card) :
+      temporalOriginCap sig.2.1 + 2≤(SlotFrame.familySlots τ sig.1 sig.2.1 sig.2.2).card) :
     ∃(_C : ResolvedCertificate N F) (e : Clock≃Clock),
       (∀c∈(Section3.TransitionForm.ofState N).allClocks,e c=incoming c) ∧
       F.holds σ P α k ∧

@@ -113,9 +113,7 @@ theorem SelectedTree.family_ledger_bounds
   have hu := T.upper_family_ledger_le_one O hLocal kind I φ
   have hp := T.plain_opening_ledger_le_one kind I φ
   have hc : (boundedFamily N kind I φ).card≤temporalOriginCap I := by
-    cases I with
-    | bounded I => exact O.boundedFamily_card_floor_bound kind I φ
-    | unbounded a => exact O.unboundedFamily_card_le_one kind a φ
+    exact O.boundedFamily_card_le_resolution kind I φ
   omega
 
 end STLTableau.Section4.Finiteness

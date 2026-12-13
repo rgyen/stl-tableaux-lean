@@ -56,13 +56,13 @@ theorem normalizedRootTableau_clocks_finite (X : Set Var) (root : Formula Var) :
 
 theorem normalizedRootTableau_clock_card_le (X : Set Var) (root : Formula Var) :
     Nat.card ↥(normalizedRootTableau (Clock := Clock) X root).clocks ≤
-      132 * literalFormulaSize root.normalizeForTableau *
+      9 * literalFormulaSize root.normalizeForTableau *
         Finiteness.formulaResolution root.normalizeForTableau :=
   finiteRootTableau_clock_card_le X root.normalizeForTableau
 
 theorem normalizedRootTableau_state_card_le (X : Set Var) (root : Formula Var) :
     Nat.card ↥(normalizedRootTableau (Clock := Clock) X root).states ≤
-      2 ^ (5634 * literalFormulaSize root.normalizeForTableau *
+      2 ^ (386 * literalFormulaSize root.normalizeForTableau *
         Finiteness.formulaResolution root.normalizeForTableau + 7) :=
   finiteRootTableau_state_card_le X root.normalizeForTableau
 

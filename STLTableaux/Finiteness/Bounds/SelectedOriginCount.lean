@@ -1,5 +1,6 @@
 import STLTableaux.Finiteness.Derivation.Selection.SelectedPathOrigins
 import STLTableaux.Finiteness.Bounds.RightClockContext
+import STLTableaux.Finiteness.Bounds.ResolutionClockBudget
 import STLTableaux.Closure.Correctness.NumericFromInvariant
 
 /-! Bounds the number of two-clock predicates still tracking truth intervals
@@ -7,7 +8,8 @@ of a timed subformula. The invariant locates the endpoints of those intervals.
 Used in the proof of Lemma 4.36. -/
 namespace STLTableau.Section4.Finiteness
 open Section3
-open TruthPartitionIntervals
+open TruthPartitionIntervals Alternation
+open scoped STL
 variable {Clock Var : Type*} [DecidableEq Clock]
 
 noncomputable instance boundedLocalFintype (N : Section3.StateForm Clock Var) : Fintype (BoundedLocal N) := by
@@ -85,73 +87,291 @@ theorem endedFamily_endpoint_window (O : InputOrigins σ P α k N)
   rw [hEnd] at hWin
   exact hWin
 
-/-- Assign each two-clock predicate tracking an ended interval to a distinct truth interval.
-The window hypothesis of the interval count is discharged above. -/
-theorem endedFamily_card_bound (O : InputOrigins σ P α k N)
-    (kind : TemporalKind) (I : BoundedTimeInterval) (φ : Formula Var) (hk : k.val<P.size) :
-    (O.endedFamily kind (.bounded I) φ).card ≤ ⌈I.upper/(I.upper-I.lower)⌉₊+3 := by
-  classical
-  let A := O.endedFamily kind (.bounded I) φ
-  let θ := boundedTemporal kind I φ
-  have hfam : ∀q∈A,q.val.formula=θ := by
-    intro q hq
-    exact (family_formula (Finset.mem_filter.mp hq).1).trans (by cases kind <;> rfl)
-  let f : A → TruthBlock σ P θ := fun q =>
-    ⟨O.last q.val,by rw [←hfam q.val q.property]; exact O.is_end q.val⟩
-  have hinj : Function.Injective f := by
-    intro q r he
-    apply Subtype.ext
-    exact O.injective_per_formula q.val r.val
-      ((hfam q.val q.property).trans (hfam r.val r.property).symm) (congrArg Subtype.val he)
-  let T := A.attach.image f
-  have hcard : T.card=A.card := by
-    rw [Finset.card_image_of_injective _ hinj,Finset.card_attach]
-  by_cases hz : A.card=0
-  · change A.card≤_
-    rw [hz]
-    exact Nat.zero_le _
-  obtain ⟨q,hq⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero hz)
-  have hPart : σ.StablePartition θ P := by
-    have h := O.stable.current q.val.formula ⟨q.val,q.property.1,rfl⟩
-    rw [hfam q hq] at h
-    exact h
-  have hBound := ended_partition_truth_blocks_bound σ P kind I φ
-    (fun i => (hPart i).stable) T (P.interval ⟨k.val,hk⟩).left (by
-      intro b hb
-      obtain ⟨q,hq,rfl⟩ := Finset.mem_image.mp hb
-      simpa only [endpoint,f] using O.endedFamily_endpoint_window kind I φ hk q.val q.property)
-  rw [hcard] at hBound
-  exact hBound
+variable {I : BoundedTimeInterval} {φ : Formula Var} {kind : TemporalKind}
 
-/-- Connected origins contribute one; ended origins obey the temporal
-alternation bound. This is independent of the partition's number of pieces. -/
+/-- The residual scope is nonempty. A witness for it is still available at the input. -/
+private theorem ended_eventually_witness (O : InputOrigins σ P α k N) (hk : k.val < P.size)
+    (q : BoundedLocal N) (hq : q ∈ boundedFamily N .eventually (.bounded I) φ)
+    (he : (O.last q).val < k.val) :
+    ∃ w : σ.Time, σ.Satisfies φ w ∧ (P.interval ⟨k.val, hk⟩).left ≤ w.val ∧
+      w.val ≤ (P.interval (O.last q)).right + I.upper := by
+  obtain ⟨c, d, m, r, hs⟩ := (mem_boundedFamily _ _ _ _ _).mp hq
+  have hp : Local.predicate (.bounded c d m r .eventually (.bounded I) φ) ∈ N.locals :=
+    hs ▸ q.property.1
+  let J := P.interval ⟨k.val, hk⟩
+  let β := N.resets.apply α
+  let p : IntervalPredicate Clock Var := .bounded c d m r .eventually I φ
+  have hi : STLTableau.Invariant σ P β k hk p := O.fullInvariant _ hp hk
+  have hhold := O.holds.2 _ hp
+  simp only [Local.holds, Local.toJudgement, Section3.Judgement.holds, dif_pos hk] at hhold
+  have ht : σ.StablePartition p.formula P := O.stable.current _ ⟨_, hp, rfl⟩
+  have hr := (predicate_iff_residual σ P β k hk p hi ht).mp hhold
+  have hne : (IntervalPredicate.scope J β p).carrier.Nonempty := by
+    apply (MarkedInterval.nonempty_iff _).mpr
+    change J.left - (β c : ℝ) < J.left - (β d : ℝ) ∨
+      (J.left - (β c : ℝ) = J.left - (β d : ℝ) ∧ (Marker.conj m r).Includes)
+    rcases hi.2.1 with h | ⟨h, hinc⟩
+    · left; linarith
+    · exact Or.inr ⟨by linarith, hinc⟩
+  obtain ⟨t, ht⟩ := hne
+  obtain ⟨w, hw, hf, hp⟩ := hr t ht
+  have hle : t ≤ J.left - (β d : ℝ) := MarkedInterval.le_right_of_mem ht
+  have hd : J.left - (β d : ℝ) = (P.interval (O.last q)).right :=
+    O.ended_endpoint q hk he c d m r .eventually (.bounded I) φ hs
+  have hu : w.val - t ≤ I.upper := hw.2
+  refine ⟨w, hp, ?_, by linarith⟩
+  exact hf.elim le_of_lt (fun h => h.1.le)
+
+/-- Equality in the right clock age test requires a closed current left endpoint. -/
+private theorem ended_always_boundary (O : InputOrigins σ P α k N) (hk : k.val < P.size)
+    (q : BoundedLocal N) (hq : q ∈ boundedFamily N .always (.bounded I) φ)
+    (he : (O.last q).val < k.val) :
+    let J := P.interval ⟨k.val, hk⟩
+    let e := (P.interval (O.last q)).right
+    J.left ≤ e + I.upper ∧ (J.left = e + I.upper → J.leftBoundary.Includes) := by
+  obtain ⟨c, d, m, r, hs⟩ := (mem_boundedFamily _ _ _ _ _).mp hq
+  have hp : Local.predicate (.bounded c d m r .always (.bounded I) φ) ∈ N.locals :=
+    hs ▸ q.property.1
+  have hn := N.numeric_of_invariant σ P α k O.fullInvariant _ hp hk
+  have hd := O.ended_endpoint q hk he c d m r .always (.bounded I) φ hs
+  unfold RightClockAge.endpoint at hd
+  dsimp only
+  rcases hn.1.2 with h | ⟨h, hinc⟩
+  · exact ⟨by linarith, by intro; linarith⟩
+  · exact ⟨by linarith, fun _ => ((Marker.includes_conj _ _).mp hinc).1⟩
+
+private def separatorTime (kind : TemporalKind) (I : BoundedTimeInterval) (e z : ℝ) : ℝ :=
+  match kind with
+  | .eventually => z + I.lower
+  | .always => e + I.upper
+
+private theorem separatorTime_bounds (O : InputOrigins σ P α k N) (hk : k.val < P.size)
+    (q : BoundedLocal N) (hq : q ∈ boundedFamily N kind (.bounded I) φ)
+    (he : (O.last q).val < k.val)
+    (z : σ.Time) (hez : (P.interval (O.last q)).right ≤ z.val)
+    (hz : ¬ σ.Satisfies (boundedTemporal kind I φ) z) :
+    let J := P.interval ⟨k.val, hk⟩
+    let e := (P.interval (O.last q)).right
+    let v := separatorTime kind I e z.val
+    (J.left ≤ v ∧ (J.left = v → J.leftBoundary.Includes)) ∧
+    (∀ y : σ.Time, z.val < y.val → σ.Satisfies (boundedTemporal kind I φ) y →
+      v < y.val + I.lower) := by
+  dsimp only
+  cases kind with
+  | eventually =>
+    obtain ⟨w, hw, hu, he'⟩ := ended_eventually_witness O hk q hq he
+    have hlt : w.val < z.val + I.lower := by
+      by_contra h
+      apply hz
+      apply (σ.satisfies_eventually_iff _ _ _).2
+      exact ⟨w, ⟨by change I.lower ≤ w.val - z.val; linarith,
+        by change w.val - z.val ≤ I.upper; linarith⟩, hw⟩
+    simp only [separatorTime]
+    exact ⟨⟨by linarith, by intro; linarith⟩, fun y hy _ => by linarith⟩
+  | always =>
+    refine ⟨ended_always_boundary O hk q hq he, ?_⟩
+    intro y hy hyt
+    have hn : EventuallyAt (signalWitness σ (.neg φ)) I.lower I.upper z.val := by
+      by_contra h
+      exact hz ((always_iff_no_neg_witness σ I φ z).mpr h)
+    obtain ⟨w, hw, hlo, hhi⟩ := hn
+    have hwlt : w < y.val + I.lower := by
+      by_contra h
+      exact (always_iff_no_neg_witness σ I φ y).mp hyt ⟨w, hw, by linarith, by linarith⟩
+    have htrue : PieceTrue σ P (boundedTemporal .always I φ) (O.last q) := by
+      have hh := (O.is_end q).1
+      obtain ⟨c, d, m, r, hs⟩ := (mem_boundedFamily _ _ _ _ _).mp hq
+      rw [hs] at hh
+      exact hh
+    simp only [separatorTime]
+    by_contra h
+    obtain ⟨x, hx, hxw⟩ := piece_right_cofinal _ (P.nonempty (O.last q)) (w - I.upper) (by linarith)
+    let t : σ.Time := ⟨x, piece_subset_domain σ P _ hx⟩
+    have ht : t.val ≤ z.val := (MarkedInterval.le_right_of_mem hx).trans hez
+    exact (always_iff_no_neg_witness σ I φ t).mp (htrue t hx)
+      ⟨w, hw, by linarith, by change w ≤ x + I.upper; linarith⟩
+
+private theorem separatorTime_gap (I : BoundedTimeInterval) (kind : TemporalKind)
+    (x z y : σ.Time) (e f : ℝ) (hx : x.val < y.val) (hz : y.val < z.val)
+    (hfy : y.val ≤ f) (hy : σ.Satisfies (boundedTemporal kind I φ) y)
+    (ha : ¬ σ.Satisfies (boundedTemporal kind I φ) x)
+    (hb : ¬ σ.Satisfies (boundedTemporal kind I φ) z)
+    (hle : separatorTime kind I e x.val < y.val + I.lower) :
+    I.upper - I.lower ≤ separatorTime kind I f z.val - separatorTime kind I e x.val := by
+  cases kind with
+  | always => simp only [separatorTime] at *; linarith
+  | eventually =>
+    obtain ⟨w, hw, hl, hr⟩ := (eventuallyAt_iff_satisfaction σ I φ y).mpr hy
+    have ha' : x.val + I.upper < w := by
+      by_contra h
+      exact ha ((eventuallyAt_iff_satisfaction σ I φ x).mp ⟨w, hw, by linarith, by linarith⟩)
+    have hb' : w < z.val + I.lower := by
+      by_contra h
+      exact hb ((eventuallyAt_iff_satisfaction σ I φ z).mp ⟨w, hw, by linarith, by linarith⟩)
+    simp only [separatorTime]
+    linarith
+
+private theorem upper_bound_at_left (J : MarkedInterval) (hne : J.carrier.Nonempty) (v a : ℝ)
+    (h : ∀ x ∈ J.carrier, v < x + a) :
+    v ≤ J.left + a ∧ (J.leftBoundary.Includes → v < J.left + a) := by
+  refine ⟨?_, fun hc => h _ (J.left_mem hne hc)⟩
+  obtain ⟨x, hx⟩ := hne
+  by_contra hn
+  obtain ⟨y, hy, hy'⟩ := exists_between (show J.left < v - a by linarith)
+  have hyr : y < J.right := by linarith [h _ hx, MarkedInterval.le_right_of_mem hx]
+  exact (not_lt_of_ge (by linarith : y + a ≤ v)) (h y ⟨Or.inl hy, Or.inl hyr⟩)
+
+private theorem count_of_separator_gaps (a b u : ℝ) (hab : a < b) (n : ℕ) (v : ℕ → ℝ)
+    (hg : ∀ i < n, b - a ≤ v (i + 1) - v i)
+    (C : Prop) (lo : u ≤ v 0 ∧ (u = v 0 → C))
+    (hi : v n ≤ u + a ∧ (C → v n < u + a)) :
+    n + 2 ≤ ⌈b / (b - a)⌉₊ := by
+  have h := span_of_gaps v (b - a) n hg
+  have hlt : v n - v 0 < a := by
+    rcases lo.1.eq_or_lt with he | he
+    · linarith [hi.2 (lo.2 he)]
+    · linarith [hi.1]
+  have h' : n + 1 < ⌈b / (b - a)⌉₊ := by
+    apply Nat.lt_ceil.mpr
+    apply (lt_div_iff₀ (by linarith : 0 < b - a)).mpr
+    push_cast
+    nlinarith
+  omega
+
+/-- Count all but the last tracked truth block via a false separator after each.
+For F take separator + lower. For G take block endpoint + upper.
+These numbers lie in a window of width lower, with at least one strict end. -/
 theorem boundedFamily_card_bound (O : InputOrigins σ P α k N)
     (kind : TemporalKind) (I : BoundedTimeInterval) (φ : Formula Var) :
-    (boundedFamily N kind (.bounded I) φ).card ≤ ⌈I.upper/(I.upper-I.lower)⌉₊+4 := by
+    (boundedFamily N kind (.bounded I) φ).card ≤ ⌈I.upper / (I.upper - I.lower)⌉₊ := by
   classical
-  by_cases hk : k.val<P.size
-  · have hc := O.connectedFamily_card_le_one kind (.bounded I) φ
-    have he := O.endedFamily_card_bound kind I φ hk
-    have hs : (O.connectedFamily kind (.bounded I) φ).card +
-        (O.endedFamily kind (.bounded I) φ).card = (boundedFamily N kind (.bounded I) φ).card := by
-      exact Finset.card_filter_add_card_filter_not
-        (fun q : BoundedLocal N => originConnected σ P k q.val.formula (O.last q))
-    omega
-  · have he : k.val=P.size := by omega
-    have hf : boundedFamily N kind (.bounded I) φ=∅ := by
+  by_cases hk : k.val < P.size
+  case neg =>
+    have hz : boundedFamily N kind (.bounded I) φ = ∅ := by
       apply Finset.eq_empty_iff_forall_notMem.mpr
       intro q _
-      exact O.no_bounded_at_terminal he q.val q.property.1
-    rw [hf,Finset.card_empty]
-    exact Nat.zero_le _
+      exact O.no_bounded_at_terminal (by omega) q.val q.property.1
+    simp [hz]
+  let K : Fin P.size := ⟨k.val, hk⟩
+  let J := P.interval K
+  let A := boundedFamily N kind (.bounded I) φ
+  let θ := boundedTemporal kind I φ
+  have hf : ∀ q ∈ A, q.val.formula = θ := by
+    intro q hq
+    exact (family_formula hq).trans (by cases kind <;> rfl)
+  let T := A.image O.last
+  have hcard : T.card = A.card :=
+    Finset.card_image_of_injOn (fun q hq r hr h =>
+      O.injective_per_formula q r ((hf q hq).trans (hf r hr).symm) h)
+  change A.card ≤ _
+  rw [←hcard]
+  have hp : 1 ≤ ⌈I.upper / (I.upper - I.lower)⌉₊ := interval_resolution_pos (.bounded I)
+  by_cases hs : T.card ≤ 1
+  · exact hs.trans hp
+  let n := T.card - 2
+  have hc : T.card = n + 2 := by dsimp [n]; omega
+  let f := T.orderIsoOfFin hc
+  let idx (i : ℕ) : Fin (n + 2) := ⟨i % (n + 2), Nat.mod_lt _ (by omega)⟩
+  let t (i : ℕ) : Fin P.size := (f (idx i)).val
+  have mono : ∀ i j : ℕ, i < j → j ≤ n + 1 → t i < t j := by
+    intro i j hij hj
+    apply f.strictMono
+    change i % (n + 2) < j % (n + 2)
+    rw [Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)]
+    exact hij
+  have ht (i : ℕ) : ∃ q ∈ A, O.last q = t i :=
+    Finset.mem_image.mp (f (idx i)).property
+  have hEnd (i : ℕ) : IsEnd (PieceTrue σ P θ) (t i) := by
+    obtain ⟨q, hq, h⟩ := ht i
+    rw [←h, ←hf q hq]
+    exact O.is_end q
+  -- The last block may still be active. In that case use the current piece.
+  let L := min (t (n + 1)) K
+  have hl : Connected (PieceTrue σ P θ) L (t (n + 1)) := by
+    rcases le_total (t (n + 1)) K with h | h
+    · rw [show L = t (n + 1) from min_eq_left h]
+      exact connected_refl _ (hEnd _).1
+    rw [show L = K from min_eq_right h]
+    obtain ⟨q, hq, he⟩ := ht (n + 1)
+    rcases O.classification q with ⟨_, hh⟩ | hh
+    · rw [←he, ←hf q hq]
+      exact hh
+    · rw [he] at hh
+      exact False.elim (not_lt_of_ge h (show t (n + 1) < K from hh))
+  have hbefore (i : ℕ) (hi : i ≤ n) : t i < L := by
+    have h := mono i (n + 1) (by omega) le_rfl
+    by_contra hn
+    have hh : Connected (PieceTrue σ P θ) (t i) (t (n + 1)) := by
+      intro j hj hj'
+      have hv : L.val ≤ (t i).val := le_of_not_gt hn
+      exact hl j (by omega) (by omega)
+    have hne := end_unique ⟨t i, hEnd i⟩ ⟨t (n + 1), hEnd _⟩ hh
+    have heq : t i = t (n + 1) := congrArg (fun b : Block (PieceTrue σ P θ) => b.val) hne
+    exact (ne_of_lt (show t i < t (n + 1) from h)) heq
+  -- The piece immediately after each earlier block contains a false point.
+  have sep (i : ℕ) : ∃ z : σ.Time, i ≤ n →
+      ¬ σ.Satisfies θ z ∧ (P.interval (t i)).right ≤ z.val ∧
+      (∀ j : Fin P.size, t i < j → PieceTrue σ P θ j →
+        ∀ y ∈ (P.interval j).carrier, z.val < y) := by
+    by_cases hi : i ≤ n
+    · let j : Fin P.size := ⟨(t i).val + 1, by have := hbefore i hi; omega⟩
+      have hn := (hEnd i).2 j rfl
+      unfold PieceTrue at hn
+      push Not at hn
+      obtain ⟨z, hz, hn⟩ := hn
+      have hij : t i < j := Nat.lt_succ_self _
+      refine ⟨z, fun _ => ⟨hn, (P.ordered hij).trans (MarkedInterval.left_le_of_mem hz), ?_⟩⟩
+      intro l hil htl y hy
+      have hjl : j < l := by
+        have hne : j ≠ l := fun h => hn ((h.symm ▸ htl : PieceTrue σ P θ j) z hz)
+        have hval : j.val = (t i).val + 1 := rfl
+        omega
+      exact point_lt_of_index_lt P hjl hz hy
+    · obtain ⟨x, _⟩ := piece_point σ P K
+      exact ⟨x, fun h => False.elim (hi h)⟩
+  choose z hz using sep
+  let v (i : ℕ) := separatorTime kind I (P.interval (t i)).right (z i).val
+  have hkey (i : ℕ) (hi : i ≤ n) :
+      (J.left ≤ v i ∧ (J.left = v i → J.leftBoundary.Includes)) ∧
+      (∀ y : σ.Time, (z i).val < y.val → σ.Satisfies θ y → v i < y.val + I.lower) := by
+    obtain ⟨q, hq, he⟩ := ht i
+    have hb : t i < K := (hbefore i hi).trans_le (min_le_right _ _)
+    have h := separatorTime_bounds O hk q hq (by rw [he]; exact hb) (z i)
+      (by rw [he]; exact (hz i hi).2.1) (hz i hi).1
+    rw [he] at h
+    exact h
+  have hg : ∀ i < n, I.upper - I.lower ≤ v (i + 1) - v i := by
+    intro i hi
+    obtain ⟨y, hy⟩ := piece_point σ P (t (i + 1))
+    have hyt := (hEnd (i + 1)).1 y hy
+    have hx := (hz i hi.le).2.2 _ (mono i (i + 1) (by omega) (by omega)) (hEnd _).1 y.val hy
+    have hzy : y.val < (z (i + 1)).val := by
+      have hle := (MarkedInterval.le_right_of_mem hy).trans (hz (i + 1) hi).2.1
+      exact hle.lt_of_ne (fun h => (hz (i + 1) hi).1 ((Subtype.ext h : y = z (i + 1)) ▸ hyt))
+    exact separatorTime_gap (φ := φ) I kind _ _ _ _ _ hx hzy (MarkedInterval.le_right_of_mem hy)
+      hyt (hz i hi.le).1 (hz (i + 1) hi).1 ((hkey i hi.le).2 y hx hyt)
+  rw [hc]
+  apply count_of_separator_gaps _ _ _ I.nonSingular n v hg J.leftBoundary.Includes
+    (hkey 0 (by omega)).1
+  have hh : ∀ y ∈ (P.interval L).carrier, v n < y + I.lower := by
+    intro y hy
+    have htL := connected_left hl
+    let x : σ.Time := ⟨y, piece_subset_domain σ P L hy⟩
+    exact (hkey n le_rfl).2 x ((hz n le_rfl).2.2 L (hbefore n le_rfl) htL y hy) (htL x hy)
+  rcases (show L ≤ K from min_le_right _ _).eq_or_lt with he | he
+  · rw [he] at hh
+    exact upper_bound_at_left J (P.nonempty K) _ _ hh
+  · obtain ⟨y, hy⟩ := P.nonempty L
+    have h := (MarkedInterval.le_right_of_mem hy).trans (P.ordered he)
+    have hu : v n < J.left + I.lower := (hh y hy).trans_le (by dsimp [J]; linarith)
+    exact ⟨hu.le, fun _ => hu⟩
 
-/-- Bounds all two-clock predicates for this timed subformula using the floor estimate. -/
-theorem boundedFamily_card_floor_bound (O : InputOrigins σ P α k N)
-    (kind : TemporalKind) (I : BoundedTimeInterval) (φ : Formula Var) :
-    (boundedFamily N kind (.bounded I) φ).card ≤ 2*⌊I.upper/(I.upper-I.lower)⌋₊+7 := by
-  have h := O.boundedFamily_card_bound kind I φ
-  have hc := Nat.ceil_le_floor_add_one (I.upper/(I.upper-I.lower))
-  omega
+theorem endedFamily_card_bound (O : InputOrigins σ P α k N)
+    (kind : TemporalKind) (I : BoundedTimeInterval) (φ : Formula Var) (_hk : k.val < P.size) :
+    (O.endedFamily kind (.bounded I) φ).card ≤ ⌈I.upper / (I.upper - I.lower)⌉₊ := by
+  classical
+  unfold endedFamily
+  exact (Finset.card_filter_le _ _).trans (O.boundedFamily_card_bound kind I φ)
 
 end InputOrigins
 
@@ -228,6 +448,13 @@ theorem unboundedFamily_card_le_one (O : InputOrigins σ P α k N)
     ⟨O.last r,by rw [←hrf]; exact O.is_end r⟩
   have he := unbounded_truthBlock_unique σ P kind a φ b c
   exact O.injective_per_formula q r (hqf.trans hrf.symm) (congrArg Subtype.val he)
+
+theorem boundedFamily_card_le_resolution (O : InputOrigins σ P α k N)
+    (kind : TemporalKind) (T : TimeInterval) (φ : Formula Var) :
+    (boundedFamily N kind T φ).card ≤ intervalResolution T := by
+  cases T with
+  | bounded I => exact O.boundedFamily_card_bound kind I φ
+  | unbounded a => exact O.unboundedFamily_card_le_one kind a φ
 
 end InputOrigins
 end STLTableau.Section4.Finiteness
