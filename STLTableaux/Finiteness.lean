@@ -15,6 +15,7 @@ import STLTableaux.Finiteness.Bounds.SelectedOriginCount
 import STLTableaux.Finiteness.Bounds.SelectedResolutionBudget
 import STLTableaux.Finiteness.Bounds.SelectedRetainedCount
 import STLTableaux.Finiteness.Bounds.SelectedRootBudget
+import STLTableaux.Finiteness.Bounds.SelectedSideBounds
 import STLTableaux.Finiteness.Bounds.SelectedSuccessorSlotCount
 import STLTableaux.Finiteness.Bounds.TruthIntervalCount
 import STLTableaux.Finiteness.Bounds.TruthPartitionIntervals

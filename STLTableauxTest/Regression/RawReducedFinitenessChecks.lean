@@ -21,6 +21,34 @@ example {Var : Type*} (root : Formula Var) (kind : TemporalKind) (I : TimeInterv
       intervalResolution I + 2 :=
   rootSlot_family_card root kind I φ hs
 
+-- Check the sharp bounds before weakening them to a uniform per-side test.
+open Finiteness Finiteness.SideBounds in
+example {Var : Type*} (s : ClosureState ℕ Var) (h : Selected s)
+    (kind : TemporalKind) (I : TimeInterval) (φ : Formula Var) :
+    (family s.generator kind I φ true).card ≤ intervalResolution I ∧
+    (family s.generator kind I φ false).card = 0 ∧
+    (family s.form.current kind I φ true).card ≤ intervalResolution I ∧
+    (family s.form.current kind I φ false).card ≤ 1 ∧
+    ∀ M, s.form.nextPart = some M →
+      (family M kind I φ true).card ≤ intervalResolution I ∧
+      (family M kind I φ false).card = 0 :=
+  ⟨(h.1 kind I φ).1, Nat.eq_zero_of_le_zero (h.1 kind I φ).2,
+    (h.2.1 kind I φ).1, (h.2.1 kind I φ).2, fun M hn =>
+      ⟨(h.2.2 M hn kind I φ).1, Nat.eq_zero_of_le_zero (h.2.2 M hn kind I φ).2⟩⟩
+
+-- Both restrictions retain recognition on the same delayed signals and partitions.
+example (n : ℕ) :
+    (sideBoundedTableau (Clock := ℕ) Set.univ (root Delayed.atom)).recognizes
+      Generated.labels_finite (Delayed.signal n) (Delayed.partition n) ∧
+    (Finiteness.Subgraph.restrict (finiteTableau (Clock := ℕ) Set.univ (root Delayed.atom))
+      {s | Finiteness.SideBounds.Separate s}).recognizes
+      Generated.labels_finite (Delayed.signal n) (Delayed.partition n) := by
+  have hs := Delayed.partition_stable n
+  have ht := Delayed.initially_satisfied n
+  exact ⟨(sideBoundedTableau_recognizes_iff _ _ (root_ready (.atom _)) _ _ hs).mpr ht,
+    (separate_recognizes_iff _ _ (root_ready (.atom _)) _ _ hs).mpr
+      (finiteTableau_complete _ _ (root_ready (.atom _)) _ _ hs ht)⟩
+
 -- Check the actual bounds, including the constants in the final theorem statements.
 open Finiteness in
 example {Var : Type*} (X : Set Var) (φ : Formula Var) :

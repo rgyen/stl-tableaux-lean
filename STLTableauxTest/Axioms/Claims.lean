@@ -42,6 +42,14 @@ run_elab do
     ``STLTableau.Section4.RawFiniteness.simplified_fullTrace_and_formula_of_atomic,
     ``STLTableau.Section4.RawFiniteness.simplified_satisfied_accepting_iff,
     ``STLTableau.Section4.RawFiniteness.finiteTableau_bounded_accepting_path,
+    -- Separate bounds on the completed generator, current and next labels
+    ``STLTableau.Section4.Finiteness.SideBounds.input_side,
+    ``STLTableau.Section4.Finiteness.SideBounds.output_sides,
+    ``STLTableau.Section4.Finiteness.SideBounds.Selected.separate,
+    ``STLTableau.Section4.RawFiniteness.sideBoundedTableau_accepting_path,
+    ``STLTableau.Section4.RawFiniteness.sideBoundedTableau_complete,
+    ``STLTableau.Section4.RawFiniteness.sideBoundedTableau_recognizes_iff,
+    ``STLTableau.Section4.RawFiniteness.separate_recognizes_iff,
     -- Theorem 4.37
     ``STLTableau.Section4.RawFiniteness.finiteTableau,
     ``STLTableau.Section4.RawFiniteness.finiteTableau_states_finite,

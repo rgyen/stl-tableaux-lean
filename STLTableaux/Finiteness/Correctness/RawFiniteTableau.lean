@@ -1,3 +1,4 @@
+import STLTableaux.Finiteness.Bounds.SelectedSideBounds
 import STLTableaux.Finiteness.Inventory.ClockSupport
 import STLTableaux.Finiteness.Derivation.Selection.SelectedSuccessorOrigins
 import STLTableaux.Finiteness.Derivation.NextInputNormalization
@@ -195,16 +196,29 @@ private theorem trimState_plainInitial (root : Formula Var) :
     (none : Option NNReal) else none) = none
   split <;> rfl
 
+/-- An induced subgraph. No test on pending judgments, intermediate
+configurations or the sum across two time positions is imposed. -/
+noncomputable def sideBoundedTableau (X : Set Var) (root : Formula Var) :=
+  Subgraph.restrict (finiteTableau (Clock := Clock) X root) {s | SideBounds.Selected s}
+
+omit [DecidableEq Clock] [Infinite Clock] in
+private theorem allStates_mono {A B : Set (ClosureState Clock Var)} (h : A ⊆ B)
+    (p : Path Clock (ClosureState Clock Var)) (hp : Subgraph.AllStates A p) :
+    Subgraph.AllStates B p := by
+  induction p with
+  | last => exact h hp
+  | step e s t ih => exact ⟨h hp.1, ih hp.2⟩
+
 /-- Accepting path construction for Theorem 4.37. The path uses the
 finite set of clocks determined by the input formula. -/
-theorem finiteTableau_bounded_accepting_path
+theorem sideBoundedTableau_accepting_path
     (X : Set Var) (root : Formula Var) (ready : root.MixedReady)
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
     (k : STLTableau.Judgement.Position P)
     (plain : Judgement.holds σ P α k (.predicate (.plain root)))
     (stable : σ.StablePartition root P) :
     ∃ p : Path Clock (ClosureState Clock Var),
-      p.run (finiteTableau X root) ∧ p.accepting (finiteTableau X root) ∧
+      p.run (sideBoundedTableau X root) ∧ p.accepting (sideBoundedTableau X root) ∧
       p.fullTrace.holds σ P α k := by
   classical
   let t := rootSlotTriples (Clock := Clock) root
@@ -229,12 +243,17 @@ theorem finiteTableau_bounded_accepting_path
       simp [plainInitialState, rename_state_local, Local.rename, Predicate.rename]
     rw [he, trimState_plainInitial]
   have h := path_of_local_extensions X Q σ P Inv Frame
-    (fun s => s ∈ finitePairInventory root) ?_ ?_ α α k (plainInitialState root) hi
+    (fun s => s ∈ finitePairInventory root ∧ SideBounds.Selected s)
+    ?_ ?_ α α k (plainInitialState root) hi
     (Equiv.refl Clock) hf (fun _ _ => rfl)
   · rw [hroot] at h
     obtain ⟨p,hr,ha,htrace,hgood⟩ := h
-    exact ⟨p, (Subgraph.run_iff _ _ p).2 ⟨hr,hgood⟩,
-      (Subgraph.accepting_iff _ _ p).2 ⟨ha,hgood⟩, htrace⟩
+    have hi := allStates_mono (B := finitePairInventory root) (fun _ hs => hs.1) p hgood
+    have hb := allStates_mono (B := {s | SideBounds.Selected s}) (fun _ hs => hs.2) p hgood
+    have hr' : p.run (finiteTableau X root) := (Subgraph.run_iff _ _ p).2 ⟨hr,hi⟩
+    have ha' : p.accepting (finiteTableau X root) := (Subgraph.accepting_iff _ _ p).2 ⟨ha,hi⟩
+    exact ⟨p, (Subgraph.run_iff _ _ p).2 ⟨hr',hb⟩,
+      (Subgraph.accepting_iff _ _ p).2 ⟨ha',hb⟩, htrace⟩
   · intro β j N hI
     obtain ⟨O'⟩ := hI.1
     exact ⟨O'.holds, O'.fullInvariant, O'.stable.current, O'.ready.1,
@@ -251,13 +270,16 @@ theorem finiteTableau_bounded_accepting_path
     have hGen : Section3.TransitionForm.ofState (trimState (N.rename incoming)) ∈
         finiteRootInventory root :=
       ⟨trimState_within hGenerator, by intro M hm; cases hm⟩
+    have hin : SideBounds.WithinSide (trimState (N.rename incoming)) 0 :=
+      SideBounds.input_side O' incoming rfl
     by_cases hne : N.locals.Nonempty
     · obtain ⟨J,W,owned,H,Er,F,tree,hnil,hInput,_,hFacts,_,hSuccessor⟩ :=
         O'.nonempty_selected_origin_step hne
       have hLocal := owned.local_mem_of_safe hInput
       obtain ⟨C,e,hAgree,hF,hTyped,hNextFrame⟩ :=
         tree.exists_root_typed_extension O' root hI.2.1 hInput hLocal hnil hFacts frame
-      refine ⟨F,C,e,hAgree,hF,⟨trim_within hTyped,hGen⟩,?_⟩
+      refine ⟨F,C,e,hAgree,hF,⟨⟨trim_within hTyped,hGen⟩,hin,
+        SideBounds.output_sides O' tree hLocal hnil hFacts e⟩,?_⟩
       intro M hn hj
       have hBelow := tree.realize.normalized_formulas_below hInput hFacts.1 root hI.2.1
       exact ⟨⟨hSuccessor hj M hn,hBelow.2 M hn,hFacts.1.next_input hn⟩,hNextFrame M hn⟩
@@ -269,9 +291,26 @@ theorem finiteTableau_bounded_accepting_path
           PendingCompletionBase.erased_safe J hz hJ⟩
       refine ⟨.ofState N,C,incoming,(fun _ _ => rfl),⟨O'.holds,trivial⟩,?_,?_⟩
       · rw [rename_ofState]
-        exact ⟨trim_within ⟨hGenerator, by intro M hm; cases hm⟩,hGen⟩
+        refine ⟨⟨trim_within ⟨hGenerator, by intro M hm; cases hm⟩,hGen⟩,
+          hin, ?_, by intro M hm; cases hm⟩
+        intro kind I φ
+        have hc := hin kind I φ
+        exact ⟨hc.1, hc.2.trans (Nat.zero_le _)⟩
       · intro M hm
         cases hm
+
+/-- Forget the side restrictions on the very same accepting path. -/
+theorem finiteTableau_bounded_accepting_path
+    (X : Set Var) (root : Formula Var) (ready : root.MixedReady)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
+    (k : STLTableau.Judgement.Position P)
+    (plain : Judgement.holds σ P α k (.predicate (.plain root)))
+    (stable : σ.StablePartition root P) :
+    ∃ p : Path Clock (ClosureState Clock Var),
+      p.run (finiteTableau X root) ∧ p.accepting (finiteTableau X root) ∧
+      p.fullTrace.holds σ P α k := by
+  obtain ⟨p, hr, ha, ht⟩ := sideBoundedTableau_accepting_path X root ready σ P α k plain stable
+  exact ⟨p, ((Subgraph.run_iff _ _ p).mp hr).1, ((Subgraph.accepting_iff _ _ p).mp ha).1, ht⟩
 
 /-- Lemma D.5 (soundness of the simplified tableau) on any partition. -/
 theorem simplifiedTableau_sound (X : Set Var) (Q : Set Clock) (root : Formula Var)
@@ -289,10 +328,10 @@ theorem finiteTableau_sound (X : Set Var) (root : Formula Var)
 
 /-- Completeness in Theorem 4.37. On the given fully stable partition, one
 bounded accepting run has a satisfied trace for every initial clock valuation. -/
-theorem finiteTableau_complete (X : Set Var) (root : Formula Var) (ready : root.MixedReady)
+theorem sideBoundedTableau_complete (X : Set Var) (root : Formula Var) (ready : root.MixedReady)
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (stable : σ.StablePartition root P)
     (truth : σ.Satisfies root ⟨0, le_rfl, σ.horizon_pos⟩) :
-    (finiteTableau (Clock := Clock) X root).recognizes Generated.labels_finite σ P := by
+    (sideBoundedTableau (Clock := Clock) X root).recognizes Generated.labels_finite σ P := by
   let α : ClockValuation Clock := fun _ => 0
   let k : STLTableau.Judgement.Position P := ⟨0,by omega⟩
   have plain : Judgement.holds σ P α k (.predicate (.plain root)) := by
@@ -301,11 +340,48 @@ theorem finiteTableau_complete (X : Set Var) (root : Formula Var) (ready : root.
     intro t ht
     exact ((stable ⟨0,Generated.partition_size_pos σ P⟩).stable
       ⟨0,le_rfl,σ.horizon_pos⟩ t (Generated.zero_mem_first_interval σ P) ht).mp truth
-  obtain ⟨p,hr,ha,hs⟩ := finiteTableau_bounded_accepting_path X root ready σ P α k plain stable
+  obtain ⟨p,hr,ha,hs⟩ := sideBoundedTableau_accepting_path X root ready σ P α k plain stable
   exact ⟨p, hr, ha, fun β =>
     ((p.trace Generated.labels Generated.labels_finite).holds_independent_of_initial_clocks σ P
-      (finiteTableau_trace_closed X root p hr) α β k).1
+      (finiteTableau_trace_closed X root p ((Subgraph.run_iff _ _ p).1 hr).1) α β k).1
       (Generated.atomic_trace_of_fullTrace p σ P α k hs)⟩
+
+/-- The stronger completed-state restriction preserves recognition. -/
+theorem sideBoundedTableau_recognizes_iff (X : Set Var) (root : Formula Var)
+    (ready : root.MixedReady)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (stable : σ.StablePartition root P) :
+    (sideBoundedTableau (Clock := Clock) X root).recognizes Generated.labels_finite σ P ↔
+      σ.Satisfies root ⟨0,le_rfl,σ.horizon_pos⟩ := by
+  refine ⟨?_, sideBoundedTableau_complete X root ready σ P stable⟩
+  intro h
+  exact finiteTableau_sound X root σ P (Subgraph.recognizes_lift _ _ Generated.labels_finite σ P h)
+
+/-- No further edge deletion is performed. Every accepting witness in the
+stronger restriction is retained with identical incoming labels. -/
+theorem separate_recognizes_iff (X : Set Var) (root : Formula Var)
+    (ready : root.MixedReady) (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
+    (stable : σ.StablePartition root P) :
+    (Subgraph.restrict (finiteTableau (Clock := Clock) X root)
+      {s | SideBounds.Separate s}).recognizes Generated.labels_finite σ P ↔
+    (finiteTableau (Clock := Clock) X root).recognizes Generated.labels_finite σ P := by
+  refine ⟨Subgraph.recognizes_lift _ _ Generated.labels_finite σ P, ?_⟩
+  intro h
+  have ht := finiteTableau_sound X root σ P h
+  obtain ⟨p,hr,ha,hs⟩ := sideBoundedTableau_complete (Clock := Clock) X root ready σ P stable ht
+  obtain ⟨hr',hg⟩ := (Subgraph.run_iff _ _ p).mp hr
+  have hb := allStates_mono (B := {s | SideBounds.Separate s})
+    (fun _ hq => SideBounds.Selected.separate hq) p hg
+  exact ⟨p, (Subgraph.run_iff _ _ p).mpr ⟨hr', hb⟩,
+    (Subgraph.accepting_iff _ _ p).mpr ⟨((Subgraph.accepting_iff _ _ p).mp ha).1, hb⟩, hs⟩
+
+/-- Completeness in Theorem 4.37. On the given fully stable partition, one
+bounded accepting run has a satisfied trace for every initial clock valuation. -/
+theorem finiteTableau_complete (X : Set Var) (root : Formula Var) (ready : root.MixedReady)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (stable : σ.StablePartition root P)
+    (truth : σ.Satisfies root ⟨0, le_rfl, σ.horizon_pos⟩) :
+    (finiteTableau (Clock := Clock) X root).recognizes Generated.labels_finite σ P := by
+  exact Subgraph.recognizes_lift _ _ Generated.labels_finite σ P
+    (sideBoundedTableau_complete X root ready σ P stable truth)
 
 /-- One accepting run for every initial valuation, with all actual states
 and their stored generators inside the formula's same fixed clock palette. -/
