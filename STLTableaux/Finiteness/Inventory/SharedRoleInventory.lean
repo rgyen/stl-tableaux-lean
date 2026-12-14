@@ -6,7 +6,7 @@ Authors: Kyungmin Bae
 import STLTableaux.Finiteness.Inventory.SharedSlotPalette
 import STLTableaux.Finiteness.Inventory.RoleTypedInventory
 
-/-! Place the actual generator and completed form in the two-name inventory. -/
+/-! Place the actual generator and completed form in the reduced clock inventory. -/
 namespace STLTableau.Section4.SharedSpare
 open Finiteness Section3
 open scoped STL
@@ -15,11 +15,13 @@ local notation "TransitionForm" => Section3.TransitionForm
 noncomputable section
 variable {Clock Var : Type*}
 variable {root : Formula Var} [Infinite Clock]
-theorem at_slot {s : RootSlot root} {r : Fin 3} {x : Clock} (h : Fits s r x) :
+
+theorem at_slot {s : RootSlot root} {r : Fin 3} {x : Clock} (ok : r = 0 → reg s) (h : Fits s r x) :
     ∃ i, x = FiniteInventory.clockAt (table root s) i := by
   unfold Fits at h
   split at h
-  · exact ⟨0,h⟩
+  · rename_i hz
+    exact ⟨0,show x = L (short s) by rw [fix_left (ok hz)];exact h⟩
   rcases h with h|h
   · exact ⟨1,h⟩
   · exact ⟨2,h⟩
@@ -38,7 +40,7 @@ private theorem relation_surjective (r : ClockRelation) :
   | le => exact ⟨4,rfl⟩
 
 theorem predicate_mem (P : Finset (Formula Var)) {ρ : ClockRoles Clock (RootSlot root)}
-    (e : Equiv.Perm Clock) (he : Realizes ρ e) (p : Predicate Clock Var)
+    (e : Equiv.Perm Clock) (he : Realizes ρ e) (ok : LeftOK ρ) (p : Predicate Clock Var)
     (hp : SlotFrame.PredicateTyped (virtual root) ρ p)
     (hplain : ∀ φ, p = .plain φ → φ ∈ P) :
     Local.predicate (p.rename e) ∈ FiniteInventory.locals P (table root) := by
@@ -50,7 +52,7 @@ theorem predicate_mem (P : Finset (Formula Var)) {ρ : ClockRoles Clock (RootSlo
   | upper c m kind I φ =>
     obtain ⟨s,hc,hk,hI,hφ⟩ := hp
     obtain ⟨b,hb⟩ := mark_surjective m
-    have hl : e c = L s := he c s 0 hc
+    have hl : e c = L (short s) := by rw [fix_left (ok c s hc)];exact he c s 0 hc
     refine Or.inr ⟨(s,Sum.inl b),?_⟩
     rw [hk,hI,hφ]
     simp only [FiniteInventory.slotLocal,Predicate.rename,hb,hl]
@@ -59,7 +61,7 @@ theorem predicate_mem (P : Finset (Formula Var)) {ρ : ClockRoles Clock (RootSlo
     obtain ⟨s,r,hr,hc,hd,hk,hI,hφ⟩ := hp
     obtain ⟨bm,hm⟩ := mark_surjective m
     obtain ⟨bq,hq⟩ := mark_surjective q
-    have hl : e c = L s := he c s 0 hc
+    have hl : e c = L (short s) := by rw [fix_left (ok c s hc)];exact he c s 0 hc
     have ht := he d s r hd
     rw [Fits,if_neg (show r ≠ 0 by omega)] at ht
     rw [hk,hI,hφ]
@@ -77,7 +79,7 @@ theorem state_within
     {role : ClockRoles Clock (RootSlot root)}
     {S : Section3.StateForm Clock Var} (typed : SlotFrame.StateTyped (virtual root) role S)
     (P : Finset (Formula Var)) (e : Equiv.Perm Clock)
-    (he : Realizes role e)
+    (he : Realizes role e) (ok : LeftOK role)
     (hplain : ∀ φ, Local.predicate (.plain φ) ∈ S.locals → φ ∈ P) :
     FiniteInventory.Within (FiniteInventory.locals P (table root))
       (FiniteInventory.guards (table root)) (FiniteInventory.resets (table root))
@@ -96,7 +98,7 @@ theorem state_within
         apply Finset.mem_union_left
         exact Finset.mem_image.2 ⟨some b,Finset.mem_univ _,by simp only [hb,Local.rename]⟩
     | predicate p =>
-        apply predicate_mem P e he p (typed.predicates p ha)
+        apply predicate_mem P e he ok p (typed.predicates p ha)
         intro φ hp
         subst p
         exact hplain φ ha
@@ -105,7 +107,7 @@ theorem state_within
       obtain ⟨s,r,j,hr,hj⟩ := typed.guards a ha
       obtain ⟨i,hi⟩ := relation_surjective a.relation
       apply Finset.mem_image.2
-      obtain ⟨z,hz⟩ := at_slot (he _ _ _ hr)
+      obtain ⟨z,hz⟩ := at_slot (fun hz => ok _ _ (by rw [hz] at hr;exact hr)) (he _ _ _ hr)
       refine ⟨(s,z,i,j),Finset.mem_univ _,?_⟩
       cases a
       dsimp only at hr hj hi hz
@@ -114,7 +116,7 @@ theorem state_within
     · intro c a hc
       change S.resets.value (e.symm c)=some a at hc
       obtain ⟨s,r,j,hr,hj⟩ := typed.resets (e.symm c) a hc
-      obtain ⟨z,hh⟩ := at_slot (he (e.symm c) s r hr)
+      obtain ⟨z,hh⟩ := at_slot (fun hz => ok _ _ (by rw [hz] at hr;exact hr)) (he (e.symm c) s r hr)
       simp only [Equiv.apply_symm_apply] at hh
       apply Finset.mem_image.2
       exact ⟨(s,z,j),Finset.mem_univ _,by rw [←hh,hj]; rfl⟩
@@ -126,21 +128,21 @@ theorem transition_within
     {F : Section3.TransitionForm Clock Var}
     (typed : SlotFrame.TransitionTyped (virtual root) role F)
     (P : Finset (Formula Var)) (e : Equiv.Perm Clock)
-    (he : Realizes role e)
+    (he : Realizes role e) (ok : LeftOK role)
     (hplain : ∀ φ, Local.predicate (.plain φ) ∈ F.current.locals → φ ∈ P)
     (hplainNext : ∀ N, F.nextPart = some N →
        ∀ φ, Local.predicate (.plain φ) ∈ N.locals → φ ∈ P) :
     FiniteInventory.TransitionWithin (FiniteInventory.locals P (table root))
       (FiniteInventory.guards (table root)) (FiniteInventory.resets (table root))
       (renameTransition e F) := by
-  refine ⟨state_within typed.current P e he hplain,?_⟩
+  refine ⟨state_within typed.current P e he ok hplain,?_⟩
   intro N hn
   cases hnext : F.nextPart with
   | none => simp [renameTransition,hnext] at hn
   | some M =>
       have hN : N=M.rename e := by simpa [renameTransition,hnext] using hn.symm
       subst N
-      exact state_within (typed.next M hnext) P e he (hplainNext M hnext)
+      exact state_within (typed.next M hnext) P e he ok (hplainNext M hnext)
 
 end
 end STLTableau.Section4.SharedSpare

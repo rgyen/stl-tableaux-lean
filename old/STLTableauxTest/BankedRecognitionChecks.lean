@@ -183,18 +183,18 @@ theorem banked_count (X : Set Var) (root : Formula Var) :
   rw [← Finset.sum_add_distrib]
   rfl
 
-/-- Exact saving against the graph of cf37273, including signatures
-at resolutions one and two where the cost stays the same. -/
+/-- Exact saving against the graph of cf37273, including one saved left
+name per signature at resolutions one and two. -/
 theorem saved_names (X : Set Var) (root : Formula Var) :
     Nat.card ↥(rawGraph (Clock := Clock) X root).clocks =
       Nat.card ↥(RawFiniteness.finiteTableau (Clock := Clock) X root).clocks +
       ∑ u ∈ rootTemporalSignatures root,
-        if intervalResolution u.2.1 < 3 then 0 else intervalResolution u.2.1 / 3 + 1 := by
+        if intervalResolution u.2.1 < 3 then 1 else intervalResolution u.2.1 / 3 + 2 := by
   rw [banked_count, RawFiniteness.finiteTableau_clocks_exact, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl ?_
   intro u _
   unfold Banked.rights
-  omega
+  split_ifs <;> omega
 
 theorem old_to_new (X : Set Var) (root : Formula Var) (ready : root.MixedReady)
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (stable : σ.StablePartition root P)

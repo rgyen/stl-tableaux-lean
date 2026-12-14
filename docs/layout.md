@@ -73,7 +73,11 @@ physical clock names, the pairing inventory and the size bounds.
 proves uniqueness of new requests.
 [SelectedUpperEvents](../STLTableaux/Finiteness/ClockAllocation/SelectedUpperEvents.lean)
 tracks the actual branches. [SelectedOpeningBound](../STLTableaux/Finiteness/ClockAllocation/SelectedOpeningBound.lean)
-supplies a free regular slot when an opening needs a right name.
+proves vacancy for $r\ge2$.
+[UnitResolutionVacancy](../STLTableaux/Finiteness/ClockAllocation/UnitResolutionVacancy.lean)
+handles $r=1$, including guard-only finishes.
+[RegularLeftAllocation](../STLTableaux/Finiteness/ClockAllocation/RegularLeftAllocation.lean)
+shows that all selected left roles have indices below $r$.
 [AlternatingFrame](../STLTableaux/Finiteness/ClockAllocation/AlternatingFrame.lean)
 and [AlternatingAllocation](../STLTableaux/Finiteness/ClockAllocation/AlternatingAllocation.lean)
 construct the physical permutation and prove preservation of the parity invariant.
@@ -81,6 +85,8 @@ construct the physical permutation and prove preservation of the parity invarian
 passes the allocation to the next input. [SelectedRolePermutation](../STLTableaux/Finiteness/ClockAllocation/SelectedRolePermutation.lean)
 realizes the auxiliary role tags. The archive retains the former private triples
 and the [banked allocation of cf37273](../old/STLTableauxArchive/Finiteness/Banked/).
+[AlternatingRecognitionChecks](../old/STLTableauxTest/AlternatingRecognitionChecks.lean)
+compares the new graph with the two-clock-per-slot graph at 6894628.
 
 `old/STLTableauxArchive/Closure/` contains the residual `AlphaTransport`, `AlphaClosure`,
 and `BranchExtension` modules. Their projection and satisfied-expansion theorems

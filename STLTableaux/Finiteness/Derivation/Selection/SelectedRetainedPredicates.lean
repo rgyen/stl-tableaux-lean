@@ -16,7 +16,7 @@ private theorem guard_current_empty (G : List (Guard Clock)) {A : MixedJ Clock V
   simp only [Section3.TransitionForm.ofState,hl,Set.mem_empty_iff_false]
 
 omit [DecidableEq Clock] in
-private theorem outside_current (G : List (Guard Clock)) (R : ClockResetSet Clock) (K : MixedJ Clock Var) :
+theorem outside_current (G : List (Guard Clock)) (R : ClockResetSet Clock) (K : MixedJ Clock Var) :
     (outsidePending G R K).currentPredicates = K.currentPredicates := by
   cases hg : foldCurrent (G.map (fun g => (g.toJudgement : MixedJ Clock Var))) with
   | none => simp only [outsidePending,hg,Section3.Judgement.currentPredicates]

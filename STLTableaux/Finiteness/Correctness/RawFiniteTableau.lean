@@ -177,19 +177,33 @@ theorem finiteTableau_final_finite (X : Set Var) (root : Formula Var) :
     (finiteTableau (Clock := Clock) X root).final.Finite :=
   (finiteTableau_states_finite X root).subset (fun _ h => h.2)
 
-/-- Each timed signature reserves exactly one left and one right name per slot. -/
+/-- A signature of resolution r reserves r left names and r + 1 right names. -/
 theorem finiteTableau_clocks_exact (X : Set Var) (root : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := Clock) X root).clocks =
-      ∑ u ∈ rootTemporalSignatures root, 2 * (intervalResolution u.2.1 + 1) := by
+      ∑ u ∈ rootTemporalSignatures root, (2 * intervalResolution u.2.1 + 1) := by
   change Nat.card ↥((SharedSpare.palette root : Finset Clock) : Set Clock) = _
   rw [Nat.card_coe_set_eq, Set.ncard_coe_finset, SharedSpare.exact_count]
 
+theorem finiteTableau_clock_card_le_size (X : Set Var) (root : Formula Var) :
+    Nat.card ↥(finiteTableau (Clock := Clock) X root).clocks ≤
+      literalFormulaSize root * (2 * Finiteness.formulaResolution root + 1) := by
+  rw [finiteTableau_clocks_exact]
+  calc
+    _ ≤ ∑ _u ∈ rootTemporalSignatures root, (2 * Finiteness.formulaResolution root + 1) := by
+      apply Finset.sum_le_sum
+      intro u hu
+      have h := signature_resolution_le root u hu
+      omega
+    _ = (rootTemporalSignatures root).card * (2 * Finiteness.formulaResolution root + 1) := by simp
+    _ ≤ _ := Nat.mul_le_mul_right _ ((root_temporal_signatures_card_le_plain root).trans
+      (root_inventory_card_le_literal_size root))
+
 theorem finiteTableau_clock_card_le (X : Set Var) (root : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := Clock) X root).clocks ≤
-      4 * literalFormulaSize root * formulaResolution root := by
-  change Nat.card ↥((SharedSpare.palette root : Finset Clock) : Set Clock) ≤ _
-  rw [Nat.card_coe_set_eq,Set.ncard_coe_finset,SharedSpare.palette_exact]
-  exact SharedSpare.name_bound root
+      3 * literalFormulaSize root * Finiteness.formulaResolution root := by
+  apply (finiteTableau_clock_card_le_size X root).trans
+  have h := Nat.mul_le_mul_left (literalFormulaSize root) (Finiteness.formula_resolution_pos root)
+  nlinarith
 
 /-- All actual pairs lie in the linear set bounded by SharedSpare.pairs_card. -/
 theorem finiteTableau_pairing (X : Set Var) (root : Formula Var) {s : ClosureState Clock Var}
@@ -301,9 +315,11 @@ theorem finiteTableau_alternating_path
   · intro β j N hI incoming hFr
     obtain ⟨O',hp⟩ := hFr
     have hstored := stored_budget root hp.packed
-    obtain ⟨v,frame,hfit⟩ := hp.packed
+    have hpack := hp
+    obtain ⟨v,frame,hs,_,ok⟩ := hpack
+    have hfit := hs.fit
     have hGenerator : FiniteInventory.Within L G R (N.rename incoming) :=
-      SharedSpare.state_within frame.stateTyped (Finiteness.rootPlainFormulas root) incoming hfit
+      SharedSpare.state_within frame.stateTyped (Finiteness.rootPlainFormulas root) incoming hfit ok
         (by
           intro φ hp
           exact Finiteness.subformula_mem_rootPlainFormulas (hI.2.1 (.predicate (.plain φ)) hp))

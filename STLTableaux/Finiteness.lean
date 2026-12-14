@@ -48,6 +48,8 @@ import STLTableaux.Finiteness.ClockAllocation.SelectedOpeningBound
 import STLTableaux.Finiteness.ClockAllocation.SelectedUpperEvents
 import STLTableaux.Finiteness.ClockAllocation.AlternatingFrame
 import STLTableaux.Finiteness.ClockAllocation.AlternatingAllocation
+import STLTableaux.Finiteness.ClockAllocation.UnitResolutionVacancy
+import STLTableaux.Finiteness.ClockAllocation.RegularLeftAllocation
 import STLTableaux.Finiteness.ClockAllocation.SelectedTypedExtension
 import STLTableaux.Finiteness.ClockAllocation.SelectedUpperLeftOrigin
 import STLTableaux.Finiteness.ClockAllocation.SelectedUsedNames

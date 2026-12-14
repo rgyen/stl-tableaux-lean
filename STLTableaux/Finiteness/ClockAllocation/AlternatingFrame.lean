@@ -23,7 +23,6 @@ variable {σ : FiniteSignal Var} {P : IntervalPartition σ.domain}
 variable [Infinite Clock] {v inc : Equiv.Perm Clock}
     {f : SlotFrame (virtual root) N v} {a : Sig root → RootSlot root}
 
-def reg (s : RootSlot root) := s.2.val < res s.1
 def occ (f : SlotFrame (virtual root) N v) (u : Sig root) :=
   SlotFrame.occupiedFamily (virtual root) f.role u.val.1 u.val.2.1 u.val.2.2
 def active (O : InputOrigins σ P α k N) (u : Sig root) (d : Clock) := ∃ c, Live O u c d

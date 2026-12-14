@@ -6,8 +6,8 @@ Authors: Kyungmin Bae
 import STLTableaux.Finiteness.Inventory.RootSlotPalette
 import STLTableaux.Finiteness.Inventory.ClockSupport
 
-/-! Two physical names per slot. The last right clock is shared across
-the regular slots of the signature. The private triples used for role
+/-! Each signature has r regular left names and r + 1 right names.
+The final right name is shared by all regular slots. The private triples used for role
 tracking do not contribute any names to the graph. -/
 namespace STLTableau.Section4.SharedSpare
 open Finiteness Section3
@@ -35,8 +35,28 @@ def code (root : Formula Var) : Name root ↪ Clock := by
 def other (s : RootSlot root) : RootSlot root :=
   ⟨s.1, if s.2.val < SharedSpare.res s.1 then Fin.last _ else 0⟩
 
+def reg (s : RootSlot root) := s.2.val < res s.1
+
+/-- Left roles always have regular indices. -/
+def LeftOK (ρ : ClockRoles Clock (RootSlot root)) :=
+  ∀ c s, ρ c = some (s,0) → reg s
+
+/-- The final inventory row repeats the first row with the right partners
+reversed. No name is substituted in an actual selected derivation. -/
+def short (s : RootSlot root) : RootSlot root :=
+  if res s.1 ≤ s.2.val then ⟨s.1,0⟩ else s
+
+theorem fix_left {s : RootSlot root} (h : reg s) : short s = s :=
+  if_neg (Nat.not_le.mpr h)
+
+theorem safe_short (s : RootSlot root) : reg (short s) := by
+  unfold short
+  split
+  · exact show 0 < res s.1 from interval_resolution_pos _
+  · exact Nat.lt_of_not_ge ‹_›
+
 def table (root : Formula Var) (s : RootSlot root) : FiniteInventory.Triple Clock Var :=
-  ⟨code root (s,false),code root (s,true),code root (other s,true),
+  ⟨code root (short s,false),code root (s,true),code root (other s,true),
    s.1.val.1,s.1.val.2.1,s.1.val.2.2⟩
 
 def L (s : RootSlot root) : Clock := code root (s,false)
@@ -51,7 +71,7 @@ def Realizes (ρ : ClockRoles Clock (RootSlot root)) (e : Equiv.Perm Clock) :=
 def pairs (root : Formula Var) : Finset (Clock × Clock) := by
   classical
   exact Finset.univ.image (fun p : RootSlot root × Bool =>
-    (L p.1, D (if p.2 then other p.1 else p.1)))
+    (L (short p.1), D (if p.2 then other p.1 else p.1)))
 
 theorem pairs_card (root : Formula Var) :
     (pairs (Clock := Clock) root).card ≤ 4 * literalFormulaSize root * formulaResolution root := by
@@ -87,7 +107,7 @@ theorem name_at (s : RootSlot root) (i : Fin 3) :
     ∃ x : Name root, FiniteInventory.clockAt (table (Clock := Clock) root s) i = code root x ∧
       (table (Clock := Clock) root s).interval = nameInterval x := by
   fin_cases i
-  · exact ⟨(s,false),rfl,rfl⟩
+  · exact ⟨(short s,false),rfl,by unfold short; split <;> rfl⟩
   · exact ⟨(s,true),rfl,rfl⟩
   · exact ⟨(other s,true),rfl,rfl⟩
 
@@ -151,29 +171,82 @@ theorem exponent (root : Formula Var) :
 
 def palette (root : Formula Var) : Finset Clock := FiniteInventory.clocks (table root)
 
-theorem palette_exact (root : Formula Var) :
-    (palette (Clock := Clock) root).card = Fintype.card (Name root) := by
+/-- The unused left name does not occur anywhere in the inventory. -/
+theorem absent (u : Sig root) :
+    L (Clock := Clock) (root := root) ⟨u,Fin.last _⟩ ∉ palette root := by
   classical
-  have eq : palette (Clock := Clock) root = Finset.univ.image (code root) := by
+  intro hx
+  obtain ⟨⟨s,i⟩,_,h⟩ := Finset.mem_image.mp hx
+  fin_cases i
+  · have he : short s = ⟨u,Fin.last _⟩ :=
+      congrArg Prod.fst ((code root (Clock := Clock)).injective h)
+    have hs := safe_short s
+    rw [he] at hs
+    exact (Nat.lt_irrefl (res u)) hs
+  · have he := (code root (Clock := Clock)).injective h
+    exact (Ne.symm Bool.false_ne_true) (congrArg Prod.snd he)
+  · have he := (code root (Clock := Clock)).injective h
+    exact (Ne.symm Bool.false_ne_true) (congrArg Prod.snd he)
+
+/-- The rectangular name space overcounts the palette by one per signature. -/
+theorem palette_exact (root : Formula Var) :
+    (palette (Clock := Clock) root).card + (rootTemporalSignatures root).card =
+      Fintype.card (Name root) := by
+  classical
+  let missing : Sig root → Clock := fun u => L (root := root) ⟨u,Fin.last _⟩
+  let extra := (rootTemporalSignatures root).attach.image missing
+  have inj : Function.Injective missing := by
+    intro u v h
+    exact congrArg (fun p : Name root => p.1.1) ((code root (Clock := Clock)).injective h)
+  have dis : Disjoint (palette root) extra := by
+    apply Finset.disjoint_left.mpr
+    intro x hx he
+    obtain ⟨u,_,rfl⟩ := Finset.mem_image.mp he
+    exact absent u hx
+  have eq : palette root ∪ extra = Finset.univ.image (code root) := by
     ext x
+    rw [Finset.mem_union]
     constructor
-    · intro hx
-      obtain ⟨⟨s,i⟩,_,rfl⟩ := Finset.mem_image.mp hx
-      obtain ⟨y,hy,_⟩ := name_at (Clock := Clock) s i
-      exact Finset.mem_image.mpr ⟨y,Finset.mem_univ _,hy.symm⟩
+    · rintro (hx|hx)
+      · obtain ⟨⟨s,i⟩,_,rfl⟩ := Finset.mem_image.mp hx
+        obtain ⟨y,hy,_⟩ := name_at (Clock := Clock) s i
+        exact Finset.mem_image.mpr ⟨y,Finset.mem_univ _,hy.symm⟩
+      · obtain ⟨u,_,rfl⟩ := Finset.mem_image.mp hx
+        exact Finset.mem_image.mpr ⟨(⟨u,Fin.last _⟩,false),Finset.mem_univ _,rfl⟩
     · intro hx
       obtain ⟨⟨s,b⟩,_,rfl⟩ := Finset.mem_image.mp hx
       cases b
-      · exact FiniteInventory.clockAt_mem (table root) s 0
-      · exact FiniteInventory.clockAt_mem (table root) s 1
-  rw [eq, Finset.card_image_of_injective _ (code root).injective, Finset.card_univ]
+      · by_cases hr : reg s
+        · have h : code (Clock:=Clock) root (short s,false) ∈ palette root :=
+            FiniteInventory.clockAt_mem (table root) s 0
+          rw [fix_left hr] at h
+          exact Or.inl h
+        · rcases s with ⟨u,i⟩
+          have hi : i = Fin.last _ := Fin.ext (by
+            change ¬i.val < temporalOriginCap u.val.2.1 at hr
+            rw [Fin.val_last]; omega)
+          subst i
+          exact Or.inr (Finset.mem_image.mpr ⟨u,Finset.mem_attach _ _,rfl⟩)
+      · exact Or.inl (FiniteInventory.clockAt_mem (table root) s 1)
+  have h := congrArg Finset.card eq
+  rw [Finset.card_union_of_disjoint dis, Finset.card_image_of_injective _ (code root).injective,
+    Finset.card_univ] at h
+  unfold extra at h
+  rwa [Finset.card_image_of_injective _ inj,Finset.card_attach] at h
 
 theorem exact_count (root : Formula Var) :
     (palette (Clock := Clock) root).card =
-      ∑ u ∈ rootTemporalSignatures root, 2 * (intervalResolution u.2.1 + 1) := by
+      ∑ u ∈ rootTemporalSignatures root, (2 * intervalResolution u.2.1 + 1) := by
+  apply Nat.add_right_cancel (m := (rootTemporalSignatures root).card)
   rw [palette_exact, Fintype.card_prod, Fintype.card_bool, rootSlot_card,
     Nat.mul_comm, Finset.mul_sum]
-  rfl
+  have ones : (rootTemporalSignatures root).card = ∑ _u ∈ rootTemporalSignatures root, (1 : ℕ) := by
+    simp
+  rw [ones,← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro u _
+  unfold temporalOriginCap
+  omega
 
 /-- The bound on pairing is for all graph vertices and all three labels,
 not just vertices chosen by the completeness construction. -/

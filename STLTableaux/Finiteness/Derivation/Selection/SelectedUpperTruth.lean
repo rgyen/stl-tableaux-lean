@@ -8,7 +8,7 @@ open Section3
 variable {Clock Var : Type*} [DecidableEq Clock]
 
 omit [DecidableEq Clock] in
-private theorem current_plain_truth (J : MixedJ Clock Var) (φ : Formula Var)
+theorem current_plain_truth (J : MixedJ Clock Var) (φ : Formula Var)
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
     (k : STLTableau.Judgement.Position P)
     (hp : Predicate.plain φ ∈ J.currentPredicates) (hs : Judgement.holds σ P α k J) :

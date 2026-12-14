@@ -56,11 +56,16 @@ example (φ : Formula Unit) (s : ClosureState ℕ Unit) (h : Certified φ s) :
     ∀ M, s.form.nextPart = some M → owners φ M :=
   ⟨h.1.2, owners_of_budget h.2.1, fun M hm => owners_of_budget (h.2.2 M hm)⟩
 
--- Every slot has two names, including at the former bank boundaries.
+-- One left name per regular slot and a single shared right name per signature.
+open Finiteness in
+example {Var : Type*} {φ : Formula Var} (u : SharedSpare.Sig φ) :
+    SharedSpare.L (Clock := ℕ) (root := φ) ⟨u,Fin.last _⟩ ∉ RawFiniteness.finiteRootClocks φ :=
+  SharedSpare.absent u
+
 open Finiteness in
 example {Var : Type*} (X : Set Var) (φ : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := ℕ) X φ).clocks =
-      ∑ u ∈ rootTemporalSignatures φ, 2 * (intervalResolution u.2.1 + 1) :=
+      ∑ u ∈ rootTemporalSignatures φ, (2 * intervalResolution u.2.1 + 1) :=
   finiteTableau_clocks_exact X φ
 
 open Finiteness in
@@ -83,9 +88,9 @@ example {Var : Type*} (X : Set Var) (φ : Formula Var) (ready : φ.MixedReady)
 open Finiteness in
 example {Var : Type*} (X : Set Var) (φ : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := ℕ) X φ).clocks +
-      2 * (rootTemporalSignatures φ).card ≤
+      3 * (rootTemporalSignatures φ).card ≤
       3 * (∑ sig ∈ rootTemporalSignatures φ, (intervalResolution sig.2.1 + 1)) := by
-  rw [finiteTableau_clocks_exact, Finset.mul_sum, Nat.mul_comm 2,
+  rw [finiteTableau_clocks_exact, Finset.mul_sum, Nat.mul_comm 3,
     ← smul_eq_mul, ← Finset.sum_const, ← Finset.sum_add_distrib]
   apply Finset.sum_le_sum
   intro sig _
@@ -117,10 +122,13 @@ example (n : ℕ) :
 open Finiteness in
 example {Var : Type*} (X : Set Var) (φ : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := ℕ) X φ).clocks ≤
-      4 * literalFormulaSize φ * formulaResolution φ ∧
+      literalFormulaSize φ * (2 * formulaResolution φ + 1) ∧
+    Nat.card ↥(finiteTableau (Clock := ℕ) X φ).clocks ≤
+      3 * literalFormulaSize φ * formulaResolution φ ∧
     Nat.card ↥(finiteTableau (Clock := ℕ) X φ).states ≤
       2 ^ (372 * literalFormulaSize φ * formulaResolution φ + 14) :=
-  ⟨finiteTableau_clock_card_le X φ, finiteTableau_state_card_le X φ⟩
+  ⟨finiteTableau_clock_card_le_size X φ, finiteTableau_clock_card_le X φ,
+    finiteTableau_state_card_le X φ⟩
 
 example (n : ℕ) :
     (finiteTableau (Clock := Nat) Set.univ (root Delayed.atom)).recognizes

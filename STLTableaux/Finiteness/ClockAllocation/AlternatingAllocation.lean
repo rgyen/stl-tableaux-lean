@@ -164,7 +164,7 @@ variable (hb : ∀ e ∈ T.rawLedger, e.source.formula ≼ root)
     (facts : SelectedOutputFacts owned ∅ O.strictClocks σ P α k H Er F)
 variable (hsound : SoundFrame O f inc) (har : ∀ u, (occ f u).card < res u → reg (a u))
 omit [DecidableEq Clock] [Infinite Clock] in
-private theorem next_syntax_subset_body (J : MixedJ Clock Var) (c : Clock)
+theorem next_syntax_subset_body (J : MixedJ Clock Var) (c : Clock)
     (hc : c ∈ nextSyntaxClocks J) : c ∈ syntaxClocks J := by
   have hs : nextSyntaxClocks J ⊆ syntaxClocks J := by
     clear hc
