@@ -68,7 +68,7 @@ Their input preparation and readiness proofs are in the archive’s
 `STLTableau.Section3` forms. The concrete bounded rules
 and their complexity proofs are in `STLTableaux/Rules/Catalogue/`. General clock renaming and reset inclusion are in `STLTableaux/Syntax/`.
 [SharedSlotPalette](../STLTableaux/Finiteness/Inventory/SharedSlotPalette.lean) defines the
-physical clock names, the pairing inventory and the size bounds.
+symbolic clock names, the pairing inventory and the size bounds.
 [SharedRoleAllocation](../STLTableaux/Finiteness/ClockAllocation/SharedRoleAllocation.lean)
 proves uniqueness of new requests.
 [SelectedUpperEvents](../STLTableaux/Finiteness/ClockAllocation/SelectedUpperEvents.lean)
@@ -83,7 +83,16 @@ and [AlternatingAllocation](../STLTableaux/Finiteness/ClockAllocation/Alternatin
 construct the physical permutation and prove preservation of the parity invariant.
 [SelectedTypedExtension](../STLTableaux/Finiteness/ClockAllocation/SelectedTypedExtension.lean)
 passes the allocation to the next input. [SelectedRolePermutation](../STLTableaux/Finiteness/ClockAllocation/SelectedRolePermutation.lean)
-realizes the auxiliary role tags. The archive retains the former private triples
+realizes the auxiliary role tags.
+
+[PhysicalClockLayout](../STLTableaux/Finiteness/ClockAllocation/PhysicalClockLayout.lean)
+packs free clocks into two registers per regular slot and proves compatibility.
+[PhysicalTableau](../STLTableaux/Finiteness/Correctness/PhysicalTableau.lean)
+constructs the new labels and bounds their clock support.
+[PhysicalRecognition](../STLTableaux/Finiteness/Correctness/PhysicalRecognition.lean)
+transports traces and proves recognition equivalence.
+
+The archive retains the former private triples
 and the [banked allocation of cf37273](../old/STLTableauxArchive/Finiteness/Banked/).
 [AlternatingRecognitionChecks](../old/STLTableauxTest/AlternatingRecognitionChecks.lean)
 compares the new graph with the two-clock-per-slot graph at 6894628.

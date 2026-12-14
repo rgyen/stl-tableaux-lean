@@ -80,7 +80,7 @@ private theorem banked_path
     ?_ ?_ α α k (plainInitialState root) hi
     (Equiv.refl Clock) hf (fun _ _ => rfl)
   · rw [hroot] at h
-    obtain ⟨p,hr,ha,htrace,hgood⟩ := h
+    obtain ⟨p,hr,ha,htrace,hgood,_,_⟩ := h
     exact ⟨p,(Subgraph.run_iff _ _ p).2 ⟨hr,hgood⟩,
       (Subgraph.accepting_iff _ _ p).2 ⟨ha,hgood⟩,htrace⟩
   · intro β j N hI

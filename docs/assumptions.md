@@ -309,6 +309,16 @@ The paper sources are unchanged.
 [Raw finite theorem](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean) ·
 [Archived dependency checks](../old/STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean)
 
+The [physical tableau](../STLTableaux/Finiteness/Correctness/PhysicalTableau.lean)
+uses $2r$ clocks per temporal signature. Layout compatibility and literal
+generator links are conditions on the constructed graph. The selected
+witness satisfies them under the existing hypotheses. The
+[recognition equivalence](../STLTableaux/Finiteness/Correctness/PhysicalRecognition.lean)
+uses the same mixed-ready formula, signal and fully stable partition.
+Recovery of an original run from a compiled run requires no stability.
+The result concerns tableau recognition. The Section 5 translation still
+takes the symbolic tableau as input.
+
 ## Section 5 proof modules
 
 `RawFiniteness.canonical_translation_correctness` and the canonical Boolean

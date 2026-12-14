@@ -3,7 +3,7 @@ Copyright (c) 2026 Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Kyungmin Bae
 -/
-import STLTableaux.Finiteness.Correctness.RawFiniteTableau
+import STLTableaux.Finiteness.Correctness.PhysicalRecognition
 
 /-! Kernel axioms and negative dependency checks for the raw completeness
 construction. Merely importing alpha-based modules does not justify using
@@ -35,6 +35,8 @@ run_elab do
     ``RawFiniteness.finiteTableau_sound, ``RawFiniteness.finiteTableau_complete,
     ``RawFiniteness.finiteTableau_recognizes_iff,
     ``RawFiniteness.finiteTableau_complete_with_allocation,
+    ``STLTableau.Section4.Compact.same_recognition, ``STLTableau.Section4.Compact.actual_support,
+    ``STLTableau.Section4.Compact.total, ``STLTableau.Section4.Compact.states,
     ``RawFiniteness.finiteTableau_states_finite, ``RawFiniteness.finiteTableau_clock_card_le]
   for name in checked do
     for ax in ← Lean.collectAxioms name do
@@ -76,4 +78,11 @@ run_elab do
       ``RawFiniteness.raw_completed_admitted] do
     unless finiteDeps.contains required do
       throwError "Raw finite allocation is missing its actual construction: {required}"
+  let compact := rawDependencies (← Lean.getEnv) ``STLTableau.Section4.Compact.same_recognition
+  for required in #[``RawFiniteness.finiteTableau_linked_path, ``SharedSpare.carried_inactive,
+      ``STLTableau.Section4.Compact.compatible, ``STLTableau.Section4.Compact.transport,
+      ``STLTableau.Section4.Compact.trace, ``STLTableau.Section4.Compact.recover,
+      ``STLTableau.Section4.Compact.complete] do
+    unless compact.contains required do
+      throwError "Physical allocation proof is missing {required}"
   Lean.logInfo m!"Raw C.16/trace/reduced/finiteness: checked {checked.size} declarations, no alpha conversion."

@@ -13,7 +13,7 @@ import STLTableaux.Finiteness.Correctness.RawSimplifiedTableauCorrectness
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths
 import STLTableaux.Finiteness.Derivation.CompletedFreeClocks
 import STLTableaux.Finiteness.Inventory.RootTableauInventory
-import STLTableaux.Finiteness.ClockAllocation.StoredSlotBounds
+import STLTableaux.Finiteness.ClockAllocation.PhysicalClockLayout
 import STLTableaux.Finiteness.ClockAllocation.InitialSlotFrame
 import STLTableaux.Tableau.Correctness.GeneratorPathCompleteness
 import STLTableaux.Syntax.InputSyntax
@@ -263,7 +263,7 @@ def Assigned (root : Formula Var) (σ : FiniteSignal Var) (P : IntervalPartition
 
 /-- Accepting path construction for Theorem 4.37. The path uses the
 finite set of clocks determined by the input formula. -/
-theorem finiteTableau_alternating_path
+theorem finiteTableau_linked_path
     (X : Set Var) (root : Formula Var) (ready : root.MixedReady)
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
     (k : STLTableau.Judgement.Position P)
@@ -271,7 +271,10 @@ theorem finiteTableau_alternating_path
     (stable : σ.StablePartition root P) :
     ∃ p : Path Clock (ClosureState Clock Var),
       p.run (finiteTableau X root) ∧ p.accepting (finiteTableau X root) ∧
-      p.fullTrace.holds σ P α k ∧ Subgraph.AllStates {s | Certified root s ∧ Assigned root σ P s} p := by
+      p.fullTrace.holds σ P α k ∧
+      Subgraph.AllStates {s | Certified root s ∧ Assigned root σ P s} p ∧
+      Subgraph.AllStates {s | Compact.Good root s} p ∧
+      RawPairedTableau.Linked p ∧ p.firstState.generator = plainInitialState root := by
   classical
   let t := SharedSpare.table (Clock := Clock) root
   let Q : Set Clock := (finiteRootClocks root : Finset Clock)
@@ -296,17 +299,19 @@ theorem finiteTableau_alternating_path
       simp [plainInitialState, rename_state_local, Local.rename, Predicate.rename]
     rw [he, trimState_plainInitial]
   have h := path_of_local_extensions X Q σ P Inv Frame
-    (fun s => s ∈ finitePairInventory root ∧ (Certified root s ∧ Assigned root σ P s))
+    (fun s => s ∈ finitePairInventory root ∧
+      (Certified root s ∧ Assigned root σ P s) ∧ Compact.Good root s)
     ?_ ?_ α α k (plainInitialState root) hi
     (Equiv.refl Clock) hf (fun _ _ => rfl)
   · rw [hroot] at h
-    obtain ⟨p,hr,ha,htrace,hgood⟩ := h
+    obtain ⟨p,hr,ha,htrace,hgood,links,start⟩ := h
     have hi := allStates_mono (B := finitePairInventory root) (fun _ hs => hs.1) p hgood
     have hb := allStates_mono (B := {s | Certified root s ∧ Assigned root σ P s})
-      (fun _ hs => hs.2) p hgood
+      (fun _ hs => hs.2.1) p hgood
+    have hg := allStates_mono (B := {s | Compact.Good root s}) (fun _ hs => hs.2.2) p hgood
     have hr' : p.run (finiteTableau X root) := (Subgraph.run_iff _ _ p).2 ⟨hr,hi⟩
     have ha' : p.accepting (finiteTableau X root) := (Subgraph.accepting_iff _ _ p).2 ⟨ha,hi⟩
-    exact ⟨p, hr', ha', htrace, hb⟩
+    exact ⟨p, hr', ha', htrace, hb, hg, links, start⟩
   · intro β j N hI
     obtain ⟨O'⟩ := hI.1
     exact ⟨O'.holds, O'.fullInvariant, O'.stable.current, O'.ready.1,
@@ -334,11 +339,11 @@ theorem finiteTableau_alternating_path
       have hLocal := owned.local_mem_of_safe hInput
       obtain ⟨C,e,hAgree,hF,hTyped,hNextFrame⟩ :=
         SharedSpare.extend tree hI.2.1 hInput hLocal hnil hFacts hp
-      refine ⟨F,C,e,hAgree,hF,⟨⟨trim_within hTyped,hGen⟩,
-        ⟨⟨⟨hin, SideBounds.output_sides O' tree hLocal hnil hFacts e⟩,
-          SideBounds.output_joint O' tree hLocal hnil hFacts e⟩, hstored, ?_⟩,
-        ⟨β,j,N,O',incoming,e,F,hp,⟨C⟩,hAgree,hF,rfl,rfl,fun M hn hj => ⟨_,hNextFrame M hn hj⟩⟩⟩,?_⟩
-      · intro M hm
+      have nextFacts (M : StateForm Clock Var)
+          (hm : (trim (renameTransition e F)).nextPart = some M) :
+          WithinBudget root M ∧ Compact.Spec root M (Compact.layout root M) ∧
+          ∀ x ∈ (trimState (N.rename incoming)).freeClocks, x ∈ M.freeClocks →
+            Compact.layout root (trimState (N.rename incoming)) x = Compact.layout root M x := by
         change (F.nextPart.map (Section3.StateForm.rename e)).map trimState = some M at hm
         cases hn : F.nextPart with
         | none => simp [hn] at hm
@@ -348,7 +353,17 @@ theorem finiteTableau_alternating_path
             by_contra hj
             have h := hF.2
             simp [hn,hj] at h
-          exact hm ▸ stored_budget root (hNextFrame D hn hj).packed
+          subst M
+          have sp := Compact.ready (hNextFrame D hn hj)
+          have hb := tree.ledger_sources_below root hI.2.1 hInput hFacts.1 hFacts.2.1
+          exact ⟨stored_budget root (hNextFrame D hn hj).packed, sp,
+            Compact.compatible hp e hAgree hb hInput hLocal hnil hFacts hn sp⟩
+      refine ⟨F,C,e,hAgree,hF,⟨⟨trim_within hTyped,hGen⟩,⟨
+        ⟨⟨⟨hin, SideBounds.output_sides O' tree hLocal hnil hFacts e⟩,
+          SideBounds.output_joint O' tree hLocal hnil hFacts e⟩, hstored,
+          fun M hm => (nextFacts M hm).1⟩,
+        ⟨β,j,N,O',incoming,e,F,hp,⟨C⟩,hAgree,hF,rfl,rfl,fun M hn hj => ⟨_,hNextFrame M hn hj⟩⟩⟩,
+        ⟨Compact.ready hp, fun M hm => (nextFacts M hm).2⟩⟩,?_⟩
       intro M hn hj
       have hBelow := tree.realize.normalized_formulas_below hInput hFacts.1 root hI.2.1
       exact ⟨⟨hSuccessor hj M hn,hBelow.2 M hn,hFacts.1.next_input hn⟩,
@@ -360,8 +375,9 @@ theorem finiteTableau_alternating_path
         ⟨J, J, J, PendingCompletionBase.resolve_zero J hz, hJ, hJ,
           PendingCompletionBase.erased_safe J hz hJ⟩
       refine ⟨.ofState N,C,incoming,(fun _ _ => rfl),⟨O'.holds,trivial⟩,
-        ⟨?_,?_,⟨β,j,N,O',incoming,incoming,.ofState N,hp,⟨C⟩,fun _ _ => rfl,⟨O'.holds,trivial⟩,
-          rfl,rfl,by intro M hm; cases hm⟩⟩,?_⟩
+        ⟨?_,⟨?_,⟨β,j,N,O',incoming,incoming,.ofState N,hp,⟨C⟩,fun _ _ => rfl,⟨O'.holds,trivial⟩,
+          rfl,rfl,by intro M hm; cases hm⟩⟩,
+          ⟨Compact.ready hp, by intro M hm; cases hm⟩⟩,?_⟩
       · rw [rename_ofState]
         exact ⟨trim_within ⟨hGenerator, by intro M hm; cases hm⟩,hGen⟩
       · rw [rename_ofState]
@@ -374,6 +390,21 @@ theorem finiteTableau_alternating_path
           exact (Nat.add_le_add hc.2 hc.1).trans_eq (Nat.zero_add _)
       · intro M hm
         cases hm
+
+/-- Accepting path construction for Theorem 4.37. The path uses the
+finite set of clocks determined by the input formula. -/
+theorem finiteTableau_alternating_path
+    (X : Set Var) (root : Formula Var) (ready : root.MixedReady)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
+    (k : STLTableau.Judgement.Position P)
+    (plain : Judgement.holds σ P α k (.predicate (.plain root)))
+    (stable : σ.StablePartition root P) :
+    ∃ p : Path Clock (ClosureState Clock Var),
+      p.run (finiteTableau X root) ∧ p.accepting (finiteTableau X root) ∧
+      p.fullTrace.holds σ P α k ∧
+      Subgraph.AllStates {s | Certified root s ∧ Assigned root σ P s} p := by
+  obtain ⟨p,hr,ha,ht,hc,_⟩ := finiteTableau_linked_path X root ready σ P α k plain stable
+  exact ⟨p,hr,ha,ht,hc⟩
 
 theorem finiteTableau_certified_path
     (X : Set Var) (root : Formula Var) (ready : root.MixedReady)

@@ -4,6 +4,9 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import STLTableaux.Finiteness.Correctness.RawFiniteTableau
+import STLTableaux.Finiteness.ClockAllocation.PhysicalClockLayout
+import STLTableaux.Finiteness.Correctness.PhysicalTableau
+import STLTableaux.Finiteness.Correctness.PhysicalRecognition
 import STLTableaux.Finiteness.Bounds.AlwaysCheckingCells
 import STLTableaux.Finiteness.Bounds.AlwaysCheckingGeometry
 import STLTableaux.Finiteness.Bounds.BoundedAlternation

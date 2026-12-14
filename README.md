@@ -64,6 +64,11 @@ example {Clock Var : Type*} [DecidableEq Clock] [Infinite Clock]
   finiteTableau_states_finite X root
 ```
 
+The [physical clock construction](STLTableaux/Finiteness/Correctness/PhysicalTableau.lean)
+uses two clocks per regular slot, at most $2mR$ in total. It preserves
+[recognition on the same fully stable partition](STLTableaux/Finiteness/Correctness/PhysicalRecognition.lean)
+for a mixed-ready formula. The original tableau remains available for Section 5.
+
 The library also includes lemmas that use checking intervals to merge
 interval predicates for $\square_I\varphi$ with bounded $I$.
 [Checking intervals](docs/checking-intervals.md)

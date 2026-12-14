@@ -67,9 +67,13 @@ theorem forget_accepting (X : Set Var) (Q : Set Clock) (root : StateForm Clock V
   rw [JudgementTableau.last_state]
   exact h.2
 
-/-- Construct the paired run directly by induction on the remaining partition.
-The generator at each chosen state is its actual input, with a witness that it
-also occurs as a generator in the original tableau. -/
+/-- Literal generator links on the constructed witness. The general edge relation
+also allows a different generator admitting the same form. -/
+def Linked : Path Clock (ClosureState Clock Var) → Prop
+  | .last e s => e = s.incoming
+  | .step e s p => e = s.incoming ∧ s.form.nextPart = some p.firstState.generator ∧ Linked p
+
+/-- Keep the actual input at each vertex, including the initial one. -/
 theorem accepting_path_of_steps
     (X : Set Var) (Q : Set Clock) (root : StateForm Clock Var)
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
@@ -86,14 +90,16 @@ theorem accepting_path_of_steps
     (α : ClockValuation Clock) (k : STLTableau.Judgement.Position P) (hInv : Inv α k root) :
     ∃ p : Path Clock (ClosureState Clock Var),
       p.run (tableau X Q root R) ∧ p.accepting (tableau X Q root R) ∧
-      p.fullTrace.holds σ P α k ∧ Subgraph.AllStates {s | Good s} p := by
+      p.fullTrace.holds σ P α k ∧ Subgraph.AllStates {s | Good s} p ∧
+        Linked p ∧ p.firstState.generator = root := by
   let T := tableau X Q root R
   have main : ∀ n : ℕ, ∀ (j : STLTableau.Judgement.Position P)
       (β : ClockValuation Clock) (M : StateForm Clock Var),
       P.size - j.val = n → Inv β j M →
       ∃ p : Path Clock (ClosureState Clock Var),
         p.firstState.generator = M ∧ p.firstIncoming = p.firstState.incoming ∧
-        p.accepting T ∧ p.fullTrace.holds σ P β j ∧ Subgraph.AllStates {s | Good s} p := by
+        p.accepting T ∧ p.fullTrace.holds σ P β j ∧
+        Subgraph.AllStates {s | Good s} p ∧ Linked p := by
     intro n
     induction n using Nat.strong_induction_on with
     | h n ih =>
@@ -102,7 +108,7 @@ theorem accepting_path_of_steps
       let s : ClosureState Clock Var := ⟨F,M⟩
       have hS : s ∈ T.states := ⟨hOriginal,hR⟩
       cases hnext : F.nextPart with
-      | none => exact ⟨.last s.incoming s, rfl, rfl, ⟨hS,hnext⟩, hF.1, hGood⟩
+      | none => exact ⟨.last s.incoming s, rfl, rfl, ⟨hS,hnext⟩, hF.1, hGood,rfl⟩
       | some M' =>
         have hj : j.val < P.size := by
           by_contra hnot
@@ -112,7 +118,7 @@ theorem accepting_path_of_steps
         let γ := ClockResetSet.elapse (F.current.resets.apply β)
           (STLTableau.Judgement.duration P ⟨j.val,hj⟩)
         have hlt : P.size - j'.val < n := by dsimp [j']; omega
-        obtain ⟨tail, hTailGen, hTailIn, hTail, hTailTrace, hTailGood⟩ :=
+        obtain ⟨tail, hTailGen, hTailIn, hTail, hTailTrace, hTailGood,hchain⟩ :=
           ih (P.size-j'.val) hlt j' γ M' rfl (hNext M' hnext hj)
         have hT : tail.firstState ∈ T.states := Subgraph.first_state_of_valid T tail hTail.1
         have hR' : R tail.firstState.generator tail.firstState.form := hT.2
@@ -120,14 +126,14 @@ theorem accepting_path_of_steps
         have hEdge : (s, tail.firstIncoming, tail.firstState) ∈ T.edges :=
           ⟨hS,hT,M',hnext,hR',hTailIn⟩
         refine ⟨.step s.incoming s tail, rfl, rfl, ⟨⟨hS,hTail.1,hEdge⟩,hTail.2⟩, ?_,
-          hGood,hTailGood⟩
+          ⟨hGood,hTailGood⟩,rfl,by rw [hTailGen];exact hnext,hchain⟩
         change F.current.holds σ P β j ∧ (if hk : j.val < P.size then _ else False)
         exact ⟨hF.1, by simpa only [dif_pos hj, γ, j', s, ClosureState.incoming,
           Path.fullTrace, Trace.holds] using hTailTrace⟩
-  obtain ⟨p, hG, hIn, hA, hTrace, hGood⟩ := main (P.size-k.val) k α root rfl hInv
+  obtain ⟨p, hG, hIn, hA, hTrace, hGood,hchain⟩ := main (P.size-k.val) k α root rfl hInv
   have hf : p.firstState ∈ T.states := Subgraph.first_state_of_valid T p hA.1
   have hRoot : R p.firstState.generator p.firstState.form := hf.2
   rw [hG] at hRoot
-  exact ⟨p, ⟨hA.1,hf,hRoot,hIn⟩, hA, hTrace, hGood⟩
+  exact ⟨p, ⟨hA.1,hf,hRoot,hIn⟩, hA, hTrace, hGood,hchain,hG⟩
 
 end STLTableau.Section4.Finiteness.RawPairedTableau

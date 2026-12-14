@@ -150,7 +150,8 @@ theorem path_of_local_extensions
         RawCompletedDerivation.Admitted) ∧
       p.accepting (RawPairedTableau.tableau X Q (trimState (N.rename e₀))
         RawCompletedDerivation.Admitted) ∧
-      p.fullTrace.holds σ P β k ∧ Subgraph.AllStates {s | Good s} p := by
+      p.fullTrace.holds σ P β k ∧ Subgraph.AllStates {s | Good s} p ∧
+      RawPairedTableau.Linked p ∧ p.firstState.generator = trimState (N.rename e₀) := by
   let root := trimState (N.rename e₀)
   let Inv' := fun b j M => Nonempty (TrimmedInputWitness Inv Frame b j M)
   apply RawPairedTableau.accepting_path_of_steps X Q root σ P
