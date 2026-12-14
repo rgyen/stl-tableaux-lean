@@ -36,25 +36,44 @@ example {Var : Type*} (s : ClosureState ℕ Var) (h : Selected s)
     (h.2.1 kind I φ).1, (h.2.1 kind I φ).2, fun M hn =>
       ⟨(h.2.2 M hn kind I φ).1, Nat.eq_zero_of_le_zero (h.2.2 M hn kind I φ).2⟩⟩
 
--- Count actual stored names, even when no next predicate mentions them.
-open Finiteness Finiteness.SideBounds in
-example {Var : Type*} (φ : Formula Var) (s : ClosureState ℕ Var) (h : Certified φ s)
-    (kind : TemporalKind) (I : TimeInterval) (ψ : Formula Var) :
-    (family s.form.current kind I ψ false).card +
-      (family s.form.current kind I ψ true).card ≤ intervalResolution I ∧
-    (usedSlots φ s.generator kind I ψ).card ≤ intervalResolution I ∧
-    ∀ M, s.form.nextPart = some M → (usedSlots φ M kind I ψ).card ≤ intervalResolution I :=
-  ⟨h.1.2 kind I ψ, h.2.1 kind I ψ, fun M hm => h.2.2 M hm kind I ψ⟩
+-- Count owners on the physical support. A right name may occur in
+-- several inventory records, but the allocation gives it one owner.
+open Finiteness in
+private def owners (φ : Formula Unit) (M : Section3.StateForm ℕ Unit) : Prop :=
+  ∃ ρ : ClockRoles ℕ (RootSlot φ),
+    (∀ x ∈ (Section3.TransitionForm.ofState M).allClocks, ∃ s r, ρ x = some (s,r) ∧
+      SharedSpare.Fits s r x) ∧
+    ∀ kind I ψ, (usedSlots φ M ρ kind I ψ).card ≤ intervalResolution I
 
--- The fixed palette saves exactly one triple per distinct signature.
+open Finiteness in
+private theorem owners_of_budget {φ : Formula Unit} {M : Section3.StateForm ℕ Unit}
+    (h : WithinBudget φ M) : owners φ M := by
+  obtain ⟨_,e,_,f,_,_,hc,hb⟩ := h
+  exact ⟨f.role ∘ e.symm,hc,hb⟩
+
+example (φ : Formula Unit) (s : ClosureState ℕ Unit) (h : Certified φ s) :
+    Finiteness.SideBounds.Joint s.form.current ∧ owners φ s.generator ∧
+    ∀ M, s.form.nextPart = some M → owners φ M :=
+  ⟨h.1.2, owners_of_budget h.2.1, fun M hm => owners_of_budget (h.2.2 M hm)⟩
+
+-- Single banks, and final banks of sizes one, two and three.
+open SharedSpare in
+example : (1 + 1 + rights 1, 2 + 1 + rights 2, 3 + 1 + rights 3, 4 + 1 + rights 4,
+    5 + 1 + rights 5) = (4,6,10,12,14) := by decide
+
+-- Compare to the private triples of bd33869 for the same signatures.
 open Finiteness in
 example {Var : Type*} (X : Set Var) (φ : Formula Var) :
-    3 * (∑ sig ∈ rootTemporalSignatures φ, (intervalResolution sig.2.1 + 2)) =
-      Nat.card ↥(finiteTableau (Clock := ℕ) X φ).clocks +
-        3 * (rootTemporalSignatures φ).card := by
-  rw [finiteTableau_clocks_exact]
-  simp only [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul]
-  ring
+    Nat.card ↥(finiteTableau (Clock := ℕ) X φ).clocks +
+      2 * (rootTemporalSignatures φ).card ≤
+      3 * (∑ sig ∈ rootTemporalSignatures φ, (intervalResolution sig.2.1 + 1)) := by
+  rw [finiteTableau_clocks_exact, Finset.mul_sum, Nat.mul_comm 2,
+    ← smul_eq_mul, ← Finset.sum_const, ← Finset.sum_add_distrib]
+  apply Finset.sum_le_sum
+  intro sig _
+  have hp := interval_resolution_pos sig.2.1
+  unfold SharedSpare.rights
+  split <;> omega
 
 example (n : ℕ) :
     (Finiteness.Subgraph.restrict (finiteTableau (Clock := ℕ) Set.univ (root Delayed.atom))
@@ -81,9 +100,9 @@ example (n : ℕ) :
 open Finiteness in
 example {Var : Type*} (X : Set Var) (φ : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := ℕ) X φ).clocks ≤
-      6 * literalFormulaSize φ * formulaResolution φ ∧
+      4 * literalFormulaSize φ * formulaResolution φ ∧
     Nat.card ↥(finiteTableau (Clock := ℕ) X φ).states ≤
-      2 ^ (516 * literalFormulaSize φ * formulaResolution φ + 14) :=
+      2 ^ (452 * literalFormulaSize φ * formulaResolution φ + 14) :=
   ⟨finiteTableau_clock_card_le X φ, finiteTableau_state_card_le X φ⟩
 
 example (n : ℕ) :

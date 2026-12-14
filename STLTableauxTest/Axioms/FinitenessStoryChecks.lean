@@ -11,11 +11,11 @@ import STLTableaux.Finiteness.Correctness.RawFiniteTableau
 (Theorem 4.37). -/
 open STLTableau.Section4 STLTableau.Section4.Finiteness
 
-#check SelectedTree.exists_root_typed_extension
+#check SharedSpare.extend
 #check rootSlot_clockAt_injective
 #check rootSlot_family_card
 #check rootSlot_card_le_size_resolution
-#check rootSlot_sparse_exponent_le_resolution
+#check SharedSpare.exponent
 #check RawFiniteness.finiteTableau_bounded_accepting_path
 #check RawFiniteness.simplified_satisfied_accepting_iff
 #check RawFiniteness.finiteTableau_recognizes_normalized_input
@@ -24,11 +24,11 @@ open STLTableau.Section4 STLTableau.Section4.Finiteness
 
 run_elab do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``SelectedTree.exists_root_typed_extension,
+  for name in #[``SharedSpare.extend,
       ``rootSlot_clockAt_injective,
       ``rootSlot_family_card,
       ``rootSlot_card_le_size_resolution,
-      ``rootSlot_sparse_exponent_le_resolution,
+      ``SharedSpare.exponent,
       ``RawFiniteness.finiteTableau_bounded_accepting_path,
       ``RawFiniteness.simplified_satisfied_accepting_iff,
       ``RawFiniteness.simplified_fullTrace_and_formula_of_atomic,

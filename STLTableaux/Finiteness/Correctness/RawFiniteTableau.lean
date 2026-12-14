@@ -1,4 +1,8 @@
-import STLTableaux.Finiteness.ClockAllocation.StoredSlotBounds
+/-
+Copyright (c) 2026 Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Kyungmin Bae
+-/
 import STLTableaux.Finiteness.Bounds.SelectedSideBounds
 import STLTableaux.Finiteness.Inventory.ClockSupport
 import STLTableaux.Finiteness.Derivation.Selection.SelectedSuccessorOrigins
@@ -6,15 +10,10 @@ import STLTableaux.Finiteness.Derivation.NextInputNormalization
 import STLTableaux.Finiteness.Derivation.EmptyStateCompletion
 import STLTableaux.Finiteness.Correctness.RawSimplifiedTableauPaths
 import STLTableaux.Finiteness.Correctness.RawSimplifiedTableauCorrectness
-/-
-Copyright (c) 2026 Kyungmin Bae. All rights reserved.
-Released under the GNU General Public License, version 3. See LICENSE.
-Authors: Kyungmin Bae
--/
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths
 import STLTableaux.Finiteness.Derivation.CompletedFreeClocks
 import STLTableaux.Finiteness.Inventory.RootTableauInventory
-import STLTableaux.Finiteness.ClockAllocation.SelectedTypedExtension
+import STLTableaux.Finiteness.ClockAllocation.StoredSlotBounds
 import STLTableaux.Finiteness.ClockAllocation.InitialSlotFrame
 import STLTableaux.Tableau.Correctness.GeneratorPathCompleteness
 import STLTableaux.Syntax.InputSyntax
@@ -138,13 +137,13 @@ theorem finiteTableau_states_finite (X : Set Var) (root : Formula Var) :
 
 theorem finiteTableau_state_card_le (X : Set Var) (root : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := Clock) X root).states ≤
-      2 ^ (516 * literalFormulaSize root * Finiteness.formulaResolution root + 14) := by
+      2 ^ (452 * literalFormulaSize root * Finiteness.formulaResolution root + 14) := by
   let A := ↥(finiteRootInventory (Clock := Clock) root)
   haveI : Finite A := Set.finite_coe_iff.mpr (finiteRootInventory_finite (Clock := Clock) root)
-  let e := 258 * literalFormulaSize root * Finiteness.formulaResolution root + 7
+  let e := 226 * literalFormulaSize root * Finiteness.formulaResolution root + 7
   have hA : Nat.card A ≤ 2 ^ e :=
-    (FiniteInventory.sparse_transition_card_le _ _).trans
-      (Nat.pow_le_pow_right (by omega) (rootSlot_sparse_exponent_le_resolution root))
+    (FiniteInventory.transition_card_le _ _ _).trans
+      (Nat.pow_le_pow_right (by omega) (SharedSpare.exponent (Clock := Clock) root))
   calc
     _ ≤ Nat.card (A × A) := Nat.card_le_card_of_injective _ (finiteStateCode_injective X root)
     _ = Nat.card A * Nat.card A := Nat.card_prod _ _
@@ -178,33 +177,39 @@ theorem finiteTableau_final_finite (X : Set Var) (root : Formula Var) :
     (finiteTableau (Clock := Clock) X root).final.Finite :=
   (finiteTableau_states_finite X root).subset (fun _ h => h.2)
 
-omit [DecidableEq Clock] [Infinite Clock] in
-private theorem names_per_slot {Slot : Type*} [Fintype Slot]
-    (t : Slot → FiniteInventory.Triple Clock Var)
-    (hinj : Function.Injective (fun p : Slot × Fin 3 => FiniteInventory.clockAt (t p.1) p.2)) :
-    (FiniteInventory.clocks t).card = 3 * Fintype.card Slot := by
-  classical
-  unfold FiniteInventory.clocks
-  rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_prod,
-    Fintype.card_fin, Nat.mul_comm]
-
-/-- The fixed palette has exactly three distinct names per slot.
-These counts concern reserved names, not simultaneous usage. -/
+/-- Exact number of reserved physical names, counted once per bank. -/
 theorem finiteTableau_clocks_exact (X : Set Var) (root : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := Clock) X root).clocks =
-      3 * ∑ sig ∈ rootTemporalSignatures root, (intervalResolution sig.2.1 + 1) := by
+      ∑ u ∈ rootTemporalSignatures root,
+        (intervalResolution u.2.1 + 1 + SharedSpare.rights (intervalResolution u.2.1)) := by
   classical
   change Nat.card ↥((finiteRootClocks root : Finset Clock) : Set Clock) = _
-  rw [Nat.card_coe_set_eq, Set.ncard_coe_finset, finiteRootClocks, Finiteness.finiteRootClocks,
-    names_per_slot _ (rootSlot_clockAt_injective root), rootSlot_card]
+  rw [Nat.card_coe_set_eq,Set.ncard_coe_finset,finiteRootClocks,Finiteness.finiteRootClocks,
+    SharedSpare.palette_exact,Fintype.card_sum,rootSlot_card]
+  change _ + Fintype.card (Σ u : SharedSpare.Sig root,
+    Fin (SharedSpare.rights (SharedSpare.res u))) = _
+  rw [Fintype.card_sigma]
+  simp only [Fintype.card_fin]
+  unfold SharedSpare.res SharedSpare.Sig
+  rw [Finset.sum_coe_sort (rootTemporalSignatures root)
+    (fun u => SharedSpare.rights (temporalOriginCap u.2.1))]
+  rw [← Finset.sum_add_distrib]
   rfl
 
 theorem finiteTableau_clock_card_le (X : Set Var) (root : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := Clock) X root).clocks ≤
-      6 * literalFormulaSize root * Finiteness.formulaResolution root := by
-  change Nat.card ↥((finiteRootClocks root : Finset Clock) : Set Clock) ≤ _
-  rw [Nat.card_coe_set_eq, Set.ncard_coe_finset]
-  exact rootSlot_clocks_card_le_resolution root
+      4 * literalFormulaSize root * formulaResolution root := by
+  change Nat.card ↥((SharedSpare.palette root : Finset Clock) : Set Clock) ≤ _
+  rw [Nat.card_coe_set_eq,Set.ncard_coe_finset,SharedSpare.palette_exact]
+  exact SharedSpare.name_bound root
+
+/-- All actual pairs lie in the linear set bounded by SharedSpare.pairs_card. -/
+theorem finiteTableau_pairing (X : Set Var) (root : Formula Var) {s : ClosureState Clock Var}
+    (hs : s ∈ (finiteTableau X root).states) :
+    SharedSpare.Paired root s.generator ∧ SharedSpare.Paired root s.form.current ∧
+      ∀ M, s.form.nextPart = some M → SharedSpare.Paired root M :=
+  ⟨SharedSpare.paired_of_within root hs.2.2.1, SharedSpare.paired_of_within root hs.2.1.1,
+    fun _ hm => SharedSpare.paired_of_within root (hs.2.1.2 _ hm)⟩
 
 omit [DecidableEq Clock] [Infinite Clock] in
 private theorem trimState_plainInitial (root : Formula Var) :
@@ -249,7 +254,7 @@ theorem finiteTableau_certified_path
       p.run (finiteTableau X root) ∧ p.accepting (finiteTableau X root) ∧
       p.fullTrace.holds σ P α k ∧ Subgraph.AllStates {s | Certified root s} p := by
   classical
-  let t := rootSlotTriples (Clock := Clock) root
+  let t := SharedSpare.table (Clock := Clock) root
   let Q : Set Clock := (finiteRootClocks root : Finset Clock)
   let L := FiniteInventory.locals (Finiteness.rootPlainFormulas root) t
   let G := FiniteInventory.guards t
@@ -258,12 +263,13 @@ theorem finiteTableau_certified_path
     (N : StateForm Clock Var) => Nonempty (InputOrigins σ P β j N) ∧
       Finiteness.StateFormulasBelow root N ∧ ∃ J, SafeNormalization J (.ofState N)
   let Frame := fun (_ : ClockValuation Clock) (_ : STLTableau.Judgement.Position P)
-    (N : StateForm Clock Var) (e : Equiv.Perm Clock) => Nonempty (SlotFrame t N e)
+    (N : StateForm Clock Var) (e : Equiv.Perm Clock) => SharedSpare.Packed root N e
   let O := plainInitialOrigins (Clock := Clock) root σ P α k ready plain stable
   have hi : Inv α k (plainInitialState root) :=
     ⟨⟨O⟩, Finiteness.plain_formulas_below root, ⟨.predicate (.plain root),.predicate _⟩⟩
   have hf : Frame α k (plainInitialState root) (Equiv.refl Clock) :=
-    ⟨plain_initial_slot_frame t root (Equiv.refl Clock)⟩
+    ⟨Equiv.refl Clock, plain_initial_slot_frame (SharedSpare.virtual root) root (Equiv.refl Clock),
+      fun _ _ _ h => by cases h⟩
   have hroot : trimState ((plainInitialState (Clock := Clock) root).rename (Equiv.refl Clock)) =
       plainInitialState root := by
     have he : (plainInitialState (Clock := Clock) root).rename (Equiv.refl Clock) =
@@ -288,10 +294,10 @@ theorem finiteTableau_certified_path
         using O'.private_current⟩
   · intro β j N hI incoming hFr
     obtain ⟨O'⟩ := hI.1
-    obtain ⟨frame⟩ := hFr
-    have hstored := stored_budget root frame
+    have hstored := stored_budget root hFr
+    obtain ⟨v,frame,hfit⟩ := hFr
     have hGenerator : FiniteInventory.Within L G R (N.rename incoming) :=
-      frame.stateTyped.rename_within (Finiteness.rootPlainFormulas root) incoming frame.realizes
+      SharedSpare.state_within frame.stateTyped (Finiteness.rootPlainFormulas root) incoming hfit
         (by
           intro φ hp
           exact Finiteness.subformula_mem_rootPlainFormulas (hI.2.1 (.predicate (.plain φ)) hp))
@@ -305,7 +311,7 @@ theorem finiteTableau_certified_path
         O'.nonempty_selected_origin_step hne
       have hLocal := owned.local_mem_of_safe hInput
       obtain ⟨C,e,hAgree,hF,hTyped,hNextFrame⟩ :=
-        tree.exists_root_typed_extension O' root hI.2.1 hInput hLocal hnil hFacts frame
+        SharedSpare.extend O' tree root hI.2.1 hInput hLocal hnil hFacts ⟨v,frame,hfit⟩
       refine ⟨F,C,e,hAgree,hF,⟨⟨trim_within hTyped,hGen⟩,
         ⟨⟨hin, SideBounds.output_sides O' tree hLocal hnil hFacts e⟩,
         SideBounds.output_joint O' tree hLocal hnil hFacts e⟩, hstored, ?_⟩,?_⟩
@@ -315,8 +321,7 @@ theorem finiteTableau_certified_path
         | none => simp [hn] at hm
         | some D =>
           simp only [hn, Option.map_some, Option.some.injEq] at hm
-          obtain ⟨next⟩ := hNextFrame D hn
-          exact hm ▸ stored_budget root next
+          exact hm ▸ stored_budget root (hNextFrame D hn)
       intro M hn hj
       have hBelow := tree.realize.normalized_formulas_below hInput hFacts.1 root hI.2.1
       exact ⟨⟨hSuccessor hj M hn,hBelow.2 M hn,hFacts.1.next_input hn⟩,hNextFrame M hn⟩

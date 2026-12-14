@@ -384,7 +384,7 @@ theorem original2 : RawPairedTableau.OriginalGenerator (CExpr.pred secondU).form
 
 
 private theorem all_locals_inventory : allC.form.current.locals ⊆
-    (FiniteInventory.locals (rootPlainFormulas rootF) (rootSlotTriples (Clock := Nat) rootF) : Set _) := by
+    (FiniteInventory.locals (rootPlainFormulas rootF) (SharedSpare.table (Clock := Nat) rootF) : Set _) := by
   classical
   intro l hl
   simp only [allC,CExpr.form,Section3.TransitionForm.union,Section3.TransitionForm.ofState,
@@ -400,9 +400,9 @@ private theorem all_locals_inventory : allC.form.current.locals ⊆
 private theorem state_inventory (S : Section3.StateForm Nat Unit)
     (guards : S.guards = ∅) (resets : S.resets = ClockResetSet.empty)
     (locals : S.locals ⊆ allC.form.current.locals) :
-    FiniteInventory.Within (FiniteInventory.locals (rootPlainFormulas rootF) (rootSlotTriples rootF))
-      (FiniteInventory.guards (rootSlotTriples rootF))
-      (FiniteInventory.resets (rootSlotTriples rootF)) S := by
+    FiniteInventory.Within (FiniteInventory.locals (rootPlainFormulas rootF) (SharedSpare.table rootF))
+      (FiniteInventory.guards (SharedSpare.table rootF))
+      (FiniteInventory.resets (SharedSpare.table rootF)) S := by
   refine ⟨locals.trans all_locals_inventory,?_,?_⟩
   · rw [guards]; exact Set.empty_subset _
   · intro c a ha
@@ -419,9 +419,9 @@ macro "below_all" : tactic => `(tactic|
 
 private theorem current_inventory (J : CExpr)
     (hl : J.form.current.locals ⊆ allC.form.current.locals) :
-    FiniteInventory.Within (FiniteInventory.locals (rootPlainFormulas rootF) (rootSlotTriples rootF))
-      (FiniteInventory.guards (rootSlotTriples rootF))
-      (FiniteInventory.resets (rootSlotTriples rootF)) J.form.current :=
+    FiniteInventory.Within (FiniteInventory.locals (rootPlainFormulas rootF) (SharedSpare.table rootF))
+      (FiniteInventory.guards (SharedSpare.table rootF))
+      (FiniteInventory.resets (SharedSpare.table rootF)) J.form.current :=
   state_inventory _ J.guards_empty J.no_resets.1 hl
 
 theorem inventory0 : H0.form ∈ RawFiniteness.finiteRootInventory rootF := by

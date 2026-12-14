@@ -47,6 +47,7 @@ import STLTableaux.Finiteness.ClockAllocation.SelectedTransitionRoleTyping
 import STLTableaux.Finiteness.ClockAllocation.SelectedTypedExtension
 import STLTableaux.Finiteness.ClockAllocation.SelectedUpperLeftOrigin
 import STLTableaux.Finiteness.ClockAllocation.SelectedUsedNames
+import STLTableaux.Finiteness.ClockAllocation.SharedRoleAllocation
 import STLTableaux.Finiteness.ClockAllocation.SlotFrame
 import STLTableaux.Finiteness.ClockAllocation.StoredSlotBounds
 import STLTableaux.Finiteness.ClockAllocation.SupportedClockPermutations
@@ -167,6 +168,8 @@ import STLTableaux.Finiteness.Inventory.RootFormulaInventory
 import STLTableaux.Finiteness.Inventory.RootSlotPalette
 import STLTableaux.Finiteness.Inventory.RootTableauInventory
 import STLTableaux.Finiteness.Inventory.RootTemporalSignatures
+import STLTableaux.Finiteness.Inventory.SharedRoleInventory
+import STLTableaux.Finiteness.Inventory.SharedSlotPalette
 import STLTableaux.Finiteness.Inventory.Subgraph
 
 /-! The simplified tableau (Definition D.4) and finite tableau (Theorem 4.37).

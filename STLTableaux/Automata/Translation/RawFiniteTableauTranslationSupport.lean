@@ -139,11 +139,11 @@ theorem finiteTableau_translationReady (hX : X.Finite)
     (vars : ∀ x ∈ rootVariables root, x ∈ X) : (T).TranslationReady := by
   have guard (q : ClosureState Clock Var) (hq : q ∈ (T).states)
       (g : Guard Clock) (hg : g ∈ q.incoming.guards) : g.clock ∈ (T).clocks :=
-    FiniteInventory.guard_support (rootSlotTriples root) (hq.2.1.1.2.1 hg)
+    FiniteInventory.guard_support (SharedSpare.table root) (hq.2.1.1.2.1 hg)
   have reset (q : ClosureState Clock Var) (hq : q ∈ (T).states) :
       q.incoming.resets.clocks ⊆ (T).clocks := by
     rintro c ⟨a, ha⟩
-    exact FiniteInventory.reset_support (rootSlotTriples root) (hq.2.1.1.2.2 c a ha)
+    exact FiniteInventory.reset_support (SharedSpare.table root) (hq.2.1.1.2.2 c a ha)
   refine ⟨finiteTableau_states_finite X root, hX, finiteTableau_clocks_finite X root,
     fun _ he => finiteTableau_edge_states X root he,
     fun _ hi => hi.2, fun _ hf => hf.2, ?_, ?_, ?_, ?_, ?_⟩

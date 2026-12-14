@@ -40,7 +40,7 @@ example (φ : Formula Unit) (ready : φ.MixedReady)
         Generated.labels_finite σ P ↔ σ.Satisfies φ ⟨0, le_rfl, σ.horizon_pos⟩ :=
   RawGenerated.recognizes_iff_formula Set.univ Set.univ φ ready σ P stable
 
-/-- The allocation palette and numerical bounds are unchanged by raw admission. -/
+/-- Raw admission uses the same shared palette as the root inventory. -/
 example (φ : Formula Unit) :
     RawFiniteness.finiteRootClocks (Clock := Nat) φ =
       Finiteness.finiteRootClocks (Clock := Nat) φ := rfl

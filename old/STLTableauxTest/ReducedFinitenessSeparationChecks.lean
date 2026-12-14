@@ -24,7 +24,7 @@ example (n : ℕ) :
 raw minimal closures from the reduced finite tableau. No partition change
 is needed for the positive reduced-finiteness conclusion. -/
 example :
-    let Q := finiteRootClocks (Clock := Nat) (root Delayed.atom)
+    let Q := PrivateTriples.finiteRootClocks (Clock := Nat) (root Delayed.atom)
     let n := Q.card + 1
     (finiteTableau (Clock := Nat) Set.univ (root Delayed.atom)).recognizes
       Generated.labels_finite (Delayed.signal n) (Delayed.partition n) ∧

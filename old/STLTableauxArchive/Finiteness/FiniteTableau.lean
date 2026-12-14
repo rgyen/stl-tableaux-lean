@@ -10,8 +10,8 @@ import STLTableaux.Finiteness.Derivation.EmptyStateCompletion
 import STLTableaux.Finiteness.Correctness.SimplifiedTableauPaths
 import STLTableaux.Finiteness.Derivation.CompletedFreeClocks
 import STLTableauxArchive.Finiteness.SimplifiedTableauCorrectness
-import STLTableaux.Finiteness.Inventory.RootTableauInventory
-import STLTableaux.Finiteness.ClockAllocation.SelectedTypedExtension
+import STLTableauxArchive.Finiteness.Inventory.PrivateTriples
+import STLTableauxArchive.Finiteness.ClockAllocation.SelectedTypedExtension
 import STLTableaux.Finiteness.ClockAllocation.InitialSlotFrame
 import STLTableaux.Tableau.Correctness.GeneratorPathCompleteness
 import STLTableaux.Syntax.InputSyntax
@@ -31,8 +31,8 @@ noncomputable def simplifiedTableau (X : Set Var) (Q : Set Clock) (root : Formul
 /-- Restrict the simplified tableau to the finite inventory. -/
 noncomputable def finiteTableau (X : Set Var) (root : Formula Var) :
     Tableau Clock Var (ClosureState Clock Var) :=
-  Subgraph.restrict (simplifiedTableau X ((finiteRootClocks root : Finset Clock) : Set Clock) root)
-    (finitePairInventory root)
+  Subgraph.restrict (simplifiedTableau X ((PrivateTriples.finiteRootClocks root : Finset Clock) : Set Clock) root)
+    (PrivateTriples.finitePairInventory root)
 
 /-- The empty requirement paired with its empty closure. -/
 def emptyFinalState : ClosureState Clock Var :=
@@ -56,7 +56,7 @@ theorem finiteTableau_empty_final : qEmpty ∈ (FinTab).final := by
     intro l hl
     exact False.elim hl
   have inv : (Section3.TransitionForm.ofState
-      (Section3.StateForm.empty : Section3.StateForm Clock Var)) ∈ finiteRootInventory root := by
+      (Section3.StateForm.empty : Section3.StateForm Clock Var)) ∈ PrivateTriples.finiteRootInventory root := by
     refine ⟨⟨Set.empty_subset _, Set.empty_subset _, ?_⟩, ?_⟩
     · intro c a h
       cases h
@@ -98,7 +98,7 @@ theorem finiteTableau_edge_incoming
 theorem finiteTableau_trace_closed (p : Path Clock (ClosureState Clock Var))
     (hr : p.run FinTab) : (p.trace labs hfin).freeClocks = ∅ := by
   have hp := (Subgraph.run_iff _ _ p).1 hr |>.1
-  let Q : Set Clock := (finiteRootClocks root : Finset Clock)
+  let Q : Set Clock := (PrivateTriples.finiteRootClocks root : Finset Clock)
   have hp' := PairedTableau.forget_run X Q (plainInitialState root)
     CompletedDerivation.Admitted p hp
   have hroot : (plainInitialState (Clock := Clock) root).freeClocks = ∅ := by
@@ -116,8 +116,8 @@ end
 
 private def finiteStateCode (X : Set Var) (root : Formula Var)
     (s : ↥(finiteTableau (Clock := Clock) X root).states) :
-    ↥(finiteRootInventory (Clock := Clock) root) ×
-      ↥(finiteRootInventory (Clock := Clock) root) :=
+    ↥(PrivateTriples.finiteRootInventory (Clock := Clock) root) ×
+      ↥(PrivateTriples.finiteRootInventory (Clock := Clock) root) :=
   (⟨s.val.form,s.property.2.1⟩, ⟨.ofState s.val.generator,s.property.2.2⟩)
 
 private theorem finiteStateCode_injective (X : Set Var) (root : Formula Var) :
@@ -132,7 +132,7 @@ private theorem finiteStateCode_injective (X : Set Var) (root : Formula Var) :
 
 omit [DecidableEq Clock] in
 private theorem finiteRootInventory_finite (root : Formula Var) :
-    (finiteRootInventory (Clock := Clock) root).Finite :=
+    (PrivateTriples.finiteRootInventory (Clock := Clock) root).Finite :=
   FiniteInventory.sparse_transition_finite _ _
 
 theorem finiteTableau_states_finite (X : Set Var) (root : Formula Var) :
@@ -143,7 +143,7 @@ theorem finiteTableau_states_finite (X : Set Var) (root : Formula Var) :
 theorem finiteTableau_state_card_le (X : Set Var) (root : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := Clock) X root).states ≤
       2 ^ (772 * literalFormulaSize root * Finiteness.formulaResolution root + 14) := by
-  let A := ↥(finiteRootInventory (Clock := Clock) root)
+  let A := ↥(PrivateTriples.finiteRootInventory (Clock := Clock) root)
   haveI : Finite A := Set.finite_coe_iff.mpr (finiteRootInventory_finite (Clock := Clock) root)
   let e := 386 * literalFormulaSize root * Finiteness.formulaResolution root + 7
   have hA : Nat.card A ≤ 2 ^ e :=
@@ -187,7 +187,7 @@ theorem finiteTableau_final_finite (X : Set Var) (root : Formula Var) :
 theorem finiteTableau_clock_card_le (X : Set Var) (root : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := Clock) X root).clocks ≤
       9 * literalFormulaSize root * Finiteness.formulaResolution root := by
-  change Nat.card ↥((finiteRootClocks root : Finset Clock) : Set Clock) ≤ _
+  change Nat.card ↥((PrivateTriples.finiteRootClocks root : Finset Clock) : Set Clock) ≤ _
   rw [Nat.card_coe_set_eq, Set.ncard_coe_finset]
   exact (rootSlot_clocks_card_le_resolution root).trans
     (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide : 6 ≤ 9)))
@@ -217,7 +217,7 @@ theorem finiteTableau_bounded_accepting_path
       p.fullTrace.holds σ P α k := by
   classical
   let t := rootSlotTriples (Clock := Clock) root
-  let Q : Set Clock := (finiteRootClocks root : Finset Clock)
+  let Q : Set Clock := (PrivateTriples.finiteRootClocks root : Finset Clock)
   let L := FiniteInventory.locals (Finiteness.rootPlainFormulas root) t
   let G := FiniteInventory.guards t
   let R := FiniteInventory.resets t
@@ -238,7 +238,7 @@ theorem finiteTableau_bounded_accepting_path
       simp [plainInitialState, rename_state_local, Local.rename, Predicate.rename]
     rw [he, trimState_plainInitial]
   have h := path_of_local_extensions X Q σ P Inv Frame
-    (fun s => s ∈ finitePairInventory root) ?_ ?_ α α k (plainInitialState root) hi
+    (fun s => s ∈ PrivateTriples.finitePairInventory root) ?_ ?_ α α k (plainInitialState root) hi
     (Equiv.refl Clock) hf (fun _ _ => rfl)
   · rw [hroot] at h
     obtain ⟨p,hr,ha,htrace,hgood⟩ := h
@@ -256,7 +256,7 @@ theorem finiteTableau_bounded_accepting_path
           intro φ hp
           exact Finiteness.subformula_mem_rootPlainFormulas (hI.2.1 (.predicate (.plain φ)) hp))
     have hGen : Section3.TransitionForm.ofState (trimState (N.rename incoming)) ∈
-        finiteRootInventory root :=
+        PrivateTriples.finiteRootInventory root :=
       ⟨trimState_within hGenerator, by intro M hm; cases hm⟩
     by_cases hne : N.locals.Nonempty
     · obtain ⟨J,W,owned,H,Er,F,tree,hnil,hInput,_,hFacts,_,hSuccessor⟩ :=

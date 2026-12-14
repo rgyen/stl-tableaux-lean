@@ -67,8 +67,14 @@ Their input preparation and readiness proofs are in the archive’s
 `ModelChecking/Preprocessing/` directory. The paper proofs use the
 `STLTableau.Section3` forms. The concrete bounded rules
 and their complexity proofs are in `STLTableaux/Rules/Catalogue/`. General clock renaming and reset inclusion are in `STLTableaux/Syntax/`.
-The slot permutation used in finite allocation is in
-[SelectedRolePermutation](../STLTableaux/Finiteness/ClockAllocation/SelectedRolePermutation.lean).
+[SharedSlotPalette](../STLTableaux/Finiteness/Inventory/SharedSlotPalette.lean) defines the
+physical clock names, the pairing inventory and the size bounds.
+[SharedRoleAllocation](../STLTableaux/Finiteness/ClockAllocation/SharedRoleAllocation.lean)
+constructs the physical permutation, and
+[SelectedTypedExtension](../STLTableaux/Finiteness/ClockAllocation/SelectedTypedExtension.lean)
+passes the allocation to the next input. [SelectedRolePermutation](../STLTableaux/Finiteness/ClockAllocation/SelectedRolePermutation.lean)
+realizes the auxiliary role tags. The former private-triple inventory and
+allocation are under `old/STLTableauxArchive/Finiteness/`.
 
 `old/STLTableauxArchive/Closure/` contains the residual `AlphaTransport`, `AlphaClosure`,
 and `BranchExtension` modules. Their projection and satisfied-expansion theorems

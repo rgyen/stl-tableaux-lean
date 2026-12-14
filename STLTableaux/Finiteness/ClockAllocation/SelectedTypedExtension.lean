@@ -1,80 +1,82 @@
-import STLTableaux.Finiteness.ClockAllocation.SelectedSuccessorFrame
-import STLTableaux.Finiteness.ClockAllocation.SelectedRolePermutation
-import STLTableaux.Finiteness.Inventory.RoleTypedInventory
+/-
+Copyright (c) 2026 Kyungmin Bae. All rights reserved.
+Released under the GNU General Public License, version 3. See LICENSE.
+Authors: Kyungmin Bae
+-/
+import STLTableaux.Finiteness.ClockAllocation.SharedRoleAllocation
+import STLTableaux.Finiteness.Inventory.SharedRoleInventory
 import STLTableaux.Finiteness.ClockAllocation.AllocatedSelectedPath
 
-/-! Actual local sparse-inventory extension. Slot capacity is a concrete
- finite combinatorial input, while roles, permutation, typing and successor
- frames are all constructed from this same selected derivation. -/
-namespace STLTableau.Section4.Finiteness
-open Section3
+/-! Extend a physical assignment without changing any name on the
+incoming support. The same selected tree supplies the successor frame. -/
+namespace STLTableau.Section4.SharedSpare
+open Finiteness Section3
 open scoped STL
-variable {Clock Var Slot : Type*} [DecidableEq Clock] [Fintype Slot]
-variable {N : Section3.StateForm Clock Var} {J : MixedJ Clock Var} {W : Set Clock}
-    {owned : OwnedPending J N.resets W} {H Er : MixedJ Clock Var}
-    {τ : Slot→FiniteInventory.Triple Clock Var} {incoming : Clock≃Clock}
+local notation "StateForm" => Section3.StateForm
+local notation "TransitionForm" => Section3.TransitionForm
+noncomputable section
+variable {Clock Var : Type*} {root : Formula Var}
+variable [Infinite Clock] {N : StateForm Clock Var} {inc : Equiv.Perm Clock}
+/-- In the induction, v is a ghost realization of the private role tags.
+Only inc appears on the path. -/
+def Packed (root : Formula Var) (N : StateForm Clock Var) (inc : Equiv.Perm Clock) : Prop :=
+  ∃ (v : Equiv.Perm Clock) (f : SlotFrame (virtual root) N v), Realizes f.role inc
+
+section Extension
+variable [DecidableEq Clock] {J H Er : MixedJ Clock Var} {W : Set Clock}
+    {owned : OwnedPending J N.resets W}
     {σ : FiniteSignal Var} {P : IntervalPartition σ.domain}
     {α : ClockValuation Clock} {k : STLTableau.Judgement.Position P}
 
-theorem SelectedTree.exists_typed_slot_extension
+theorem extend
     (O : InputOrigins σ P α k N)
     (T : SelectedTree O.eligible O.strictClocks owned H Er)
-    (root : Formula Var) (hN : Finiteness.StateFormulasBelow root N)
-    (hInput : SafeNormalization J (.ofState N)) (hLocal : ∀l,l∈owned.locals↔l∈N.locals)
-    (hEmpty : owned.nextInputs=[])
-    {A : Set Clock} {F : Section3.TransitionForm Clock Var}
+    (root : Formula Var) (hN : StateFormulasBelow root N)
+    (hInput : SafeNormalization J (.ofState N)) (hLocal : ∀ l, l ∈ owned.locals ↔ l ∈ N.locals)
+    (hEmpty : owned.nextInputs = [])
+    {A : Set Clock} {F : TransitionForm Clock Var}
     (hFacts : SelectedOutputFacts owned A O.strictClocks σ P α k H Er F)
-    (frame : SlotFrame τ N incoming)
-    (hτ : Function.Injective (fun p : Slot×Fin 3=>FiniteInventory.clockAt (τ p.1) p.2))
-    (capacity : ∀sig∈Finiteness.rootTemporalSignatures root,
-      temporalOriginCap sig.2.1 + 1≤(SlotFrame.familySlots τ sig.1 sig.2.1 sig.2.2).card) :
-    ∃(_C : ResolvedCertificate N F) (e : Clock≃Clock),
-      (∀c∈(Section3.TransitionForm.ofState N).allClocks,e c=incoming c) ∧
+    (packed : Packed root N inc) :
+    ∃ (_C : ResolvedCertificate N F) (e : Equiv.Perm Clock),
+      (∀ c ∈ (TransitionForm.ofState N).allClocks, e c = inc c) ∧
       F.holds σ P α k ∧
       FiniteInventory.TransitionWithin
-        (FiniteInventory.locals (Finiteness.rootPlainFormulas root) τ)
-        (FiniteInventory.guards τ) (FiniteInventory.resets τ) (renameTransition e F) ∧
-      ∀M,F.nextPart=some M → Nonempty (SlotFrame τ M e) := by
+        (FiniteInventory.locals (rootPlainFormulas root) (table root))
+        (FiniteInventory.guards (table root)) (FiniteInventory.resets (table root))
+        (renameTransition e F) ∧
+      ∀ M, F.nextPart = some M → Packed root M e := by
   classical
+  obtain ⟨v,f,hf⟩ := packed
   have hBelow := T.ledger_sources_below root hN hInput hFacts.1 hFacts.2.1
-  obtain ⟨newSlot,hnew,hprops⟩ := frame.exists_opening_slots root capacity
-  have hFamily := fun sig=>(hprops sig).1
-  have hfree := fun sig=>(hprops sig).2
-  obtain ⟨e,he,hagree⟩ := T.exists_role_permutation O root hBelow hInput hLocal frame newSlot hFamily hnew hfree hτ
+  have cap : ∀ u ∈ rootTemporalSignatures root, temporalOriginCap u.2.1 + 1 ≤
+      (SlotFrame.familySlots (virtual (Clock := Clock) root) u.1 u.2.1 u.2.2).card :=
+    fun u hu => (rootSlot_family_card root u.1 u.2.1 u.2.2 hu).symm.le
+  obtain ⟨newSlot,hnew,hprops⟩ := f.exists_opening_slots root cap
+  have hFamily := fun sig => (hprops sig).1
+  have hfree := fun sig => (hprops sig).2
+  obtain ⟨e,he,hagree⟩ := physical hBelow hInput hLocal hFamily hnew hfree hf
   let C : ResolvedCertificate N F := ⟨J,H,Er,T.realize,hInput,hFacts.1,hFacts.2.1⟩
   have hFormulas := T.realize.normalized_formulas_below hInput hFacts.1 root hN
-  have ht := T.retrospective_transition_typed O root hBelow hInput hLocal hEmpty hFacts frame newSlot hFamily hnew hfree
+  have ht := T.retrospective_transition_typed O root hBelow hInput hLocal hEmpty hFacts
+    f newSlot hFamily hnew hfree
   refine ⟨C,e,hagree,hFacts.2.2.1,?_,?_⟩
-  · apply ht.rename_within (Finiteness.rootPlainFormulas root) e he
+  · apply transition_within ht (rootPlainFormulas root) e he
     · intro φ hφ
-      exact Finiteness.subformula_mem_rootPlainFormulas (hFormulas.1 (.predicate (.plain φ)) hφ)
-    · intro M hn φ hφ
-      exact Finiteness.subformula_mem_rootPlainFormulas (hFormulas.2 M hn (.predicate (.plain φ)) hφ)
+      exact subformula_mem_rootPlainFormulas (hFormulas.1 (.predicate (.plain φ)) hφ)
+    · intro φ' hn φ hφ
+      exact subformula_mem_rootPlainFormulas (hFormulas.2 φ' hn (.predicate (.plain φ)) hφ)
   · intro M hn
-    exact ⟨T.successorSlotFrame O root hBelow hInput hLocal hEmpty hFacts frame newSlot hFamily hnew hfree e he hn⟩
+    obtain ⟨v',hv',_⟩ := T.exists_role_permutation O root hBelow hInput hLocal f
+      newSlot hFamily hnew hfree (rootSlot_clockAt_injective root)
+    let g := T.successorSlotFrame O root hBelow hInput hLocal hEmpty hFacts
+      f newSlot hFamily hnew hfree v' hv' hn
+    refine ⟨v',g,?_⟩
+    intro c s r hr
+    have hc := (g.domain c).mpr ⟨s,r,hr⟩
+    apply he c s r
+    rw [← selectedNextRole_on_support root T f newSlot M c hc]
+    exact hr
+end Extension
 
-omit [Fintype Slot] in
-/-- The actual fixed root palette supplies capacity and injectivity; there is
- no slot-allocation, representative, or cardinal premise in this corollary. -/
-theorem SelectedTree.exists_root_typed_extension [Infinite Clock]
-    (O : InputOrigins σ P α k N)
-    (T : SelectedTree O.eligible O.strictClocks owned H Er)
-    (root : Formula Var) (hN : Finiteness.StateFormulasBelow root N)
-    (hInput : SafeNormalization J (.ofState N)) (hLocal : ∀l,l∈owned.locals↔l∈N.locals)
-    (hEmpty : owned.nextInputs=[])
-    {A : Set Clock} {F : Section3.TransitionForm Clock Var}
-    (hFacts : SelectedOutputFacts owned A O.strictClocks σ P α k H Er F)
-    (frame : SlotFrame (rootSlotTriples (Clock := Clock) root) N incoming) :
-    ∃(_C : ResolvedCertificate N F) (e : Clock≃Clock),
-      (∀c∈(Section3.TransitionForm.ofState N).allClocks,e c=incoming c) ∧
-      F.holds σ P α k ∧
-      FiniteInventory.TransitionWithin
-        (FiniteInventory.locals (Finiteness.rootPlainFormulas root) (rootSlotTriples (Clock := Clock) root))
-        (FiniteInventory.guards (rootSlotTriples (Clock := Clock) root))
-        (FiniteInventory.resets (rootSlotTriples (Clock := Clock) root)) (renameTransition e F) ∧
-      ∀M,F.nextPart=some M → Nonempty (SlotFrame (rootSlotTriples (Clock := Clock) root) M e) := by
-  apply T.exists_typed_slot_extension O root hN hInput hLocal hEmpty hFacts frame (rootSlot_clockAt_injective root)
-  intro sig hs
-  rw [rootSlot_family_card root sig.1 sig.2.1 sig.2.2 hs]
-
-end STLTableau.Section4.Finiteness
+end
+end STLTableau.Section4.SharedSpare

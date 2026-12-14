@@ -3,7 +3,7 @@ Copyright (c) 2026 Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Kyungmin Bae
 -/
-import STLTableaux.ModelChecking.Reduction.RawCanonicalModelChecking
+import STLTableaux.ModelChecking.Reduction.HatModelChecking
 import STLTableauxArchive.Automata.Translation.RawInitialFlowRecognition
 import STLTableauxArchive.ModelChecking.CanonicalRobustGoalBound
 
@@ -51,6 +51,12 @@ run_elab do
         `STLTableau.Section4.Generated.formula_of_recognizes] do
       if deps.contains bad then
         throwError "Raw Section 5 uses legacy alpha reasoning: {name}: {bad}"
+  for name in #[``RawFiniteness.hat_model_checking, ``RawFiniteness.hat_robust_model_checking] do
+    let deps := rawDependencies (← Lean.getEnv) name
+    for required in #[``SharedSpare.extend, ``SharedSpare.physical, ``SharedSpare.spare,
+        ``SharedSpare.fresh_unique, ``SharedSpare.table, ``Finiteness.stored_budget] do
+      unless deps.contains required do
+        throwError "{name} omits shared clock allocation: {required}"
   let translation := rawDependencies (← Lean.getEnv) ``RawFiniteness.canonical_translation_correctness
   for required in #[``RawFiniteness.finiteTableau_translationReady,
       ``RawFiniteness.finiteTableau_trace_closed,
