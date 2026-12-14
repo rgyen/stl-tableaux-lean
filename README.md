@@ -69,7 +69,8 @@ branches over fresh left names and selects at most one right name per left.
 It uses $2r+1$ clocks per temporal signature and
 [recognizes the same signals](STLTableaux/Finiteness/Correctness/OrientedRecognition.lean)
 as `finiteTableau` on the same fully stable partition for a mixed-ready formula.
-See the [priority table and proof](docs/correspondence.md#deterministic-right-selection).
+See the [exact $2n+1$ count at tag `paper/oriented-clock-policy`](docs/correspondence.md#exact-symbolic-clock-count)
+and the [priority table and proof](docs/correspondence.md#deterministic-right-selection).
 
 The [physical clock construction](STLTableaux/Finiteness/Correctness/PhysicalTableau.lean)
 uses two clocks per regular slot, at most $2mR$ in total. It preserves

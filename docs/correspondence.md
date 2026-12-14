@@ -34,7 +34,7 @@ are relative to the namespaces in their linked source files.
 | Lemma 4.36 and Theorem 4.37 (strengthening for completed states) | [Selected](../STLTableaux/Finiteness/Bounds/SelectedSideBounds.lean#L36) · [output_sides](../STLTableaux/Finiteness/Bounds/SelectedSideBounds.lean#L147) · [sideBoundedTableau_accepting_path](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L421) · [sideBoundedTableau_recognizes_iff](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L524) · [separate_recognizes_iff](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L535). For a mixed-ready root on a fully stable partition, recognition is preserved when current and next are checked separately per timed subformula and arity. This does not cover pruning intermediate judgments. | [Side bounds and recognition](../STLTableauxTest/Regression/RawReducedFinitenessChecks.lean) · [Theorem axiom checks](../STLTableauxTest/Axioms/Claims.lean) |
 | Lemma 4.36 and Theorem 4.37 (joint current bound and occupied slots) | [output_joint](../STLTableaux/Finiteness/Bounds/SelectedSideBounds.lean#L198) · [successor_occupiedFamily_card_le](../STLTableaux/Finiteness/Bounds/SelectedSuccessorSlotCount.lean#L23) · [stored_budget](../STLTableaux/Finiteness/ClockAllocation/StoredSlotBounds.lean#L37) · [finiteTableau_accepting_allocation](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L486) · [certified_recognizes_iff](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L609) · [joint_recognizes_iff](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L589) · [atMostOne_recognizes_iff](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L599) | [Allocation and recognition](../STLTableauxTest/Regression/RawReducedFinitenessChecks.lean) · [Unrestricted sources](../STLTableauxTest/Regression/UnrestrictedClockedSourcesChecks.lean) |
 | Theorem 4.37 (alternating right clocks, at most $4mR$ pairs) | [before_open](../STLTableaux/Finiteness/ClockAllocation/SelectedOpeningBound.lean#L24) · [advance_left](../STLTableaux/Finiteness/ClockAllocation/RegularLeftAllocation.lean#L63) · [restore](../STLTableaux/Finiteness/ClockAllocation/UnitResolutionVacancy.lean#L280) · [request](../STLTableaux/Finiteness/ClockAllocation/AlternatingFrame.lean#L202) · [physical](../STLTableaux/Finiteness/ClockAllocation/AlternatingAllocation.lean#L40) · [preserve](../STLTableaux/Finiteness/ClockAllocation/AlternatingAllocation.lean#L275) · [extend](../STLTableaux/Finiteness/ClockAllocation/SelectedTypedExtension.lean#L58) · [pairs_card](../STLTableaux/Finiteness/Inventory/SharedSlotPalette.lean#L76) · [finiteTableau_pairing](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L209) · [finiteTableau_clocks_exact](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L181) · [finiteTableau_alternating_allocation](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L464) | [Allocation checks](../STLTableauxTest/Regression/RawReducedFinitenessChecks.lean) · [Comparison with 6894628](../old/STLTableauxTest/AlternatingRecognitionChecks.lean) · [Comparison with cf37273](../old/STLTableauxTest/BankedRecognitionChecks.lean) · [Comparison with private triples](../old/STLTableauxTest/PrivateTripleRecognitionChecks.lean) |
-| Theorem 4.37 (optional clock policy) | [`Orient.replay_event`](../STLTableaux/Finiteness/ClockAllocation/OrientedAllocation.lean) · [`Orient.state_bound`](../STLTableaux/Finiteness/Correctness/OrientedTableau.lean) · [`Orient.same_recognition`](../STLTableaux/Finiteness/Correctness/OrientedRecognition.lean) |
+| Theorem 4.37 (optional clock policy) | [Exact $2n+1$ count](#exact-symbolic-clock-count) · [`Orient.replay_event`](../STLTableaux/Finiteness/ClockAllocation/OrientedAllocation.lean#L174) · [`Orient.state_bound`](../STLTableaux/Finiteness/Correctness/OrientedTableau.lean#L84) · [`Orient.same_recognition`](../STLTableaux/Finiteness/Correctness/OrientedRecognition.lean#L235) | [Selector, size and recognition checks](../STLTableauxTest/Regression/OrientedClockChecks.lean#L13-L42) · [Axiom checks](../STLTableauxTest/Axioms/Claims.lean#L83-L93) |
 | Lemma C.15 (common expansion level) | [`ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero`](../STLTableaux/Closure/Correctness/RawRankZeroClosure.lean#L39) · [`ConcreteMixed.all_closures_mem_literal_level_at_potential`](../STLTableaux/Closure/Expansion/BranchwisePotential.lean#L224) | [Rank-zero closure](../STLTableauxTest/Regression/RawRankZeroClosureChecks.lean) |
 | Corollary C.16 (numeric conditions for raw closures) | [`ConcreteMixed.minimal_closure_numeric_of_guardTypes`](../STLTableaux/Closure/Correctness/RawClosureSoundness.lean#L86) · [`ConcreteMixed.minimal_closure_numeric`](../STLTableaux/Closure/Correctness/RawClosureSoundness.lean#L110) | [Raw soundness and allocation](../STLTableauxTest/Regression/RawSoundnessChecks.lean) |
 | Definition 5.1 and Lemma 5.2 (well-behaved trajectories) | [`SignalAtomRightContinuous`](../STLTableaux/Automata/Recognition/ForwardWellBehaved.lean#L15) · [`IsPrelimTrajectory.exists_wellBehaved_execution`](../STLTableaux/Automata/Execution/WellBehaved.lean#L63) · [`WellBehaved.signalAtomRightContinuous`](../STLTableaux/Automata/Execution/FlowSignalContinuity.lean#L73) | [Flow-to-signal regularity](../STLTableauxTest/Regression/DirectInitialFlowChecks.lean#L99) |
@@ -302,6 +302,38 @@ used by the unreduced accumulation counterexample, on the same partition.
 [Archived transitive axiom/no-alpha audit](../old/STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean) ·
 [Raw soundness/allocation tests](../STLTableauxTest/Regression/RawSoundnessChecks.lean) ·
 [Reduced/unreduced distinction](../STLTableauxTest/Regression/RawReducedFinitenessChecks.lean)
+
+### Exact symbolic clock count
+
+At tag `paper/oriented-clock-policy`,
+start with [`Orient.clocks_exact`](../STLTableaux/Finiteness/Correctness/OrientedTableau.lean#L73-L79).
+The graph reserves **$2n+1$ clock names** for each distinct temporal
+signature $u=(K,I,\psi)$. Here $n=r(I)$ is the
+[interval resolution](../STLTableaux/Finiteness/Bounds/ResolutionClockBudget.lean#L11-L13).
+Lean writes it as `intervalResolution u.2.1`, since `u.2.1` selects $I$.
+The graph sums over [`rootTemporalSignatures`](../STLTableaux/Finiteness/Inventory/RootTemporalSignatures.lean#L152-L158).
+
+| Where to look at this tag | What the declaration establishes |
+| --- | --- |
+| [`RootSlot`](../STLTableaux/Finiteness/Inventory/RootSlotPalette.lean#L13-L14) and [`temporalOriginCap`](../STLTableaux/Finiteness/Bounds/SelectedRootBudget.lean#L13) | A signature has $n$ regular indices and one auxiliary index $n$. |
+| [`SharedSpare.short`, `table`, `L`, `D`](../STLTableaux/Finiteness/Inventory/SharedSlotPalette.lean#L34-L64) | Each regular index $i$ contributes $L_i,D_i$. The auxiliary row reuses $L_0$ and contributes the shared right name $D_n$. |
+| [`palette`, `absent`, `palette_exact`](../STLTableaux/Finiteness/Inventory/SharedSlotPalette.lean#L172-L235) | Of the $2(n+1)$ possible names, exactly $L_n$ is absent for each signature. |
+| [`SharedSpare.exact_count`](../STLTableaux/Finiteness/Inventory/SharedSlotPalette.lean#L237-L249) | The palette contains exactly $\sum_u(2r(I_u)+1)$ names. For $n=1$ the three names are $L_0,D_0,D_1$. |
+| [`RawFiniteness.finiteTableau_clocks_exact`](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L181-L185) and [`finiteTableau_clock_card_le_size`](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L187-L199) | The first theorem transfers the exact count to the symbolic tableau. The second gives $m(2R+1)$ as an upper bound for formula size $m$ and formula resolution $R$. |
+| [`Orient.graph`](../STLTableaux/Finiteness/Correctness/OrientedTableau.lean#L45-L55) and [`Orient.clocks_exact`, `clocks_le`](../STLTableaux/Finiteness/Correctness/OrientedTableau.lean#L73-L79) | The oriented graph uses the same palette. Its count follows directly from the two symbolic tableau theorems above. |
+
+The policy below calls $L_i,D_i,D_n$ by the names $c_i,d_i,d_*$.
+Commit `7810b5c` introduced the $2n+1$ count. Commit `7d4f7d4` added the
+[deterministic right selection policy](#deterministic-right-selection) on that palette.
+The separate [`Compact.clocks`](../STLTableaux/Finiteness/Correctness/PhysicalTableau.lean#L71-L74)
+counts $2n$ physical clocks per signature.
+
+To locate the three exact equalities in the tagged source from any checkout
+with the tag, run
+
+```sh
+git grep -nF '2 * intervalResolution u.2.1 + 1' paper/oriented-clock-policy -- STLTableaux/Finiteness
+```
 
 ### Deterministic right selection
 
