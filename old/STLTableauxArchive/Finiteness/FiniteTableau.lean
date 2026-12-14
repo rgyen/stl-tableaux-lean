@@ -148,7 +148,9 @@ theorem finiteTableau_state_card_le (X : Set Var) (root : Formula Var) :
   let e := 386 * literalFormulaSize root * Finiteness.formulaResolution root + 7
   have hA : Nat.card A ≤ 2 ^ e :=
     (FiniteInventory.sparse_transition_card_le _ _).trans
-      (Nat.pow_le_pow_right (by omega) (rootSlot_sparse_exponent_le_resolution root))
+      (Nat.pow_le_pow_right (by omega) ((rootSlot_sparse_exponent_le_resolution root).trans
+        (Nat.add_le_add_right (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
+          (by decide : 258 ≤ 386))) 7)))
   calc
     _ ≤ Nat.card (A × A) := Nat.card_le_card_of_injective _ (finiteStateCode_injective X root)
     _ = Nat.card A * Nat.card A := Nat.card_prod _ _
@@ -187,7 +189,8 @@ theorem finiteTableau_clock_card_le (X : Set Var) (root : Formula Var) :
       9 * literalFormulaSize root * Finiteness.formulaResolution root := by
   change Nat.card ↥((finiteRootClocks root : Finset Clock) : Set Clock) ≤ _
   rw [Nat.card_coe_set_eq, Set.ncard_coe_finset]
-  exact rootSlot_clocks_card_le_resolution root
+  exact (rootSlot_clocks_card_le_resolution root).trans
+    (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide : 6 ≤ 9)))
 
 omit [DecidableEq Clock] [Infinite Clock] in
 private theorem trimState_plainInitial (root : Formula Var) :

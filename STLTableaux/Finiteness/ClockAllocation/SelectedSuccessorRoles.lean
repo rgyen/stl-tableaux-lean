@@ -166,11 +166,15 @@ theorem SelectedTree.selectedNextRole_occupied_bound
     (frame : SlotFrame τ N incoming) (newSlot : ↥(Finiteness.rootTemporalSignatures root)→Slot)
     (hFamily : ∀sig,SlotFrame.slotFamily τ (newSlot sig)=sig.val)
     (hEmpty : owned.nextInputs=[])
-    {F : Section3.TransitionForm Clock Var} (hSafe : SafeNormalization H F)
+    {A : Set Clock} {F : Section3.TransitionForm Clock Var}
+    (facts : SelectedOutputFacts owned A O.strictClocks σ P α k H Er F)
     {M : Section3.StateForm Clock Var} (hn : F.nextPart=some M)
     (kind : TemporalKind) (I : TimeInterval) (φ : Formula Var) :
-    (SlotFrame.occupiedFamily τ (selectedNextRole root T frame newSlot M) kind I φ).card≤temporalOriginCap I+1 :=
-  T.successor_occupiedFamily_card_le O hLocal τ (selectedNextRole root T frame newSlot M)
-    (selectedLedgerOwner root T frame newSlot) kind I φ
-    (T.selectedNextRole_owner_cover O root hBelow hInput hLocal frame newSlot hFamily hEmpty hSafe hn kind I φ)
+    (SlotFrame.occupiedFamily τ (selectedNextRole root T frame newSlot M) kind I φ).card≤ temporalOriginCap I := by
+  have cover := T.selectedNextRole_owner_cover O root hBelow hInput hLocal frame newSlot
+    hFamily hEmpty facts.1 hn kind I φ
+  exact (T.successor_occupiedFamily_card_le τ (selectedNextRole root T frame newSlot M)
+    (retrospectiveRoleMap root T frame newSlot) facts.1 kind I φ cover).trans
+    (SideBounds.joint_current O T hLocal hEmpty facts kind I φ)
+
 end STLTableau.Section4.Finiteness

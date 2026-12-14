@@ -13,12 +13,12 @@ namespace STLTableau.Section4.RawFiniteness
 open Section3
 open Section3.RawAccumulation
 
--- A family has room for the input origins, one upper event and a vacant slot.
+-- A family has room for the joint current bound and a single vacant slot.
 open Finiteness in
 example {Var : Type*} (root : Formula Var) (kind : TemporalKind) (I : TimeInterval)
     (φ : Formula Var) (hs : (kind, I, φ) ∈ rootTemporalSignatures root) :
     (SlotFrame.familySlots (rootSlotTriples (Clock := ℕ) root) kind I φ).card =
-      intervalResolution I + 2 :=
+      intervalResolution I + 1 :=
   rootSlot_family_card root kind I φ hs
 
 -- Check the sharp bounds before weakening them to a uniform per-side test.
@@ -35,6 +35,34 @@ example {Var : Type*} (s : ClosureState ℕ Var) (h : Selected s)
   ⟨(h.1 kind I φ).1, Nat.eq_zero_of_le_zero (h.1 kind I φ).2,
     (h.2.1 kind I φ).1, (h.2.1 kind I φ).2, fun M hn =>
       ⟨(h.2.2 M hn kind I φ).1, Nat.eq_zero_of_le_zero (h.2.2 M hn kind I φ).2⟩⟩
+
+-- Count actual stored names, even when no next predicate mentions them.
+open Finiteness Finiteness.SideBounds in
+example {Var : Type*} (φ : Formula Var) (s : ClosureState ℕ Var) (h : Certified φ s)
+    (kind : TemporalKind) (I : TimeInterval) (ψ : Formula Var) :
+    (family s.form.current kind I ψ false).card +
+      (family s.form.current kind I ψ true).card ≤ intervalResolution I ∧
+    (usedSlots φ s.generator kind I ψ).card ≤ intervalResolution I ∧
+    ∀ M, s.form.nextPart = some M → (usedSlots φ M kind I ψ).card ≤ intervalResolution I :=
+  ⟨h.1.2 kind I ψ, h.2.1 kind I ψ, fun M hm => h.2.2 M hm kind I ψ⟩
+
+-- The fixed palette saves exactly one triple per distinct signature.
+open Finiteness in
+example {Var : Type*} (X : Set Var) (φ : Formula Var) :
+    3 * (∑ sig ∈ rootTemporalSignatures φ, (intervalResolution sig.2.1 + 2)) =
+      Nat.card ↥(finiteTableau (Clock := ℕ) X φ).clocks +
+        3 * (rootTemporalSignatures φ).card := by
+  rw [finiteTableau_clocks_exact]
+  simp only [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul]
+  ring
+
+example (n : ℕ) :
+    (Finiteness.Subgraph.restrict (finiteTableau (Clock := ℕ) Set.univ (root Delayed.atom))
+      {s | Certified (root Delayed.atom) s}).recognizes
+      Generated.labels_finite (Delayed.signal n) (Delayed.partition n) := by
+  have hs := Delayed.partition_stable n
+  exact (certified_recognizes_iff _ _ (root_ready (.atom _)) _ _ hs).mpr
+    (finiteTableau_complete _ _ (root_ready (.atom _)) _ _ hs (Delayed.initially_satisfied n))
 
 -- Both restrictions retain recognition on the same delayed signals and partitions.
 example (n : ℕ) :
@@ -53,9 +81,9 @@ example (n : ℕ) :
 open Finiteness in
 example {Var : Type*} (X : Set Var) (φ : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := ℕ) X φ).clocks ≤
-      9 * literalFormulaSize φ * formulaResolution φ ∧
+      6 * literalFormulaSize φ * formulaResolution φ ∧
     Nat.card ↥(finiteTableau (Clock := ℕ) X φ).states ≤
-      2 ^ (772 * literalFormulaSize φ * formulaResolution φ + 14) :=
+      2 ^ (516 * literalFormulaSize φ * formulaResolution φ + 14) :=
   ⟨finiteTableau_clock_card_le X φ, finiteTableau_state_card_le X φ⟩
 
 example (n : ℕ) :

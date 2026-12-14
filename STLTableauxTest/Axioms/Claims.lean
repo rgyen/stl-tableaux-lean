@@ -33,7 +33,6 @@ run_elab do
     ``STLTableau.Section3.RawClosure.satisfied_closure_exists_via_rank_zero,
     -- Theorems 4.32 and 4.34
     ``STLTableau.Section4.RawGenerated.recognizes_iff_formula,
-
     -- Lemmas 4.35 and 4.36
     ``STLTableau.Section4.Finiteness.RawCompletedDerivation.Admitted,
     ``STLTableau.Section4.Finiteness.CompletedDerivation.Tree,
@@ -50,6 +49,21 @@ run_elab do
     ``STLTableau.Section4.RawFiniteness.sideBoundedTableau_complete,
     ``STLTableau.Section4.RawFiniteness.sideBoundedTableau_recognizes_iff,
     ``STLTableau.Section4.RawFiniteness.separate_recognizes_iff,
+    -- Joint current bound, guard-inclusive slot occupancy and the smaller palette
+    ``STLTableau.Section4.Finiteness.InputOrigins.endedFamily_card_add_one_le_resolution,
+    ``STLTableau.Section4.Finiteness.SideBounds.output_joint,
+    ``STLTableau.Section4.Finiteness.SideBounds.no_coexistence,
+    ``STLTableau.Section4.Finiteness.SelectedTree.successor_occupiedFamily_card_le,
+    ``STLTableau.Section4.Finiteness.SelectedTree.selectedNextRole_occupied_bound,
+    ``STLTableau.Section4.Finiteness.stored_budget,
+    ``STLTableau.Section4.Finiteness.SlotFrame.exists_opening_slots,
+    ``STLTableau.Section4.Finiteness.SelectedTree.exists_root_typed_extension,
+    ``STLTableau.Section4.RawFiniteness.finiteTableau_clocks_exact,
+    ``STLTableau.Section4.RawFiniteness.finiteTableau_certified_path,
+    ``STLTableau.Section4.RawFiniteness.finiteTableau_accepting_allocation,
+    ``STLTableau.Section4.RawFiniteness.joint_recognizes_iff,
+    ``STLTableau.Section4.RawFiniteness.atMostOne_recognizes_iff,
+    ``STLTableau.Section4.RawFiniteness.certified_recognizes_iff,
     -- Theorem 4.37
     ``STLTableau.Section4.RawFiniteness.finiteTableau,
     ``STLTableau.Section4.RawFiniteness.finiteTableau_states_finite,

@@ -23,7 +23,9 @@ theorem finiteRootTableau_state_card_le (X : Set Var) (root : Formula Var) :
   have hc := sparseDerivesTableau_state_card_le X
     ((FiniteInventory.clocks (rootSlotTriples (Clock := Clock) root)) : Set Clock) root
     (Finiteness.rootPlainFormulas root) (rootSlotTriples (Clock := Clock) root)
-  exact hc.trans (Nat.pow_le_pow_right (by omega) (rootSlot_sparse_exponent_le_resolution root))
+  exact hc.trans (Nat.pow_le_pow_right (by omega) ((rootSlot_sparse_exponent_le_resolution root).trans
+        (Nat.add_le_add_right (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
+          (by decide : 258 ≤ 386))) 7)))
 
 theorem finiteRootTableau_clocks_finite (X : Set Var) (root : Formula Var) :
     (finiteRootTableau (Clock := Clock) X root).clocks.Finite := Finset.finite_toSet _
@@ -33,7 +35,8 @@ theorem finiteRootTableau_clock_card_le (X : Set Var) (root : Formula Var) :
       9 * literalFormulaSize root*Finiteness.formulaResolution root := by
   change Nat.card ↥((FiniteInventory.clocks (rootSlotTriples (Clock := Clock) root) : Finset Clock) : Set Clock) ≤ _
   rw [Nat.card_coe_set_eq,Set.ncard_coe_finset]
-  exact rootSlot_clocks_card_le_resolution root
+  exact (rootSlot_clocks_card_le_resolution root).trans
+    (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide : 6 ≤ 9)))
 
 /-- Every clock occurring in a retained transition form belongs to the
 tableau's fixed clock set. -/

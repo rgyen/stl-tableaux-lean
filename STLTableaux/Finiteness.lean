@@ -48,6 +48,7 @@ import STLTableaux.Finiteness.ClockAllocation.SelectedTypedExtension
 import STLTableaux.Finiteness.ClockAllocation.SelectedUpperLeftOrigin
 import STLTableaux.Finiteness.ClockAllocation.SelectedUsedNames
 import STLTableaux.Finiteness.ClockAllocation.SlotFrame
+import STLTableaux.Finiteness.ClockAllocation.StoredSlotBounds
 import STLTableaux.Finiteness.ClockAllocation.SupportedClockPermutations
 import STLTableaux.Finiteness.Correctness.JudgementTableau
 import STLTableaux.Finiteness.Correctness.JudgementTableauSoundness

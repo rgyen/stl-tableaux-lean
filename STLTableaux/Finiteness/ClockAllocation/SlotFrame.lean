@@ -57,6 +57,6 @@ structure SlotFrame [Fintype Slot] (τ : Slot → FiniteInventory.Triple Clock V
   guards : ∀g∈N.guards,SlotFrame.GuardTyped τ role g
   resets : ∀c a,N.resets.value c=some a → SlotFrame.ResetTyped τ role c a
   right_unique : ∀s,¬((∃c,role c=some (s,1)) ∧ (∃c,role c=some (s,2)))
-  occupied_bound : ∀kind I φ,(SlotFrame.occupiedFamily τ role kind I φ).card≤temporalOriginCap I + 1
+  occupied_bound : ∀kind I φ,(SlotFrame.occupiedFamily τ role kind I φ).card≤temporalOriginCap I
 
 end STLTableau.Section4.Finiteness

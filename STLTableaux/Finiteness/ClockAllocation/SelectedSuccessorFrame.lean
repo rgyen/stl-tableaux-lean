@@ -125,5 +125,5 @@ noncomputable def SelectedTree.successorSlotFrame
       hFamily hnew hfree hEmpty hFacts.1 hn
   · intro kind I φ
     exact T.selectedNextRole_occupied_bound O root hBelow hInput hLocal frame newSlot
-      hFamily hEmpty hFacts.1 hn kind I φ
+      hFamily hEmpty hFacts hn kind I φ
 end STLTableau.Section4.Finiteness

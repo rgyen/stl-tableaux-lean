@@ -3,7 +3,7 @@ Copyright (c) 2026 Kyungmin Bae. All rights reserved.
 Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Kyungmin Bae
 -/
-import STLTableaux.Finiteness.Bounds.SelectedSuccessorSlotCount
+import STLTableaux.Finiteness.Bounds.SelectedRetainedCount
 import STLTableaux.Finiteness.Derivation.Selection.SelectedSuccessorOrigins
 import STLTableaux.Finiteness.Derivation.NormalizationRenaming
 import STLTableaux.Finiteness.Derivation.ResetTrimming
@@ -56,6 +56,47 @@ theorem Selected.separate {s : ClosureState Clock Var} (h : Selected s) : Separa
     cases two with
     | false => exact hm.2.trans (Nat.zero_le _)
     | true => exact hm.1
+
+/-- Count both arities in one and the same current label. -/
+def Joint (D : StateForm Clock Var) : Prop :=
+  ∀ kind I φ, (family D kind I φ false).card + (family D kind I φ true).card ≤
+    intervalResolution I
+
+def ResolutionOneCase (I : TimeInterval) : Prop :=
+  match I with
+  | .bounded J => J.lower = 0
+  | .unbounded _ => True
+
+theorem unit_resolution (I : TimeInterval) (hu : ResolutionOneCase I) :
+    intervalResolution I = 1 := by
+  cases I with
+  | unbounded => rfl
+  | bounded J =>
+    change J.lower = 0 at hu
+    have hp : 0 < J.upper := hu ▸ J.nonSingular
+    simp [intervalResolution, hu, div_self hp.ne']
+
+def AtMostOne (s : ClosureState Clock Var) : Prop :=
+  ∀ kind I φ, ResolutionOneCase I →
+    (family s.form.current kind I φ false).card + (family s.form.current kind I φ true).card ≤ 1
+
+theorem no_coexistence {D : StateForm Clock Var} (h : Joint D) (kind : TemporalKind)
+    (I : TimeInterval) (φ : Formula Var) (hu : ResolutionOneCase I)
+    (c d f : Clock) (m b r : Marker)
+    (ho : Local.predicate (.upper c m kind I φ) ∈ D.locals)
+    (ht : Local.predicate (.bounded d f b r kind I φ) ∈ D.locals) : False := by
+  classical
+  have h1 : (family D kind I φ false).Nonempty :=
+    ⟨_, Finset.mem_filter.mpr ⟨(Set.Finite.mem_toFinset _).mpr ho,
+      by simp only [Bool.false_eq_true, if_false]; exact ⟨_, _, rfl⟩⟩⟩
+  have h2 : (family D kind I φ true).Nonempty :=
+    ⟨_, Finset.mem_filter.mpr ⟨(Set.Finite.mem_toFinset _).mpr ht,
+      by simp only [if_true]; exact ⟨_, _, _, _, rfl⟩⟩⟩
+  have hb := h kind I φ
+  rw [unit_resolution I hu] at hb
+  have := Finset.card_pos.mpr h1
+  have := Finset.card_pos.mpr h2
+  omega
 
 private theorem pullLocal {N D : StateForm Clock Var} (e : Equiv.Perm Clock)
     (h : D.locals = Local.rename e '' N.locals) (l : Local Clock Var) (hl : l ∈ D.locals) :
@@ -154,4 +195,86 @@ theorem output_sides (O : InputOrigins σ P α k N)
         simp [hn, h] at hnext
       exact input_side (InputOrigins.successor_origins O owned T hLocal hnil facts hk hn) e rfl
 
+theorem output_joint (O : InputOrigins σ P α k N)
+    {J H Er : MixedJ Clock Var} {W : Set Clock} {owned : OwnedPending J N.resets W}
+    {F : TransitionForm Clock Var}
+    (T : SelectedTree O.eligible O.strictClocks owned H Er)
+    (hLocal : ∀ l, l ∈ owned.locals ↔ l ∈ N.locals) (hnil : owned.nextInputs = [])
+    (facts : SelectedOutputFacts owned ∅ O.strictClocks σ P α k H Er F)
+    (e : Equiv.Perm Clock) :
+    Joint (trim (renameTransition e F)).current := by
+  classical
+  intro kind I φ
+  let D := (trim (renameTransition e F)).current
+  have h : D.locals = Local.rename e '' F.current.locals := rfl
+  have hside := (output_sides O T hLocal hnil facts e).1 kind I φ
+  by_cases hz : (family D kind I φ false).card = 0
+  · change (family D kind I φ false).card + _ ≤ _
+    rw [hz, Nat.zero_add]
+    exact hside.1
+  have ht : Judgement.holds σ P α k (.predicate (.plain (timedFormula kind I φ))) := by
+    obtain ⟨l, hl⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero hz)
+    obtain ⟨hl, hu⟩ := Finset.mem_filter.mp hl
+    simp only [Bool.false_eq_true, if_false] at hu
+    obtain ⟨c, m, rfl⟩ := hu
+    obtain ⟨hp, _⟩ := pullLocal e h _ ((Set.Finite.mem_toFinset _).mp hl)
+    obtain ⟨x, hx, hs⟩ := (T.normalized_retained_nonatomic_iff facts.1
+      (.upper (e.symm c) m kind I φ) (by simp [Predicate.IsAtomic])).mp hp
+    exact T.upper_ledger_plain_truth σ P α k (O.eligibility owned hLocal)
+      ((facts.1.holds σ P α k).1 facts.2.2.1)
+      (fun d m' t I' ψ hm => O.no_upper d m' t I' ψ ((hLocal _).1 hm))
+      hx _ _ _ _ _ hs
+  have hk : k.val < P.size := by
+    by_contra hn
+    simp [Judgement.holds, hn] at ht
+  have htrue : TruthPartitionIntervals.PieceTrue σ P (timedFormula kind I φ) ⟨k.val,hk⟩ := by
+    simpa only [TruthPartitionIntervals.PieceTrue,Judgement.holds,dif_pos hk,Predicate.holds,
+      STLTableau.predicateSatisfies] using ht
+  have hb : (family D kind I φ true).card ≤ (O.endedFamily kind I φ).card := by
+    apply Finset.card_le_card_of_surjOn (fun q => Local.rename e (.predicate q.val))
+    intro l hl
+    obtain ⟨hl, hl'⟩ := Finset.mem_filter.mp hl
+    simp only [if_true] at hl'
+    obtain ⟨c, d, m, r, rfl⟩ := hl'
+    obtain ⟨hp, he⟩ := pullLocal e h _ ((Set.Finite.mem_toFinset _).mp hl)
+    obtain ⟨x, hx, hs⟩ := (T.normalized_retained_nonatomic_iff facts.1
+      (.bounded (e.symm c) (e.symm d) m r kind I φ) (by simp [Predicate.IsAtomic])).mp hp
+    have hbounded : IsBoundedPredicate x.source := by rw [hs]; trivial
+    let q : BoundedLocal N := ⟨x.source,
+      (hLocal _).1 (T.bounded_ledger_origin hx hbounded), hbounded⟩
+    have hmem : q ∈ boundedFamily N kind I φ :=
+      (mem_boundedFamily _ _ _ _ _).mpr ⟨_, _, _, _, hs⟩
+    refine ⟨q, Finset.mem_filter.mpr ⟨hmem, fun hconn =>
+      T.ledger_source_not_eligible hx ⟨q, rfl, hconn⟩⟩, ?_⟩
+    dsimp only [q]
+    rw [hs]
+    exact he
+  rw [Nat.add_comm]
+  exact (Nat.add_le_add hb hside.2).trans
+    (O.endedFamily_card_add_one_le_resolution kind I φ hk htrue)
+
+/-- For slot ownership we need the same count before the output permutation.
+The disjointness field of SelectedOutputFacts may be weakened to the empty set. -/
+theorem joint_current (O : InputOrigins σ P α k N)
+    {J H Er : MixedJ Clock Var} {W A : Set Clock} {owned : OwnedPending J N.resets W}
+    {F : TransitionForm Clock Var}
+    (T : SelectedTree O.eligible O.strictClocks owned H Er)
+    (hLocal : ∀ l, l ∈ owned.locals ↔ l ∈ N.locals) (hnil : owned.nextInputs = [])
+    (facts : SelectedOutputFacts owned A O.strictClocks σ P α k H Er F) :
+    Joint F.current := by
+  have h0 : SelectedOutputFacts owned ∅ O.strictClocks σ P α k H Er F := by
+    obtain ⟨a,b,c,d,e,f,g,h,i,j,_,m⟩ := facts
+    exact ⟨a,b,c,d,e,f,g,h,i,j,by simp,m⟩
+  intro kind I φ
+  have h := output_joint O T hLocal hnil h0 (Equiv.refl Clock) kind I φ
+  have hl : (trim (renameTransition (Equiv.refl Clock) F)).current.locals =
+      F.current.locals := by
+    change Local.rename (Equiv.refl Clock) '' F.current.locals = F.current.locals
+    have hid : (Local.rename (Equiv.refl Clock) : Local Clock Var → _) = id := by
+      funext l
+      cases l with
+      | predicate p => cases p <;> rfl
+      | _ => rfl
+    rw [hid, Set.image_id]
+  simpa only [family, hl] using h
 end STLTableau.Section4.Finiteness.SideBounds
