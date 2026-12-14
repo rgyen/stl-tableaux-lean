@@ -67,7 +67,10 @@ example {Clock Var : Type*} [DecidableEq Clock] [Infinite Clock]
 The [physical clock construction](STLTableaux/Finiteness/Correctness/PhysicalTableau.lean)
 uses two clocks per regular slot, at most $2mR$ in total. It preserves
 [recognition on the same fully stable partition](STLTableaux/Finiteness/Correctness/PhysicalRecognition.lean)
-for a mixed-ready formula. The original tableau remains available for Section 5.
+for a mixed-ready formula. The [Section 5 translation](STLTableaux/Automata/Translation/PhysicalClockCounts.lean)
+adds a global clock. The [Boolean and robust reductions](STLTableaux/ModelChecking/Reduction/PhysicalHatModelChecking.lean)
+add a residence clock as well, for at most $2mR+2$ coordinates beyond the system
+variables. Here $m$ and $R$ refer to the actual normalized tableau input.
 
 The library also includes lemmas that use checking intervals to merge
 interval predicates for $\square_I\varphi$ with bounded $I$.

@@ -4,6 +4,8 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import STLTableaux.ModelChecking.Reduction.HatModelChecking
+import STLTableaux.ModelChecking.Reduction.PhysicalCanonicalModelChecking
+import STLTableaux.ModelChecking.Reduction.PhysicalHatModelChecking
 import STLTableaux.ModelChecking.Reduction.RawCanonicalModelChecking
 import STLTableaux.ModelChecking.Preprocessing.Admissibility
 import STLTableaux.ModelChecking.Preprocessing.ClosedTableauInput

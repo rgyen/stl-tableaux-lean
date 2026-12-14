@@ -316,8 +316,19 @@ witness satisfies them under the existing hypotheses. The
 [recognition equivalence](../STLTableaux/Finiteness/Correctness/PhysicalRecognition.lean)
 uses the same mixed-ready formula, signal and fully stable partition.
 Recovery of an original run from a compiled run requires no stability.
-The result concerns tableau recognition. The Section 5 translation still
-takes the symbolic tableau as input.
+Section 5 applies the same HA definitions to either graph. For the physical graph,
+[trace closure](../STLTableaux/Automata/Translation/PhysicalTranslationSupport.lean#L119)
+holds for every run. The reverse implication in Lemma 5.5 uses the partition
+induced by the actual observation, with no extra stability hypothesis.
+
+The [physical reductions](../STLTableaux/ModelChecking/Reduction/PhysicalHatModelChecking.lean)
+in `Compact.HA` retain the path extension premise `HatSystemExtends`.
+The versions `bounded_hat_model_checking` and `bounded_hat_robust_model_checking`
+use the sufficient source-system condition `H.ExtendsToHorizon τ` and include
+the coordinate bound. This condition concerns every initial physical path
+of duration at most τ. The count uses the normalized Boolean negation or
+robust counter-input, respectively. The system normalization preserves
+the variable type, and shared variables are counted once.
 
 ## Section 5 proof modules
 
@@ -327,7 +338,7 @@ tableau to an observing execution on a given signal. Definition 5.3 retains
 the tableau modes, edges and resets and uses a fresh global clock. The monitor
 used for composition adds a private residence clock. On a monitor jump with
 zero residence time its shared real variables keep their values. A finite
-control marker records the left boundary. The final theorems use
+control marker records the left boundary. The symbolic reductions use
 `RawFiniteness.hat_model_checking` and `RawFiniteness.hat_robust_model_checking`
 with the assumptions above.
 

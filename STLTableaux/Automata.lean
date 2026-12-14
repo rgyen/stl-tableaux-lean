@@ -5,6 +5,9 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import STLTableaux.Automata.Translation.RawCanonicalTranslationCorrectness
+import STLTableaux.Automata.Translation.PhysicalTranslationSupport
+import STLTableaux.Automata.Translation.PhysicalTranslationCorrectness
+import STLTableaux.Automata.Translation.PhysicalClockCounts
 import STLTableaux.Automata.Composition.CanonicalTableauComposition
 import STLTableaux.Automata.Composition.ParallelComposition
 import STLTableaux.Automata.Composition.SharedParallelComposition

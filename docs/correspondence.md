@@ -39,9 +39,13 @@ are relative to the namespaces in their linked source files.
 | Definition 5.1 and Lemma 5.2 (well-behaved trajectories) | [`SignalAtomRightContinuous`](../STLTableaux/Automata/Recognition/ForwardWellBehaved.lean#L15) · [`IsPrelimTrajectory.exists_wellBehaved_execution`](../STLTableaux/Automata/Execution/WellBehaved.lean#L63) · [`WellBehaved.signalAtomRightContinuous`](../STLTableaux/Automata/Execution/FlowSignalContinuity.lean#L73) | [Flow-to-signal regularity](../STLTableauxTest/Regression/DirectInitialFlowChecks.lean#L99) |
 | Definition 5.3 (automaton of the finite tableau) | [`Tableau.canonicalAutomaton`](../STLTableaux/Automata/Translation/CanonicalTableauExecution.lean#L31) · [`Tableau.canonicalGoal`](../STLTableaux/Automata/Translation/CanonicalTableauExecution.lean#L45) · [`RawFiniteness.finiteTableau_translationReady`](../STLTableaux/Automata/Translation/RawFiniteTableauTranslationSupport.lean#L138) | [Horizon guard and goal jumps](../STLTableauxTest/Regression/CanonicalGoalJumpChecks.lean) |
 | Lemma 5.5 (goal witness and induced partition) | [`RawFiniteness.ordinary_translation_correctness`](../STLTableaux/Automata/Translation/RawCanonicalTranslationCorrectness.lean#L92) · [`RawFiniteness.canonical_translation_correctness`](../STLTableaux/Automata/Translation/RawCanonicalTranslationCorrectness.lean#L64) | [Theorem axiom checks](../STLTableaux/Automata/Translation/RawCanonicalTranslationCorrectness.lean#L117) |
+| Definition 5.3 and Lemma 5.5 (physical graph) | [Trace closure](../STLTableaux/Automata/Translation/PhysicalTranslationSupport.lean#L119) · [`Compact.HA.ordinary_translation_correctness`](../STLTableaux/Automata/Translation/PhysicalTranslationCorrectness.lean#L91) · [Induced partitions](../STLTableaux/Automata/Translation/PhysicalTranslationCorrectness.lean#L63) | [Physical monitor examples](../STLTableauxTest/Regression/PhysicalModelCheckingChecks.lean) |
+| Section 5 clock bounds | [Exact dimensions](../STLTableaux/Automata/Translation/PhysicalClockCounts.lean#L52) · [Bounds](../STLTableaux/Automata/Translation/PhysicalClockCounts.lean#L85) · [Savings](../STLTableaux/Automata/Translation/PhysicalClockCounts.lean#L102) | [Axiom checks](../STLTableauxTest/Axioms/Claims.lean) |
 | Proposition 5.6 (bounded zero-time jump extension) | [`HybridAutomaton.boundedZeroTimeExtension_trajectory_iff`](../STLTableaux/Automata/Execution/BoundedZeroTimeExtension.lean#L173) · [`HybridAutomaton.initialJumpClosure_trajectory_iff`](../STLTableaux/Automata/Execution/BoundedZeroTimeExtension.lean#L208) | [Bounded zero-time extension](../STLTableauxTest/Regression/BoundedZeroTimeExtensionChecks.lean) · [Theorem axiom checks](../STLTableauxTest/Axioms/Claims.lean) |
 | Theorem 5.7 (Boolean model checking by ordinary goal reachability) | [`RawFiniteness.hat_model_checking`](../STLTableaux/ModelChecking/Reduction/HatModelChecking.lean#L64) · [`Tableau.HatReaches`](../STLTableaux/Automata/Translation/HatAutomaton.lean#L123) | [Theorem axiom checks](../STLTableaux/ModelChecking/Reduction/HatModelChecking.lean#L132) |
 | Corollary 5.8 (robust model checking by ordinary goal reachability) | [`RawFiniteness.hat_robust_model_checking`](../STLTableaux/ModelChecking/Reduction/HatModelChecking.lean#L100) for [`Formula.robustCounterInput`](../STLTableaux/ModelChecking/Preprocessing/ClosedTableauInput.lean#L77) | [Theorem axiom checks](../STLTableaux/ModelChecking/Reduction/HatModelChecking.lean#L132) |
+| Theorem 5.7 (physical graph) | [`Compact.HA.hat_model_checking`](../STLTableaux/ModelChecking/Reduction/PhysicalHatModelChecking.lean#L65) · [With the product bound](../STLTableaux/ModelChecking/Reduction/PhysicalHatModelChecking.lean#L149) | [Dependencies](../STLTableauxTest/Axioms/PhysicalSection5Dependencies.lean) |
+| Corollary 5.8 (physical graph) | [`Compact.HA.hat_robust_model_checking`](../STLTableaux/ModelChecking/Reduction/PhysicalHatModelChecking.lean#L101) · [With the product bound](../STLTableaux/ModelChecking/Reduction/PhysicalHatModelChecking.lean#L181) | [Dependencies](../STLTableauxTest/Axioms/PhysicalSection5Dependencies.lean) |
 | Numbered examples from Sections 3–4 and Appendix C | [Examples](../STLTableaux/Examples.lean) | [Example declarations](../STLTableauxTest/Axioms/Examples.lean) |
 
 The full check builds the default proofs and tests. Archived proofs and dependency
@@ -322,9 +326,25 @@ Each distinct temporal signature saves one physical clock. The resulting
 palette has exactly $2\sum_u r(I_u)\le 2mR$ clocks. The state bound stays
 $2^{372mR+14}$. This counts the clocks used by actual initial and transition
 labels. The symbolic control indices can still contain the shared name.
-The Section 5 construction below continues to use `RawFiniteness.finiteTableau`.
 
-## Section 5 on the raw finite graph
+## Section 5 on the physical and symbolic graphs
+
+The public results in `STLTableau.Section4.Compact.HA` use `Compact.graph`.
+A free read in a trace suffix belongs to the image of the first generator's
+free clocks under its layout. A write to the next layout binds the read,
+or the two layouts agree on its clock. The initial generator has no free
+clocks, so every physical run has a closed trace. This supplies the reverse
+direction of Lemma 5.5 even when the induced partition need not be fully stable.
+
+Write $K=2\sum_u r(I_u)$. The ordinary automaton uses $K+1$ clocks and
+the adapted monitor uses $K+2$. The product has exactly $|V_H|+K+2$
+coordinates, where $V_H$ is the system variable set. The two monitor-only
+clocks measure global and residence time. The product saves one coordinate
+per distinct temporal signature compared with the symbolic product.
+The bounds use the size and resolution of the normalized negation in the
+Boolean case and of the robust counter-input in the quantitative case.
+
+The symbolic proofs in `RawFiniteness` remain available.
 
 `RawFiniteTableauTranslationSupport` proves normalized-grammar preservation
 and absence of initial current terminal labels by literal raw closure

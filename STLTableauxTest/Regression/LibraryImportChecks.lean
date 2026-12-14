@@ -25,3 +25,9 @@ example {Var : Type*} (φ : Formula Var) (σ : FiniteSignal Var) (t : σ.Time) :
 -- The canonical raw reduction used by the composed monitor.
 #check STLTableau.Section4.RawFiniteness.canonical_model_checking
 #check STLTableau.Section4.RawFiniteness.canonical_robust_model_checking
+
+-- Physical graph, actual HA dimensions and bounded product reductions.
+#check STLTableau.Section4.Compact.HA.ordinary_translation_correctness
+#check STLTableau.Section4.Compact.HA.physical_bounds
+#check STLTableau.Section4.Compact.HA.bounded_hat_model_checking
+#check STLTableau.Section4.Compact.HA.bounded_hat_robust_model_checking

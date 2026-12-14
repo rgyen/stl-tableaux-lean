@@ -222,7 +222,21 @@ The default `import STLTableaux` exports `tnf_exists_of_compatible`, literal
 ranking and closure completeness, and the permutation extending the incoming
 clock assignment in the finite tableau construction.
 
-In Section 5, `RawCanonicalTranslationCorrectness` proves Lemma 5.5.
+Section 5 exports both graph constructions. For `Compact.graph`,
+[PhysicalTranslationSupport](../STLTableaux/Automata/Translation/PhysicalTranslationSupport.lean)
+proves label support and trace closure, and
+[PhysicalTranslationCorrectness](../STLTableaux/Automata/Translation/PhysicalTranslationCorrectness.lean)
+proves Lemma 5.5.
+[PhysicalCanonicalModelChecking](../STLTableaux/ModelChecking/Reduction/PhysicalCanonicalModelChecking.lean)
+synchronizes the physical run with a system execution.
+[PhysicalHatModelChecking](../STLTableaux/ModelChecking/Reduction/PhysicalHatModelChecking.lean)
+combines ordinary goal reachability with the
+[coordinate counts](../STLTableaux/Automata/Translation/PhysicalClockCounts.lean).
+The [dependency audit](../STLTableauxTest/Axioms/PhysicalSection5Dependencies.lean)
+and [product examples](../STLTableauxTest/Regression/PhysicalModelCheckingChecks.lean)
+are in the default tests.
+
+For the symbolic tableau, `RawCanonicalTranslationCorrectness` proves Lemma 5.5.
 `RawCanonicalModelChecking` supplies the synchronized witness lemmas used by
 the final Boolean and robust results in `HatModelChecking`. All three modules
 are in the default library. [Translation](../STLTableaux/Automata/Translation/RawCanonicalTranslationCorrectness.lean) ·
