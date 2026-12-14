@@ -34,6 +34,7 @@ are relative to the namespaces in their linked source files.
 | Lemma 4.36 and Theorem 4.37 (strengthening for completed states) | [Selected](../STLTableaux/Finiteness/Bounds/SelectedSideBounds.lean#L36) · [output_sides](../STLTableaux/Finiteness/Bounds/SelectedSideBounds.lean#L147) · [sideBoundedTableau_accepting_path](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L421) · [sideBoundedTableau_recognizes_iff](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L524) · [separate_recognizes_iff](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L535). For a mixed-ready root on a fully stable partition, recognition is preserved when current and next are checked separately per timed subformula and arity. This does not cover pruning intermediate judgments. | [Side bounds and recognition](../STLTableauxTest/Regression/RawReducedFinitenessChecks.lean) · [Theorem axiom checks](../STLTableauxTest/Axioms/Claims.lean) |
 | Lemma 4.36 and Theorem 4.37 (joint current bound and occupied slots) | [output_joint](../STLTableaux/Finiteness/Bounds/SelectedSideBounds.lean#L198) · [successor_occupiedFamily_card_le](../STLTableaux/Finiteness/Bounds/SelectedSuccessorSlotCount.lean#L23) · [stored_budget](../STLTableaux/Finiteness/ClockAllocation/StoredSlotBounds.lean#L37) · [finiteTableau_accepting_allocation](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L486) · [certified_recognizes_iff](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L609) · [joint_recognizes_iff](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L589) · [atMostOne_recognizes_iff](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L599) | [Allocation and recognition](../STLTableauxTest/Regression/RawReducedFinitenessChecks.lean) · [Unrestricted sources](../STLTableauxTest/Regression/UnrestrictedClockedSourcesChecks.lean) |
 | Theorem 4.37 (alternating right clocks, at most $4mR$ pairs) | [before_open](../STLTableaux/Finiteness/ClockAllocation/SelectedOpeningBound.lean#L24) · [advance_left](../STLTableaux/Finiteness/ClockAllocation/RegularLeftAllocation.lean#L63) · [restore](../STLTableaux/Finiteness/ClockAllocation/UnitResolutionVacancy.lean#L280) · [request](../STLTableaux/Finiteness/ClockAllocation/AlternatingFrame.lean#L202) · [physical](../STLTableaux/Finiteness/ClockAllocation/AlternatingAllocation.lean#L40) · [preserve](../STLTableaux/Finiteness/ClockAllocation/AlternatingAllocation.lean#L275) · [extend](../STLTableaux/Finiteness/ClockAllocation/SelectedTypedExtension.lean#L58) · [pairs_card](../STLTableaux/Finiteness/Inventory/SharedSlotPalette.lean#L76) · [finiteTableau_pairing](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L209) · [finiteTableau_clocks_exact](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L181) · [finiteTableau_alternating_allocation](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean#L464) | [Allocation checks](../STLTableauxTest/Regression/RawReducedFinitenessChecks.lean) · [Comparison with 6894628](../old/STLTableauxTest/AlternatingRecognitionChecks.lean) · [Comparison with cf37273](../old/STLTableauxTest/BankedRecognitionChecks.lean) · [Comparison with private triples](../old/STLTableauxTest/PrivateTripleRecognitionChecks.lean) |
+| Theorem 4.37 (optional clock policy) | [`Orient.replay_event`](../STLTableaux/Finiteness/ClockAllocation/OrientedAllocation.lean) · [`Orient.state_bound`](../STLTableaux/Finiteness/Correctness/OrientedTableau.lean) · [`Orient.same_recognition`](../STLTableaux/Finiteness/Correctness/OrientedRecognition.lean) |
 | Lemma C.15 (common expansion level) | [`ConcreteMixed.all_closures_mem_literal_level_at_first_rank_zero`](../STLTableaux/Closure/Correctness/RawRankZeroClosure.lean#L39) · [`ConcreteMixed.all_closures_mem_literal_level_at_potential`](../STLTableaux/Closure/Expansion/BranchwisePotential.lean#L224) | [Rank-zero closure](../STLTableauxTest/Regression/RawRankZeroClosureChecks.lean) |
 | Corollary C.16 (numeric conditions for raw closures) | [`ConcreteMixed.minimal_closure_numeric_of_guardTypes`](../STLTableaux/Closure/Correctness/RawClosureSoundness.lean#L86) · [`ConcreteMixed.minimal_closure_numeric`](../STLTableaux/Closure/Correctness/RawClosureSoundness.lean#L110) | [Raw soundness and allocation](../STLTableauxTest/Regression/RawSoundnessChecks.lean) |
 | Definition 5.1 and Lemma 5.2 (well-behaved trajectories) | [`SignalAtomRightContinuous`](../STLTableaux/Automata/Recognition/ForwardWellBehaved.lean#L15) · [`IsPrelimTrajectory.exists_wellBehaved_execution`](../STLTableaux/Automata/Execution/WellBehaved.lean#L63) · [`WellBehaved.signalAtomRightContinuous`](../STLTableaux/Automata/Execution/FlowSignalContinuity.lean#L73) | [Flow-to-signal regularity](../STLTableauxTest/Regression/DirectInitialFlowChecks.lean#L99) |
@@ -301,6 +302,39 @@ used by the unreduced accumulation counterexample, on the same partition.
 [Archived transitive axiom/no-alpha audit](../old/STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean) ·
 [Raw soundness/allocation tests](../STLTableauxTest/Regression/RawSoundnessChecks.lean) ·
 [Reduced/unreduced distinction](../STLTableauxTest/Regression/RawReducedFinitenessChecks.lean)
+
+### Deterministic right selection
+
+[`Section4.Orient.graph`](../STLTableaux/Finiteness/Correctness/OrientedTableau.lean)
+uses the simplified tableau with the original expansion rules. Each signature
+has $r$ private pairs $(c_i,d_i)$ and one shared right name $d_*$. For an
+opening, enumerate both fresh private names in every regular slot. A merge
+retains its left name. Either way, the left name determines the priority row.
+
+| Left | First right | Second right |
+| --- | --- | --- |
+| $c_i$ | $d_i$ | $d_*$ |
+| $d_i$ | $d_*$ | $c_i$ |
+
+Fix $A$ to the guard and local clocks of the input generator. Start $W=A$
+and include all actual introductions on this branch, even those later trimmed.
+[`leftChoices`](../STLTableaux/Finiteness/ClockAllocation/OrientedPolicy.lean)
+excludes $W$. For a right introduction, `chooseRight` takes the first name
+outside $A$. If neither is available or the result belongs to $W$,
+`freshRight` rejects the branch. A collision with the prefix never triggers
+another choice. [`replay_event`](../STLTableaux/Finiteness/ClockAllocation/OrientedAllocation.lean)
+proves these tests succeed for each certified event in order.
+
+The completeness proof orients each newly occupied slot to realize the
+alternating witness. `sameInput` fixes every incoming name, including guard
+reads. `extend` passes the orientation to the next step. The initial
+generator is the plain root and each edge links the actual next part to
+the exact stored generator. [`same_recognition`](../STLTableaux/Finiteness/Correctness/OrientedRecognition.lean)
+compares this graph with `RawFiniteness.finiteTableau` for the same mixed-ready
+formula, signal and fully stable partition. One accepting path works for
+every initial valuation. The bounds are $4r$ ordered pairs per signature,
+$\sum_u(2r_u+1)\le m(2R+1)$ clocks and $2^{281mR+10}$ states.
+[Selector and recognition tests](../STLTableauxTest/Regression/OrientedClockChecks.lean)
 
 ### Physical clocks for the finite tableau
 

@@ -85,6 +85,15 @@ construct the physical permutation and prove preservation of the parity invarian
 passes the allocation to the next input. [SelectedRolePermutation](../STLTableaux/Finiteness/ClockAllocation/SelectedRolePermutation.lean)
 realizes the auxiliary role tags.
 
+[OrientedPolicy](../STLTableaux/Finiteness/ClockAllocation/OrientedPolicy.lean)
+defines the left candidates and right priority.
+[OrientedAllocation](../STLTableaux/Finiteness/ClockAllocation/OrientedAllocation.lean)
+relates the selectors to actual introductions before trimming.
+[OrientedTableau](../STLTableaux/Finiteness/Correctness/OrientedTableau.lean)
+defines the graph and bounds its clocks, pairs and states.
+[OrientedRecognition](../STLTableaux/Finiteness/Correctness/OrientedRecognition.lean)
+proves recognition equivalence with the symbolic finite tableau.
+
 [PhysicalClockLayout](../STLTableaux/Finiteness/ClockAllocation/PhysicalClockLayout.lean)
 packs free clocks into two registers per regular slot and proves compatibility.
 [PhysicalTableau](../STLTableaux/Finiteness/Correctness/PhysicalTableau.lean)

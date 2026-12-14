@@ -4,6 +4,10 @@ Released under the GNU General Public License, version 3. See LICENSE.
 Authors: Geunyeol Yu, Kyungmin Bae
 -/
 import STLTableaux.Finiteness.Correctness.RawFiniteTableau
+import STLTableaux.Finiteness.ClockAllocation.OrientedPolicy
+import STLTableaux.Finiteness.ClockAllocation.OrientedAllocation
+import STLTableaux.Finiteness.Correctness.OrientedTableau
+import STLTableaux.Finiteness.Correctness.OrientedRecognition
 import STLTableaux.Finiteness.ClockAllocation.PhysicalClockLayout
 import STLTableaux.Finiteness.Correctness.PhysicalTableau
 import STLTableaux.Finiteness.Correctness.PhysicalRecognition

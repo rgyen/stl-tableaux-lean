@@ -18,6 +18,11 @@ example {Var : Type*} (φ : Formula Var) (σ : FiniteSignal Var) (t : σ.Time) :
     σ.Satisfies φ.normalizeForTableau t ↔ σ.Satisfies φ t :=
   Formula.satisfies_normalizeForTableau φ σ t
 
+-- Left branching and deterministic right selection on the same stable partition.
+#check STLTableau.Section4.Orient.replay_event
+#check STLTableau.Section4.Orient.same_recognition
+#check STLTableau.Section4.Orient.recognizes_normalized_input
+
 -- Theorem 5.7 and Corollary 5.8 for ordinary goal reachability.
 #check STLTableau.Section4.RawFiniteness.hat_model_checking
 #check STLTableau.Section4.RawFiniteness.hat_robust_model_checking

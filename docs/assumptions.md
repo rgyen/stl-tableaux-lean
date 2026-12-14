@@ -309,6 +309,15 @@ The paper sources are unchanged.
 [Raw finite theorem](../STLTableaux/Finiteness/Correctness/RawFiniteTableau.lean) ·
 [Archived dependency checks](../old/STLTableauxTest/Axioms/RawSoundnessFinitenessDependencies.lean)
 
+The [oriented graph](../STLTableaux/Finiteness/Correctness/OrientedRecognition.lean)
+uses the same $2r+1$ names with a different choice of pairs. Soundness
+holds for any partition. Completeness and `Orient.same_recognition` use
+`MixedReady` and `σ.StablePartition root P`. The proof chooses one of the
+explored left names using the witness. Right priority depends only on the
+left name and the input generator's guard and local clocks. Freshness
+also excludes names introduced earlier on the branch. The proof covers
+the graph and its clock choices. It does not verify a worklist implementation.
+
 The [physical tableau](../STLTableaux/Finiteness/Correctness/PhysicalTableau.lean)
 uses $2r$ clocks per temporal signature. Layout compatibility and literal
 generator links are conditions on the constructed graph. The selected
@@ -316,7 +325,7 @@ witness satisfies them under the existing hypotheses. The
 [recognition equivalence](../STLTableaux/Finiteness/Correctness/PhysicalRecognition.lean)
 uses the same mixed-ready formula, signal and fully stable partition.
 Recovery of an original run from a compiled run requires no stability.
-Section 5 applies the same HA definitions to either graph. For the physical graph,
+Section 5 covers the original symbolic and physical graphs. For the physical graph,
 [trace closure](../STLTableaux/Automata/Translation/PhysicalTranslationSupport.lean#L119)
 holds for every run. The reverse implication in Lemma 5.5 uses the partition
 induced by the actual observation, with no extra stability hypothesis.
