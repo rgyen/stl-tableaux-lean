@@ -269,7 +269,7 @@ on the same supplied stable partition, for a clock palette depending only on
 the root. This and the raw obstruction are verified together in
 [RawReducedFinitenessChecks](../STLTableauxTest/Regression/RawReducedFinitenessChecks.lean).
 Thus a partition change or a weakening of the paper's finiteness statement does
-not follow from the raw counterexample. The [shared allocation](../STLTableaux/Finiteness/ClockAllocation/SelectedTypedExtension.lean#L31)
+not follow from the raw counterexample. The [shared allocation](../STLTableaux/Finiteness/ClockAllocation/SelectedTypedExtension.lean#L54)
 agrees with the incoming assignment on every input clock.
 
 ## Raw soundness and reduced finite endpoints
@@ -289,9 +289,11 @@ raw closure existence are derived from the actual `InputOrigins` data and
 preserved by injective allocation and unused-reset trimming. They are not
 additional root-formula premises.
 
-The [shared right-clock construction](../STLTableaux/Finiteness/ClockAllocation/SharedRoleAllocation.lean)
-derives vacancy and uniqueness of new requests from the selected tree and
-the incoming frame, including guard and reset support. No spare-capacity
+The [alternating assignment](../STLTableaux/Finiteness/ClockAllocation/AlternatingAllocation.lean)
+preserves the incoming frame, including guard and reset support.
+For resolution at least two it chooses right names using the end of a
+true block on the given partition. Only the completeness witness uses that
+information. The graph admits both partners without any lookahead. No spare-capacity
 assumption is added to the recognition theorem. `renameTransition` here
 implements that allocation extension; `AlphaEquivalent`, `alphaNext`,
 `alphaOuter` and the contextual catalogue are absent from the transitive proof

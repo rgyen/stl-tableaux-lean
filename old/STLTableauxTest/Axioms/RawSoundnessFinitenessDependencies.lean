@@ -57,7 +57,15 @@ run_elab do
       throwError "Raw C.16 is missing its literal guard/type path: {required}"
   let finiteDeps := rawDependencies (← Lean.getEnv) ``RawFiniteness.finiteTableau_complete
   for required in #[``RawClosure.satisfied_closure_exists_via_rank_zero,
-      ``SharedSpare.spare,
+      ``SharedSpare.preserve,
+      ``RawFiniteness.finiteTableau_alternating_allocation,
+      ``Finiteness.before_open,
+      ``Finiteness.InputOrigins.false_to_true,
+      ``SharedSpare.need_up,
+      ``SharedSpare.up_need,
+      ``SharedSpare.upper_birth,
+      ``SharedSpare.request, ``SharedSpare.small_pick, ``SharedSpare.flip,
+      ``SharedSpare.born_live, ``SharedSpare.live_born,
       ``SharedSpare.fresh_unique,
       ``SharedSpare.physical,
       ``SharedSpare.extend,

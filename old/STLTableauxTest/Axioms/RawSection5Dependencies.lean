@@ -53,7 +53,15 @@ run_elab do
         throwError "Raw Section 5 uses legacy alpha reasoning: {name}: {bad}"
   for name in #[``RawFiniteness.hat_model_checking, ``RawFiniteness.hat_robust_model_checking] do
     let deps := rawDependencies (← Lean.getEnv) name
-    for required in #[``SharedSpare.extend, ``SharedSpare.physical, ``SharedSpare.spare,
+    for required in #[``SharedSpare.extend, ``SharedSpare.physical, ``SharedSpare.preserve,
+        ``RawFiniteness.finiteTableau_alternating_allocation,
+        ``Finiteness.before_open,
+        ``Finiteness.InputOrigins.false_to_true,
+        ``SharedSpare.need_up,
+        ``SharedSpare.up_need,
+        ``SharedSpare.upper_birth,
+        ``SharedSpare.request, ``SharedSpare.small_pick, ``SharedSpare.flip,
+        ``SharedSpare.born_live, ``SharedSpare.live_born,
         ``SharedSpare.fresh_unique, ``SharedSpare.table, ``Finiteness.stored_budget] do
       unless deps.contains required do
         throwError "{name} omits shared clock allocation: {required}"

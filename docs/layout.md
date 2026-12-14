@@ -70,11 +70,17 @@ and their complexity proofs are in `STLTableaux/Rules/Catalogue/`. General clock
 [SharedSlotPalette](../STLTableaux/Finiteness/Inventory/SharedSlotPalette.lean) defines the
 physical clock names, the pairing inventory and the size bounds.
 [SharedRoleAllocation](../STLTableaux/Finiteness/ClockAllocation/SharedRoleAllocation.lean)
-constructs the physical permutation, and
+proves uniqueness of new requests.
+[SelectedUpperEvents](../STLTableaux/Finiteness/ClockAllocation/SelectedUpperEvents.lean)
+tracks the actual branches. [SelectedOpeningBound](../STLTableaux/Finiteness/ClockAllocation/SelectedOpeningBound.lean)
+supplies a free regular slot when an opening needs a right name.
+[AlternatingFrame](../STLTableaux/Finiteness/ClockAllocation/AlternatingFrame.lean)
+and [AlternatingAllocation](../STLTableaux/Finiteness/ClockAllocation/AlternatingAllocation.lean)
+construct the physical permutation and prove preservation of the parity invariant.
 [SelectedTypedExtension](../STLTableaux/Finiteness/ClockAllocation/SelectedTypedExtension.lean)
 passes the allocation to the next input. [SelectedRolePermutation](../STLTableaux/Finiteness/ClockAllocation/SelectedRolePermutation.lean)
-realizes the auxiliary role tags. The former private-triple inventory and
-allocation are under `old/STLTableauxArchive/Finiteness/`.
+realizes the auxiliary role tags. The archive retains the former private triples
+and the [banked allocation of cf37273](../old/STLTableauxArchive/Finiteness/Banked/).
 
 `old/STLTableauxArchive/Closure/` contains the residual `AlphaTransport`, `AlphaClosure`,
 and `BranchExtension` modules. Their projection and satisfied-expansion theorems

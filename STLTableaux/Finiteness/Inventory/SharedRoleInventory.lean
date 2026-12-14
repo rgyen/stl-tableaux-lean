@@ -6,16 +6,23 @@ Authors: Kyungmin Bae
 import STLTableaux.Finiteness.Inventory.SharedSlotPalette
 import STLTableaux.Finiteness.Inventory.RoleTypedInventory
 
-/-! Realize logical roles in the shared inventory. A left endpoint selects
-a bank, not a single record. The actual right name selects the record. -/
+/-! Place the actual generator and completed form in the two-name inventory. -/
 namespace STLTableau.Section4.SharedSpare
 open Finiteness Section3
 open scoped STL
 local notation "StateForm" => Section3.StateForm
 local notation "TransitionForm" => Section3.TransitionForm
 noncomputable section
-variable {Clock Var : Type*} {root : Formula Var}
-variable [Infinite Clock]
+variable {Clock Var : Type*}
+variable {root : Formula Var} [Infinite Clock]
+theorem at_slot {s : RootSlot root} {r : Fin 3} {x : Clock} (h : Fits s r x) :
+    ∃ i, x = FiniteInventory.clockAt (table root s) i := by
+  unfold Fits at h
+  split at h
+  · exact ⟨0,h⟩
+  rcases h with h|h
+  · exact ⟨1,h⟩
+  · exact ⟨2,h⟩
 private theorem mark_surjective (m : Marker) : ∃b,FiniteInventory.mark b=m := by
   cases m
   · exact ⟨true,rfl⟩
@@ -43,8 +50,8 @@ theorem predicate_mem (P : Finset (Formula Var)) {ρ : ClockRoles Clock (RootSlo
   | upper c m kind I φ =>
     obtain ⟨s,hc,hk,hI,hφ⟩ := hp
     obtain ⟨b,hb⟩ := mark_surjective m
-    have hl : e c = left s := he c s 0 hc
-    refine Or.inr ⟨((s,false),Sum.inl b),?_⟩
+    have hl : e c = L s := he c s 0 hc
+    refine Or.inr ⟨(s,Sum.inl b),?_⟩
     rw [hk,hI,hφ]
     simp only [FiniteInventory.slotLocal,Predicate.rename,hb,hl]
     rfl
@@ -52,18 +59,16 @@ theorem predicate_mem (P : Finset (Formula Var)) {ρ : ClockRoles Clock (RootSlo
     obtain ⟨s,r,hr,hc,hd,hk,hI,hφ⟩ := hp
     obtain ⟨bm,hm⟩ := mark_surjective m
     obtain ⟨bq,hq⟩ := mark_surjective q
-    have hl : e c = left s := he c s 0 hc
+    have hl : e c = L s := he c s 0 hc
     have ht := he d s r hd
     rw [Fits,if_neg (show r ≠ 0 by omega)] at ht
-    obtain ⟨j,hj,hj'⟩ := ht
-    obtain ⟨b,i,hi,hi'⟩ := right_entry (Clock := Clock) s j hj
     rw [hk,hI,hφ]
-    simp only [Predicate.rename,hl,hj',hi']
-    rcases hi with h | h <;> subst i
-    · refine Or.inr ⟨((s,b),Sum.inr (false,bm,bq)),?_⟩
-      simp only [FiniteInventory.slotLocal,hm,hq]
+    rcases ht with h | h
+    · refine Or.inr ⟨(s,Sum.inr (false,bm,bq)),?_⟩
+      simp only [Predicate.rename,hl,h,FiniteInventory.slotLocal,hm,hq]
       rfl
-    · refine Or.inr ⟨((s,b),Sum.inr (true,bm,bq)),?_⟩
+    · refine Or.inr ⟨(s,Sum.inr (true,bm,bq)),?_⟩
+      simp only [Predicate.rename,hl,h]
       simp only [FiniteInventory.slotLocal,hm,hq]
       rfl
 
@@ -100,8 +105,8 @@ theorem state_within
       obtain ⟨s,r,j,hr,hj⟩ := typed.guards a ha
       obtain ⟨i,hi⟩ := relation_surjective a.relation
       apply Finset.mem_image.2
-      obtain ⟨b,z,hz⟩ := entry (he _ _ _ hr)
-      refine ⟨((s,b),z,i,j),Finset.mem_univ _,?_⟩
+      obtain ⟨z,hz⟩ := at_slot (he _ _ _ hr)
+      refine ⟨(s,z,i,j),Finset.mem_univ _,?_⟩
       cases a
       dsimp only at hr hj hi hz
       simp only [Guard.rename,hz,hi,hj]
@@ -109,10 +114,10 @@ theorem state_within
     · intro c a hc
       change S.resets.value (e.symm c)=some a at hc
       obtain ⟨s,r,j,hr,hj⟩ := typed.resets (e.symm c) a hc
-      obtain ⟨b,z,hh⟩ := entry (he (e.symm c) s r hr)
+      obtain ⟨z,hh⟩ := at_slot (he (e.symm c) s r hr)
       simp only [Equiv.apply_symm_apply] at hh
       apply Finset.mem_image.2
-      exact ⟨((s,b),z,j),Finset.mem_univ _,by rw [←hh,hj]; rfl⟩
+      exact ⟨(s,z,j),Finset.mem_univ _,by rw [←hh,hj]; rfl⟩
 
 /-- Both actual current and next components are included, with no semantic
 predicate replacing literal inventory membership. -/

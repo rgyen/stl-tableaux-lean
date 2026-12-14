@@ -137,10 +137,10 @@ theorem finiteTableau_states_finite (X : Set Var) (root : Formula Var) :
 
 theorem finiteTableau_state_card_le (X : Set Var) (root : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := Clock) X root).states ≤
-      2 ^ (452 * literalFormulaSize root * Finiteness.formulaResolution root + 14) := by
+      2 ^ (372 * literalFormulaSize root * Finiteness.formulaResolution root + 14) := by
   let A := ↥(finiteRootInventory (Clock := Clock) root)
   haveI : Finite A := Set.finite_coe_iff.mpr (finiteRootInventory_finite (Clock := Clock) root)
-  let e := 226 * literalFormulaSize root * Finiteness.formulaResolution root + 7
+  let e := 186 * literalFormulaSize root * Finiteness.formulaResolution root + 7
   have hA : Nat.card A ≤ 2 ^ e :=
     (FiniteInventory.transition_card_le _ _ _).trans
       (Nat.pow_le_pow_right (by omega) (SharedSpare.exponent (Clock := Clock) root))
@@ -177,24 +177,12 @@ theorem finiteTableau_final_finite (X : Set Var) (root : Formula Var) :
     (finiteTableau (Clock := Clock) X root).final.Finite :=
   (finiteTableau_states_finite X root).subset (fun _ h => h.2)
 
-/-- Exact number of reserved physical names, counted once per bank. -/
+/-- Each timed signature reserves exactly one left and one right name per slot. -/
 theorem finiteTableau_clocks_exact (X : Set Var) (root : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := Clock) X root).clocks =
-      ∑ u ∈ rootTemporalSignatures root,
-        (intervalResolution u.2.1 + 1 + SharedSpare.rights (intervalResolution u.2.1)) := by
-  classical
-  change Nat.card ↥((finiteRootClocks root : Finset Clock) : Set Clock) = _
-  rw [Nat.card_coe_set_eq,Set.ncard_coe_finset,finiteRootClocks,Finiteness.finiteRootClocks,
-    SharedSpare.palette_exact,Fintype.card_sum,rootSlot_card]
-  change _ + Fintype.card (Σ u : SharedSpare.Sig root,
-    Fin (SharedSpare.rights (SharedSpare.res u))) = _
-  rw [Fintype.card_sigma]
-  simp only [Fintype.card_fin]
-  unfold SharedSpare.res SharedSpare.Sig
-  rw [Finset.sum_coe_sort (rootTemporalSignatures root)
-    (fun u => SharedSpare.rights (temporalOriginCap u.2.1))]
-  rw [← Finset.sum_add_distrib]
-  rfl
+      ∑ u ∈ rootTemporalSignatures root, 2 * (intervalResolution u.2.1 + 1) := by
+  change Nat.card ↥((SharedSpare.palette root : Finset Clock) : Set Clock) = _
+  rw [Nat.card_coe_set_eq, Set.ncard_coe_finset, SharedSpare.exact_count]
 
 theorem finiteTableau_clock_card_le (X : Set Var) (root : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := Clock) X root).clocks ≤
@@ -242,9 +230,26 @@ def Certified (root : Formula Var) (s : ClosureState Clock Var) : Prop :=
   (SideBounds.Selected s ∧ SideBounds.Joint s.form.current) ∧
     WithinBudget root s.generator ∧ ∀ M, s.form.nextPart = some M → WithinBudget root M
 
+/-- A certificate for a stored state, with the input and output before trimming.
+The incoming permutation is extended on the entire input support. In the
+successor case the next frame uses that very extension, with the reset and
+elapsed valuation at the next position. This predicate is not a graph filter. -/
+def Assigned (root : Formula Var) (σ : FiniteSignal Var) (P : IntervalPartition σ.domain)
+    (s : ClosureState Clock Var) : Prop :=
+  ∃ (β : ClockValuation Clock) (j : STLTableau.Judgement.Position P)
+    (N : StateForm Clock Var) (O : InputOrigins σ P β j N)
+    (inc e : Equiv.Perm Clock) (F : TransitionForm Clock Var),
+    SharedSpare.PackedAt root O inc ∧ Nonempty (ResolvedCertificate N F) ∧
+    (∀ c ∈ (TransitionForm.ofState N).allClocks, e c = inc c) ∧ F.holds σ P β j ∧
+    s.generator = trimState (N.rename inc) ∧ s.form = trim (renameTransition e F) ∧
+    ∀ M, F.nextPart = some M → ∀ hj : j.val < P.size,
+      let β' := ClockResetSet.elapse (F.current.resets.apply β)
+        (STLTableau.Judgement.duration P ⟨j.val,hj⟩)
+      ∃ O' : InputOrigins σ P β' ⟨j.val+1,by omega⟩ M, SharedSpare.PackedAt root O' e
+
 /-- Accepting path construction for Theorem 4.37. The path uses the
 finite set of clocks determined by the input formula. -/
-theorem finiteTableau_certified_path
+theorem finiteTableau_alternating_path
     (X : Set Var) (root : Formula Var) (ready : root.MixedReady)
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
     (k : STLTableau.Judgement.Position P)
@@ -252,7 +257,7 @@ theorem finiteTableau_certified_path
     (stable : σ.StablePartition root P) :
     ∃ p : Path Clock (ClosureState Clock Var),
       p.run (finiteTableau X root) ∧ p.accepting (finiteTableau X root) ∧
-      p.fullTrace.holds σ P α k ∧ Subgraph.AllStates {s | Certified root s} p := by
+      p.fullTrace.holds σ P α k ∧ Subgraph.AllStates {s | Certified root s ∧ Assigned root σ P s} p := by
   classical
   let t := SharedSpare.table (Clock := Clock) root
   let Q : Set Clock := (finiteRootClocks root : Finset Clock)
@@ -262,14 +267,14 @@ theorem finiteTableau_certified_path
   let Inv := fun (β : ClockValuation Clock) (j : STLTableau.Judgement.Position P)
     (N : StateForm Clock Var) => Nonempty (InputOrigins σ P β j N) ∧
       Finiteness.StateFormulasBelow root N ∧ ∃ J, SafeNormalization J (.ofState N)
-  let Frame := fun (_ : ClockValuation Clock) (_ : STLTableau.Judgement.Position P)
-    (N : StateForm Clock Var) (e : Equiv.Perm Clock) => SharedSpare.Packed root N e
+  let Frame := fun (β : ClockValuation Clock) (j : STLTableau.Judgement.Position P)
+    (N : StateForm Clock Var) (e : Equiv.Perm Clock) =>
+      ∃ O : InputOrigins σ P β j N, SharedSpare.PackedAt root O e
   let O := plainInitialOrigins (Clock := Clock) root σ P α k ready plain stable
   have hi : Inv α k (plainInitialState root) :=
     ⟨⟨O⟩, Finiteness.plain_formulas_below root, ⟨.predicate (.plain root),.predicate _⟩⟩
   have hf : Frame α k (plainInitialState root) (Equiv.refl Clock) :=
-    ⟨Equiv.refl Clock, plain_initial_slot_frame (SharedSpare.virtual root) root (Equiv.refl Clock),
-      fun _ _ _ h => by cases h⟩
+    ⟨O,SharedSpare.initial O⟩
   have hroot : trimState ((plainInitialState (Clock := Clock) root).rename (Equiv.refl Clock)) =
       plainInitialState root := by
     have he : (plainInitialState (Clock := Clock) root).rename (Equiv.refl Clock) =
@@ -277,13 +282,14 @@ theorem finiteTableau_certified_path
       simp [plainInitialState, rename_state_local, Local.rename, Predicate.rename]
     rw [he, trimState_plainInitial]
   have h := path_of_local_extensions X Q σ P Inv Frame
-    (fun s => s ∈ finitePairInventory root ∧ Certified root s)
+    (fun s => s ∈ finitePairInventory root ∧ (Certified root s ∧ Assigned root σ P s))
     ?_ ?_ α α k (plainInitialState root) hi
     (Equiv.refl Clock) hf (fun _ _ => rfl)
   · rw [hroot] at h
     obtain ⟨p,hr,ha,htrace,hgood⟩ := h
     have hi := allStates_mono (B := finitePairInventory root) (fun _ hs => hs.1) p hgood
-    have hb := allStates_mono (B := {s | Certified root s}) (fun _ hs => hs.2) p hgood
+    have hb := allStates_mono (B := {s | Certified root s ∧ Assigned root σ P s})
+      (fun _ hs => hs.2) p hgood
     have hr' : p.run (finiteTableau X root) := (Subgraph.run_iff _ _ p).2 ⟨hr,hi⟩
     have ha' : p.accepting (finiteTableau X root) := (Subgraph.accepting_iff _ _ p).2 ⟨ha,hi⟩
     exact ⟨p, hr', ha', htrace, hb⟩
@@ -293,9 +299,9 @@ theorem finiteTableau_certified_path
       by simpa only [RawClosure.separated, ← RawClosure.syntax_predicate_clocks]
         using O'.private_current⟩
   · intro β j N hI incoming hFr
-    obtain ⟨O'⟩ := hI.1
-    have hstored := stored_budget root hFr
-    obtain ⟨v,frame,hfit⟩ := hFr
+    obtain ⟨O',hp⟩ := hFr
+    have hstored := stored_budget root hp.packed
+    obtain ⟨v,frame,hfit⟩ := hp.packed
     have hGenerator : FiniteInventory.Within L G R (N.rename incoming) :=
       SharedSpare.state_within frame.stateTyped (Finiteness.rootPlainFormulas root) incoming hfit
         (by
@@ -311,30 +317,39 @@ theorem finiteTableau_certified_path
         O'.nonempty_selected_origin_step hne
       have hLocal := owned.local_mem_of_safe hInput
       obtain ⟨C,e,hAgree,hF,hTyped,hNextFrame⟩ :=
-        SharedSpare.extend O' tree root hI.2.1 hInput hLocal hnil hFacts ⟨v,frame,hfit⟩
+        SharedSpare.extend tree hI.2.1 hInput hLocal hnil hFacts hp
       refine ⟨F,C,e,hAgree,hF,⟨⟨trim_within hTyped,hGen⟩,
-        ⟨⟨hin, SideBounds.output_sides O' tree hLocal hnil hFacts e⟩,
-        SideBounds.output_joint O' tree hLocal hnil hFacts e⟩, hstored, ?_⟩,?_⟩
+        ⟨⟨⟨hin, SideBounds.output_sides O' tree hLocal hnil hFacts e⟩,
+          SideBounds.output_joint O' tree hLocal hnil hFacts e⟩, hstored, ?_⟩,
+        ⟨β,j,N,O',incoming,e,F,hp,⟨C⟩,hAgree,hF,rfl,rfl,fun M hn hj => ⟨_,hNextFrame M hn hj⟩⟩⟩,?_⟩
       · intro M hm
         change (F.nextPart.map (Section3.StateForm.rename e)).map trimState = some M at hm
         cases hn : F.nextPart with
         | none => simp [hn] at hm
         | some D =>
           simp only [hn, Option.map_some, Option.some.injEq] at hm
-          exact hm ▸ stored_budget root (hNextFrame D hn)
+          have hj : j.val < P.size := by
+            by_contra hj
+            have h := hF.2
+            simp [hn,hj] at h
+          exact hm ▸ stored_budget root (hNextFrame D hn hj).packed
       intro M hn hj
       have hBelow := tree.realize.normalized_formulas_below hInput hFacts.1 root hI.2.1
-      exact ⟨⟨hSuccessor hj M hn,hBelow.2 M hn,hFacts.1.next_input hn⟩,hNextFrame M hn⟩
+      exact ⟨⟨hSuccessor hj M hn,hBelow.2 M hn,hFacts.1.next_input hn⟩,
+        ⟨_,hNextFrame M hn hj⟩⟩
     · have he : N.locals = ∅ := Set.not_nonempty_iff_eq_empty.mp hne
       obtain ⟨J,hJ⟩ := hI.2.2
       have hz := hJ.weight_zero_of_locals_empty he
       let C : ResolvedCertificate N (.ofState N) :=
         ⟨J, J, J, PendingCompletionBase.resolve_zero J hz, hJ, hJ,
           PendingCompletionBase.erased_safe J hz hJ⟩
-      refine ⟨.ofState N,C,incoming,(fun _ _ => rfl),⟨O'.holds,trivial⟩,?_,?_⟩
+      refine ⟨.ofState N,C,incoming,(fun _ _ => rfl),⟨O'.holds,trivial⟩,
+        ⟨?_,?_,⟨β,j,N,O',incoming,incoming,.ofState N,hp,⟨C⟩,fun _ _ => rfl,⟨O'.holds,trivial⟩,
+          rfl,rfl,by intro M hm; cases hm⟩⟩,?_⟩
       · rw [rename_ofState]
-        refine ⟨⟨trim_within ⟨hGenerator, by intro M hm; cases hm⟩,hGen⟩,
-          ⟨⟨hin, ?_, by intro M hm; cases hm⟩, ?_⟩, hstored, by intro M hm; cases hm⟩
+        exact ⟨trim_within ⟨hGenerator, by intro M hm; cases hm⟩,hGen⟩
+      · rw [rename_ofState]
+        refine ⟨⟨⟨hin, ?_, by intro M hm; cases hm⟩, ?_⟩, hstored, by intro M hm; cases hm⟩
         · intro kind I φ
           have hc := hin kind I φ
           exact ⟨hc.1, hc.2.trans (Nat.zero_le _)⟩
@@ -343,6 +358,18 @@ theorem finiteTableau_certified_path
           exact (Nat.add_le_add hc.2 hc.1).trans_eq (Nat.zero_add _)
       · intro M hm
         cases hm
+
+theorem finiteTableau_certified_path
+    (X : Set Var) (root : Formula Var) (ready : root.MixedReady)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (α : ClockValuation Clock)
+    (k : STLTableau.Judgement.Position P)
+    (plain : Judgement.holds σ P α k (.predicate (.plain root)))
+    (stable : σ.StablePartition root P) :
+    ∃ p : Path Clock (ClosureState Clock Var),
+      p.run (finiteTableau X root) ∧ p.accepting (finiteTableau X root) ∧
+      p.fullTrace.holds σ P α k ∧ Subgraph.AllStates {s | Certified root s} p := by
+  obtain ⟨p,hr,ha,ht,hc⟩ := finiteTableau_alternating_path X root ready σ P α k plain stable
+  exact ⟨p,hr,ha,ht,allStates_mono (fun _ h => h.1) p hc⟩
 
 theorem sideBoundedTableau_accepting_path
     (X : Set Var) (root : Formula Var) (ready : root.MixedReady)
@@ -387,13 +414,13 @@ theorem finiteTableau_sound (X : Set Var) (root : Formula Var)
 
 /-- Completeness in Theorem 4.37. On the given fully stable partition, one
 bounded accepting run has a satisfied trace for every initial clock valuation. -/
-theorem finiteTableau_accepting_allocation (X : Set Var) (root : Formula Var)
+theorem finiteTableau_alternating_allocation (X : Set Var) (root : Formula Var)
     (ready : root.MixedReady)
     (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (stable : σ.StablePartition root P)
     (truth : σ.Satisfies root ⟨0, le_rfl, σ.horizon_pos⟩) :
     ∃ p : Path Clock (ClosureState Clock Var),
       p.run (finiteTableau X root) ∧ p.accepting (finiteTableau X root) ∧
-      Subgraph.AllStates {s | Certified root s} p ∧
+      Subgraph.AllStates {s | Certified root s ∧ Assigned root σ P s} p ∧
       ∀ β, (p.trace Generated.labels Generated.labels_finite).holds σ P β ⟨0, by omega⟩ := by
   let α : ClockValuation Clock := fun _ => 0
   let k : STLTableau.Judgement.Position P := ⟨0,by omega⟩
@@ -403,11 +430,23 @@ theorem finiteTableau_accepting_allocation (X : Set Var) (root : Formula Var)
     intro t ht
     exact ((stable ⟨0,Generated.partition_size_pos σ P⟩).stable
       ⟨0,le_rfl,σ.horizon_pos⟩ t (Generated.zero_mem_first_interval σ P) ht).mp truth
-  obtain ⟨p,hr,ha,hs,hc⟩ := finiteTableau_certified_path X root ready σ P α k plain stable
+  obtain ⟨p,hr,ha,hs,hc⟩ := finiteTableau_alternating_path X root ready σ P α k plain stable
   exact ⟨p, hr, ha, hc, fun β =>
     ((p.trace Generated.labels Generated.labels_finite).holds_independent_of_initial_clocks σ P
       (finiteTableau_trace_closed X root p hr) α β k).1
       (Generated.atomic_trace_of_fullTrace p σ P α k hs)⟩
+
+theorem finiteTableau_accepting_allocation (X : Set Var) (root : Formula Var)
+    (ready : root.MixedReady)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (stable : σ.StablePartition root P)
+    (truth : σ.Satisfies root ⟨0, le_rfl, σ.horizon_pos⟩) :
+    ∃ p : Path Clock (ClosureState Clock Var),
+      p.run (finiteTableau X root) ∧ p.accepting (finiteTableau X root) ∧
+      Subgraph.AllStates {s | Certified root s} p ∧
+      ∀ β, (p.trace Generated.labels Generated.labels_finite).holds σ P β ⟨0, by omega⟩ := by
+  obtain ⟨p,hr,ha,hc,ht⟩ :=
+    finiteTableau_alternating_allocation (Clock := Clock) X root ready σ P stable truth
+  exact ⟨p,hr,ha,allStates_mono (fun _ h => h.1) p hc,ht⟩
 
 /-- Keep any set of completed states containing the certified witnesses.
 All surviving edges, their incoming labels and the initial labels are unchanged. -/

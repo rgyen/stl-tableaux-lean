@@ -56,10 +56,28 @@ example (φ : Formula Unit) (s : ClosureState ℕ Unit) (h : Certified φ s) :
     ∀ M, s.form.nextPart = some M → owners φ M :=
   ⟨h.1.2, owners_of_budget h.2.1, fun M hm => owners_of_budget (h.2.2 M hm)⟩
 
--- Single banks, and final banks of sizes one, two and three.
-open SharedSpare in
-example : (1 + 1 + rights 1, 2 + 1 + rights 2, 3 + 1 + rights 3, 4 + 1 + rights 4,
-    5 + 1 + rights 5) = (4,6,10,12,14) := by decide
+-- Every slot has two names, including at the former bank boundaries.
+open Finiteness in
+example {Var : Type*} (X : Set Var) (φ : Formula Var) :
+    Nat.card ↥(finiteTableau (Clock := ℕ) X φ).clocks =
+      ∑ u ∈ rootTemporalSignatures φ, 2 * (intervalResolution u.2.1 + 1) :=
+  finiteTableau_clocks_exact X φ
+
+open Finiteness in
+example {Var : Type*} (φ : Formula Var) :
+    (SharedSpare.pairs (Clock := ℕ) φ).card ≤ 4 * literalFormulaSize φ * formulaResolution φ :=
+  SharedSpare.pairs_card φ
+
+-- The same run carries both the occupancy certificate and the alternating assignment.
+open Finiteness in
+example {Var : Type*} (X : Set Var) (φ : Formula Var) (ready : φ.MixedReady)
+    (σ : FiniteSignal Var) (P : IntervalPartition σ.domain) (stable : σ.StablePartition φ P)
+    (truth : σ.Satisfies φ ⟨0, le_rfl, σ.horizon_pos⟩) :
+    ∃ p : Path ℕ (ClosureState ℕ Var),
+      p.run (finiteTableau X φ) ∧ p.accepting (finiteTableau X φ) ∧
+      Subgraph.AllStates {s | Certified φ s ∧ Assigned φ σ P s} p ∧
+      ∀ β, (p.trace Generated.labels Generated.labels_finite).holds σ P β ⟨0, by omega⟩ :=
+  finiteTableau_alternating_allocation X φ ready σ P stable truth
 
 -- Compare to the private triples of bd33869 for the same signatures.
 open Finiteness in
@@ -72,8 +90,7 @@ example {Var : Type*} (X : Set Var) (φ : Formula Var) :
   apply Finset.sum_le_sum
   intro sig _
   have hp := interval_resolution_pos sig.2.1
-  unfold SharedSpare.rights
-  split <;> omega
+  omega
 
 example (n : ℕ) :
     (Finiteness.Subgraph.restrict (finiteTableau (Clock := ℕ) Set.univ (root Delayed.atom))
@@ -102,7 +119,7 @@ example {Var : Type*} (X : Set Var) (φ : Formula Var) :
     Nat.card ↥(finiteTableau (Clock := ℕ) X φ).clocks ≤
       4 * literalFormulaSize φ * formulaResolution φ ∧
     Nat.card ↥(finiteTableau (Clock := ℕ) X φ).states ≤
-      2 ^ (452 * literalFormulaSize φ * formulaResolution φ + 14) :=
+      2 ^ (372 * literalFormulaSize φ * formulaResolution φ + 14) :=
   ⟨finiteTableau_clock_card_le X φ, finiteTableau_state_card_le X φ⟩
 
 example (n : ℕ) :
